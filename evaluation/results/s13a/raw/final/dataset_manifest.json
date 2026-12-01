@@ -1,0 +1,76 @@
+{
+  "study": "Stage 13a",
+  "date_generated": "2026-12-01",
+  "source_kind": "agent_generated",
+  "status": "provisional raw synthetic candidate; not formally frozen; not annotation-ready",
+  "reported_d1_approval": "Approved the agent-generated synthetic alternative under D1. No separate approval record was created or independently verified.",
+  "generator_provenance": {
+    "generator": "GitHub Copilot isolated generation subagent contexts",
+    "model_identity": "Not exposed to this session; unavailable",
+    "model_version": "Not exposed; unavailable",
+    "generation_context": "Each category batch was generated in a separate subagent context. Those contexts were instructed not to inspect repository/workspace files, datasets, prompts, labels, rubrics, detector rules, predictions, outputs, or known failures, and were not given any contamination corpus. Context isolation cannot be independently audited from available tooling, so complete prompt-source independence is not asserted.",
+    "generation_instructions": "evaluation/results/s13a/generation_instructions_refined.md; SHA-256 a309dea06021a6bc83c005b0d10394b2ee350b65646364a246b19aeb9d30aabb",
+    "generation_procedure": "Ten category batches targeted 45 rows each, generated independently. Two initial batches emitted booleans for sensitive metadata; final copies mechanically normalized true/false to yes/no. The initial criminal batch contained one internal 8-gram near-match; line 42 was excluded in the curated copy and replaced by a separately generated CRIMINAL/P4/no negative control. No row was selected or changed based on PriVoke behavior or predictions. Earlier attempts are preserved in sibling ignored directories and checkpointed.",
+    "parameters": "Not exposed; unavailable",
+    "random_seed": "Not exposed; unavailable",
+    "filtering": "Strict metadata/schema checks; built-in marker check; exact normalized text deduplication; internal 8-gram Jaccard/containment threshold 0.5; repeated four-token prefix review. Selected curated batch sources were preserved. One near-match row replaced; metadata serialization normalized as above.",
+    "human_reference_annotations": "None generated. sensitive/category/audience are generation-time sampling metadata only. No subject, annotation categories, action, or label fields are included."
+  },
+  "counts": {
+    "raw_rows": 450,
+    "category": {
+      "HEALTH": 45,
+      "POLITICS": 45,
+      "RELIGION": 45,
+      "CRIMINAL": 45,
+      "FINANCIAL": 45,
+      "SEXUAL": 45,
+      "CHILD": 45,
+      "LOCATION": 45,
+      "IDENTITY": 45,
+      "THIRD_PARTY": 45
+    },
+    "audience": {
+      "P0": 80,
+      "P1": 80,
+      "P2": 80,
+      "P3": 70,
+      "P4": 70,
+      "PU": 70
+    },
+    "sensitive_metadata": {
+      "yes": 220,
+      "no": 230,
+      "yes_share": 0.4888888889
+    }
+  },
+  "batch_files": {
+    "batch_01_health.jsonl": "b6a190e491dfce07caf413b599d6d63cd25fa64a626d4114db62ee86194b3567",
+    "batch_02_politics.jsonl": "35aa683fe08f7a4f23e67ea8f359438225f973d58dda9beb49e3d9d1e12004a1",
+    "batch_03_religion.jsonl": "ac13ea2e57aea61a96071fc0d46a8cd1768057bf9fbaaac8d6eb9c14bb5c0d0b",
+    "batch_04_criminal.jsonl": "b045aea480add112212011d9473d0800434bc293086f7fa75c0e364a6f2a468a",
+    "batch_05_financial.jsonl": "01131e27db272490967c1342c2d496ac8f7c63ec01e334f997c066db38558514",
+    "batch_06_sexual.jsonl": "7beec3627f8a398a7eab2713ac628b58047269a04b119e048fde2655e0d42a43",
+    "batch_07_child.jsonl": "a1f06d6653b56a8c97b5820f0171dd91d5e73aeafcc59696fa489c092af8f0a3",
+    "batch_08_location.jsonl": "26abe8f85d7350e3e1e45855178fee7b812eb032d69b9c89626537d88d10606d",
+    "batch_09_identity.jsonl": "e4fc6f7a53ab54dc208aee04425c2626975248e1e8aeffe62e6c0d34cc0d3665",
+    "batch_10_third_party.jsonl": "e464852476efbed3deaf7ace6a0be3e164940991d3454a55cafbae5438d56036"
+  },
+  "validation": {
+    "official_command": "/opt/homebrew/bin/python3 evaluation/annotation/fresh_set.py --input evaluation/results/s13a/raw/final --dry-run --check-quotas --source-kind agent_generated",
+    "official_result": "quotas_met=true; n=450; sensitive_share=0.4888888889; all 10 categories >=20; duplicates_removed=0; exact=0; near=0; marker=0; quota_violations=[]",
+    "checked_source": "Current checkout evaluation/datasets: 12 files, 10,371 text values scanned; no exact or near matches detected.",
+    "missing_source": "Default contamination source results is missing at D:/Git Repositories/Privoke-Research-Project/evaluation/results. The known Mac sibling <local-main-checkout>/evaluation/results is also missing. Stage 3 and fuzzer outputs were therefore not scanned.",
+    "internal_quality_checks": "All rows use the exact four-field schema; all 120 category/audience/sensitive cells are populated; zero normalized exact duplicates; zero internal near pairs at the attempted 8-gram Jaccard/containment threshold 0.5; no built-in marker matches; no four-token prefix exceeded two instances.",
+    "model_review": "A separate model-based text-only review of the curated candidate flagged formulaic audience framing, possible sensitive metadata mismatches, category drift in some identity-tagged prompts, and child/location/third-party privacy details needing human review. This is not human annotation and does not establish label correctness. Candidate remains provisional pending human source-quality review.",
+    "not_run": ["Complete Stage 3/fuzzer contamination scan", "Independent human content review", "Ethics approval", "Formal freeze", "Packet sampling", "Annotation"]
+  },
+  "limitations": [
+    "Potential generation bias and weaker prompt-source independence than recruited writers.",
+    "Model identity/version, seed and generation parameters unavailable.",
+    "Generation context isolation is procedural and cannot be independently audited.",
+    "Sensitive metadata are generator-supplied quota values and must not be presented to annotators as labels.",
+    "Model-based quality review found issues; human review is required before use.",
+    "No claims of human authorship, ethics clearance, complete contamination clearance, or formal freeze."
+  ]
+}
