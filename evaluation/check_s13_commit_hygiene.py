@@ -5,6 +5,10 @@ Usage:
     check_s13_commit_hygiene.py --repo <path> --range <a..b | a...b>
         [--local-inputs <dir>...] [--require-local-inputs] [--stage <id>]
 
+Local prompt inputs default to the s13* directories of evaluation/results in the main checkout, located by
+s13_paths.main_checkout() (PRIVOKE_MAIN_CHECKOUT, else the main worktree of the checkout holding this script, else
+that checkout); S13_LOCAL_INPUTS_ROOT or --local-inputs override it.
+
 Scans what a git range adds for forbidden material: prompt-bearing field names,
 8-grams of local prompt inputs, model weights, private keys and committed
 prompt-output paths. Both the net two-point diff and every commit of the range
@@ -34,7 +38,6 @@ import sys
 import tempfile
 import unicodedata
 
-DEFAULT_LOCAL_ROOT = "D:/Git Repositories/Privoke-Research-Project/evaluation/results"
 ALLOWLIST_PATH = "evaluation/s13_allowlist.json"
 NGRAM = 8
 FORBIDDEN_FIELDS = {"text", "prompt", "body", "notes"}
@@ -185,13 +188,23 @@ def build_gram_set(dirs: list[str]) -> set[int]:
     return grams
 
 
+def default_local_root() -> str:
+    """evaluation/results of the main checkout, via the one resolver (s13_paths.main_checkout) next to this script."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "annotation"))
+    try:
+        import s13_paths
+    finally:
+        sys.path.pop(0)
+    return str(s13_paths.main_results_dir())
+
+
 def resolve_local_inputs(explicit: list[str] | None) -> list[str]:
     if explicit:
         missing = [d for d in explicit if not os.path.isdir(d)]
         if missing:
             raise UsageError(f"--local-inputs is not a directory: {missing[0]}")
         return list(explicit)
-    root = os.environ.get("S13_LOCAL_INPUTS_ROOT") or DEFAULT_LOCAL_ROOT
+    root = os.environ.get("S13_LOCAL_INPUTS_ROOT") or default_local_root()
     return sorted(p for p in glob.glob(os.path.join(root, "s13*")) if os.path.isdir(p))
 
 

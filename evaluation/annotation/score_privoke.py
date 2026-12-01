@@ -19,6 +19,9 @@ Under-enforcement is an action less strict than the reference action label; over
 reported over all scored items and conditionally: under-enforcement among items whose reference action is WARN or
 BLOCK, over-enforcement among items whose reference action is ALLOW.
 
+--release-dir, --generated and the host lock default to paths under the main checkout, resolved by
+s13_paths.main_checkout() (PRIVOKE_MAIN_CHECKOUT, else the main worktree of this checkout, else this checkout);
+S13_HOST_LOCK overrides the lock path.
 Before 13a-5 and before the real run, execute `--smoke` once (it takes the host lock itself, so run it while the lock
 is free, and never in parallel with another host-heavy run): it sends one invented sentence per arm through the real
 runtime and asserts the executed layers, with no labels needed. A layer that reports status `error`, or a
@@ -41,8 +44,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agreement as ag  # noqa: E402
 import annotation_schema as schema  # noqa: E402
 import check_order  # noqa: E402
+import s13_paths  # noqa: E402
 
-MAIN_CHECKOUT = Path("D:/Git Repositories/Privoke-Research-Project")
 LAYER_NAMES = {2: "regex", 3: "ner", 4: "semantic"}
 RANK = {"ALLOW": 0, "WARN": 1, "BLOCK": 2}
 SEED = 20261124
@@ -169,7 +172,7 @@ def verify_freeze(freeze_dir, sheet=None, key=None):
 
 # ---------------------------------------------------------------- host lock
 def lock_path():
-    return Path(os.environ.get("S13_HOST_LOCK") or MAIN_CHECKOUT / "evaluation" / "results" / "s13-host.lock")
+    return Path(os.environ.get("S13_HOST_LOCK") or s13_paths.main_results_dir() / "s13-host.lock")
 
 
 class HostLock:
@@ -344,8 +347,8 @@ def main(argv=None):
     p.add_argument("--smoke", action="store_true",
                    help="send one invented sentence per arm through the real runtime under the host lock; no labels needed")
     p.add_argument("--arm", choices=sorted(ARMS) + ["both"], default="both")
-    p.add_argument("--release-dir", default=str(MAIN_CHECKOUT / "models" / "standard-releases"))
-    p.add_argument("--generated", default=str(MAIN_CHECKOUT / "extension" / "client-runtime" / "generated"))
+    p.add_argument("--release-dir", default=str(s13_paths.main_checkout() / "models" / "standard-releases"))
+    p.add_argument("--generated", default=str(s13_paths.main_checkout() / "extension" / "client-runtime" / "generated"))
     p.add_argument("--n-boot", type=int, default=1000)
     args = p.parse_args(argv)
 
