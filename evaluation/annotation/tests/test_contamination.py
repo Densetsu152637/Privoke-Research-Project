@@ -60,7 +60,7 @@ class IndexEquivalenceTests(unittest.TestCase):
         index = contamination.build_index("src", self.source, max_bytes=max_bytes)
         path = self.dir / "src.index.json"
         contamination.write_index(index, path)
-        return contamination.contamination_scan(rows(), {}, indexes={"src": path}), path
+        return contamination.contamination_scan(rows(), {}, max_bytes=max_bytes, indexes={"src": path}), path
 
     def test_flagged_ids_and_reasons_are_identical(self):
         flagged_raw, _ = self.raw()
@@ -124,6 +124,14 @@ class IndexEquivalenceTests(unittest.TestCase):
         path.write_text(json.dumps(data), encoding="utf8")
         with self.assertRaises(SystemExit):
             contamination.load_index(path, "src")
+
+    def test_an_index_built_with_another_size_limit_is_refused(self):
+        _, path = self.indexed()
+        self.assertEqual(json.loads(path.read_text(encoding="utf8"))["max_bytes"], contamination.DEFAULT_MAX_BYTES)
+        contamination.load_index(path, "src")
+        with self.assertRaises(SystemExit) as ctx:
+            contamination.load_index(path, "src", contamination.DEFAULT_MAX_BYTES + 1)
+        self.assertIn("max_bytes", str(ctx.exception))
 
 
 class BuilderCliTests(unittest.TestCase):

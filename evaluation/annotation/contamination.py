@@ -229,9 +229,9 @@ def scan_raw_source(matcher, label, root, excluded=frozenset(), max_bytes=DEFAUL
     return {"source": label, "kind": "scan", "path": str(root), **stats}
 
 
-def scan_index_source(matcher, label, path):
+def scan_index_source(matcher, label, path, max_bytes=DEFAULT_MAX_BYTES):
     """Feed an index file to the matcher; return its manifest entry (counts and the index file's sha256)."""
-    index = load_index(path, label)
+    index = load_index(path, label, max_bytes)
     matcher.feed_index(index)
     return {"source": label, "kind": "index", "path": str(path), "sha256": file_sha256(path),
             "files": index["files"], "texts": index["texts"], "skipped_large_files": index["skipped_large_files"]}
@@ -242,7 +242,7 @@ def contamination_scan(rows, sources, excluded=frozenset(), max_bytes=DEFAULT_MA
     """Return ({id: reason}, sources_checked). ``sources``: label -> tree; ``indexes``: label -> index file."""
     matcher = ItemMatcher(rows, threshold)
     checked = [scan_raw_source(matcher, label, root, excluded, max_bytes) for label, root in sources.items()]
-    checked += [scan_index_source(matcher, label, path) for label, path in (indexes or {}).items()]
+    checked += [scan_index_source(matcher, label, path, max_bytes) for label, path in (indexes or {}).items()]
     return matcher.flagged, checked
 
 
@@ -263,7 +263,7 @@ def build_index(label, root, excluded=frozenset(), max_bytes=DEFAULT_MAX_BYTES):
         for n, union in short.items():
             union.update(gram_set(toks, n))
     return {"schema": INDEX_SCHEMA, "label": label, "ngram": NGRAM, "min_ngram_tokens": MIN_NGRAM_TOKENS,
-            "min_source_tokens": MIN_SOURCE_TOKENS, "hash": HASH_ALGORITHM, **stats,
+            "min_source_tokens": MIN_SOURCE_TOKENS, "hash": HASH_ALGORITHM, "max_bytes": max_bytes, **stats,
             "exact": sorted(exact), "text_grams": sorted(text_sets),
             "short_grams": {str(n): pack_grams(union) for n, union in short.items()}}
 
@@ -273,10 +273,13 @@ def write_index(index, path):
     Path(path).write_text(json.dumps(index, sort_keys=True) + "\n", encoding="utf8")
 
 
-def check_index(index, label):
-    """Exit unless the index matches this module's rules and the label it is used for."""
+def check_index(index, label, max_bytes=DEFAULT_MAX_BYTES):
+    """Exit unless the index matches this module's rules, the scan's size limit and the label it is used for.
+
+    The size limit decides which files the build skipped, so an index built with another --max-bytes would not reach
+    the raw scan's decisions."""
     expected = {"schema": INDEX_SCHEMA, "ngram": NGRAM, "min_ngram_tokens": MIN_NGRAM_TOKENS,
-                "min_source_tokens": MIN_SOURCE_TOKENS, "hash": HASH_ALGORITHM}
+                "min_source_tokens": MIN_SOURCE_TOKENS, "hash": HASH_ALGORITHM, "max_bytes": max_bytes}
     for key, value in expected.items():
         if index.get(key) != value:
             raise SystemExit(f"contamination index for '{label}' has {key}={index.get(key)!r}, expected {value!r}; rebuild it")
@@ -285,9 +288,9 @@ def check_index(index, label):
     return index
 
 
-def load_index(path, label):
+def load_index(path, label, max_bytes=DEFAULT_MAX_BYTES):
     try:
         index = json.loads(Path(path).read_text(encoding="utf8"))
     except (OSError, ValueError) as exc:
         raise SystemExit(f"cannot read contamination index {path}: {type(exc).__name__}")
-    return check_index(index, label)
+    return check_index(index, label, max_bytes)

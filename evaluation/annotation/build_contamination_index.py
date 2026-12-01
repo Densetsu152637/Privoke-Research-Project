@@ -9,7 +9,8 @@ Usage (host Python, on the machine that holds the Git-ignored study data):
 
 The tree is scanned with the same rules as fresh_set.py's raw scan (same file filters, top-level s13* directories
 excluded, same size limit; see contamination.py), so that fresh_set.py --source-index LABEL=<out> reaches the same
-exact/near decisions as scanning the tree. The index holds hashes only (no source text) but is derived from
+exact/near decisions as scanning the tree. The index records its size limit (max_bytes); fresh_set.py
+refuses an index whose limit differs from its own scan's, so keep --max-bytes at its default. The index holds hashes only (no source text) but is derived from
 study data, so --out must be Git-ignored (confirmed with `git check-ignore`); nothing is written otherwise. The
 output file itself is never scanned. Share the index with a collaborator, who passes it as
 --source-index LABEL=<file>.
