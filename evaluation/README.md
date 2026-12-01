@@ -228,9 +228,12 @@ The repository is public, and study results are published by allowlist. The one 
   individual notes that name absolute user-home paths.
 - **Size limit**: no file of 50 MB or more. `publication_policy.py size-gate --repo . --range <a..b>`
   checks a range, and the publication gate workflow runs it on every push and pull request.
-- **Commit check**: `check_s13_commit_hygiene.py` fails a range that adds a withheld path, an
-  oversized file, weights, a private key, or text sharing an 8-gram with a withheld third-party
-  or red-team source in the main checkout.
+- **Commit check**: `check_s13_commit_hygiene.py` fails a range that adds a withheld path, a file
+  under `evaluation/results/` or `models/` that matches no published glob, an oversized file,
+  weights, a private key, a user-home path (raw, JSON-escaped or forward-slash; patterns in
+  `user_paths.py`, shared with the anonymous exporter), or text sharing an 8-gram with a withheld
+  third-party or red-team source in the main checkout. The publication gate workflow runs it on
+  every push and pull request without the local 8-gram sources.
 
 To publish a new result, give it an allowlisted name (for example `summary.json` or
 `analysis_*.json`). To publish a new prompt set, scan it for PII first, then add it to the
