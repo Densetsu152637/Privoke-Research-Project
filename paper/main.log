@@ -1,9 +1,12 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.9)  1 DEC 2026 23:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.9)  2 DEC 2026 00:43
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**F:/Git-Worktrees/Privoke-Research-Project/wt-paper-trim/paper/main.tex
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-trim/paper/main.tex
+**<home>/AppData/Local/Temp/claude/9c1910170bf39a71/3fa8366f-1de8-4e
+ac-b9a3-0d1b0b18985d/scratchpad/homefix/paperbuild/paper/main.tex
+
+(<home>/AppData/Local/Temp/claude/9c1910170bf39a71/3fa8366f-1de8-4ea
+c-b9a3-0d1b0b18985d/scratchpad/homefix/paperbuild/paper/main.tex
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
 (<home>\AppData\Local\Programs\MiKTeX\tex/latex/acmart\acmart.cls
@@ -1247,7 +1250,8 @@ dftex.def
 File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count378
 )
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-trim/paper/main.aux)
+(<home>/AppData/Local/Temp/claude/9c1910170bf39a71/3fa8366f-1de8-4ea
+c-b9a3-0d1b0b18985d/scratchpad/homefix/paperbuild/paper/main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/nxlmi/m/it on input line 29.
@@ -1395,8 +1399,10 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 Package hyperref Info: Link coloring OFF on input line 29.
 
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-trim/paper/main.out)
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-trim/paper/main.out)
+(<home>/AppData/Local/Temp/claude/9c1910170bf39a71/3fa8366f-1de8-4ea
+c-b9a3-0d1b0b18985d/scratchpad/homefix/paperbuild/paper/main.out)
+(<home>/AppData/Local/Temp/claude/9c1910170bf39a71/3fa8366f-1de8-4ea
+c-b9a3-0d1b0b18985d/scratchpad/homefix/paperbuild/paper/main.out)
 \@outlinefile=\write5
 \openout5 = `main.out'.
 
@@ -1688,8 +1694,9 @@ LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/sc' will be
  [3.3{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine
 /lbtn_omcwp2.enc}{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvi
 ps/libertine/lbtn_kijugd.enc}] [4.4{<home>/AppData/Local/Programs/Mi
-KTeX/fonts/enc/dvips/libertine/lbtn_tlukpt.enc} <F:/Git-Worktrees/Privoke-Resea
-rch-Project/wt-paper-trim/paper/figures/architecture-current.pdf>] [5.5]
+KTeX/fonts/enc/dvips/libertine/lbtn_tlukpt.enc} <<home>/AppData/Loca
+l/Temp/claude/9c1910170bf39a71/3fa8366f-1de8-4eac-b9a3-0d1b0b18985d/scratchpad/
+homefix/paperbuild/paper/figures/architecture-current.pdf>] [5.5]
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 8.0pt on input line 273.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
@@ -1724,8 +1731,9 @@ served ev-ery pre-vi-ous allowed-
  []
 
 
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-trim/paper/figures/plot-agr
-eement.tex
+(<home>/AppData/Local/Temp/claude/9c1910170bf39a71/3fa8366f-1de8-4ea
+c-b9a3-0d1b0b18985d/scratchpad/homefix/paperbuild/paper/figures/plot-agreement.
+tex
 Package pgfplots info on input line 13: Using 'lua backend=false' for axis: x c
 oord trafo unsupported.
 PGFPlots: reading {figures/data/agreement.csv}
@@ -1782,8 +1790,9 @@ nt and allowed-action agree-
  []
 
 [9.9]
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-trim/paper/figures/plot-con
-tinuation.tex
+(<home>/AppData/Local/Temp/claude/9c1910170bf39a71/3fa8366f-1de8-4ea
+c-b9a3-0d1b0b18985d/scratchpad/homefix/paperbuild/paper/figures/plot-continuati
+on.tex
 Package pgfplots info on input line 13: Using 'lua backend=false' for axis: x c
 oord trafo unsupported.
 PGFPlots: reading {figures/data/continuation.csv}
@@ -1798,13 +1807,13 @@ Class acmart Warning: A possible image without description on input line 455.
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-trim/paper/main.bbl
+(<home>/AppData/Local/Temp/claude/9c1910170bf39a71/3fa8366f-1de8-4ea
+c-b9a3-0d1b0b18985d/scratchpad/homefix/paperbuild/paper/main.bbl
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
 (Font)              scaled to size 7.3pt on input line 67.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 7.3pt on input line 67.
-
-[11.11]
+ [11.11]
 LaTeX Info: Redefining \tempurl on input line 80.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 7.0pt on input line 96.
@@ -2008,8 +2017,9 @@ Overfull \hbox (13.37218pt too wide) in paragraph at lines 659--660
  []
 
 
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-trim/paper/figures/plot-lat
-ency.tex
+(<home>/AppData/Local/Temp/claude/9c1910170bf39a71/3fa8366f-1de8-4ea
+c-b9a3-0d1b0b18985d/scratchpad/homefix/paperbuild/paper/figures/plot-latency.te
+x
 Package pgfplots info on input line 15: Using 'lua backend=false' for axis: ymo
 de=log unsupported (yet).
 Package pgfplots info on input line 15: Using 'lua backend=false' for axis: x c
@@ -2122,7 +2132,8 @@ File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
 def
 File: se-utf8.def 2019/11/29 v1.12 stringenc: UTF-8
 ) [22.22]
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-trim/paper/main.aux)
+(<home>/AppData/Local/Temp/claude/9c1910170bf39a71/3fa8366f-1de8-4ea
+c-b9a3-0d1b0b18985d/scratchpad/homefix/paperbuild/paper/main.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
@@ -2132,12 +2143,12 @@ Package rerunfilecheck Info: File `main.out' has not changed.
  ) 
 Here is how much of TeX's memory you used:
  44130 strings out of 467392
- 980542 string characters out of 5404181
- 1529982 words of memory out of 5000000
+ 982198 string characters out of 5404181
+ 1529980 words of memory out of 5000000
  71628 multiletter control sequences out of 15000+600000
  875260 words of font info for 625 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
- 107i,19n,131p,2197b,2631s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 107i,19n,131p,2269b,2631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <<home>/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsola
 ta/Inconsolata-zi4b.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/
 type1/public/inconsolata/Inconsolata-zi4r.pfb><<home>/AppData/Local/
@@ -2157,8 +2168,9 @@ I7.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/type1/public/newt
 x/txexs.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/type1/public
 /newtx/txmiaX.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/type1/
 public/newtx/txsys.pfb>
-Output written on F:/Git-Worktrees\Privoke-Research-Project\wt-paper-trim\paper
-\main.pdf (22 pages, 874997 bytes).
+Output written on <home>\AppData\Local\Temp\claude\9c1910170bf39a71\
+3fa8366f-1de8-4eac-b9a3-0d1b0b18985d\scratchpad\homefix\paperbuild\paper\main.p
+df (22 pages, 875069 bytes).
 PDF statistics:
  732 PDF objects out of 1000 (max. 8388607)
  158 named destinations out of 1000 (max. 500000)

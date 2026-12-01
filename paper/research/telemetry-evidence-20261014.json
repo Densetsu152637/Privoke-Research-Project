@@ -7265,7 +7265,7 @@
         "canonical_lf_sha256": "fe4f9f58626ca971152de5e0d3a52d5586e7ca05836c6f06b4bd2e908804ce42"
       },
       {
-        "path": "C:\\Users\\Nicholas\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\random.py",
+        "path": "<home>\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\random.py",
         "sha256": "8c71648b344a34e984ac84c1f41124428b83b907653bed42b10d32bbf1030d49",
         "canonical_lf_sha256": "b931a2d452db89ab9e1f79d59b66ce194dbd6748049cfe44699726da52b9c956"
       },
@@ -7275,12 +7275,12 @@
         "canonical_lf_sha256": "99a3bceb475fde42faf377547063535dcdde8e1d45047892e8493c7dbf86a056"
       },
       {
-        "path": "C:\\Users\\Nicholas\\AppData\\Local\\Programs\\Python\\Python311\\python3.dll",
+        "path": "<home>\\AppData\\Local\\Programs\\Python\\Python311\\python3.dll",
         "sha256": "db84bc052cfb121fe4db36242ba5f1d2c031b600ef5d8d752cf25b7c02b6bac6",
         "canonical_lf_sha256": "6f84bf543fbd5da11e239e33a5384989dce3607e7b0a204d4ea908001975d629"
       },
       {
-        "path": "C:\\Users\\Nicholas\\AppData\\Local\\Programs\\Python\\Python311\\python311.dll",
+        "path": "<home>\\AppData\\Local\\Programs\\Python\\Python311\\python311.dll",
         "sha256": "0817a2a657a24c0d5fbb60df56960f42fc66b3039d522ec952dab83e2d869364",
         "canonical_lf_sha256": "53ddc3387d323d98f09fead857ed46a36146dd4a7b28b9df68226eeba2313e82"
       }

@@ -57,7 +57,7 @@
   "compile_commands": [
     {
       "argv": [
-        "C:\\Users\\Nicholas\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\pdflatex.EXE",
+        "<home>\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\pdflatex.EXE",
         "--disable-installer",
         "-interaction=nonstopmode",
         "-halt-on-error",
@@ -71,7 +71,7 @@
     },
     {
       "argv": [
-        "C:\\Users\\Nicholas\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\bibtex.EXE",
+        "<home>\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\bibtex.EXE",
         "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\manuscript_completion_20261014\\final-primary-01\\build\\privoke-completion-20261014"
       ],
       "cwd": "paper",
@@ -80,7 +80,7 @@
     },
     {
       "argv": [
-        "C:\\Users\\Nicholas\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\pdflatex.EXE",
+        "<home>\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\pdflatex.EXE",
         "--disable-installer",
         "-interaction=nonstopmode",
         "-halt-on-error",
@@ -94,7 +94,7 @@
     },
     {
       "argv": [
-        "C:\\Users\\Nicholas\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\pdflatex.EXE",
+        "<home>\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\pdflatex.EXE",
         "--disable-installer",
         "-interaction=nonstopmode",
         "-halt-on-error",
@@ -124,7 +124,7 @@
   },
   "render": {
     "argv": [
-      "C:\\Users\\Nicholas\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\poppler\\Library\\bin\\pdftoppm.EXE",
+      "<home>\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\poppler\\Library\\bin\\pdftoppm.EXE",
       "-r",
       "125",
       "-png",

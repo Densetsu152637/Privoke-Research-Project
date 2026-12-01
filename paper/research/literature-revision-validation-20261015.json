@@ -193,7 +193,7 @@
         "exit_code": 0,
         "stdout": "evaluation/results/literature_revision_20261015/final-primary-01/command-01.stdout.log",
         "cwd": "paper",
-        "program": "C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/miktex/bin/x64/pdflatex.EXE",
+        "program": "<home>/AppData/Local/Programs/MiKTeX/miktex/bin/x64/pdflatex.EXE",
         "stderr": "evaluation/results/literature_revision_20261015/final-primary-01/command-01.stderr.log",
         "arguments": [
           "--disable-installer",
@@ -209,7 +209,7 @@
         "exit_code": 0,
         "stdout": "evaluation/results/literature_revision_20261015/final-primary-01/command-02.stdout.log",
         "cwd": "paper",
-        "program": "C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/miktex/bin/x64/bibtex.EXE",
+        "program": "<home>/AppData/Local/Programs/MiKTeX/miktex/bin/x64/bibtex.EXE",
         "stderr": "evaluation/results/literature_revision_20261015/final-primary-01/command-02.stderr.log",
         "arguments": [
           "<build>/privoke-literature-revision-20261015"
@@ -220,7 +220,7 @@
         "exit_code": 0,
         "stdout": "evaluation/results/literature_revision_20261015/final-primary-01/command-03.stdout.log",
         "cwd": "paper",
-        "program": "C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/miktex/bin/x64/pdflatex.EXE",
+        "program": "<home>/AppData/Local/Programs/MiKTeX/miktex/bin/x64/pdflatex.EXE",
         "stderr": "evaluation/results/literature_revision_20261015/final-primary-01/command-03.stderr.log",
         "arguments": [
           "--disable-installer",
@@ -236,7 +236,7 @@
         "exit_code": 0,
         "stdout": "evaluation/results/literature_revision_20261015/final-primary-01/command-04.stdout.log",
         "cwd": "paper",
-        "program": "C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/miktex/bin/x64/pdflatex.EXE",
+        "program": "<home>/AppData/Local/Programs/MiKTeX/miktex/bin/x64/pdflatex.EXE",
         "stderr": "evaluation/results/literature_revision_20261015/final-primary-01/command-04.stderr.log",
         "arguments": [
           "--disable-installer",
@@ -257,7 +257,7 @@
     "operation_kind": "create",
     "expected_output_count": 1,
     "output_format": "pdf",
-    "script": "C:/Users/Nicholas/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime/plugins/pdf/skills/pdf/container_tools/mark_artifact_operation_started.mjs"
+    "script": "<home>/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime/plugins/pdf/skills/pdf/container_tools/mark_artifact_operation_started.mjs"
   },
   "code_alignment": {
     "tests": {

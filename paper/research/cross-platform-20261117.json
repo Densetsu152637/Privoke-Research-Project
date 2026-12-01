@@ -9615,7 +9615,7 @@
     {
       "browser": "Firefox (Playwright-managed build, not the installed browser)",
       "browser_version": "Firefox/159.0",
-      "executable": "C:/Users/Nicholas/AppData/Local/Temp/claude/5188bf1be6c3a1c6/3fa8366f-1de8-4eac-b9a3-0d1b0b18985d/scratchpad/pw/browsers/firefox-1572/firefox/firefox.exe",
+      "executable": "<home>/AppData/Local/Temp/claude/5188bf1be6c3a1c6/3fa8366f-1de8-4eac-b9a3-0d1b0b18985d/scratchpad/pw/browsers/firefox-1572/firefox/firefox.exe",
       "extension_id": "privoke-local@privoke",
       "family": "firefox",
       "file_version": "159.0",
@@ -14634,7 +14634,7 @@
           "pid": 41044
         },
         {
-          "command": "\"C:\\Users\\Nicholas\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" \"D:\\Git Repositories\\Privoke-Research-Project\\extension\\runtime-supervisor\\src\\main.py\"",
+          "command": "\"<home>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" \"D:\\Git Repositories\\Privoke-Research-Project\\extension\\runtime-supervisor\\src\\main.py\"",
           "pid": 21192
         },
         {
@@ -14642,7 +14642,7 @@
           "pid": 44132
         },
         {
-          "command": "\"C:\\Users\\Nicholas\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" \"D:\\Git Repositories\\Privoke-Research-Project\\extension\\client-runtime\\src\\grpc_main.py\"",
+          "command": "\"<home>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" \"D:\\Git Repositories\\Privoke-Research-Project\\extension\\client-runtime\\src\\grpc_main.py\"",
           "pid": 29228
         }
       ],
@@ -14671,7 +14671,7 @@
           "pid": 4476
         },
         {
-          "command": "\"C:\\Users\\Nicholas\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" \"D:\\Git Repositories\\Privoke-Research-Project\\extension\\runtime-supervisor\\src\\main.py\"",
+          "command": "\"<home>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" \"D:\\Git Repositories\\Privoke-Research-Project\\extension\\runtime-supervisor\\src\\main.py\"",
           "pid": 33320
         },
         {
@@ -14679,7 +14679,7 @@
           "pid": 28836
         },
         {
-          "command": "\"C:\\Users\\Nicholas\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" \"D:\\Git Repositories\\Privoke-Research-Project\\extension\\client-runtime\\src\\grpc_main.py\"",
+          "command": "\"<home>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" \"D:\\Git Repositories\\Privoke-Research-Project\\extension\\client-runtime\\src\\grpc_main.py\"",
           "pid": 43800
         }
       ],

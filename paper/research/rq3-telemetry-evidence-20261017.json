@@ -391,7 +391,7 @@
       "kind": "post_run_clock_diagnostic_not_preregistered_criterion",
       "recorded_at": "2026-10-16T21:59:46.273049+00:00",
       "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
-      "executable": "C:\\Users\\Nicholas\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "executable": "<home>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
       "clocks": {
         "monotonic": {
           "implementation": "GetTickCount64()",
