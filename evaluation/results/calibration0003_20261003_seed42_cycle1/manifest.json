@@ -1,0 +1,34 @@
+{
+  "dataset_sha256": "65bf02af1f9f7167a5aa5eaaa8aeac54111c90d009585ed36570d3ce0a635095",
+  "model_file_sha256": "b2c63c6fd41879a7bff97ff5f7e432bd260b1728361337681f8dc6352ac071a8",
+  "model_version": "v0.3.0+train.1",
+  "artifact_checksum": "494cdafa337b9c93325e8262704978e2e7b55b2011b9403716996399a85ed309",
+  "layers": [
+    "semantic",
+    "pipeline"
+  ],
+  "completed": [
+    {
+      "layer": "semantic",
+      "report": "local-jsonl_semantic_calibration0003_20261003_seed42_cycle1_results.json",
+      "report_sha256": "0a3e85d13e2fb89e85995f634dd09fd4ffcbdd65fb98a7c1d56cb396d7509211",
+      "observed_model_versions": [
+        "v0.3.0+train.1"
+      ],
+      "observed_artifact_checksums": [
+        "494cdafa337b9c93325e8262704978e2e7b55b2011b9403716996399a85ed309"
+      ]
+    },
+    {
+      "layer": "pipeline",
+      "report": "local-jsonl_pipeline_streamed_calibration0003_20261003_seed42_cycle1_results.json",
+      "report_sha256": "4763a190dee57fcd6db9c2ac0af986e5099c56fc485a7802bb41b0f412f386be",
+      "observed_model_versions": [
+        "v0.3.0+train.1"
+      ],
+      "observed_artifact_checksums": [
+        "494cdafa337b9c93325e8262704978e2e7b55b2011b9403716996399a85ed309"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "binding": {
+    "caller_sha256": "7a7ab23701c1260be1fa14f0d72ad80a3eed182a6b598b61db1b27285733ec38",
+    "controls": {
+      "current": {
+        "file_sha256": "e4363fc47b0b4663f92d923842e2bfe635b0d7b2b165c9cd4a8fb2f4a7e66d93",
+        "identity": {
+          "artifact_checksum": "8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015",
+          "model_id": "privoke-balanced",
+          "model_version": "v0.3.0+train.1",
+          "parameter_fingerprint": "3b9b63c14e5a5e3e3a82051cdc349a3c9d452b156f355594e5f7b49cb215758c"
+        },
+        "path": "/workspace/evaluation/results/contextual_cascade_20261004_support/selected-prior.json"
+      },
+      "original": {
+        "file_sha256": "dcacb490bf19cf771fe4084e7f3484d83daee040609c496c1aef04f0da779b51",
+        "identity": {
+          "artifact_checksum": "8390b96871c6edd00916e3a6126da1b09c19f9fdbdda8214ebe667a893e5ee2c",
+          "model_id": "privoke-balanced",
+          "model_version": "v0.3.0",
+          "parameter_fingerprint": "fec1a27b2252e01f659b5b856e5bdb124ef79b72f28995c7b3599f5ce0bd44c6"
+        },
+        "path": "/workspace/evaluation/results/contextual_cascade_20261004_support/original.json"
+      }
+    },
+    "datasets": {
+      "development": [
+        502,
+        "45f91e320482dde4d0724cdf42a341649d52e33aeae326f059c714edc97cc706"
+      ],
+      "validation": [
+        968,
+        "d2d0c538e49f5bbc7a8f85887b9b8cfddb188a5ab9aae55c69ce26ae932be6d1"
+      ]
+    },
+    "evaluator_image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+    "fit_manifest_sha256": "5406a1b58d9bc49e8f36ad5da94d6f9f2f36a093ec640b67bd14922c899609b1",
+    "fit_protocol_sha256": "d4c1035c42ef49b0af7992f76bc5332645f2047b3dc313b2679c58a3f14a5f75",
+    "fit_source_revision": "d52bf84d83addb827cc21b96f0be8ecc995bfaaa",
+    "presence": {
+      "balanced": {
+        "artifact_bytes": 1148949,
+        "char_features": 8000,
+        "file_sha256": "0e78599f8a2b0b37eb391d584f1c50c7b551a0f2d0d82f60de939d0467459098",
+        "identity": {
+          "artifact_checksum": "e9d66b20a0dcc40548fe15a40177a2581cb0d38f9e34d7e57bd82a69df957a1d",
+          "model_id": "privoke-presence-balanced",
+          "model_version": "v1.0.0",
+          "parameter_fingerprint": "5830b5ba2927e8c41f097717781d16b8717871c66bfe23e4fdef50d6e0229490",
+          "threshold": 0.4024789523609449
+        },
+        "parameter_count": 29851,
+        "word_features": 6925
+      },
+      "efficient": {
+        "artifact_bytes": 306114,
+        "char_features": 2000,
+        "file_sha256": "bdccb35ae6c98547ced0aa6d88a3742b9e29db014eaf5bdce17da53ab1a6a53c",
+        "identity": {
+          "artifact_checksum": "10092bb5ac97320a1fb741d636c7b3ccf922035061e143435864109300570e94",
+          "model_id": "privoke-presence-efficient",
+          "model_version": "v1.0.0",
+          "parameter_fingerprint": "910f96b13e93e1780924510c70c4227bf2614008801ea02a2ac8a0f566b67e15",
+          "threshold": 0.3611212567614537
+        },
+        "parameter_count": 8001,
+        "word_features": 2000
+      },
+      "quality": {
+        "artifact_bytes": 1738280,
+        "char_features": 16000,
+        "file_sha256": "ab7aac65d569cf32a647ffd52ac4f47e65a37fa49ca365b5775089e1ad7dfb83",
+        "identity": {
+          "artifact_checksum": "e8f718a436dbbe90850d4824cfff63113226f145ee633fd230a7b386347bc553",
+          "model_id": "privoke-presence-quality",
+          "model_version": "v1.0.0",
+          "parameter_fingerprint": "3700310da4a5d7168e4b1beb5a854fdadfebad47a23883991f1607995e7b518d",
+          "threshold": 0.342865870443245
+        },
+        "parameter_count": 45851,
+        "word_features": 6925
+      }
+    },
+    "protocol_sha256": "2030fd53264bd5000775c1ddfbfd1e7dccc7267f395f89e66410b76e057ce720",
+    "runtime_image_id": "sha256:a7ac1f2941b833eb98441de32c00464f08718b7c057ed769df385a4258f81eb3",
+    "source_revision": "d1e7e3ca77eaef9101907e9082fee3bc0dcbf766",
+    "target": "client-runtime:50054"
+  },
+  "hardware": {
+    "cpu_count": 24,
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.36"
+  },
+  "pairs": [
+    "original-efficient",
+    "original-balanced",
+    "original-quality",
+    "current-efficient",
+    "current-balanced",
+    "current-quality"
+  ],
+  "started_at": 1791066158.1428053
+}

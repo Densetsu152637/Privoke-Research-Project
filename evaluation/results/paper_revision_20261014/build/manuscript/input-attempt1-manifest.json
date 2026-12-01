@@ -1,0 +1,102 @@
+{
+  "head": "a08c4d674bf9715ac66a92493498e691957558f9",
+  "inputs": [
+    {
+      "path": "paper/main.tex",
+      "sha256": "5bd8dd497363336b9c892ed09bbd5e26f06e9b2a38694c7291077a3aa99c958e"
+    },
+    {
+      "path": "paper/ref.bib",
+      "sha256": "210f95b92dedef56fdb84a1dd405ef9b3bf856af73ab5c0511a1a52142e04bed"
+    },
+    {
+      "path": "paper/figures/Figure_1.png",
+      "sha256": "198672169ad02d2d1a3bd9731e9b39b0ee79c802ebf2d7c19435908af766e748"
+    },
+    {
+      "path": "paper/figures/Figure_2.png",
+      "sha256": "bb8b11e88357fc9504b3be902d3239318a50b90980429a034c5c4746f2f86786"
+    },
+    {
+      "path": "paper/figures/results-cascade-errors.png",
+      "sha256": "75576d05215500bdbad4bd70ffa85c499e437205910df8cfc9518730ab44e5ea"
+    },
+    {
+      "path": "paper/figures/results-cascade-errors.svg",
+      "sha256": "cec109946b1cbf96a3f5e453dfd4de24c7b92a2543d0bb95ced0c31802855bad"
+    },
+    {
+      "path": "paper/figures/results-external-specificity.png",
+      "sha256": "9b4c4b49bb7ccabb3706e65cc8e3b7ce2186281971afccd50c0c3191529a520a"
+    },
+    {
+      "path": "paper/figures/results-external-specificity.svg",
+      "sha256": "3633609ba467df11548d5cbff07f03aabfe51a237f5f81df56129c5a3f1086a3"
+    },
+    {
+      "path": "paper/figures/results-figure-manifest.json",
+      "sha256": "fab6f12512d618d0c7755df0334ac269ba0b7edbe9ff3bf8bdb5d1021f32b114"
+    },
+    {
+      "path": "paper/figures/results-layer-ablation.png",
+      "sha256": "f7cbc6d8ce708ffc20015fba05eb876e6e1930f5b2165edc1034c8a3d092e406"
+    },
+    {
+      "path": "paper/figures/results-layer-ablation.svg",
+      "sha256": "17936317ac3e8d72cf459aac3f5287cc4b008451bf85f7757864383e225970e5"
+    },
+    {
+      "path": "paper/figures/results-long-fuzzer-trajectories-manifest.json",
+      "sha256": "c56f5795035c171899753d6e2110e3f35adfe1f33b6e59428ce901104a039253"
+    },
+    {
+      "path": "paper/figures/results-long-fuzzer-trajectories.png",
+      "sha256": "e9aabc8ad5c97ca7911166e0dfce7201f3f5e98eeb8454bfd1aaa977db26dd53"
+    },
+    {
+      "path": "paper/figures/results-long-fuzzer-trajectories.svg",
+      "sha256": "fbc314782ad4ebeb3ee9be0457f95d9b4441bf889c9558ef3982079f94efef06"
+    },
+    {
+      "path": "paper/figures/results-pipeline-comparison-manifest.json",
+      "sha256": "6208028d0cbd543e5b2b7eaa1e98056bef609fb48a2f5fda2c6dfd209b3010f7"
+    },
+    {
+      "path": "paper/figures/results-pipeline-presidio-reference.png",
+      "sha256": "d597938bbf9f2e9f4ae005b58d6e3276185ded6f0f7bda1f6981ca1cd09cf22a"
+    },
+    {
+      "path": "paper/figures/results-pipeline-presidio-reference.svg",
+      "sha256": "4f3e0e96ec90436e2e5fa2fd6648be490248c9601a117fb099eab353e7a47ac9"
+    },
+    {
+      "path": "paper/figures/results-pipeline-v1-v3-cost.png",
+      "sha256": "26324adbf6eea07101df0b2c744c59cac48d39398eed432e4e7c622b7c4279b2"
+    },
+    {
+      "path": "paper/figures/results-pipeline-v1-v3-cost.svg",
+      "sha256": "bcd7d6259424e1936b2138afb1224a6bf311ac8793fda9bdf2c1f29c1f161c4e"
+    },
+    {
+      "path": "paper/figures/results-pipeline-v1-v3.png",
+      "sha256": "5086514222fd1ab179f2632ae6bb99fceb57250ed03a3a02a2151ad4de593e86"
+    },
+    {
+      "path": "paper/figures/results-pipeline-v1-v3.svg",
+      "sha256": "543119fa58b3f35bb87b58f6f70f70ddffecfbfcf7a711d6a0ee957cfeb94bff"
+    },
+    {
+      "path": "paper/figures/results-update-outcomes.png",
+      "sha256": "e75413faba3ae673e3970cb8d28de0f2c2820a9bfda44035bf603b8b18b136ec"
+    },
+    {
+      "path": "paper/figures/results-update-outcomes.svg",
+      "sha256": "76c6c944d903137413df439637c1170c26edf0c73c56a5077c122ea59ed25314"
+    }
+  ],
+  "compile_exit": 1,
+  "blocker": "Undefined control sequence mathbb at main.tex line 180",
+  "command": "tectonic.exe -X compile main.tex --outdir <build>/manuscript --keep-logs --keep-intermediates --untrusted",
+  "compiler": "Tectonic 0.17.0",
+  "timestamp_utc": "2026-10-13T15:27:46.4525718Z"
+}

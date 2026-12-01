@@ -1,0 +1,202 @@
+{
+  "attempt_manifest": "evaluation\\results\\contextual_cascade_20261004_v1\\study-run-manifest.json",
+  "attempt_manifest_sha256": "bd78c84940a0eeaf51c11b8a36463459192b99d5e9cd58197df42da874617e88",
+  "backend_flags": {
+    "admin_mutation_outcome_unknown": false,
+    "evaluator_job_outcome_unknown": false
+  },
+  "current_raw_model_comparisons": {
+    "privoke-balanced": {
+      "attempt_prior_sha256": "e4363fc47b0b4663f92d923842e2bfe635b0d7b2b165c9cd4a8fb2f4a7e66d93",
+      "bytes": 752578,
+      "current_sha256": "e4363fc47b0b4663f92d923842e2bfe635b0d7b2b165c9cd4a8fb2f4a7e66d93",
+      "matches_attempt_prior_sha256": true
+    },
+    "privoke-presence-balanced": {
+      "attempt_prior_sha256": "da9d0ac5462ee7cca6e3a0151d36b0fd568e5957567e00e0fc05f6e3c32a2a79",
+      "bytes": 1148955,
+      "current_sha256": "da9d0ac5462ee7cca6e3a0151d36b0fd568e5957567e00e0fc05f6e3c32a2a79",
+      "matches_attempt_prior_sha256": true
+    },
+    "privoke-presence-efficient": {
+      "attempt_prior_sha256": "bdccb35ae6c98547ced0aa6d88a3742b9e29db014eaf5bdce17da53ab1a6a53c",
+      "bytes": 306114,
+      "current_sha256": "bdccb35ae6c98547ced0aa6d88a3742b9e29db014eaf5bdce17da53ab1a6a53c",
+      "matches_attempt_prior_sha256": true
+    },
+    "privoke-presence-quality": {
+      "attempt_prior_sha256": "48b556573730a70ed4a7376714934292e0b88f7e144875fc653b1c42f407e206",
+      "bytes": 1738313,
+      "current_sha256": "48b556573730a70ed4a7376714934292e0b88f7e144875fc653b1c42f407e206",
+      "matches_attempt_prior_sha256": true
+    }
+  },
+  "model_write_attempted": false,
+  "probes": [
+    {
+      "exception_type": null,
+      "layer_statuses": [
+        {
+          "error_sha256": null,
+          "error_type": null,
+          "layer": "DETECTION_LAYER_SEMANTIC",
+          "status": "ok"
+        }
+      ],
+      "process_returncode": 0,
+      "profile": "efficient",
+      "request_id": "cascade-forensic-efficient-42b3ff994a0b4526836acfabe13a53e1",
+      "response_error_sha256": null,
+      "response_error_type": null,
+      "response_request_id_matches": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "62c3a79356356ca2fd3c688ff155d4f44f12f15042f6a91199e8a79cb183a2eb",
+      "trace": {
+        "artifact_checksum": "10092bb5ac97320a1fb741d636c7b3ccf922035061e143435864109300570e94",
+        "context_identity_matches": {
+          "artifact_checksum": true,
+          "model_id": true,
+          "model_version": true,
+          "parameter_fingerprint": false
+        },
+        "contextual_artifact_checksum": "8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015",
+        "contextual_model_id": "privoke-balanced",
+        "contextual_model_version": "v0.3.0+train.1",
+        "contextual_parameter_fingerprint": "3b9b63c14e5a5e3e3a82051cdc349a3c9d452b156f355594e5f7b49cb215758c",
+        "decision_threshold": 0.0,
+        "error_sha256": null,
+        "error_type": null,
+        "model_id": "privoke-presence-efficient",
+        "model_threshold": 0.3611212567614537,
+        "model_version": "v1.0.0",
+        "optional_fields": {
+          "decision_threshold": true,
+          "model_threshold": true,
+          "probability": true
+        },
+        "parameter_fingerprint": "910f96b13e93e1780924510c70c4227bf2614008801ea02a2ac8a0f566b67e15",
+        "predicted_label": "ANNOTATION_PRESENCE_PRESENT",
+        "presence_identity_matches": {
+          "artifact_checksum": true,
+          "model_id": true,
+          "model_version": true,
+          "parameter_fingerprint": true,
+          "threshold": true
+        },
+        "probability_finite_range": true,
+        "status": "SEMANTIC_PRESENCE_GATE_STATUS_APPLIED",
+        "status_value": 2
+      }
+    },
+    {
+      "exception_type": null,
+      "layer_statuses": [
+        {
+          "error_sha256": null,
+          "error_type": null,
+          "layer": "DETECTION_LAYER_SEMANTIC",
+          "status": "ok"
+        }
+      ],
+      "process_returncode": 0,
+      "profile": "balanced",
+      "request_id": "cascade-forensic-balanced-7f842edee2944947934d1ef68135237f",
+      "response_error_sha256": null,
+      "response_error_type": null,
+      "response_request_id_matches": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9e0923085097cef8c49f5c62b0ab7f0ea37919fef578e5d7fd43154cae71fa19",
+      "trace": {
+        "artifact_checksum": "e9d66b20a0dcc40548fe15a40177a2581cb0d38f9e34d7e57bd82a69df957a1d",
+        "context_identity_matches": {
+          "artifact_checksum": true,
+          "model_id": true,
+          "model_version": true,
+          "parameter_fingerprint": false
+        },
+        "contextual_artifact_checksum": "8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015",
+        "contextual_model_id": "privoke-balanced",
+        "contextual_model_version": "v0.3.0+train.1",
+        "contextual_parameter_fingerprint": "3b9b63c14e5a5e3e3a82051cdc349a3c9d452b156f355594e5f7b49cb215758c",
+        "decision_threshold": 0.0,
+        "error_sha256": null,
+        "error_type": null,
+        "model_id": "privoke-presence-balanced",
+        "model_threshold": 0.4024789523609449,
+        "model_version": "v1.0.0",
+        "optional_fields": {
+          "decision_threshold": true,
+          "model_threshold": true,
+          "probability": true
+        },
+        "parameter_fingerprint": "5830b5ba2927e8c41f097717781d16b8717871c66bfe23e4fdef50d6e0229490",
+        "predicted_label": "ANNOTATION_PRESENCE_PRESENT",
+        "presence_identity_matches": {
+          "artifact_checksum": true,
+          "model_id": true,
+          "model_version": true,
+          "parameter_fingerprint": true,
+          "threshold": true
+        },
+        "probability_finite_range": true,
+        "status": "SEMANTIC_PRESENCE_GATE_STATUS_APPLIED",
+        "status_value": 2
+      }
+    },
+    {
+      "exception_type": null,
+      "layer_statuses": [
+        {
+          "error_sha256": null,
+          "error_type": null,
+          "layer": "DETECTION_LAYER_SEMANTIC",
+          "status": "ok"
+        }
+      ],
+      "process_returncode": 0,
+      "profile": "quality",
+      "request_id": "cascade-forensic-quality-b6cbed66443144d7a412013b2820aca5",
+      "response_error_sha256": null,
+      "response_error_type": null,
+      "response_request_id_matches": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "1bcac53cbe585e025d4a6e45478332ba96a4b2d8f4f08b730ea7a2802d4f6399",
+      "trace": {
+        "artifact_checksum": "e8f718a436dbbe90850d4824cfff63113226f145ee633fd230a7b386347bc553",
+        "context_identity_matches": {
+          "artifact_checksum": true,
+          "model_id": true,
+          "model_version": true,
+          "parameter_fingerprint": false
+        },
+        "contextual_artifact_checksum": "8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015",
+        "contextual_model_id": "privoke-balanced",
+        "contextual_model_version": "v0.3.0+train.1",
+        "contextual_parameter_fingerprint": "3b9b63c14e5a5e3e3a82051cdc349a3c9d452b156f355594e5f7b49cb215758c",
+        "decision_threshold": 0.0,
+        "error_sha256": null,
+        "error_type": null,
+        "model_id": "privoke-presence-quality",
+        "model_threshold": 0.342865870443245,
+        "model_version": "v1.0.0",
+        "optional_fields": {
+          "decision_threshold": true,
+          "model_threshold": true,
+          "probability": true
+        },
+        "parameter_fingerprint": "3700310da4a5d7168e4b1beb5a854fdadfebad47a23883991f1607995e7b518d",
+        "predicted_label": "ANNOTATION_PRESENCE_PRESENT",
+        "presence_identity_matches": {
+          "artifact_checksum": true,
+          "model_id": true,
+          "model_version": true,
+          "parameter_fingerprint": true,
+          "threshold": true
+        },
+        "probability_finite_range": true,
+        "status": "SEMANTIC_PRESENCE_GATE_STATUS_APPLIED",
+        "status_value": 2
+      }
+    }
+  ]
+}

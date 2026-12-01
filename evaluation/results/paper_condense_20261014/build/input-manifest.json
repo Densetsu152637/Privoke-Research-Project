@@ -1,0 +1,25 @@
+{
+  "scope": "PAPER10 final draft02 working-tree",
+  "inputs": [
+    {
+      "path": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\main.tex",
+      "sha256": "02665b456f1b19bb0442a799181cc6e0903415676bbff6ced541d1964c20f608"
+    },
+    {
+      "path": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\ref.bib",
+      "sha256": "84769bf62dbf21c15edcdc213d31a0bcea4ed08d593c1a77d3a789313cfd986e"
+    },
+    {
+      "path": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\figures\\results-pipeline-v1-v3.pdf",
+      "sha256": "0d38be5fc0a8a383e5c5dfa264441722b91f2733a9e7d3547e48d4a15ae0dd15"
+    },
+    {
+      "path": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\figures\\results-pipeline-presidio-reference.pdf",
+      "sha256": "c556a1fa086755b77b780e2c9a2f2b61d227d2307306a16c5ccc752c2ad294fb"
+    }
+  ],
+  "intro_byte_equality_both_baselines": true,
+  "intro_bytes": 7677,
+  "intro_sha256": "ce72aba620bd05d96f11603487c06922478f0adc0daecd6c9948267ceedb41f8",
+  "command": "tectonic.exe -X compile paper/main.tex --outdir paper_condense_20261014/build --keep-logs --keep-intermediates --untrusted --only-cached"
+}

@@ -1,0 +1,763 @@
+{
+  "model_calls": 0,
+  "no_extra_direction_evaluations": true,
+  "norm_semantics": "Original raw weighted sums and normalized negative-gradient L2; clip counts describe each cumulative update before inward float32 transport.",
+  "rows": [
+    {
+      "direction_index": 0,
+      "global_denominator": 64,
+      "raw_summary": {
+        "coordinates": 660,
+        "denominator": 64.0,
+        "inventory_sha256": "69e974c4987e8fdc2c491b0ab283e84c4fdf1c5c523db9d78c6a29dbcb74b401",
+        "raw_l2": 180.75343738402037,
+        "raw_max": 46.752487147847816,
+        "sha256": "f025e1ef31730f1b1ef6f4843ddb47f94fc861a00004ff190f75e73910088c40"
+      },
+      "slot": 2,
+      "tensor_norms": {
+        "head.category.bias": {
+          "coordinates": 10,
+          "normalized_l2": 0.21407349799279446,
+          "raw_l2": 13.700703871538845,
+          "raw_max": 11.24611981709798
+        },
+        "head.category.weight": {
+          "coordinates": 320,
+          "normalized_l2": 0.654371027314872,
+          "raw_l2": 41.879745748151805,
+          "raw_max": 14.852902730305988
+        },
+        "head.sensitivity.bias": {
+          "coordinates": 4,
+          "normalized_l2": 0.5926509561125152,
+          "raw_l2": 37.92966119120097,
+          "raw_max": 31.74936958154042
+        },
+        "head.sensitivity.weight": {
+          "coordinates": 128,
+          "normalized_l2": 1.7830729694044798,
+          "raw_l2": 114.1166700418867,
+          "raw_max": 41.72432136535646
+        },
+        "head.visibility.bias": {
+          "coordinates": 6,
+          "normalized_l2": 0.6306100275263837,
+          "raw_l2": 40.35904176168856,
+          "raw_max": 36.55724569161733
+        },
+        "head.visibility.weight": {
+          "coordinates": 192,
+          "normalized_l2": 1.8905641069857875,
+          "raw_l2": 120.9961028470904,
+          "raw_max": 46.752487147847816
+        }
+      },
+      "update": [
+        2.8242724591253183,
+        0.021915228350553664,
+        0,
+        0.02191522903740406
+      ],
+      "update_columns": [
+        "gradient_l2",
+        "raw_delta_max",
+        "clipped_coordinates",
+        "transport_delta_max"
+      ]
+    },
+    {
+      "direction_index": 1,
+      "global_denominator": 64,
+      "raw_summary": {
+        "coordinates": 660,
+        "denominator": 64.0,
+        "inventory_sha256": "69e974c4987e8fdc2c491b0ab283e84c4fdf1c5c523db9d78c6a29dbcb74b401",
+        "raw_l2": 168.97595379654,
+        "raw_max": 44.10928246378899,
+        "sha256": "241c142f589c72fe5b0926a7292ace2bd2a6adc4b7cb3986effc71691c67459b"
+      },
+      "slot": 2,
+      "tensor_norms": {
+        "head.category.bias": {
+          "coordinates": 10,
+          "normalized_l2": 0.20673084961905266,
+          "raw_l2": 13.23077437561937,
+          "raw_max": 10.709416126211481
+        },
+        "head.category.weight": {
+          "coordinates": 320,
+          "normalized_l2": 0.632468059718642,
+          "raw_l2": 40.477955821993085,
+          "raw_max": 14.16285821795463
+        },
+        "head.sensitivity.bias": {
+          "coordinates": 4,
+          "normalized_l2": 0.5429633266796039,
+          "raw_l2": 34.74965290749465,
+          "raw_max": 29.1260706881682
+        },
+        "head.sensitivity.weight": {
+          "coordinates": 128,
+          "normalized_l2": 1.6349158182748116,
+          "raw_l2": 104.63461236958794,
+          "raw_max": 38.36020572980244
+        },
+        "head.visibility.bias": {
+          "coordinates": 6,
+          "normalized_l2": 0.5969165491438498,
+          "raw_l2": 38.20265914520639,
+          "raw_max": 34.4994925459226
+        },
+        "head.visibility.weight": {
+          "coordinates": 192,
+          "normalized_l2": 1.7899984597757754,
+          "raw_l2": 114.55990142564963,
+          "raw_max": 44.10928246378899
+        }
+      },
+      "update": [
+        2.6402492780709377,
+        0.04259145519230515,
+        0,
+        0.042591456323862076
+      ],
+      "update_columns": [
+        "gradient_l2",
+        "raw_delta_max",
+        "clipped_coordinates",
+        "transport_delta_max"
+      ]
+    },
+    {
+      "direction_index": 2,
+      "global_denominator": 64,
+      "raw_summary": {
+        "coordinates": 660,
+        "denominator": 64.0,
+        "inventory_sha256": "69e974c4987e8fdc2c491b0ab283e84c4fdf1c5c523db9d78c6a29dbcb74b401",
+        "raw_l2": 157.6885443021834,
+        "raw_max": 41.42580631375313,
+        "sha256": "adf2bd24b330c3d569d4efac3094c7329563125d8cff56eaa5ae769a3bffaf29"
+      },
+      "slot": 2,
+      "tensor_norms": {
+        "head.category.bias": {
+          "coordinates": 10,
+          "normalized_l2": 0.19997248438803075,
+          "raw_l2": 12.798239000833968,
+          "raw_max": 10.211596424380938
+        },
+        "head.category.weight": {
+          "coordinates": 320,
+          "normalized_l2": 0.6123159021760753,
+          "raw_l2": 39.18821773926882,
+          "raw_max": 13.522800316413244
+        },
+        "head.sensitivity.bias": {
+          "coordinates": 4,
+          "normalized_l2": 0.4965079952214696,
+          "raw_l2": 31.776511694174054,
+          "raw_max": 26.67080603043239
+        },
+        "head.sensitivity.weight": {
+          "coordinates": 128,
+          "normalized_l2": 1.4964022948970246,
+          "raw_l2": 95.76974687340957,
+          "raw_max": 35.20725341637929
+        },
+        "head.visibility.bias": {
+          "coordinates": 6,
+          "normalized_l2": 0.5631197850483073,
+          "raw_l2": 36.039666243091666,
+          "raw_max": 32.41283929347992
+        },
+        "head.visibility.weight": {
+          "coordinates": 192,
+          "normalized_l2": 1.6890702343196011,
+          "raw_l2": 108.10049499645447,
+          "raw_max": 41.42580631375313
+        }
+      },
+      "update": [
+        2.4638835047216157,
+        0.062009803033433855,
+        4,
+        0.04999999701976776
+      ],
+      "update_columns": [
+        "gradient_l2",
+        "raw_delta_max",
+        "clipped_coordinates",
+        "transport_delta_max"
+      ]
+    },
+    {
+      "direction_index": 3,
+      "global_denominator": 64,
+      "raw_summary": {
+        "coordinates": 660,
+        "denominator": 64.0,
+        "inventory_sha256": "69e974c4987e8fdc2c491b0ab283e84c4fdf1c5c523db9d78c6a29dbcb74b401",
+        "raw_l2": 147.79778988889734,
+        "raw_max": 39.09632923205693,
+        "sha256": "7f847c934966b5def0457ead0911f28e8ec989678d7362e2a96a3868716b7e70"
+      },
+      "slot": 2,
+      "tensor_norms": {
+        "head.category.bias": {
+          "coordinates": 10,
+          "normalized_l2": 0.19374041099743217,
+          "raw_l2": 12.399386303835659,
+          "raw_max": 9.749015976985296
+        },
+        "head.category.weight": {
+          "coordinates": 320,
+          "normalized_l2": 0.5937401821018601,
+          "raw_l2": 37.999371654519045,
+          "raw_max": 12.92804384728273
+        },
+        "head.sensitivity.bias": {
+          "coordinates": 4,
+          "normalized_l2": 0.4549125986367167,
+          "raw_l2": 29.114406312749868,
+          "raw_max": 24.470948268969856
+        },
+        "head.sensitivity.weight": {
+          "coordinates": 128,
+          "normalized_l2": 1.3723974888203583,
+          "raw_l2": 87.83343928450293,
+          "raw_max": 32.37916857997576
+        },
+        "head.visibility.bias": {
+          "coordinates": 6,
+          "normalized_l2": 0.5340723141205826,
+          "raw_l2": 34.18062810371729,
+          "raw_max": 30.602314194043473
+        },
+        "head.visibility.weight": {
+          "coordinates": 192,
+          "normalized_l2": 1.602291192469016,
+          "raw_l2": 102.54663631801702,
+          "raw_max": 39.09632923205693
+        }
+      },
+      "update": [
+        2.309340467014021,
+        0.06832640134729445,
+        9,
+        0.04999999701976776
+      ],
+      "update_columns": [
+        "gradient_l2",
+        "raw_delta_max",
+        "clipped_coordinates",
+        "transport_delta_max"
+      ]
+    },
+    {
+      "direction_index": 0,
+      "global_denominator": 64,
+      "raw_summary": {
+        "coordinates": 660,
+        "denominator": 64.0,
+        "inventory_sha256": "69e974c4987e8fdc2c491b0ab283e84c4fdf1c5c523db9d78c6a29dbcb74b401",
+        "raw_l2": 193.1295916381631,
+        "raw_max": 50.177472000320755,
+        "sha256": "60702b655d48739f984df04def7170c851aa7237219e377c6c964cbbca8d555f"
+      },
+      "slot": 50,
+      "tensor_norms": {
+        "head.category.bias": {
+          "coordinates": 10,
+          "normalized_l2": 0.28352989478213125,
+          "raw_l2": 18.1459132660564,
+          "raw_max": 15.295243605971333
+        },
+        "head.category.weight": {
+          "coordinates": 320,
+          "normalized_l2": 0.8611520199754752,
+          "raw_l2": 55.11372927843041,
+          "raw_max": 20.22370931009452
+        },
+        "head.sensitivity.bias": {
+          "coordinates": 4,
+          "normalized_l2": 0.6207484535207105,
+          "raw_l2": 39.72790102532547,
+          "raw_max": 33.32913436492282
+        },
+        "head.sensitivity.weight": {
+          "coordinates": 128,
+          "normalized_l2": 1.8635658740878056,
+          "raw_l2": 119.26821594161956,
+          "raw_max": 44.38197267055512
+        },
+        "head.visibility.bias": {
+          "coordinates": 6,
+          "normalized_l2": 0.6632145043759528,
+          "raw_l2": 42.445728280060976,
+          "raw_max": 38.43550894657769
+        },
+        "head.visibility.weight": {
+          "coordinates": 192,
+          "normalized_l2": 1.9965417207749714,
+          "raw_l2": 127.77867012959817,
+          "raw_max": 50.177472000320755
+        }
+      },
+      "update": [
+        3.0176498693462985,
+        0.023520690000150352,
+        0,
+        0.023520689457654953
+      ],
+      "update_columns": [
+        "gradient_l2",
+        "raw_delta_max",
+        "clipped_coordinates",
+        "transport_delta_max"
+      ]
+    },
+    {
+      "direction_index": 1,
+      "global_denominator": 64,
+      "raw_summary": {
+        "coordinates": 660,
+        "denominator": 64.0,
+        "inventory_sha256": "69e974c4987e8fdc2c491b0ab283e84c4fdf1c5c523db9d78c6a29dbcb74b401",
+        "raw_l2": 180.7601371973265,
+        "raw_max": 47.590688576300956,
+        "sha256": "f0f1dc7546f33fbfcc927d29ffad8c1495f9a723d8bf5d73f9e3d9eb7c49a270"
+      },
+      "slot": 50,
+      "tensor_norms": {
+        "head.category.bias": {
+          "coordinates": 10,
+          "normalized_l2": 0.2723195426771977,
+          "raw_l2": 17.428450731340654,
+          "raw_max": 14.463587217032913
+        },
+        "head.category.weight": {
+          "coordinates": 320,
+          "normalized_l2": 0.8275423391346265,
+          "raw_l2": 52.962709704616096,
+          "raw_max": 19.118478750189144
+        },
+        "head.sensitivity.bias": {
+          "coordinates": 4,
+          "normalized_l2": 0.56594448501522,
+          "raw_l2": 36.22044704097408,
+          "raw_max": 30.459485928217575
+        },
+        "head.sensitivity.weight": {
+          "coordinates": 128,
+          "normalized_l2": 1.6990647649098791,
+          "raw_l2": 108.74014495423226,
+          "raw_max": 40.57079586635033
+        },
+        "head.visibility.bias": {
+          "coordinates": 6,
+          "normalized_l2": 0.6313520867063153,
+          "raw_l2": 40.40653354920418,
+          "raw_max": 36.49159079790115
+        },
+        "head.visibility.weight": {
+          "coordinates": 192,
+          "normalized_l2": 1.900632079243978,
+          "raw_l2": 121.64045307161459,
+          "raw_max": 47.590688576300956
+        }
+      },
+      "update": [
+        2.8243771437082263,
+        0.04582882472779602,
+        0,
+        0.04582882300019264
+      ],
+      "update_columns": [
+        "gradient_l2",
+        "raw_delta_max",
+        "clipped_coordinates",
+        "transport_delta_max"
+      ]
+    },
+    {
+      "direction_index": 2,
+      "global_denominator": 64,
+      "raw_summary": {
+        "coordinates": 660,
+        "denominator": 64.0,
+        "inventory_sha256": "69e974c4987e8fdc2c491b0ab283e84c4fdf1c5c523db9d78c6a29dbcb74b401",
+        "raw_l2": 168.8767827294211,
+        "raw_max": 44.91150237123173,
+        "sha256": "e691a4eb371ee20a322497655b7000e4a8248ba50b7738a451da5beae97b7990"
+      },
+      "slot": 50,
+      "tensor_norms": {
+        "head.category.bias": {
+          "coordinates": 10,
+          "normalized_l2": 0.2621244535606318,
+          "raw_l2": 16.775965027880435,
+          "raw_max": 13.698130932947
+        },
+        "head.category.weight": {
+          "coordinates": 320,
+          "normalized_l2": 0.7969928276762606,
+          "raw_l2": 51.007540971280676,
+          "raw_max": 18.10135008891423
+        },
+        "head.sensitivity.bias": {
+          "coordinates": 4,
+          "normalized_l2": 0.5146528825650452,
+          "raw_l2": 32.93778448416289,
+          "raw_max": 27.770384689172108
+        },
+        "head.sensitivity.weight": {
+          "coordinates": 128,
+          "normalized_l2": 1.5452043494635996,
+          "raw_l2": 98.89307836567038,
+          "raw_max": 37.00176249692838
+        },
+        "head.visibility.bias": {
+          "coordinates": 6,
+          "normalized_l2": 0.5986500866810461,
+          "raw_l2": 38.31360554758695,
+          "raw_max": 34.47859073678653
+        },
+        "head.visibility.weight": {
+          "coordinates": 192,
+          "normalized_l2": 1.8021996204472217,
+          "raw_l2": 115.34077570862219,
+          "raw_max": 44.91150237123173
+        }
+      },
+      "update": [
+        2.638699730147205,
+        0.0668810897367075,
+        5,
+        0.04999999701976776
+      ],
+      "update_columns": [
+        "gradient_l2",
+        "raw_delta_max",
+        "clipped_coordinates",
+        "transport_delta_max"
+      ]
+    },
+    {
+      "direction_index": 3,
+      "global_denominator": 64,
+      "raw_summary": {
+        "coordinates": 660,
+        "denominator": 64.0,
+        "inventory_sha256": "69e974c4987e8fdc2c491b0ab283e84c4fdf1c5c523db9d78c6a29dbcb74b401",
+        "raw_l2": 158.8505992491845,
+        "raw_max": 42.71959625184538,
+        "sha256": "5c0f089d87c3610b8864e26e29dd7faf61b3d0cd9c1c488ce5f85b976cd92b6c"
+      },
+      "slot": 50,
+      "tensor_norms": {
+        "head.category.bias": {
+          "coordinates": 10,
+          "normalized_l2": 0.25284081998669083,
+          "raw_l2": 16.181812479148213,
+          "raw_max": 12.992558273176355
+        },
+        "head.category.weight": {
+          "coordinates": 320,
+          "normalized_l2": 0.7691896831608196,
+          "raw_l2": 49.228139722292454,
+          "raw_max": 17.163902965684734
+        },
+        "head.sensitivity.bias": {
+          "coordinates": 4,
+          "normalized_l2": 0.4699346455209231,
+          "raw_l2": 30.07581731333908,
+          "raw_max": 25.42358955740928
+        },
+        "head.sensitivity.weight": {
+          "coordinates": 128,
+          "normalized_l2": 1.41115079663763,
+          "raw_l2": 90.31365098480832,
+          "raw_max": 33.889432715872914
+        },
+        "head.visibility.bias": {
+          "coordinates": 6,
+          "normalized_l2": 0.572024922147846,
+          "raw_l2": 36.60959501746214,
+          "raw_max": 32.830810228983566
+        },
+        "head.visibility.weight": {
+          "coordinates": 192,
+          "normalized_l2": 1.7220762769144649,
+          "raw_l2": 110.21288172252575,
+          "raw_max": 42.71959625184538
+        }
+      },
+      "update": [
+        2.482040613268508,
+        0.07002480776282029,
+        9,
+        0.04999999701976776
+      ],
+      "update_columns": [
+        "gradient_l2",
+        "raw_delta_max",
+        "clipped_coordinates",
+        "transport_delta_max"
+      ]
+    },
+    {
+      "direction_index": 0,
+      "global_denominator": 64,
+      "raw_summary": {
+        "coordinates": 660,
+        "denominator": 64.0,
+        "inventory_sha256": "69e974c4987e8fdc2c491b0ab283e84c4fdf1c5c523db9d78c6a29dbcb74b401",
+        "raw_l2": 175.42190466961858,
+        "raw_max": 46.52040440340838,
+        "sha256": "19d16bf9727ae6a7df5cc65c133a59d21c00f0a6517b48ee697f2550223ea09a"
+      },
+      "slot": 100,
+      "tensor_norms": {
+        "head.category.bias": {
+          "coordinates": 10,
+          "normalized_l2": 0.22471932234076347,
+          "raw_l2": 14.382036629808862,
+          "raw_max": 12.276633754372597
+        },
+        "head.category.weight": {
+          "coordinates": 320,
+          "normalized_l2": 0.685998608265689,
+          "raw_l2": 43.9039109290041,
+          "raw_max": 16.351267491777733
+        },
+        "head.sensitivity.bias": {
+          "coordinates": 4,
+          "normalized_l2": 0.5599995067147076,
+          "raw_l2": 35.83996842974128,
+          "raw_max": 30.29813905556997
+        },
+        "head.sensitivity.weight": {
+          "coordinates": 128,
+          "normalized_l2": 1.6875966110914289,
+          "raw_l2": 108.00618310985145,
+          "raw_max": 40.17600859204929
+        },
+        "head.visibility.bias": {
+          "coordinates": 6,
+          "normalized_l2": 0.6199477847766257,
+          "raw_l2": 39.676658225704045,
+          "raw_max": 35.920958360036224
+        },
+        "head.visibility.weight": {
+          "coordinates": 192,
+          "normalized_l2": 1.856311297551061,
+          "raw_l2": 118.8039230432679,
+          "raw_max": 46.52040440340838
+        }
+      },
+      "update": [
+        2.7409672604627904,
+        0.021806439564097675,
+        0,
+        0.021806439384818077
+      ],
+      "update_columns": [
+        "gradient_l2",
+        "raw_delta_max",
+        "clipped_coordinates",
+        "transport_delta_max"
+      ]
+    },
+    {
+      "direction_index": 1,
+      "global_denominator": 64,
+      "raw_summary": {
+        "coordinates": 660,
+        "denominator": 64.0,
+        "inventory_sha256": "69e974c4987e8fdc2c491b0ab283e84c4fdf1c5c523db9d78c6a29dbcb74b401",
+        "raw_l2": 163.87432904780837,
+        "raw_max": 43.823608368635185,
+        "sha256": "592fd07f10b5130b9d6c88e94f7a31a599498f7a0e7753b4f72fb28b74f48ae4"
+      },
+      "slot": 100,
+      "tensor_norms": {
+        "head.category.bias": {
+          "coordinates": 10,
+          "normalized_l2": 0.2164659943509929,
+          "raw_l2": 13.853823638463545,
+          "raw_max": 11.680181061228115
+        },
+        "head.category.weight": {
+          "coordinates": 320,
+          "normalized_l2": 0.6614660359353317,
+          "raw_l2": 42.33382629986123,
+          "raw_max": 15.575681795676546
+        },
+        "head.sensitivity.bias": {
+          "coordinates": 4,
+          "normalized_l2": 0.5121129197940063,
+          "raw_l2": 32.7752268668164,
+          "raw_max": 27.784450401862454
+        },
+        "head.sensitivity.weight": {
+          "coordinates": 128,
+          "normalized_l2": 1.5448067836926083,
+          "raw_l2": 98.86763415632693,
+          "raw_max": 36.91461217900117
+        },
+        "head.visibility.bias": {
+          "coordinates": 6,
+          "normalized_l2": 0.5859672650942763,
+          "raw_l2": 37.501904966033685,
+          "raw_max": 33.84436947107315
+        },
+        "head.visibility.weight": {
+          "coordinates": 192,
+          "normalized_l2": 1.7549662363730245,
+          "raw_l2": 112.31783912787357,
+          "raw_max": 43.823608368635185
+        }
+      },
+      "update": [
+        2.560536391372006,
+        0.04234875580761582,
+        0,
+        0.04234875738620758
+      ],
+      "update_columns": [
+        "gradient_l2",
+        "raw_delta_max",
+        "clipped_coordinates",
+        "transport_delta_max"
+      ]
+    },
+    {
+      "direction_index": 2,
+      "global_denominator": 64,
+      "raw_summary": {
+        "coordinates": 660,
+        "denominator": 64.0,
+        "inventory_sha256": "69e974c4987e8fdc2c491b0ab283e84c4fdf1c5c523db9d78c6a29dbcb74b401",
+        "raw_l2": 152.90131139213912,
+        "raw_max": 41.109714617331825,
+        "sha256": "b4a948f23d3d8352d0a70dc2e05db156f5649a64724489ae7be7fb9c4b4b9c44"
+      },
+      "slot": 100,
+      "tensor_norms": {
+        "head.category.bias": {
+          "coordinates": 10,
+          "normalized_l2": 0.20888329271275213,
+          "raw_l2": 13.368530733616137,
+          "raw_max": 11.127804085612295
+        },
+        "head.category.weight": {
+          "coordinates": 320,
+          "normalized_l2": 0.638941262928422,
+          "raw_l2": 40.89224082741901,
+          "raw_max": 14.85743373135726
+        },
+        "head.sensitivity.bias": {
+          "coordinates": 4,
+          "normalized_l2": 0.46782791392653245,
+          "raw_l2": 29.940986491298077,
+          "raw_max": 25.453459193309147
+        },
+        "head.sensitivity.weight": {
+          "coordinates": 128,
+          "normalized_l2": 1.4127965127535207,
+          "raw_l2": 90.41897681622532,
+          "raw_max": 33.88772226373354
+        },
+        "head.visibility.bias": {
+          "coordinates": 6,
+          "normalized_l2": 0.5521609428445485,
+          "raw_l2": 35.338300342051106,
+          "raw_max": 31.756243169307705
+        },
+        "head.visibility.weight": {
+          "coordinates": 192,
+          "normalized_l2": 1.6541162951133095,
+          "raw_l2": 105.86344288725181,
+          "raw_max": 41.109714617331825
+        }
+      },
+      "update": [
+        2.3890829905021738,
+        0.061618936113081876,
+        3,
+        0.04999999701976776
+      ],
+      "update_columns": [
+        "gradient_l2",
+        "raw_delta_max",
+        "clipped_coordinates",
+        "transport_delta_max"
+      ]
+    },
+    {
+      "direction_index": 3,
+      "global_denominator": 64,
+      "raw_summary": {
+        "coordinates": 660,
+        "denominator": 64.0,
+        "inventory_sha256": "69e974c4987e8fdc2c491b0ab283e84c4fdf1c5c523db9d78c6a29dbcb74b401",
+        "raw_l2": 143.2004275457231,
+        "raw_max": 38.716160674889906,
+        "sha256": "f08d00ff080cb1deb4d63e4dd683b504f46e2cdf5369f747a31832030b958d13"
+      },
+      "slot": 100,
+      "tensor_norms": {
+        "head.category.bias": {
+          "coordinates": 10,
+          "normalized_l2": 0.20190407114203507,
+          "raw_l2": 12.921860553090244,
+          "raw_max": 10.61530201137066
+        },
+        "head.category.weight": {
+          "coordinates": 320,
+          "normalized_l2": 0.6182222707129501,
+          "raw_l2": 39.56622532562881,
+          "raw_max": 14.191058928767838
+        },
+        "head.sensitivity.bias": {
+          "coordinates": 4,
+          "normalized_l2": 0.42800174419835313,
+          "raw_l2": 27.3921116286946,
+          "raw_max": 23.350279678901035
+        },
+        "head.sensitivity.weight": {
+          "coordinates": 128,
+          "normalized_l2": 1.2941270654381876,
+          "raw_l2": 82.824132188044,
+          "raw_max": 31.154861231644958
+        },
+        "head.visibility.bias": {
+          "coordinates": 6,
+          "normalized_l2": 0.5226297003640136,
+          "raw_l2": 33.44830082329687,
+          "raw_max": 29.914778133233394
+        },
+        "head.visibility.weight": {
+          "coordinates": 192,
+          "normalized_l2": 1.5660076489771577,
+          "raw_l2": 100.2244895345381,
+          "raw_max": 38.716160674889906
+        }
+      },
+      "update": [
+        2.2375066804019235,
+        0.0681481973361224,
+        9,
+        0.04999999701976776
+      ],
+      "update_columns": [
+        "gradient_l2",
+        "raw_delta_max",
+        "clipped_coordinates",
+        "transport_delta_max"
+      ]
+    }
+  ]
+}

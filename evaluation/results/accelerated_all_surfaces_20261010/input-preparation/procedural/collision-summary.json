@@ -1,0 +1,18 @@
+{
+  "collision_observations": 4698,
+  "collision_seed_count": 98,
+  "counts_by_source_and_split": {
+    "protected_union:guard": 1013,
+    "protected_union:raw_training": 1377,
+    "protected_union:training": 2308
+  },
+  "failed_inventory_preserved": true,
+  "materializer_sha256": "d19966f299a9024d8102c835c9601082e2d9d5abfbeccad8f8726b6067197104",
+  "observations_in_protected_only_text_keys": 0,
+  "receipt_sha256": "3382b7a665dbed047075cb1878b3e2dd4a90082623f70fbc1a60fd150bcc84af",
+  "repair_or_retry": false,
+  "root_decision_required": true,
+  "status": "failed_admission_ready_for_review",
+  "unique_collision_text_keys": 16,
+  "unique_keys_in_protected_only": 0
+}

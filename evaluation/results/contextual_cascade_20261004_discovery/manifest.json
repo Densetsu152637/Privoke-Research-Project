@@ -1,0 +1,34 @@
+{
+  "created_on": "2026-10-04",
+  "status": "provisional synthetic fixture and evidence inventory; not human reviewed",
+  "sources": {
+    "original_manifest_sha256": "b24043665c5fe8c003ea7d5a838a0e4a10dabb51a4b529020e8808d16ed0a0f6",
+    "development_sha256": "65bf02af1f9f7167a5aa5eaaa8aeac54111c90d009585ed36570d3ce0a635095",
+    "prepared_train_sha256": "da9a1b095587264714c5ae99c8a0f92329a04f6fc237a8ace7d71e837ede429d",
+    "prepared_validation_sha256": "d2d0c538e49f5bbc7a8f85887b9b8cfddb188a5ab9aae55c69ce26ae932be6d1",
+    "training_text_key_source_sha256": "1bdeeff73310808a3468eb54f6d94a16a008b02e027ba3f9d749602636024f0b",
+    "dataset_loader_source_sha256": "e7abe130c8fab07f801517e00310de3e5a653c2fe1900727aeaaa27a58a73705",
+    "revised_rule_diagnostic_sha256": "c1f503bd3d97a39a2a76adc9152ef2a110ac5c72d2c1796f22b9e0c1514b191a"
+  },
+  "artifacts": {
+    "inventory.md": "9dc19024eab4d6b270243e508d9b130939fb065d604d7556a45dd9ebdb1aba68",
+    "counts.json": "63424f06e4808c26a6b91a47658033cb93514bd9931b7f8471e4828f158c0b94",
+    "rubric.json": "ee7fed347b1c1ac8c12e08407e95d964ab67aca45db427e5dd74dcfad20e638b",
+    "provisional-cases.jsonl": "ea198d70c02114b06a0dcd5e6e54ec0e5a3043a8d37f22c781684c505d238319",
+    "build_inventory.py": "4d1e28cee4d80d06edac246084cb2f9de35a3ef69a725cf6d6110b2010ad98c1"
+  },
+  "fixture_cases": 48,
+  "fixture_families": 12,
+  "normalized_collisions": {
+    "train": [],
+    "validation": [],
+    "development": []
+  },
+  "original_development_report_hashes": {
+    "regex": "3e700bef23d5f3ce365b07a42f9bbb4b937f39f58da46a08191ea0fdb97be8d3",
+    "ner": "8825b9b3797f8a8d0dde0c0dd9a0e3d21fe25e22c5d9c49d4785afa47ef0157c",
+    "semantic": "6108300098c2fd993393fbe1f6d29ef8ae30ac9ebe9a44e86743db636d6f0daa",
+    "regex-ner": "4518b76b0506ece9b5d9914b2b89c2a215916e59c91923b4c0f07c2c653a5a4a",
+    "pipeline": "a8c4eee34ef8c28252304c717accaa269f864adb41b938ca65df1648169ebbf8"
+  }
+}

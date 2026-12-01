@@ -1,0 +1,35 @@
+{
+  "dataset_sha256": "65bf02af1f9f7167a5aa5eaaa8aeac54111c90d009585ed36570d3ce0a635095",
+  "model_id": "privoke-quality",
+  "model_file_sha256": "697ce3d2284ec9ab84ca2d503edd0a5657c7bf6bdaa3184f1936068160ce1fe6",
+  "model_version": "v0.3.0",
+  "artifact_checksum": "76bc059fee0d7d6dd2df02b05d8fee9f05ef0ddb949f74e69a0a38064bc644ab",
+  "layers": [
+    "semantic",
+    "pipeline"
+  ],
+  "completed": [
+    {
+      "layer": "semantic",
+      "report": "local-jsonl_semantic_model_profiles_20261003_privoke-quality_results.json",
+      "report_sha256": "4e8946cc634da4ce48b416eae82779b7c23f99e737582bcd3277462a6552452f",
+      "observed_model_versions": [
+        "v0.3.0"
+      ],
+      "observed_artifact_checksums": [
+        "76bc059fee0d7d6dd2df02b05d8fee9f05ef0ddb949f74e69a0a38064bc644ab"
+      ]
+    },
+    {
+      "layer": "pipeline",
+      "report": "local-jsonl_pipeline_streamed_model_profiles_20261003_privoke-quality_results.json",
+      "report_sha256": "a5d4de886319f69917db55ed8179b024129f6730bb92e0666ab79094be13f9d2",
+      "observed_model_versions": [
+        "v0.3.0"
+      ],
+      "observed_artifact_checksums": [
+        "76bc059fee0d7d6dd2df02b05d8fee9f05ef0ddb949f74e69a0a38064bc644ab"
+      ]
+    }
+  ]
+}

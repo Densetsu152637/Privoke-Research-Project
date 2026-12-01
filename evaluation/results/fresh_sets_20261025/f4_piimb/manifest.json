@@ -1,0 +1,43 @@
+{
+  "dataset": "piimb",
+  "revision": "4a13e9ffe6fd0d275efbde8afd4d8d8f1ffc2133",
+  "source_file": "data/test_sentences.jsonl",
+  "source_file_sha256": "5ff46f3a80316318794f94596fa374060d70f2f32a85909f958cbabc70bae41f",
+  "seed": 11102026,
+  "name": "piimb_fresh_f4",
+  "quota": {
+    "positives": 8646,
+    "negatives": 0
+  },
+  "max_per_group": 3,
+  "share_groups_across_classes": false,
+  "groups_in_both_classes": 0,
+  "exclusion_files": [
+    "D:/Git Repositories/Privoke-Research-Project/evaluation/results/fresh_sets_20261025/exclusion_union_v3.json"
+  ],
+  "exclusion_groups": 21399,
+  "exclusion_groups_sha256": "4017ce4d21c64b694db55b7b88e5dd109cdcd2c29405c2085694d8f186fec53e",
+  "population": {
+    "conflicting_duplicate": 80,
+    "duplicate": 15274,
+    "eligible_rows": 9451,
+    "excluded_group": 98117,
+    "ids_disambiguated": 4,
+    "non_english": 27180,
+    "rows_seen": 150022
+  },
+  "selected": {
+    "rows": 8646,
+    "positives": 8646,
+    "groups": 5745,
+    "by_source": {
+      "piimb/privy|pii": 2151,
+      "gretelai/gretel-pii-masking-en-v1|pii": 2863,
+      "ai4privacy/pii-masking-openpii-1m|pii": 2950,
+      "nvidia/Nemotron-PII|pii": 682
+    },
+    "entity_count": 23534
+  },
+  "output_sha256": "8c3da51b79daaa5215a62554af1f3f1d50b56e96ed439d883747783d6bac5f54",
+  "script_sha256": "5bcd61a14a29c2d1497880c2e9f7c365cb6a3fbf8088336738d3abd75ca316f6"
+}

@@ -1,0 +1,902 @@
+[
+  {
+    "accuracy": {
+      "clean_specificity": [
+        15,
+        16
+      ],
+      "columns": [
+        "rows",
+        "joint_exact",
+        "sensitivity_exact",
+        "visibility_exact",
+        "category_set_exact",
+        "sensitive_decision_correct"
+      ],
+      "sensitive_recall": [
+        30,
+        48
+      ],
+      "strata": {
+        "all": [
+          64,
+          4,
+          16,
+          12,
+          19,
+          45
+        ],
+        "clean": [
+          16,
+          4,
+          16,
+          4,
+          15,
+          15
+        ],
+        "sensitive": [
+          48,
+          0,
+          0,
+          8,
+          4,
+          30
+        ]
+      }
+    },
+    "candidate_fingerprint": "bb415ee59ce2d0d7b035fce2904b40f5655f9128efaf599169de4a7c44d48ef5",
+    "encoder_changed": true,
+    "feasible": false,
+    "loss": [
+      12.911893460118193,
+      12.46473829714602,
+      3.9583808238777767,
+      0.57545008950968,
+      29.910462670651672
+    ],
+    "own_loss_decrease": -21.720434392966553,
+    "rate": 0.003,
+    "seed": 3043,
+    "slot": 2
+  },
+  {
+    "accuracy": {
+      "clean_specificity": [
+        16,
+        16
+      ],
+      "columns": [
+        "rows",
+        "joint_exact",
+        "sensitivity_exact",
+        "visibility_exact",
+        "category_set_exact",
+        "sensitive_decision_correct"
+      ],
+      "sensitive_recall": [
+        0,
+        48
+      ],
+      "strata": {
+        "all": [
+          64,
+          4,
+          16,
+          12,
+          24,
+          16
+        ],
+        "clean": [
+          16,
+          4,
+          16,
+          4,
+          16,
+          16
+        ],
+        "sensitive": [
+          48,
+          0,
+          0,
+          8,
+          8,
+          0
+        ]
+      }
+    },
+    "candidate_fingerprint": "8101e4e6577518bc67aa4c0d3d79a9121b3e655283aaae7807ce9845c6b390fc",
+    "encoder_changed": true,
+    "feasible": false,
+    "loss": [
+      6.471719842700591,
+      4.918066862171968,
+      2.8102162722581254,
+      0.9090927600002789,
+      15.109095737130964
+    ],
+    "own_loss_decrease": -6.919067459445843,
+    "rate": 0.00075,
+    "seed": 3043,
+    "slot": 2
+  },
+  {
+    "accuracy": {
+      "clean_specificity": [
+        16,
+        16
+      ],
+      "columns": [
+        "rows",
+        "joint_exact",
+        "sensitivity_exact",
+        "visibility_exact",
+        "category_set_exact",
+        "sensitive_decision_correct"
+      ],
+      "sensitive_recall": [
+        11,
+        48
+      ],
+      "strata": {
+        "all": [
+          64,
+          8,
+          22,
+          20,
+          24,
+          27
+        ],
+        "clean": [
+          16,
+          8,
+          16,
+          8,
+          16,
+          16
+        ],
+        "sensitive": [
+          48,
+          0,
+          6,
+          12,
+          8,
+          11
+        ]
+      }
+    },
+    "candidate_fingerprint": "2d0deca64523c05792fe1d3e18a6a9eb82de832ce4e9cc8a58a48f9a00a4e8c0",
+    "encoder_changed": true,
+    "feasible": false,
+    "loss": [
+      1.8342437325596386,
+      2.0198445019623965,
+      2.3597445843291256,
+      0.7680012697129541,
+      6.981834088564115
+    ],
+    "own_loss_decrease": 1.2081941891210057,
+    "rate": 0.0001875,
+    "seed": 3043,
+    "slot": 2
+  },
+  {
+    "accuracy": {
+      "clean_specificity": [
+        6,
+        16
+      ],
+      "columns": [
+        "rows",
+        "joint_exact",
+        "sensitivity_exact",
+        "visibility_exact",
+        "category_set_exact",
+        "sensitive_decision_correct"
+      ],
+      "sensitive_recall": [
+        28,
+        48
+      ],
+      "strata": {
+        "all": [
+          64,
+          0,
+          24,
+          12,
+          24,
+          34
+        ],
+        "clean": [
+          16,
+          0,
+          6,
+          4,
+          16,
+          6
+        ],
+        "sensitive": [
+          48,
+          0,
+          18,
+          8,
+          8,
+          28
+        ]
+      }
+    },
+    "candidate_fingerprint": "987f88548416df1804d08d4a655449f397d430d401202403e47aa3c803402cdf",
+    "encoder_changed": true,
+    "feasible": false,
+    "loss": [
+      1.5981286003874935,
+      2.4139080945344538,
+      2.3525297674948207,
+      0.7322908294425733,
+      7.096857291859341
+    ],
+    "own_loss_decrease": 1.0931709858257799,
+    "rate": 4.6875e-05,
+    "seed": 3043,
+    "slot": 2
+  },
+  {
+    "accuracy": {
+      "clean_specificity": [
+        2,
+        16
+      ],
+      "columns": [
+        "rows",
+        "joint_exact",
+        "sensitivity_exact",
+        "visibility_exact",
+        "category_set_exact",
+        "sensitive_decision_correct"
+      ],
+      "sensitive_recall": [
+        33,
+        48
+      ],
+      "strata": {
+        "all": [
+          64,
+          0,
+          22,
+          12,
+          22,
+          35
+        ],
+        "clean": [
+          16,
+          0,
+          2,
+          4,
+          14,
+          2
+        ],
+        "sensitive": [
+          48,
+          0,
+          20,
+          8,
+          8,
+          33
+        ]
+      }
+    },
+    "candidate_fingerprint": "971ea0cd57093152242c9eadca475fdc862750a3576bf7a0451461bd37757aae",
+    "encoder_changed": true,
+    "feasible": false,
+    "loss": [
+      1.890783962730145,
+      2.6570614439885523,
+      2.3726102626016687,
+      0.9428649177792875,
+      7.863320587099653
+    ],
+    "own_loss_decrease": 0.3267076905854678,
+    "rate": 1.171875e-05,
+    "seed": 3043,
+    "slot": 2
+  },
+  {
+    "accuracy": {
+      "clean_specificity": [
+        13,
+        16
+      ],
+      "columns": [
+        "rows",
+        "joint_exact",
+        "sensitivity_exact",
+        "visibility_exact",
+        "category_set_exact",
+        "sensitive_decision_correct"
+      ],
+      "sensitive_recall": [
+        32,
+        48
+      ],
+      "strata": {
+        "all": [
+          64,
+          4,
+          16,
+          12,
+          17,
+          45
+        ],
+        "clean": [
+          16,
+          4,
+          16,
+          4,
+          13,
+          13
+        ],
+        "sensitive": [
+          48,
+          0,
+          0,
+          8,
+          4,
+          32
+        ]
+      }
+    },
+    "candidate_fingerprint": "3c1e6087eff9879113f221a7cef59689f5bbc7590937ec83803636ca2075a04c",
+    "encoder_changed": true,
+    "feasible": false,
+    "loss": [
+      12.967374268768946,
+      12.624646812109711,
+      4.423342869956284,
+      0.620604638533995,
+      30.635968589368936
+    ],
+    "own_loss_decrease": -22.431921674317067,
+    "rate": 0.003,
+    "seed": 3091,
+    "slot": 50
+  },
+  {
+    "accuracy": {
+      "clean_specificity": [
+        16,
+        16
+      ],
+      "columns": [
+        "rows",
+        "joint_exact",
+        "sensitivity_exact",
+        "visibility_exact",
+        "category_set_exact",
+        "sensitive_decision_correct"
+      ],
+      "sensitive_recall": [
+        0,
+        48
+      ],
+      "strata": {
+        "all": [
+          64,
+          4,
+          16,
+          12,
+          24,
+          16
+        ],
+        "clean": [
+          16,
+          4,
+          16,
+          4,
+          16,
+          16
+        ],
+        "sensitive": [
+          48,
+          0,
+          0,
+          8,
+          8,
+          0
+        ]
+      }
+    },
+    "candidate_fingerprint": "0bb0463bd9f511ed631ef4e4958a91b5bde347dc9fe5ec1e68bf4d0ca53b4885",
+    "encoder_changed": true,
+    "feasible": false,
+    "loss": [
+      6.737055156111699,
+      5.032892799015965,
+      3.0393066253375034,
+      0.9716677831739593,
+      15.780922363639126
+    ],
+    "own_loss_decrease": -7.576875448587256,
+    "rate": 0.00075,
+    "seed": 3091,
+    "slot": 50
+  },
+  {
+    "accuracy": {
+      "clean_specificity": [
+        16,
+        16
+      ],
+      "columns": [
+        "rows",
+        "joint_exact",
+        "sensitivity_exact",
+        "visibility_exact",
+        "category_set_exact",
+        "sensitive_decision_correct"
+      ],
+      "sensitive_recall": [
+        8,
+        48
+      ],
+      "strata": {
+        "all": [
+          64,
+          6,
+          19,
+          21,
+          24,
+          24
+        ],
+        "clean": [
+          16,
+          6,
+          16,
+          6,
+          16,
+          16
+        ],
+        "sensitive": [
+          48,
+          0,
+          3,
+          15,
+          8,
+          8
+        ]
+      }
+    },
+    "candidate_fingerprint": "06c7d227d044d42359c9dd7987bd88af90fbb3c94fd17cc15e8687a971b044a5",
+    "encoder_changed": true,
+    "feasible": false,
+    "loss": [
+      1.8939872842437082,
+      1.8834151256097185,
+      2.4501615332480546,
+      0.7788792577642155,
+      7.0064432008656965
+    ],
+    "own_loss_decrease": 1.1976037141861742,
+    "rate": 0.0001875,
+    "seed": 3091,
+    "slot": 50
+  },
+  {
+    "accuracy": {
+      "clean_specificity": [
+        10,
+        16
+      ],
+      "columns": [
+        "rows",
+        "joint_exact",
+        "sensitivity_exact",
+        "visibility_exact",
+        "category_set_exact",
+        "sensitive_decision_correct"
+      ],
+      "sensitive_recall": [
+        34,
+        48
+      ],
+      "strata": {
+        "all": [
+          64,
+          2,
+          28,
+          14,
+          28,
+          44
+        ],
+        "clean": [
+          16,
+          2,
+          10,
+          4,
+          16,
+          10
+        ],
+        "sensitive": [
+          48,
+          0,
+          18,
+          10,
+          12,
+          34
+        ]
+      }
+    },
+    "candidate_fingerprint": "bd6947740c748267cbd482b36206d240fcbe927a604893ed45c731efbe71af73",
+    "encoder_changed": true,
+    "feasible": false,
+    "loss": [
+      1.572289034248507,
+      2.371560904895976,
+      2.447096550283237,
+      0.6054495590992992,
+      6.99639604852702
+    ],
+    "own_loss_decrease": 1.207650866524851,
+    "rate": 4.6875e-05,
+    "seed": 3091,
+    "slot": 50
+  },
+  {
+    "accuracy": {
+      "clean_specificity": [
+        2,
+        16
+      ],
+      "columns": [
+        "rows",
+        "joint_exact",
+        "sensitivity_exact",
+        "visibility_exact",
+        "category_set_exact",
+        "sensitive_decision_correct"
+      ],
+      "sensitive_recall": [
+        37,
+        48
+      ],
+      "strata": {
+        "all": [
+          64,
+          0,
+          14,
+          12,
+          23,
+          39
+        ],
+        "clean": [
+          16,
+          0,
+          2,
+          4,
+          11,
+          2
+        ],
+        "sensitive": [
+          48,
+          0,
+          12,
+          8,
+          12,
+          37
+        ]
+      }
+    },
+    "candidate_fingerprint": "58da5122df2e8de19f24a47a03480fca6c57f33cd01b076a6f6e5063b8fdb8ce",
+    "encoder_changed": true,
+    "feasible": false,
+    "loss": [
+      1.8827349369485633,
+      2.6508669298557517,
+      2.477901753861781,
+      0.8220685552430553,
+      7.8335721759091514
+    ],
+    "own_loss_decrease": 0.3704747391427192,
+    "rate": 1.171875e-05,
+    "seed": 3091,
+    "slot": 50
+  },
+  {
+    "accuracy": {
+      "clean_specificity": [
+        11,
+        16
+      ],
+      "columns": [
+        "rows",
+        "joint_exact",
+        "sensitivity_exact",
+        "visibility_exact",
+        "category_set_exact",
+        "sensitive_decision_correct"
+      ],
+      "sensitive_recall": [
+        32,
+        48
+      ],
+      "strata": {
+        "all": [
+          64,
+          1,
+          16,
+          12,
+          13,
+          43
+        ],
+        "clean": [
+          16,
+          1,
+          16,
+          4,
+          11,
+          11
+        ],
+        "sensitive": [
+          48,
+          0,
+          0,
+          8,
+          2,
+          32
+        ]
+      }
+    },
+    "candidate_fingerprint": "ec21a432d85f475f70e1dc7fb2571bd2041ab4b67660ccdebf3b0fe744de909f",
+    "encoder_changed": true,
+    "feasible": false,
+    "loss": [
+      12.461251904685906,
+      12.181827864540479,
+      3.860270167536912,
+      0.5882875879735543,
+      29.09163752473685
+    ],
+    "own_loss_decrease": -21.132355604187676,
+    "rate": 0.003,
+    "seed": 3141,
+    "slot": 100
+  },
+  {
+    "accuracy": {
+      "clean_specificity": [
+        16,
+        16
+      ],
+      "columns": [
+        "rows",
+        "joint_exact",
+        "sensitivity_exact",
+        "visibility_exact",
+        "category_set_exact",
+        "sensitive_decision_correct"
+      ],
+      "sensitive_recall": [
+        2,
+        48
+      ],
+      "strata": {
+        "all": [
+          64,
+          4,
+          16,
+          12,
+          24,
+          18
+        ],
+        "clean": [
+          16,
+          4,
+          16,
+          4,
+          16,
+          16
+        ],
+        "sensitive": [
+          48,
+          0,
+          0,
+          8,
+          8,
+          2
+        ]
+      }
+    },
+    "candidate_fingerprint": "f8e9800e88d9db664eb9fb9a9178de4618a46c912bcd1f98787442ff80f507f8",
+    "encoder_changed": true,
+    "feasible": false,
+    "loss": [
+      5.922188250689572,
+      4.567960544894103,
+      2.6731302242850234,
+      0.8910602504112667,
+      14.054339270279966
+    ],
+    "own_loss_decrease": -6.095057349730792,
+    "rate": 0.00075,
+    "seed": 3141,
+    "slot": 100
+  },
+  {
+    "accuracy": {
+      "clean_specificity": [
+        16,
+        16
+      ],
+      "columns": [
+        "rows",
+        "joint_exact",
+        "sensitivity_exact",
+        "visibility_exact",
+        "category_set_exact",
+        "sensitive_decision_correct"
+      ],
+      "sensitive_recall": [
+        13,
+        48
+      ],
+      "strata": {
+        "all": [
+          64,
+          7,
+          28,
+          21,
+          24,
+          29
+        ],
+        "clean": [
+          16,
+          7,
+          16,
+          7,
+          16,
+          16
+        ],
+        "sensitive": [
+          48,
+          0,
+          12,
+          14,
+          8,
+          13
+        ]
+      }
+    },
+    "candidate_fingerprint": "0c9efb22b031bbba4ed511a4ceaafeaf8649f75c2213c9cbff0e2461b66b1ddd",
+    "encoder_changed": true,
+    "feasible": false,
+    "loss": [
+      1.8026236289981072,
+      1.9916323568954428,
+      2.275024681378386,
+      0.7405667535340149,
+      6.8098474208059505
+    ],
+    "own_loss_decrease": 1.149434499743224,
+    "rate": 0.0001875,
+    "seed": 3141,
+    "slot": 100
+  },
+  {
+    "accuracy": {
+      "clean_specificity": [
+        7,
+        16
+      ],
+      "columns": [
+        "rows",
+        "joint_exact",
+        "sensitivity_exact",
+        "visibility_exact",
+        "category_set_exact",
+        "sensitive_decision_correct"
+      ],
+      "sensitive_recall": [
+        27,
+        48
+      ],
+      "strata": {
+        "all": [
+          64,
+          0,
+          24,
+          12,
+          23,
+          34
+        ],
+        "clean": [
+          16,
+          0,
+          8,
+          4,
+          15,
+          7
+        ],
+        "sensitive": [
+          48,
+          0,
+          16,
+          8,
+          8,
+          27
+        ]
+      }
+    },
+    "candidate_fingerprint": "2f6425af14554e4aece6838c0c4f7604c8642ca07e47be28395360824c288984",
+    "encoder_changed": true,
+    "feasible": false,
+    "loss": [
+      1.608582281994612,
+      2.3855533708123238,
+      2.286301069548712,
+      0.7459253941955823,
+      7.02636211655123
+    ],
+    "own_loss_decrease": 0.9329198039979447,
+    "rate": 4.6875e-05,
+    "seed": 3141,
+    "slot": 100
+  },
+  {
+    "accuracy": {
+      "clean_specificity": [
+        2,
+        16
+      ],
+      "columns": [
+        "rows",
+        "joint_exact",
+        "sensitivity_exact",
+        "visibility_exact",
+        "category_set_exact",
+        "sensitive_decision_correct"
+      ],
+      "sensitive_recall": [
+        32,
+        48
+      ],
+      "strata": {
+        "all": [
+          64,
+          0,
+          21,
+          12,
+          21,
+          34
+        ],
+        "clean": [
+          16,
+          0,
+          2,
+          4,
+          13,
+          2
+        ],
+        "sensitive": [
+          48,
+          0,
+          19,
+          8,
+          8,
+          32
+        ]
+      }
+    },
+    "candidate_fingerprint": "a5ac6c963f6f00aa22c4e3555e73e92b8c02fafc7446e19c97b263dbe6a83e50",
+    "encoder_changed": true,
+    "feasible": false,
+    "loss": [
+      1.8562281439277668,
+      2.613815522692497,
+      2.309958777702827,
+      0.896722023772025,
+      7.676724468095116
+    ],
+    "own_loss_decrease": 0.28255745245405883,
+    "rate": 1.171875e-05,
+    "seed": 3141,
+    "slot": 100
+  }
+]

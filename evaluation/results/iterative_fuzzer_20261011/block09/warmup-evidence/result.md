@@ -1,0 +1,5 @@
+Fixedwarmup completed:6known fullyauditedfits (recovered1 +new5),5accepted/1rejected. Quicksecondfit wasrejected and its admittedstate stayedunchanged. Latestadmittedsharedforks are quicktrain.1, balancedtrain.2 andexperttrain.2; no bestseedselection or forcedadoption occurred.
+
+Actualtotals:384Adamdirections,768microbatchbackwards,24576gradientTRAINpresentations and576semanticphase rows. Newfive:320directions,640backwards,20480gradientTRAINpresentations and480semanticphase rows.384existingbaselineinferences werepreserved with0newbaselineinference.
+
+Forkeligibility and frozenanchor masks remainunmeasured pendingseparaterootrelease.54rawfiles areexported;228phase statepins verified. Originalclock andhistoricalhalts remainunchanged. Idleprojectretained; allwrites/checkprocessesceased afterseal.

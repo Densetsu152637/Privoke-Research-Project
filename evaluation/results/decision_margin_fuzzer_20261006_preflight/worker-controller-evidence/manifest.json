@@ -1,0 +1,22 @@
+{
+  "evaluation/run-decision-margin-fuzzer-study.py": {
+    "sha256": "b57d166459abc300cac6ba04d8316051e37788bf15816e25deae49048bf2c402",
+    "bytes": 64914,
+    "syntax": "AST passed"
+  },
+  "evaluation/report-decision-margin-fuzzer-study.py": {
+    "sha256": "e676d0e9dee4481f574ce4a82184bd0f101b3feb430c9826412a5059431d8a01",
+    "bytes": 19554,
+    "syntax": "AST passed"
+  },
+  "evaluation/tests/test_decision_margin_fuzzer_study.py": {
+    "sha256": "a89d84116ed68f247743ef2c729c02a4d0aa8d4ef7e64f5c6aa35513c6c0e280",
+    "bytes": 36486,
+    "syntax": "AST passed"
+  },
+  "docs/decision-margin-fuzzer-study-20261006.md": {
+    "sha256": "183711faa0f06d10aa04bc9c3e21e818dcafebda0f1c8a0228b7ca9073dd72b7",
+    "bytes": 10553,
+    "syntax": "Markdown"
+  }
+}

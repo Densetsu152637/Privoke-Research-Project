@@ -1,0 +1,42 @@
+# Independent contextual fixture-protection I/O review v2
+
+Verdict: **BLOCK** for a remaining actual-code attestation defect at immutable `a55b31a0ab0ebe62492ac95867629f14247e002f`, parent `2f21042fc3b50637da0bfd5895ae6c46555a2c1a`, branch `codex/contextual-fixture-protection`, clean checkout `D:/Git Worktrees/contextual-fixture-protection/Privoke-Research-Project`. Configured gpt-6.1-sol Specialist/high, balanced ceiling. This reviewer changed no production source, Git state, containers, protected data or models. V1 receipt remains preserved. Review scope is the two prior source-attestation/output-substitution defects, not a complete study or authorization to prepare data, fit, test, publish or deploy.
+
+## P1 remains: expected live functions can disappear from attestation
+
+Adapter `_module_code_objects` (lines271–283) includes functions/classes only when their live `__module__` equals the reviewed module. `_verify_loaded_module` (lines312–322) then checks only this surviving live set, without requiring the source-defined function bindings to exist and match. A replacement function from another module, a callable object or a deleted binding is omitted. The loader code can still equal freshly compiled trusted source while the actual module's callable differs. The imported alias identity checks at lines334–365 do not cover local key-derivation helpers such as fixture module `_derive_keys`.
+
+Independent bounded host probe used actual `_verify_loaded_module` with actual source bytes, loader and fresh compilation. The unmodified fixture-validator module passed. Replacing only `fixture_module._derive_keys` with a real lambda defined in `__main__` also passed, and directly calling that helper afterward returned the replacement's synthetic marker. All changes were scoped in-memory with `unittest.mock.patch` and restored. Zero fixture/dataset reads; no fixture text or protected keys were involved. Aggregate output was:
+
+```json
+{"baseline_module_attestation_passed": true, "changed_executing_helper_attestation_passed": true, "fixture_or_dataset_reads": 0, "probe": "live-foreign-function-omission", "replacement_callable_executed": true, "replacement_module": "__main__"}
+```
+
+The probe does not claim arbitrary hostile-process resistance or a complete POSIX build. An initial direct `_verify_code` probe stopped at Windows' unavailable `O_NOFOLLOW`, before code captures completed; this is expected fail-closed behavior, not evidence that full POSIX attestation passed or failed. The successful direct module-attestation counterexample proves the specific code-comparison omission. Source flow shows `_derive_keys` is called by `_prepare_inputs`, which the real `build_fixture_addon` calls.
+
+Smallest correction: derive required top-level function/class-method bindings from the freshly compiled source definitions (or an equivalently complete trusted binding contract), resolve those bindings in the live module, and require the correct live function/code rather than silently filtering foreign-module, missing or nonfunction replacements. Keep tightly scoped handling for genuine synthesized dataclass methods. Add a regression for foreign-function and callable replacement and deletion before fixture capture/build. Recheck the genuine imported aliases. Complete source attestation still assumes a trusted Python interpreter and standard-library environment; it cannot establish protection against arbitrary code actively subverting the verifier itself.
+
+Existing tests142–170 patch the imported `build_fixture_addon` alias, so alias attestation rejects before their intended raw-hash/oversize/source-mutation boundary is exercised. Their green outcome does not establish that a source mutation occurred during a real builder call. Preserve meaningful raw/snapshot regression coverage with an actual attested builder and external synthetic filesystem mutation or a focused lower-level snapshot check, and assert the intended boundary was reached. Output-race tests similarly should exercise real primitives without requiring production attestation to tolerate missing or replaced functions.
+
+## P2 correction is coherent in source; actual Linux validation remains separate
+
+The adapter holds the verified results descriptor and newly created output descriptor until final cleanup. `_write_output_file` (lines488–521) opens only fixed permitted filenames relative to the held output FD with `O_CREAT|O_EXCL|O_NOFOLLOW`, enforces0600 and verifies regular-file mode. `_verify_output_context` (lines432–457) checks approved project/evaluation/results inode identities, the held directory and output entry identities and no symlink/reparse chain before/after publication. Private directory0700 is verified by FD. Path substitution cannot redirect these descriptor-relative writes through a replacement symlink. Errors stop later publication; descriptor cleanup performs no pathname deletion or outside cleanup.
+
+This addresses the V1 demonstrated pathname-redirection mechanism under a trusted interpreter and ordinary POSIX descriptor semantics. It does not prove a hostile process cannot move the held inode between metadata checks; a held FD binds the inode, not permanent pathname membership. A temporary move and restoration can evade point-in-time metadata checks. Claim only descriptor-bound publication with checked ancestry, never complete protection against an attacker who can rename owned directories concurrently. This reviewer did not execute POSIX output/mode/race tests on Windows. Root remains sole Docker/Linux owner and must supply actual results for the exact final revision.
+
+## Preserved boundaries and verification
+
+Raw fixture/rubric/review captures remain bounded and external raw hashes are checked before fixture UTF-8 decode or pure construction. Fixture/rubric canonicalization replaces CRLF only; DEFAULT_POLICY LF pins and raw review pin remain enforced. Original captures are rechecked by bytes/signatures before and after construction/publication. Public `build_fixture_protection_addon_io` fixes `DEFAULT_POLICY`; private policy/source-root injection remains internal with no public CLI override. Windows refuses before reading sources and does not treat chmod as ACL evidence. The receipt records source/input/artifact commitments without prompt text. These source conclusions do not authorize actual fixture/protected-union construction, preparation, review-pool selection, fitting or final scoring. Professor confirmation remains pending and has not been treated as a prohibition on provisional source work.
+
+Independent host command: `C:/Python313/python.exe -B -m unittest discover -s evaluation/tests -p test_contextual_fixture_protection_io.py -v`, with actual checkout evaluation/shared-python PYTHONPATH and `PYTHONDONTWRITEBYTECODE=1`: **13 cases,3 PASS,10 POSIX platform SKIP,0 failures**. The skips are unrun checks, not passes. Direct source-attestation counterexample above reproduced. Both sources strict UTF-8 and AST parse PASS. `git diff --check a55b31^ a55b31` PASS; scoped two-file diff and clean immutable tip verified before and after review. Git commands used command-local `safe.directory` after initial ownership rejection, without global configuration changes. No libraries installed and no Docker/live/data/model operations performed.
+
+Read applicable root AGENTS/shared-research/coding/Git/environment/container/validation instructions; evaluation and docs evaluation READMEs/documentation index; study fixture-addon/privacy/gating paragraphs; both complete adapter/test files; pure builder/default-policy/key interfaces and grouping/normalizer references; V1 receipt, worker-v2 handoff and V1 synthetic probe/actual root V2 counterexample log. V1 evidence applies only to its pre-correction revision.
+
+## Immutable reviewed source commitments
+
+| Path | Raw and canonical LF SHA256 |
+| --- | --- |
+| `evaluation/privoke_eval/contextual_fixture_protection_io.py` | `9af81876db12de4c7e69410c6aef48d89fd7bbeb847bd20839757fe1b2794382` |
+| `evaluation/tests/test_contextual_fixture_protection_io.py` | `881f37c9b16a703e4381265dfb92d1b7eb568abc38c895e4941bcc729cac7352` |
+
+Review start checkpoint2026-10-04 07:07:06 UTC; receipt checkpoint2026-10-04 07:10:24 UTC. Actual token telemetry is unavailable in reviewer tools; root owns cumulative timing/usage reporting. No source writes remain active. Required next step: correction and focused independent re-review of complete live bindings plus actual Linux validation at the corrected immutable revision.

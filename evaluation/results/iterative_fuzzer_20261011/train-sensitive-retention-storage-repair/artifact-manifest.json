@@ -1,0 +1,140 @@
+{
+  "excludes": [
+    "artifact-manifest.json",
+    "seal.json"
+  ],
+  "file_count": 32,
+  "files": {
+    "README.md": {
+      "bytes": 5385,
+      "sha256": "1e49e4426d32a3606b1e1ae0d6be5bd7754eb57efc203d603b017b70b2992e9b"
+    },
+    "balanced-gate-fuzzer-corrected01.log": {
+      "bytes": 4937,
+      "sha256": "462484c1c30d6a27984cf681c8a820569420b960429163163259b844de4bd415"
+    },
+    "balanced-gate-fuzzer-old01.log": {
+      "bytes": 1556,
+      "sha256": "b4cf346fafc328f0114e7f04aaff2248cc01dfde06c8fb07518d6d73abc1fbc0"
+    },
+    "balanced-hinge-fuzzer-corrected01.log": {
+      "bytes": 4942,
+      "sha256": "2aa79916bf7f0cdfe5ad1aa4bdcfcb983546949075c8f2dc9914649f1063ead8"
+    },
+    "balanced-hinge-fuzzer-old01.log": {
+      "bytes": 1559,
+      "sha256": "b8eaf0f1f02973dbae8941012273030fb99587ac9b21a76c3e6b2bbe1caa881e"
+    },
+    "bookkeeping-error01.log": {
+      "bytes": 276,
+      "sha256": "6aa0e2464432ac7e677cbce058b0bd95843f04db607fd763052df00921f1ac35"
+    },
+    "commands.json": {
+      "bytes": 13357,
+      "sha256": "03ccf364e8e6f041ebf4b3a66ba93fbfc4caabeddbf16a6009f4ad26debcdf22"
+    },
+    "compose.corrected.json": {
+      "bytes": 824,
+      "sha256": "690b5fce85bea007e958587b7bd11f29ba299366a246ab3bd401c6a682383aac"
+    },
+    "compose.old.json": {
+      "bytes": 29198,
+      "sha256": "b0baaa6ebc4869d1d9ace33649fbe32c02352817e0f51d0775d7d723faa26256"
+    },
+    "efficient-gate-fuzzer-corrected01.log": {
+      "bytes": 4944,
+      "sha256": "f2e1f38fe7cb711aacd951e425da7a1996fee41dd707c1660f4d994893da0b35"
+    },
+    "efficient-gate-fuzzer-old01.log": {
+      "bytes": 1559,
+      "sha256": "d2cbf32c7d6069bbed73bc133c412e1cb6745e7f7e89bed1081ff3764d20a456"
+    },
+    "efficient-hinge-fuzzer-corrected01.log": {
+      "bytes": 4949,
+      "sha256": "23159f56e2ebd45723b884589a910415cc8fa9955245d5b286c07e7fce8ade5e"
+    },
+    "efficient-hinge-fuzzer-old01.log": {
+      "bytes": 1562,
+      "sha256": "1e0b4ec859b8106ae4c9cf769199692a806107d3df6d32b3bf466b0241742034"
+    },
+    "future-wiring.json": {
+      "bytes": 517,
+      "sha256": "bc9c8ee51f5b83ef0c6ca38ac47160bf009277d720bcb220b92d2b4f23a270ae"
+    },
+    "image-after.log": {
+      "bytes": 73,
+      "sha256": "2e5d0de298a0eb94829be8bf2eb164c6e99ac6beee2c21cb36c4356d316e1ecc"
+    },
+    "image-before.log": {
+      "bytes": 73,
+      "sha256": "2e5d0de298a0eb94829be8bf2eb164c6e99ac6beee2c21cb36c4356d316e1ecc"
+    },
+    "inputs.json": {
+      "bytes": 19926,
+      "sha256": "7b848d16205574018590c9242137459a940f8fae4bb85c66955ae783b059bc4a"
+    },
+    "prepare.py": {
+      "bytes": 4302,
+      "sha256": "5c980ff2624b2f82a6f00aa7e64894dd5fd2b8d186054f629f73fa878ed66bed"
+    },
+    "quality-gate-fuzzer-corrected01.log": {
+      "bytes": 4930,
+      "sha256": "c2342e5fe1aa59d1656e0b9487d69c9540fa1d602354303c1086171e480e9ddc"
+    },
+    "quality-gate-fuzzer-old01.log": {
+      "bytes": 1553,
+      "sha256": "e567c84e5e93904e8f400e214d969fe1e3f68616dbcfa1c4ac2d8b53c21df1ab"
+    },
+    "quality-hinge-fuzzer-corrected01.log": {
+      "bytes": 4935,
+      "sha256": "2dc942fff2738591cde3e4376d4471bee9d18ec169fc24679258e4874599a44b"
+    },
+    "quality-hinge-fuzzer-old01.log": {
+      "bytes": 1556,
+      "sha256": "e88cf2df135b36ac77f9beb0c410572ce0da7f9b321947274944e43902c3685c"
+    },
+    "result.json": {
+      "bytes": 7094,
+      "sha256": "c17a218716d5dc72333bce694c332e438704cd1312b9743f97dd2abbec93d2a9"
+    },
+    "run.ps1": {
+      "bytes": 2603,
+      "sha256": "b2257ce364e5d3ca11c2c10a587846e08809dd60561e2cfc4a983ce22176a525"
+    },
+    "services-corrected.log": {
+      "bytes": 135,
+      "sha256": "61a258618fc656680630afbf9181ca4cfc03b821e78e9bf331286b6964383750"
+    },
+    "services-old.log": {
+      "bytes": 135,
+      "sha256": "61a258618fc656680630afbf9181ca4cfc03b821e78e9bf331286b6964383750"
+    },
+    "source-freeze.json": {
+      "bytes": 5008,
+      "sha256": "f394c5b7d0c0f19cf2a272865ea941e8f48f9933157c97a85a295b8b731146a8"
+    },
+    "state-after.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "state-before.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage_preflight.py": {
+      "bytes": 11372,
+      "sha256": "90059d8282bb9211cbed2fd9f9061374833d5535867ffbac60d1772ec7b3c277"
+    },
+    "validation-record.json": {
+      "bytes": 65008,
+      "sha256": "7e170d24d6c095bc88a42b8e79f331e63923b80c3f0b7a9300a388cc16974962"
+    },
+    "wiring.py": {
+      "bytes": 1792,
+      "sha256": "9a2adf936aef479f530c471208cfe64d7f1d83089bc15838932237487a919be9"
+    }
+  },
+  "scope": "new package only",
+  "task": "SR01-FUZZER-STORAGE-REPAIR1",
+  "total_bytes": 206060
+}

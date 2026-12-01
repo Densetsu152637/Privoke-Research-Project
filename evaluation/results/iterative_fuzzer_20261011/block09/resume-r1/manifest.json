@@ -1,0 +1,24 @@
+{
+  "files": {
+    "README.md": "a008d04e0716ecf5543790fa05023bdb493f0618a8ed72eb126fccb220d1b6ca",
+    "chain.json": "fe63537f83e6de0d54d51126908d0f067f2ccd0bbb1a0c97284056446272c0dd",
+    "compose.json": "e104b89d388960de40c4cf9394da4aca3c3d50a8698e0263cf4327ea884b9566",
+    "entrypoint.py": "d0b9553d196db9a8b040ee18ea2f397f34c2964ffa8c192b3ffbe0e4796a610f",
+    "fork-canary-release.template.json": "43590972e2b75747a3a876023def11888a07f81da62f891695dc88d411c7a77f",
+    "freeze_preparation.py": "74f28a20c9362205eee103b5275de0e69c211c0ff4804819ebb0a9fc0289499d",
+    "main-release.template.json": "5ca89e9ae818c7f877409c403cfee0ebf8609bc019e07a5c219d93847df0899f",
+    "pins.json": "903f13c3a2919a19ece472ce432ad89a68097560bd4af54789211c8c5a5c9de5",
+    "result.json": "75d0ed8b49ce4b0b1a48b54e68a61b11e24cb6b8ae218ae48713e7f94c79974b",
+    "result.md": "d59e5c5c44247885150cd6ceecfcff3e21107048bdbac5f9c2084d0bbcfe699f",
+    "root-recovery-acceptance.json": "e1bcd5c13d8c202c31c3f37843a1523880b594236962b8c3e70936f5dfcd559a",
+    "seal_result.py": "b51417d1f148ae9322c0191742ebad5178286b20651c3f9c4ceafbe40379171b",
+    "test_resume.py": "cd32f0f6a5183dcd32457553d3402e5aab694816af8e169e3e9d00e077bd4dfa",
+    "tests.exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "tests.log": "d03e695a68cf6ef7b59d92e4b020c24188dd64336ab51e967a42b46e6381939d",
+    "versioned-additions.patch": "a059ccee61c3a7b6d459c24f16cf185b19f84e0f4c2725055209527065355da4",
+    "warmup-resume-release.template.json": "b401f4503a0a5b45da498c907c05778e75a611a29c61f07d8540d3cccf05806f"
+  },
+  "schema": 1,
+  "status": "ready_for_review",
+  "task": "IM09-RESUME-PREP1"
+}

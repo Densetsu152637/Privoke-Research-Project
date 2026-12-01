@@ -1,0 +1,30 @@
+# Stable blind-review helper independent review
+
+Conclusion: **BLOCK**, scoped to the pure helper at stable commit `2d01b1c4110794ff017495d77142ebd07eb09f35`. No actual source rows, protected-key artifacts, labels, Parquet buffers, model data, network, Docker or live services were accessed.
+
+Reviewed full `evaluation/privoke_eval/advpii_review.py` (749 lines) and `evaluation/tests/test_advpii_review.py` (244 lines), accepted preparation design/addendum and conceptual critique, approved native/grouping contracts and labeling rubric. Worktree: `D:/Git Worktrees/dataset-expansion/Privoke-Research-Project`, branch `codex/advpii-blind-preparation`.
+
+Canonical LF SHA-256 commitments:
+
+- Helper: `b0ea88a81754ba235bfd254dac7f8bce581397ebd9b024a7c5dcd8ac4abcda2c`.
+- New tests: `77c284780b469ad7ca4ae389bcfbbde928ee1a7c683d71e89168dd66195d9a8b`.
+
+## Material findings
+
+1. **Excluded source bridges cannot always pass pool construction** (`advpii_review.py:252-255`, `358`, `393`). Every full-source row is subjected to review-package span preconditions before representative eligibility selection. A structurally excluded positive row with no validated spans raises; missing-text excluded rows also raise. Independent synthetic proof: one valid positive and one invalid empty-span positive share a parent; the original graph correctly has one component with two members, the second member is structurally ineligible with zero valid spans, but `build_review_pool` raises `A native-positive review package requires validated spans.` The accepted contract retains otherwise excluded bridge rows and their valid relationships. Preserve complete graph/span identity checking while applying package-only requirements to selected eligible representatives. Do not drop excluded rows or fabricate spans/text to satisfy the precondition. Add excluded malformed-positive, missing-text and recoverable-valid-sibling/protected-bridge tests.
+
+2. **Reported represented-component counts use assigned capacities rather than sampled rows** (`advpii_review.py:675`, `746`; actual sampled floor checks at `713-728`). Complete results discard the computed sampled component sets. Independent synthetic proof uses 1,100 components, four positive/four ordinary rows per component and four hard-negative rows in every fourth component; fixed seeds/caps remain unchanged. Allocation completes, but train reports absent components 500 while actual selected rows represent 499. Reversed input reproduces the same discrepancy. Failure results contain no selected partitions yet similarly call assigned counts represented. Return actual selected counts on success, zero selected counts on failure, and expose assigned counts separately if useful. Add an overshoot case that independently counts component membership from selected UIDs.
+
+3. **Known native category provenance can be omitted by an accepted present review** (`advpii_review.py:489-538`). The validator only prohibits native-positive absent decisions. A synthetic email-positive package accepts a present response with HEALTH-only evidence at unrelated offsets and no IDENTITY category. `clean-augmentation-labeling.md:25,31` says valid native spans support their mapped categories and reviewers mark each supported category. Require known valid native mapped categories to be included with appropriate evidence, while continuing whole-prompt review for additional categories. This is a native annotation consistency check, not a detector-derived label or automatic broad negative rule. Add email/financial mapping and unrelated-evidence cases; uncertain remains eligible as an exclusion rather than being coerced present.
+
+4. **Malformed review timestamps leak supplied content through exception chaining** (`advpii_review.py:469`). Independent synthetic invalid timestamp `SYNTHETIC_PRIVATE_MARKER` produces a fixed outer error but an inner `Invalid isoformat string: 'SYNTHETIC_PRIVATE_MARKER'`. A caller logging traceback would expose arbitrary supplied input. Suppress this sensitive parser cause (`from None`) or otherwise preserve only a nonsensitive error class; add a traceback/cause privacy assertion. No real review content was used.
+
+## Checks and positive scope
+
+Host command ran only the new module suite with `C:/Python313/python.exe -B`, evaluation/shared paths supplied explicitly: **7 tests passed, 0 failures, 0 errors, 0 skips**. Existing unrelated tests are not counted. Additional synthetic probes established the four findings above; the overshoot probe reused fixture construction with the stated synthetic capacity change and independently recomputed selected counts. The shipped homogeneous fixture happens to match reported counts and therefore misses this failure.
+
+The implementation otherwise recomputes full-source graph closure before pool selection; binds sorted actual protected key sets independently from artifact identity; freezes canonical normalized-text representatives before labels; does not propagate labels to other unreviewed strings; requires exact complete review coverage and hash bindings; preserves unknown decisions as None; excludes positive reviews of native negatives from both frozen source quota classes; performs one seeded test/validation/train pass; includes floor anchors before domain-separated row filling; and rejects shortfall without replacement searches. Native annotation visibility necessarily limits the word blind to prospective roles/model outputs, as the accepted critique already states.
+
+Later IO remains responsible for independently verifying actual raw source/protocol/rubric/helper hashes, protected artifact/union/receipt commitments, complete source membership and immutable fresh private package/output files. These pure APIs do not prove actual source eligibility, actual protection coverage or professor-confirmed annotations. No preparation, package review, fit or scientific endpoint has been run here. Caller-side privacy guards cannot substitute for the helper fixes above.
+
+Reviewer configuration: retained Specialist/medium under balanced ceiling; actual token telemetry unavailable. Writes stop at this review receipt.

@@ -1,0 +1,21 @@
+{
+  "fit-output-freeze.json": "3d95878b160bf4952b2d8b14a63f34832c65d8aa78250bb49965df634fb9647d",
+  "full_score_recovery1.py": "434bdc8600edaf89956c1087a8a18703a4ad84075815c6c55d447967a3739de7",
+  "pilot_audit.py": "706f195bdc89621ccb619e9a136271ce2ff39d885cd06fbf362b2e4a7c065700",
+  "score-recovery1-pins.json": "355344dfe7c7c4e3f39185e710ea4be988e770e5ea7ac09f6ec57f7195807f7e",
+  "score-recovery1-plan.json": "491aa045052f7ac93ae2bfa37d15cedb26528a5b9d6926469dd2f13fb430710c",
+  "score-recovery1-preflight-result.json": "8bc60a38432392d7e89d2bd121f2519b2fb9923bd1a594ce8da08f8c50423685",
+  "score-recovery1-preflight.command.json": "d130be94458d2e703033ee3422020eea6489761b6c32e29ce3f4e683bd6ca839",
+  "score-recovery1-preflight.exit.txt": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+  "score-recovery1-preflight.log": "a23853e24aeb15f6f4d1995280d5c98bda280013d80678bcbb060cf58415df0d",
+  "score-recovery1-preparation-cleanup-containers.exit.txt": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+  "score-recovery1-preparation-cleanup-containers.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "score-recovery1-preparation-cleanup-networks.exit.txt": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+  "score-recovery1-preparation-cleanup-networks.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "score-recovery1-preparation-cleanup-volumes.exit.txt": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+  "score-recovery1-preparation-cleanup-volumes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "score-recovery1-preparation-handoff.json": "a95a7563a7a22334dfe34e016b71271f56cf30df0381714ae4f284ed836b3096",
+  "score-recovery1-preparation-result.json": "bb0d7a7fa3c6efb121a2534d716e84939d590394e631ff47e99252ff304fc59d",
+  "score-recovery1-run.ps1": "1d0b4a70bdff6b80a95dc9795762931f1a7bbd603711b805407f987e79d391e3",
+  "score_recovery1_preflight.py": "8d50f47769d964ba39ef935c2e311374f15b387568f6b18555774d47146bef05"
+}

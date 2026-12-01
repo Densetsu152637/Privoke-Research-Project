@@ -1,0 +1,36 @@
+{
+  "dataset_sha256": "65bf02af1f9f7167a5aa5eaaa8aeac54111c90d009585ed36570d3ce0a635095",
+  "model_id": "privoke-balanced",
+  "model_file_sha256": "87065d573970eec9b753102599789ebcb199b9b9d75e787b3b06e914137cdd92",
+  "model_version": "v0.3.0+train.2",
+  "artifact_checksum": "ab8111511cda9c34a4851ebe762037e5ecc217320ffb5183ed3a7723d0cae2b0",
+  "layers": [
+    "semantic",
+    "pipeline"
+  ],
+  "bootstrap_iterations": 0,
+  "completed": [
+    {
+      "layer": "semantic",
+      "report": "local-jsonl_semantic_meanfuzz20261006v1-base-development_results.json",
+      "report_sha256": "7f29b219747a443ada1a7a4d67127d61b3a8f9c747ee99d0fc52926441f60df5",
+      "observed_model_versions": [
+        "v0.3.0+train.2"
+      ],
+      "observed_artifact_checksums": [
+        "ab8111511cda9c34a4851ebe762037e5ecc217320ffb5183ed3a7723d0cae2b0"
+      ]
+    },
+    {
+      "layer": "pipeline",
+      "report": "local-jsonl_pipeline_streamed_meanfuzz20261006v1-base-development_results.json",
+      "report_sha256": "391ad01a4dd79b5cc78b8457fbd1e456f2e294d9546feea08dc51b1b0a80aac7",
+      "observed_model_versions": [
+        "v0.3.0+train.2"
+      ],
+      "observed_artifact_checksums": [
+        "ab8111511cda9c34a4851ebe762037e5ecc217320ffb5183ed3a7723d0cae2b0"
+      ]
+    }
+  ]
+}

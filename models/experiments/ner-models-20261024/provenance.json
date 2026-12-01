@@ -1,0 +1,29 @@
+{
+  "download_date": "2026-10-24",
+  "authorization": "user, 24 Oct 2026: download anything <5GB for testing; delete if not integrated",
+  "agent_task": "w2-g-nermodels",
+  "gliner-pii-small-v1.0": {
+    "source": "https://huggingface.co/knowledgator/gliner-pii-small-v1.0",
+    "revision": "d21aad5b4a7ec82b3d0970fd1ac74a12c087d85e",
+    "licence": "apache-2.0 (model card)",
+    "loaded_with": "gliner==0.2.29 GLiNER.from_pretrained(local dir, local_files_only=True); pytorch_model.bin is read with torch.load(weights_only=True) (gliner/model.py)",
+    "files": {
+      "pytorch_model.bin": {"bytes": 326195231, "sha256": "4e305dd95b70c5822443d06d8e6a84b47532d1f9d674d1cd577b0f9aac7d6b02"},
+      "onnx/model_quint8.onnx": {"bytes": 82680500, "sha256": "891589426ee96f2748b16439f44fad8c3f97e198e002a6637e58dee989500216", "note": "downloaded, not exercised (onnxruntime not installed)"},
+      "tokenizer.json": {"bytes": 3583593, "sha256": "84b3a9b18f04a0ccd03b72d9f871b7e0bec40fd7021ef50bc30a7c3693c11205"},
+      "gliner_config.json": {"bytes": 4316, "sha256": "c10803bade021f40072b194bc78bc2edd2bf3e60637a6f34cc9b00705bf3c168"},
+      "tokenizer_config.json": {"bytes": 21214, "sha256": "3398f6d1ad4b4c4f9874d390d060a75c58cad5e5ce9b22841b3e40643b4ada27"},
+      "special_tokens_map.json": {"bytes": 694, "sha256": "ea97ecdbcc73713039d8d64dbb05e3689495c96657fbd9a18f5bed381be81049"},
+      "README.md": {"bytes": 15896, "sha256": "f715f1ad8ff24c0f6f1b2745684a587dfe7390f8a1f0621deec57243b34a8b5a"}
+    },
+    "training_data": "not documented on the model card; gliner_config.json names train_data 'data/pii_full.json' (content undisclosed); benchmark set 'synthetic-multi-pii-ner-v1' (dataset page returned HTTP 401 to an unauthenticated fetch)"
+  },
+  "en_core_web_trf-3.7.3": {
+    "source": "https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.7.3/en_core_web_trf-3.7.3-py3-none-any.whl",
+    "bytes": 457413490,
+    "wheel_sha256": "f72abb34bdf174876bd4267b29b2501677e605e0a251fdc56c163003182ed68b",
+    "installed_to": "evaluation/.venv-ner-models (site-packages/en_core_web_trf)",
+    "licence": "MIT (spaCy model)"
+  },
+  "python_packages": "evaluation/.venv-ner-models, versions in evaluation/requirements-ner-models.txt; downloads: torch 114.5 MB, en_core_web_sm 12.8 MB, spacy 12.1 MB, transformers 12.0 MB, others < 7 MB each. en_core_web_lg 3.7.1 was installed from the repository's vendored wheel (no download)."
+}

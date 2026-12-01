@@ -1,0 +1,10 @@
+{
+ "existing_pool_size": 2449,
+ "extra_items": 0,
+ "extra_items_flagged_only_by_K_all": 0,
+ "k_flagged_union_positive": 1001,
+ "packets": [],
+ "purpose": "blinded rating packets, same format as the existing pool: opaque id and prompt text only, no labels, no detector output",
+ "rule": "every prompt K flags (union layer, positive rule) that is not in the existing 2,449-prompt pool",
+ "set": "F2 review pool, K extension (v3)"
+}

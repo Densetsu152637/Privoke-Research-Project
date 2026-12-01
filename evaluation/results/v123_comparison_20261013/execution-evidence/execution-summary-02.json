@@ -1,0 +1,1314 @@
+{
+  "accepted_source_commit": "343dae1a956bfe5e880e557c3b39db2be60d3890",
+  "analysis": {
+    "analysis_json": "evaluation/results/v123_comparison_20261013/analysis.json",
+    "analysis_sha256": "6bb52dadc49d87117eea80efee8bff9f0fa704af1ee5004a3fd4d3d5626e9c54",
+    "command": "evaluation/.venv-v3-study/Scripts/python.exe -u evaluation/run-v123-comparison.py analyze",
+    "eligible_total": 12978,
+    "evidence_inventory_file_count": 112448,
+    "exit_code": 0,
+    "model_count": 14,
+    "non_ok_accuracy_responses": 77,
+    "paired_comparison_count": 40,
+    "requested_total": 13076,
+    "terminal_capture": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\analyze.terminal.txt"
+  },
+  "cleanup": {
+    "accepted_image_id": "sha256:4a5624eda0c0cd7dfb3da2366e3d18e720eda4a82797bf4e92320fa0987e9bd1",
+    "accepted_image_retained": true,
+    "command": "docker compose -p privoke-v123-comparison -f evaluation/compose.v123-comparison.yml down",
+    "exit_code": 0,
+    "images_removed": false,
+    "log": "evaluation/results/v123_comparison_20261013/execution-evidence/compose-down.log",
+    "ports": [
+      {
+        "listeners": 0,
+        "port": 50271
+      },
+      {
+        "listeners": 0,
+        "port": 50273
+      }
+    ],
+    "post_cleanup_evidence": "evaluation/results/v123_comparison_20261013/execution-evidence/compose-post-cleanup.txt",
+    "post_cleanup_exit": 0,
+    "project_containers": 0,
+    "project_networks": 0,
+    "project_resource_confirmation": "evaluation/results/v123_comparison_20261013/execution-evidence/compose-resource-confirmation.txt",
+    "volumes_removed": false
+  },
+  "protocol_sha256": "bb10e93b155ae1bf22cc03a16bd318a7da612b691b0fb4fb2b8042d423e3f0d2",
+  "reporting_correction": {
+    "analysis_artifacts_unchanged": true,
+    "original_summary_sha256": "524889848e154858995f34ccee4c7a829f4c74a256167f64c32c30d40181b52b",
+    "reason": "PowerShell property enumeration serialized scalar dictionary counts as arrays of ones; this report corrects only those three counts using Python len()."
+  },
+  "runs": [
+    {
+      "accuracy_endpoints": [
+        {
+          "eligible": 320,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context320",
+          "requested": 320
+        },
+        {
+          "eligible": 64,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context64",
+          "requested": 64
+        },
+        {
+          "eligible": 502,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "binary502",
+          "requested": 502
+        },
+        {
+          "eligible": 41,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "hazard48",
+          "requested": 48
+        }
+      ],
+      "command": "evaluation/.venv-v3-study/Scripts/python.exe -u evaluation/run-v123-comparison.py run --model v1-efficient",
+      "exit_code": 0,
+      "log": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v1-efficient.log",
+      "log_sha256": "53a53e4034ccca02604c0e6df15e5bcf6159a3b7c2e44fae7bf5f482195d0208",
+      "name": "v1-efficient",
+      "p50_ms_successful_range": [
+        16.81005,
+        17.06665
+      ],
+      "p95_ms_successful_range": [
+        19.225335,
+        20.83883
+      ],
+      "replicates": [
+        {
+          "accuracy_record_files": 934,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 1,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 2,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 3,
+          "stopped": true,
+          "timing_record_files": 352
+        }
+      ],
+      "successful_cost_replicates": 3,
+      "terminal_capture": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v1-efficient.terminal.txt"
+    },
+    {
+      "accuracy_endpoints": [
+        {
+          "eligible": 320,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context320",
+          "requested": 320
+        },
+        {
+          "eligible": 64,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context64",
+          "requested": 64
+        },
+        {
+          "eligible": 502,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "binary502",
+          "requested": 502
+        },
+        {
+          "eligible": 41,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "hazard48",
+          "requested": 48
+        }
+      ],
+      "command": "evaluation/.venv-v3-study/Scripts/python.exe -u evaluation/run-v123-comparison.py run --model v1-balanced",
+      "exit_code": 0,
+      "log": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v1-balanced.log",
+      "log_sha256": "7bba5826d6cfa774766541bfb3ca38753f2d8b3aac00d6606ec43db7d32c97da",
+      "name": "v1-balanced",
+      "p50_ms_successful_range": [
+        26.3002,
+        31.188
+      ],
+      "p95_ms_successful_range": [
+        29.903635,
+        39.21855
+      ],
+      "replicates": [
+        {
+          "accuracy_record_files": 934,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 1,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 2,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 3,
+          "stopped": true,
+          "timing_record_files": 352
+        }
+      ],
+      "successful_cost_replicates": 3,
+      "terminal_capture": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v1-balanced.terminal.txt"
+    },
+    {
+      "accuracy_endpoints": [
+        {
+          "eligible": 320,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context320",
+          "requested": 320
+        },
+        {
+          "eligible": 64,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context64",
+          "requested": 64
+        },
+        {
+          "eligible": 502,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "binary502",
+          "requested": 502
+        },
+        {
+          "eligible": 41,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "hazard48",
+          "requested": 48
+        }
+      ],
+      "command": "evaluation/.venv-v3-study/Scripts/python.exe -u evaluation/run-v123-comparison.py run --model v1-quality",
+      "exit_code": 0,
+      "log": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v1-quality.log",
+      "log_sha256": "9f8650259572ed387dd717cf29458c00e1cf094d65f20ac3b5d8a58aec71cd2d",
+      "name": "v1-quality",
+      "p50_ms_successful_range": [
+        37.7543,
+        40.34495
+      ],
+      "p95_ms_successful_range": [
+        44.380685,
+        48.80381
+      ],
+      "replicates": [
+        {
+          "accuracy_record_files": 934,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 1,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 2,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 3,
+          "stopped": true,
+          "timing_record_files": 352
+        }
+      ],
+      "successful_cost_replicates": 3,
+      "terminal_capture": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v1-quality.terminal.txt"
+    },
+    {
+      "accuracy_endpoints": [
+        {
+          "eligible": 320,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context320",
+          "requested": 320
+        },
+        {
+          "eligible": 64,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context64",
+          "requested": 64
+        },
+        {
+          "eligible": 502,
+          "errors": 11,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 11,
+            "transport": 0
+          },
+          "name": "binary502",
+          "requested": 502
+        },
+        {
+          "eligible": 41,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "hazard48",
+          "requested": 48
+        }
+      ],
+      "command": "evaluation/.venv-v3-study/Scripts/python.exe -u evaluation/run-v123-comparison.py run --model v2-original",
+      "exit_code": 0,
+      "log": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v2-original.log",
+      "log_sha256": "3bf4fecde882aa5183dfd15debe5c7d2b822ffa152fb6042bbf1d7b26e85263a",
+      "name": "v2-original",
+      "p50_ms_successful_range": [
+        28.1527,
+        28.71235
+      ],
+      "p95_ms_successful_range": [
+        33.79194000000001,
+        38.41104
+      ],
+      "replicates": [
+        {
+          "accuracy_record_files": 934,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 1,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 2,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 3,
+          "stopped": true,
+          "timing_record_files": 352
+        }
+      ],
+      "successful_cost_replicates": 3,
+      "terminal_capture": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v2-original.terminal.txt"
+    },
+    {
+      "accuracy_endpoints": [
+        {
+          "eligible": 320,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context320",
+          "requested": 320
+        },
+        {
+          "eligible": 64,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context64",
+          "requested": 64
+        },
+        {
+          "eligible": 502,
+          "errors": 11,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 11,
+            "transport": 0
+          },
+          "name": "binary502",
+          "requested": 502
+        },
+        {
+          "eligible": 41,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "hazard48",
+          "requested": 48
+        }
+      ],
+      "command": "evaluation/.venv-v3-study/Scripts/python.exe -u evaluation/run-v123-comparison.py run --model v2-legacy-42",
+      "exit_code": 0,
+      "log": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v2-legacy-42.log",
+      "log_sha256": "d8ba46ac252981eb61561b9380dafd087d5dd9820ce84d6b6cb607e0fb423fd7",
+      "name": "v2-legacy-42",
+      "p50_ms_successful_range": [
+        29.424,
+        29.95875
+      ],
+      "p95_ms_successful_range": [
+        35.657395,
+        35.82251
+      ],
+      "replicates": [
+        {
+          "accuracy_record_files": 934,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 1,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 2,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 3,
+          "stopped": true,
+          "timing_record_files": 352
+        }
+      ],
+      "successful_cost_replicates": 3,
+      "terminal_capture": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v2-legacy-42.terminal.txt"
+    },
+    {
+      "accuracy_endpoints": [
+        {
+          "eligible": 320,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context320",
+          "requested": 320
+        },
+        {
+          "eligible": 64,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context64",
+          "requested": 64
+        },
+        {
+          "eligible": 502,
+          "errors": 11,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 11,
+            "transport": 0
+          },
+          "name": "binary502",
+          "requested": 502
+        },
+        {
+          "eligible": 41,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "hazard48",
+          "requested": 48
+        }
+      ],
+      "command": "evaluation/.venv-v3-study/Scripts/python.exe -u evaluation/run-v123-comparison.py run --model v2-legacy-43",
+      "exit_code": 0,
+      "log": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v2-legacy-43.log",
+      "log_sha256": "68c49c02a4e9157dd377d917a83eb023d297c0fb4b3126be7b503046fa55b704",
+      "name": "v2-legacy-43",
+      "p50_ms_successful_range": [
+        27.94515,
+        29.55495
+      ],
+      "p95_ms_successful_range": [
+        33.78447,
+        35.31045000000001
+      ],
+      "replicates": [
+        {
+          "accuracy_record_files": 934,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 1,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 2,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 3,
+          "stopped": true,
+          "timing_record_files": 352
+        }
+      ],
+      "successful_cost_replicates": 3,
+      "terminal_capture": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v2-legacy-43.terminal.txt"
+    },
+    {
+      "accuracy_endpoints": [
+        {
+          "eligible": 320,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context320",
+          "requested": 320
+        },
+        {
+          "eligible": 64,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context64",
+          "requested": 64
+        },
+        {
+          "eligible": 502,
+          "errors": 11,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 11,
+            "transport": 0
+          },
+          "name": "binary502",
+          "requested": 502
+        },
+        {
+          "eligible": 41,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "hazard48",
+          "requested": 48
+        }
+      ],
+      "command": "evaluation/.venv-v3-study/Scripts/python.exe -u evaluation/run-v123-comparison.py run --model v2-legacy-44",
+      "exit_code": 0,
+      "log": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v2-legacy-44.log",
+      "log_sha256": "ebd3876bb300ee129d11fdd41361ad1a90e856b26d02867387958dbe1b20a8cf",
+      "name": "v2-legacy-44",
+      "p50_ms_successful_range": [
+        27.89005,
+        28.07195
+      ],
+      "p95_ms_successful_range": [
+        31.97171500000001,
+        37.09472000000001
+      ],
+      "replicates": [
+        {
+          "accuracy_record_files": 934,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 1,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 2,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 3,
+          "stopped": true,
+          "timing_record_files": 352
+        }
+      ],
+      "successful_cost_replicates": 3,
+      "terminal_capture": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v2-legacy-44.terminal.txt"
+    },
+    {
+      "accuracy_endpoints": [
+        {
+          "eligible": 320,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context320",
+          "requested": 320
+        },
+        {
+          "eligible": 64,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context64",
+          "requested": 64
+        },
+        {
+          "eligible": 502,
+          "errors": 11,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 11,
+            "transport": 0
+          },
+          "name": "binary502",
+          "requested": 502
+        },
+        {
+          "eligible": 41,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "hazard48",
+          "requested": 48
+        }
+      ],
+      "command": "evaluation/.venv-v3-study/Scripts/python.exe -u evaluation/run-v123-comparison.py run --model v2-window-42",
+      "exit_code": 0,
+      "log": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v2-window-42.log",
+      "log_sha256": "fca2e6a75be962aadf589675ae1e6a3042c8f448f6c1d1746405c49aa0ed701e",
+      "name": "v2-window-42",
+      "p50_ms_successful_range": [
+        27.04785,
+        27.0639
+      ],
+      "p95_ms_successful_range": [
+        32.130795000000006,
+        35.416930000000015
+      ],
+      "replicates": [
+        {
+          "accuracy_record_files": 934,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 1,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 2,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 3,
+          "stopped": true,
+          "timing_record_files": 352
+        }
+      ],
+      "successful_cost_replicates": 3,
+      "terminal_capture": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v2-window-42.terminal.txt"
+    },
+    {
+      "accuracy_endpoints": [
+        {
+          "eligible": 320,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context320",
+          "requested": 320
+        },
+        {
+          "eligible": 64,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context64",
+          "requested": 64
+        },
+        {
+          "eligible": 502,
+          "errors": 11,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 11,
+            "transport": 0
+          },
+          "name": "binary502",
+          "requested": 502
+        },
+        {
+          "eligible": 41,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "hazard48",
+          "requested": 48
+        }
+      ],
+      "command": "evaluation/.venv-v3-study/Scripts/python.exe -u evaluation/run-v123-comparison.py run --model v2-window-43",
+      "exit_code": 0,
+      "log": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v2-window-43.log",
+      "log_sha256": "c2707d00a78a00cb31fd25aae376cafce29f06432620b991af2d0e2a31da7216",
+      "name": "v2-window-43",
+      "p50_ms_successful_range": [
+        26.9186,
+        27.0416
+      ],
+      "p95_ms_successful_range": [
+        31.02346500000001,
+        40.51751000000001
+      ],
+      "replicates": [
+        {
+          "accuracy_record_files": 934,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 1,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 2,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 3,
+          "stopped": true,
+          "timing_record_files": 352
+        }
+      ],
+      "successful_cost_replicates": 3,
+      "terminal_capture": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v2-window-43.terminal.txt"
+    },
+    {
+      "accuracy_endpoints": [
+        {
+          "eligible": 320,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context320",
+          "requested": 320
+        },
+        {
+          "eligible": 64,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context64",
+          "requested": 64
+        },
+        {
+          "eligible": 502,
+          "errors": 11,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 11,
+            "transport": 0
+          },
+          "name": "binary502",
+          "requested": 502
+        },
+        {
+          "eligible": 41,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "hazard48",
+          "requested": 48
+        }
+      ],
+      "command": "evaluation/.venv-v3-study/Scripts/python.exe -u evaluation/run-v123-comparison.py run --model v2-window-44",
+      "exit_code": 0,
+      "log": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v2-window-44.log",
+      "log_sha256": "0aebefd31a7e97165d3753598f1f8ec508ba3ae0af9e9b1f0c21a9e930dd3d63",
+      "name": "v2-window-44",
+      "p50_ms_successful_range": [
+        27.6589,
+        28.10655
+      ],
+      "p95_ms_successful_range": [
+        35.01802000000001,
+        36.170350000000006
+      ],
+      "replicates": [
+        {
+          "accuracy_record_files": 934,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 1,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 2,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 3,
+          "stopped": true,
+          "timing_record_files": 352
+        }
+      ],
+      "successful_cost_replicates": 3,
+      "terminal_capture": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v2-window-44.terminal.txt"
+    },
+    {
+      "accuracy_endpoints": [
+        {
+          "eligible": 320,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context320",
+          "requested": 320
+        },
+        {
+          "eligible": 64,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context64",
+          "requested": 64
+        },
+        {
+          "eligible": 502,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "binary502",
+          "requested": 502
+        },
+        {
+          "eligible": 41,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "hazard48",
+          "requested": 48
+        }
+      ],
+      "command": "evaluation/.venv-v3-study/Scripts/python.exe -u evaluation/run-v123-comparison.py run --model v3-efficient",
+      "exit_code": 0,
+      "log": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v3-efficient.log",
+      "log_sha256": "a778c5a6ba333718ebdf7b28dbe521b2ddfa835f7d8b46a26d707910091097ae",
+      "name": "v3-efficient",
+      "p50_ms_successful_range": [
+        4.33625,
+        4.46795
+      ],
+      "p95_ms_successful_range": [
+        7.803795000000004,
+        8.045030000000002
+      ],
+      "replicates": [
+        {
+          "accuracy_record_files": 934,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 1,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 2,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 3,
+          "stopped": true,
+          "timing_record_files": 352
+        }
+      ],
+      "successful_cost_replicates": 3,
+      "terminal_capture": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v3-efficient.terminal.txt"
+    },
+    {
+      "accuracy_endpoints": [
+        {
+          "eligible": 320,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context320",
+          "requested": 320
+        },
+        {
+          "eligible": 64,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context64",
+          "requested": 64
+        },
+        {
+          "eligible": 502,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "binary502",
+          "requested": 502
+        },
+        {
+          "eligible": 41,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "hazard48",
+          "requested": 48
+        }
+      ],
+      "command": "evaluation/.venv-v3-study/Scripts/python.exe -u evaluation/run-v123-comparison.py run --model v3-balanced",
+      "exit_code": 0,
+      "log": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v3-balanced.log",
+      "log_sha256": "6449f11750ab61d601bc2a6edf96b99b22df5b72ebec45346d58458572cee5de",
+      "name": "v3-balanced",
+      "p50_ms_successful_range": [
+        4.674,
+        4.9405
+      ],
+      "p95_ms_successful_range": [
+        10.505390000000004,
+        11.276810000000012
+      ],
+      "replicates": [
+        {
+          "accuracy_record_files": 934,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 1,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 2,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 3,
+          "stopped": true,
+          "timing_record_files": 352
+        }
+      ],
+      "successful_cost_replicates": 3,
+      "terminal_capture": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v3-balanced.terminal.txt"
+    },
+    {
+      "accuracy_endpoints": [
+        {
+          "eligible": 320,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context320",
+          "requested": 320
+        },
+        {
+          "eligible": 64,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context64",
+          "requested": 64
+        },
+        {
+          "eligible": 502,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "binary502",
+          "requested": 502
+        },
+        {
+          "eligible": 41,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "hazard48",
+          "requested": 48
+        }
+      ],
+      "command": "evaluation/.venv-v3-study/Scripts/python.exe -u evaluation/run-v123-comparison.py run --model v3-quality",
+      "exit_code": 0,
+      "log": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v3-quality.log",
+      "log_sha256": "72f606ca2255b9b69a0c47f5cd1cbb5a76a357ad35fe7def43ce32590f695fa9",
+      "name": "v3-quality",
+      "p50_ms_successful_range": [
+        10.7681,
+        11.2127
+      ],
+      "p95_ms_successful_range": [
+        18.462860000000003,
+        19.602665
+      ],
+      "replicates": [
+        {
+          "accuracy_record_files": 934,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 1,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 2,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 3,
+          "stopped": true,
+          "timing_record_files": 352
+        }
+      ],
+      "successful_cost_replicates": 3,
+      "terminal_capture": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v3-quality.terminal.txt"
+    },
+    {
+      "accuracy_endpoints": [
+        {
+          "eligible": 320,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context320",
+          "requested": 320
+        },
+        {
+          "eligible": 64,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "context64",
+          "requested": 64
+        },
+        {
+          "eligible": 502,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "binary502",
+          "requested": 502
+        },
+        {
+          "eligible": 41,
+          "errors": 0,
+          "failure_stages": {
+            "pre_execution": 0,
+            "runtime": 0,
+            "transport": 0
+          },
+          "name": "hazard48",
+          "requested": 48
+        }
+      ],
+      "command": "evaluation/.venv-v3-study/Scripts/python.exe -u evaluation/run-v123-comparison.py run --model v3-quality-original",
+      "exit_code": 0,
+      "log": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v3-quality-original.log",
+      "log_sha256": "1f21e7e387e70c2089f7f3f45f6c873844fb96d548dc23684b3370aa722bf1c6",
+      "name": "v3-quality-original",
+      "p50_ms_successful_range": [
+        10.7677,
+        10.887
+      ],
+      "p95_ms_successful_range": [
+        17.512395,
+        22.06980000000001
+      ],
+      "replicates": [
+        {
+          "accuracy_record_files": 934,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 1,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 2,
+          "stopped": true,
+          "timing_record_files": 352
+        },
+        {
+          "accuracy_record_files": 0,
+          "cold_record": true,
+          "complete": true,
+          "replicate": 3,
+          "stopped": true,
+          "timing_record_files": 352
+        }
+      ],
+      "successful_cost_replicates": 3,
+      "terminal_capture": "evaluation\\results\\v123_comparison_20261013\\execution-evidence\\run-v3-quality-original.terminal.txt"
+    }
+  ],
+  "runtime_error_reasons": [
+    {
+      "endpoint": "binary502",
+      "failure_stage": "runtime",
+      "model_names": [
+        "v2-original",
+        "v2-legacy-42",
+        "v2-legacy-43",
+        "v2-legacy-44",
+        "v2-window-42",
+        "v2-window-43",
+        "v2-window-44"
+      ],
+      "per_model_count": 11,
+      "reason": "semantic: Tiny full-training input exceeds its 96-token context including the start token.",
+      "total": 77
+    }
+  ],
+  "schema": "v123-execution-summary-v1",
+  "wrapper_note": "For the first v1-efficient invocation the tee log parent directory was absent at process launch. It was created during the same live run; the run was not restarted or replayed, and its model completion log and exit 0 were captured after terminal completion."
+}

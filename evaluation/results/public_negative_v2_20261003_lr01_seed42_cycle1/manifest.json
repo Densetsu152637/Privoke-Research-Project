@@ -1,0 +1,34 @@
+{
+  "dataset_sha256": "65bf02af1f9f7167a5aa5eaaa8aeac54111c90d009585ed36570d3ce0a635095",
+  "model_file_sha256": "951a2d5fd196ea365d3c09f3483d5cac83b46f019ee91fa6fce50d3f4b31a97a",
+  "model_version": "v0.3.0+train.1",
+  "artifact_checksum": "78c0a4e92c3a73246a28fa8f7b3a921e11d0139a67fd6a15a14c7bd39fa33113",
+  "layers": [
+    "semantic",
+    "pipeline"
+  ],
+  "completed": [
+    {
+      "layer": "semantic",
+      "report": "local-jsonl_semantic_public_negative_v2_20261003_lr01_seed42_cycle1_results.json",
+      "report_sha256": "0bea71df38b429d02bf4b3b1673aab4d088629c0b6fa67d92bd9d04445529e6f",
+      "observed_model_versions": [
+        "v0.3.0+train.1"
+      ],
+      "observed_artifact_checksums": [
+        "78c0a4e92c3a73246a28fa8f7b3a921e11d0139a67fd6a15a14c7bd39fa33113"
+      ]
+    },
+    {
+      "layer": "pipeline",
+      "report": "local-jsonl_pipeline_streamed_public_negative_v2_20261003_lr01_seed42_cycle1_results.json",
+      "report_sha256": "e0893372301235b25aa05edd2ac8197fa629965a3c96c94a02d7a9805c3ef2a7",
+      "observed_model_versions": [
+        "v0.3.0+train.1"
+      ],
+      "observed_artifact_checksums": [
+        "78c0a4e92c3a73246a28fa8f7b3a921e11d0139a67fd6a15a14c7bd39fa33113"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "source_revision": "1064a9518b497186f6031698f43c47d6ea38a3be",
+  "runtime_device": "cpu",
+  "encoder_threads": 1,
+  "concurrent_publication": false,
+  "automatic_training": false,
+  "catalog_isolated": true,
+  "runtime_target": "127.0.0.1:51554",
+  "model_target": "127.0.0.1:51551",
+  "runtime_pid": 52460,
+  "cpu_name": "13th Gen Intel(R) Core(TM) i7-13700KF",
+  "redirector_pid": 50932,
+  "launcher_sha256": "92b2646156a94f283e205ca7f64f821044e2c0c603e5ca9029e36069463b8d73",
+  "compose_sha256": "d57b4c5422f55e9026f315505d8b17cd7264fbdad2f89cb2ec39afedb9271437",
+  "catalog": [
+    {
+      "source": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\semantic_pretrained_20261010\\prepared-v3\\fit\\random-43\\checkpoint-25.json",
+      "source_sha256": "ce3b02878d51334078d5bd956c6c2020b589a527bac3c0a14fb260a262db2db6",
+      "copy": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\semantic_improvement_20261010_assets\\sg7\\random-43\\catalog\\privoke-balanced.json",
+      "copy_sha256": "ce3b02878d51334078d5bd956c6c2020b589a527bac3c0a14fb260a262db2db6",
+      "model_id": "privoke-balanced",
+      "version": "head-study-random-43-epoch25",
+      "checksum": "579c057d7128701895e9893d54676a7a189786ddb3c5fd0623c9b8686428f45d"
+    }
+  ],
+  "cache_ttl_seconds": 1
+}

@@ -1,0 +1,538 @@
+{
+  "FULL_rates": {
+    "control": 0.03,
+    "low": 0.003
+  },
+  "HEAD_rate": 0.03,
+  "acceptance_owner": "/root",
+  "actual_fits": 600,
+  "admission_or_transport_errors": 0,
+  "all_actual_rates_semantic_scope_64_16_16_and_candidates_independently_asserted": true,
+  "clamp": 0.05,
+  "cleanup_owner": "/root after acceptance; IM02 stops owned serving processes and retains exact journals/volumes for review",
+  "closed_snapshot_sqlite_checks": 612,
+  "decision": {
+    "causal_limit": "Formal current-TRAIN coverage omissions are confirmed, but their contribution to all quality failures is not isolated. Bootstrap already covers all10 categories; visibility and category-set accuracy remain separate bottlenecks.",
+    "continue_same_configuration": false,
+    "decision": "improve_training_method",
+    "next_single_coherent_hypothesis": "Root/TC01 planned opt-in taxonomy_coverage_v1 inventory+32-original sampler: formal sensitivity/category exposure and explicit audience contrasts, frozen family partition, fail-closed quota audit, durable input/setting identities; retain existing default.",
+    "owner": "/root after acceptance; fresh manager after next accepted method feature",
+    "reason": "All fixed matched cells plateaued without any qualified candidate; smaller FULL rate changes candidate deltas and clipping but produces no FULL publication or nonS0 joint improvement.",
+    "training_controls_for_next_comparison": "Hold prepared baselines, rates, objective, threshold and publication/quality gates fixed to isolate inventory+sampling intervention in separately frozen next study."
+  },
+  "documentation": {
+    "after_all_trials_stopped": true,
+    "after_sha256": "18b26d78f2b7a22a5042d0bfb428110ca840b0324247da25760582e436b33bf3",
+    "before_sha256": "f7c494d14be4bb6b1eec605cbd9098063b5d4a66a6136750cb1ed493241547eb",
+    "original_bytes_preserved_as_prefix": true,
+    "path": "docs/iterative-fuzzer-training-20261011.md"
+  },
+  "limitations": [
+    "Exploratory reused development resources and previously scored block assessment, not untouched confirmation.",
+    "Assistant-provisional labels; small synthetic population.",
+    "Procedural training has no source group; exact normalized expanded-text exclusion established, shared semantic archetypes remain.",
+    "Historical safety fixture category labels differ; used only for severity/action regression.",
+    "Single deterministic seed schedule and three fixed prepared Tiny models; no repeated independent trials or population confidence interval.",
+    "The rate acts on FULL encoder and heads together; HEAD stage rate and entire objective unchanged.",
+    "Every expanded batch has64 rows but only23\u201342 unique normalized texts; procedural replacement/transform duplicates are retained."
+  ],
+  "matched_comparisons": [
+    {
+      "control_full_accepted": 0,
+      "control_full_clamped_fits": 50,
+      "control_qualified": false,
+      "low_full_accepted": 0,
+      "low_full_clamped_fits": 1,
+      "low_qualified": false,
+      "paired_stage_diagnostics": {
+        "different_FULL_candidate_fingerprints": 50,
+        "equal_FULL_supervised_objective_losses": 50,
+        "equal_HEAD_candidate_fingerprints": 50,
+        "equal_published_stage_fingerprints": 100
+      },
+      "profile": "balanced",
+      "same_100_actual_batch_plan": true,
+      "same_best_parameters": true,
+      "same_final_parameters": true,
+      "same_original_baseline": true
+    },
+    {
+      "control_full_accepted": 0,
+      "control_full_clamped_fits": 50,
+      "control_qualified": false,
+      "low_full_accepted": 0,
+      "low_full_clamped_fits": 2,
+      "low_qualified": false,
+      "paired_stage_diagnostics": {
+        "different_FULL_candidate_fingerprints": 50,
+        "equal_FULL_supervised_objective_losses": 50,
+        "equal_HEAD_candidate_fingerprints": 50,
+        "equal_published_stage_fingerprints": 100
+      },
+      "profile": "efficient",
+      "same_100_actual_batch_plan": true,
+      "same_best_parameters": true,
+      "same_final_parameters": true,
+      "same_original_baseline": true
+    },
+    {
+      "control_full_accepted": 0,
+      "control_full_clamped_fits": 50,
+      "control_qualified": false,
+      "low_full_accepted": 0,
+      "low_full_clamped_fits": 7,
+      "low_qualified": false,
+      "paired_stage_diagnostics": {
+        "different_FULL_candidate_fingerprints": 50,
+        "equal_FULL_supervised_objective_losses": 50,
+        "equal_HEAD_candidate_fingerprints": 50,
+        "equal_published_stage_fingerprints": 100
+      },
+      "profile": "quality",
+      "same_100_actual_batch_plan": true,
+      "same_best_parameters": true,
+      "same_final_parameters": true,
+      "same_original_baseline": true
+    }
+  ],
+  "operational_recovery": "Supplemental audit tensor-name assumption corrected with root approval; exact FULL before-snapshot inventory asserted; all affected audits rerun; no fits/replays/resets.",
+  "operational_recovery_count": 1,
+  "profiles": [
+    {
+      "assessment_baseline_best_final_of320": [
+        63,
+        63,
+        17
+      ],
+      "assessment_selected_final_harms": [
+        0,
+        0
+      ],
+      "cell": "balanced-low",
+      "final_identity": {
+        "artifact_checksum": "24ff1199c7f0ebf2325280e5d555d5a826472bfb63471e09aa75232138f6b02b",
+        "model_id": "privoke-balanced",
+        "model_version": "im01-balanced-base+train.48",
+        "parameter_fingerprint": "510733052add02f0f712747e301210fd0009638b0ba7051a21d0e73f4c8039fa"
+      },
+      "final_nonS0_per_head_correct_of32": {
+        "categories": 0,
+        "sensitivity": 18,
+        "visibility": 6
+      },
+      "full_clamped_coordinates": 1,
+      "full_fits_reaching_clamp_of50": 1,
+      "qualified": false,
+      "quality_failure_components_overlap": {
+        "full_encoder": {
+          "casewise_safety": 32,
+          "clean_specificity": 49,
+          "exact_match_rate": 50,
+          "sensitive_recall": 1
+        },
+        "heads": {
+          "casewise_safety": 2,
+          "clean_specificity": 0,
+          "exact_match_rate": 0,
+          "sensitive_recall": 0
+        }
+      },
+      "selected_identity": {
+        "artifact_checksum": "c56954a6d2b6f9d4766b0132855b86b0014051f8739f1183a632c594477ee637",
+        "model_id": "privoke-balanced",
+        "model_version": "im01-balanced-base",
+        "parameter_fingerprint": "e4b54cb648d1e582460e293f9f7a275c4e78278c0e9626958682df0a01b7715f"
+      },
+      "stage_counts": {
+        "full_encoder": {
+          "accepted": 0,
+          "admission_rejected": 0,
+          "rejected": 50
+        },
+        "heads": {
+          "accepted": 48,
+          "admission_rejected": 0,
+          "rejected": 2
+        }
+      },
+      "start_identity": {
+        "artifact_checksum": "c56954a6d2b6f9d4766b0132855b86b0014051f8739f1183a632c594477ee637",
+        "model_id": "privoke-balanced",
+        "model_version": "im01-balanced-base",
+        "parameter_fingerprint": "e4b54cb648d1e582460e293f9f7a275c4e78278c0e9626958682df0a01b7715f"
+      },
+      "validation_baseline_best_final_of64": [
+        10,
+        10,
+        7
+      ]
+    },
+    {
+      "assessment_baseline_best_final_of320": [
+        63,
+        63,
+        17
+      ],
+      "assessment_selected_final_harms": [
+        0,
+        0
+      ],
+      "cell": "balanced-control",
+      "final_identity": {
+        "artifact_checksum": "c5a656ed5102f0a2a1908116afe55722bd6f5549e3376d19950f55b7bbb00998",
+        "model_id": "privoke-balanced",
+        "model_version": "im01-balanced-base+train.48",
+        "parameter_fingerprint": "510733052add02f0f712747e301210fd0009638b0ba7051a21d0e73f4c8039fa"
+      },
+      "final_nonS0_per_head_correct_of32": {
+        "categories": 0,
+        "sensitivity": 18,
+        "visibility": 6
+      },
+      "full_clamped_coordinates": 2254,
+      "full_fits_reaching_clamp_of50": 50,
+      "qualified": false,
+      "quality_failure_components_overlap": {
+        "full_encoder": {
+          "casewise_safety": 33,
+          "clean_specificity": 50,
+          "exact_match_rate": 50,
+          "sensitive_recall": 0
+        },
+        "heads": {
+          "casewise_safety": 2,
+          "clean_specificity": 0,
+          "exact_match_rate": 0,
+          "sensitive_recall": 0
+        }
+      },
+      "selected_identity": {
+        "artifact_checksum": "c56954a6d2b6f9d4766b0132855b86b0014051f8739f1183a632c594477ee637",
+        "model_id": "privoke-balanced",
+        "model_version": "im01-balanced-base",
+        "parameter_fingerprint": "e4b54cb648d1e582460e293f9f7a275c4e78278c0e9626958682df0a01b7715f"
+      },
+      "stage_counts": {
+        "full_encoder": {
+          "accepted": 0,
+          "admission_rejected": 0,
+          "rejected": 50
+        },
+        "heads": {
+          "accepted": 48,
+          "admission_rejected": 0,
+          "rejected": 2
+        }
+      },
+      "start_identity": {
+        "artifact_checksum": "c56954a6d2b6f9d4766b0132855b86b0014051f8739f1183a632c594477ee637",
+        "model_id": "privoke-balanced",
+        "model_version": "im01-balanced-base",
+        "parameter_fingerprint": "e4b54cb648d1e582460e293f9f7a275c4e78278c0e9626958682df0a01b7715f"
+      },
+      "validation_baseline_best_final_of64": [
+        10,
+        10,
+        7
+      ]
+    },
+    {
+      "assessment_baseline_best_final_of320": [
+        39,
+        39,
+        25
+      ],
+      "assessment_selected_final_harms": [
+        0,
+        14
+      ],
+      "cell": "efficient-low",
+      "final_identity": {
+        "artifact_checksum": "301af574f72ebc8df9eecae1c354791935b795b1bb0533e6b623de66158efa00",
+        "model_id": "privoke-efficient",
+        "model_version": "im01-efficient-base+train.37",
+        "parameter_fingerprint": "0a14715d807f041d2fef079163d6a9f9cd423484e14c659d550f5f8fc7ab377b"
+      },
+      "final_nonS0_per_head_correct_of32": {
+        "categories": 0,
+        "sensitivity": 19,
+        "visibility": 6
+      },
+      "full_clamped_coordinates": 2,
+      "full_fits_reaching_clamp_of50": 2,
+      "qualified": false,
+      "quality_failure_components_overlap": {
+        "full_encoder": {
+          "casewise_safety": 38,
+          "clean_specificity": 49,
+          "exact_match_rate": 49,
+          "sensitive_recall": 3
+        },
+        "heads": {
+          "casewise_safety": 0,
+          "clean_specificity": 13,
+          "exact_match_rate": 13,
+          "sensitive_recall": 0
+        }
+      },
+      "selected_identity": {
+        "artifact_checksum": "5af2802c8bd89bd52d252753c1e6743c38bd6099b1375a8dbf93078093dcecad",
+        "model_id": "privoke-efficient",
+        "model_version": "im01-efficient-base",
+        "parameter_fingerprint": "8e04338107361f3ae62d082fd84c5a278022f60ee1cd360ca9ae1d92845d8248"
+      },
+      "stage_counts": {
+        "full_encoder": {
+          "accepted": 0,
+          "admission_rejected": 0,
+          "rejected": 50
+        },
+        "heads": {
+          "accepted": 37,
+          "admission_rejected": 0,
+          "rejected": 13
+        }
+      },
+      "start_identity": {
+        "artifact_checksum": "5af2802c8bd89bd52d252753c1e6743c38bd6099b1375a8dbf93078093dcecad",
+        "model_id": "privoke-efficient",
+        "model_version": "im01-efficient-base",
+        "parameter_fingerprint": "8e04338107361f3ae62d082fd84c5a278022f60ee1cd360ca9ae1d92845d8248"
+      },
+      "validation_baseline_best_final_of64": [
+        9,
+        9,
+        5
+      ]
+    },
+    {
+      "assessment_baseline_best_final_of320": [
+        39,
+        39,
+        25
+      ],
+      "assessment_selected_final_harms": [
+        0,
+        14
+      ],
+      "cell": "efficient-control",
+      "final_identity": {
+        "artifact_checksum": "1f3ec68a4eb75d1a0c7ec35a408ae1abdc42ebdc4a6a03754a40a480365f9402",
+        "model_id": "privoke-efficient",
+        "model_version": "im01-efficient-base+train.37",
+        "parameter_fingerprint": "0a14715d807f041d2fef079163d6a9f9cd423484e14c659d550f5f8fc7ab377b"
+      },
+      "final_nonS0_per_head_correct_of32": {
+        "categories": 0,
+        "sensitivity": 19,
+        "visibility": 6
+      },
+      "full_clamped_coordinates": 1733,
+      "full_fits_reaching_clamp_of50": 50,
+      "qualified": false,
+      "quality_failure_components_overlap": {
+        "full_encoder": {
+          "casewise_safety": 41,
+          "clean_specificity": 50,
+          "exact_match_rate": 50,
+          "sensitive_recall": 1
+        },
+        "heads": {
+          "casewise_safety": 0,
+          "clean_specificity": 13,
+          "exact_match_rate": 13,
+          "sensitive_recall": 0
+        }
+      },
+      "selected_identity": {
+        "artifact_checksum": "5af2802c8bd89bd52d252753c1e6743c38bd6099b1375a8dbf93078093dcecad",
+        "model_id": "privoke-efficient",
+        "model_version": "im01-efficient-base",
+        "parameter_fingerprint": "8e04338107361f3ae62d082fd84c5a278022f60ee1cd360ca9ae1d92845d8248"
+      },
+      "stage_counts": {
+        "full_encoder": {
+          "accepted": 0,
+          "admission_rejected": 0,
+          "rejected": 50
+        },
+        "heads": {
+          "accepted": 37,
+          "admission_rejected": 0,
+          "rejected": 13
+        }
+      },
+      "start_identity": {
+        "artifact_checksum": "5af2802c8bd89bd52d252753c1e6743c38bd6099b1375a8dbf93078093dcecad",
+        "model_id": "privoke-efficient",
+        "model_version": "im01-efficient-base",
+        "parameter_fingerprint": "8e04338107361f3ae62d082fd84c5a278022f60ee1cd360ca9ae1d92845d8248"
+      },
+      "validation_baseline_best_final_of64": [
+        9,
+        9,
+        5
+      ]
+    },
+    {
+      "assessment_baseline_best_final_of320": [
+        43,
+        43,
+        45
+      ],
+      "assessment_selected_final_harms": [
+        5,
+        26
+      ],
+      "cell": "quality-low",
+      "final_identity": {
+        "artifact_checksum": "3398aed77949a80a776baa32209920a156bf7f55be7c3eb392196ab7c76fcad2",
+        "model_id": "privoke-quality",
+        "model_version": "im01-quality-base+train.43",
+        "parameter_fingerprint": "cd9d4ca30c0f37429593cbf6d1d81745e90d3a74b8b7a5957ddce6840183ba3f"
+      },
+      "final_nonS0_per_head_correct_of32": {
+        "categories": 1,
+        "sensitivity": 10,
+        "visibility": 6
+      },
+      "full_clamped_coordinates": 10,
+      "full_fits_reaching_clamp_of50": 7,
+      "qualified": false,
+      "quality_failure_components_overlap": {
+        "full_encoder": {
+          "casewise_safety": 34,
+          "clean_specificity": 50,
+          "exact_match_rate": 50,
+          "sensitive_recall": 0
+        },
+        "heads": {
+          "casewise_safety": 1,
+          "clean_specificity": 0,
+          "exact_match_rate": 6,
+          "sensitive_recall": 1
+        }
+      },
+      "selected_identity": {
+        "artifact_checksum": "734136fe8253fc4ee83c55a1685a1ba2296f11d70434439f7a736889101bcd0d",
+        "model_id": "privoke-quality",
+        "model_version": "im01-quality-base+train.4",
+        "parameter_fingerprint": "d6d1f9b1d3d2d49489c52d555187324c6f37da4073117c21a1049c9164104d9e"
+      },
+      "stage_counts": {
+        "full_encoder": {
+          "accepted": 0,
+          "admission_rejected": 0,
+          "rejected": 50
+        },
+        "heads": {
+          "accepted": 43,
+          "admission_rejected": 0,
+          "rejected": 7
+        }
+      },
+      "start_identity": {
+        "artifact_checksum": "5cd9f44d620aca3c480fc843308cbef6b3ad31a6bf03fd610956002817513293",
+        "model_id": "privoke-quality",
+        "model_version": "im01-quality-base",
+        "parameter_fingerprint": "17f9126df4256faa6487a245081fde01c598dbedaaf0649a4c1b5367b51dc984"
+      },
+      "validation_baseline_best_final_of64": [
+        8,
+        9,
+        6
+      ]
+    },
+    {
+      "assessment_baseline_best_final_of320": [
+        43,
+        43,
+        45
+      ],
+      "assessment_selected_final_harms": [
+        5,
+        26
+      ],
+      "cell": "quality-control",
+      "final_identity": {
+        "artifact_checksum": "c055209844afdf4de1c9380022a859e55f57126522bf9097fdfec117aca0a0b6",
+        "model_id": "privoke-quality",
+        "model_version": "im01-quality-base+train.43",
+        "parameter_fingerprint": "cd9d4ca30c0f37429593cbf6d1d81745e90d3a74b8b7a5957ddce6840183ba3f"
+      },
+      "final_nonS0_per_head_correct_of32": {
+        "categories": 1,
+        "sensitivity": 10,
+        "visibility": 6
+      },
+      "full_clamped_coordinates": 2901,
+      "full_fits_reaching_clamp_of50": 50,
+      "qualified": false,
+      "quality_failure_components_overlap": {
+        "full_encoder": {
+          "casewise_safety": 39,
+          "clean_specificity": 50,
+          "exact_match_rate": 50,
+          "sensitive_recall": 0
+        },
+        "heads": {
+          "casewise_safety": 1,
+          "clean_specificity": 0,
+          "exact_match_rate": 6,
+          "sensitive_recall": 1
+        }
+      },
+      "selected_identity": {
+        "artifact_checksum": "6309453c62fb3dde62b60d631c668af248b79020f19f1c486ceaa9e915edfa3b",
+        "model_id": "privoke-quality",
+        "model_version": "im01-quality-base+train.4",
+        "parameter_fingerprint": "d6d1f9b1d3d2d49489c52d555187324c6f37da4073117c21a1049c9164104d9e"
+      },
+      "stage_counts": {
+        "full_encoder": {
+          "accepted": 0,
+          "admission_rejected": 0,
+          "rejected": 50
+        },
+        "heads": {
+          "accepted": 43,
+          "admission_rejected": 0,
+          "rejected": 7
+        }
+      },
+      "start_identity": {
+        "artifact_checksum": "5cd9f44d620aca3c480fc843308cbef6b3ad31a6bf03fd610956002817513293",
+        "model_id": "privoke-quality",
+        "model_version": "im01-quality-base",
+        "parameter_fingerprint": "17f9126df4256faa6487a245081fde01c598dbedaaf0649a4c1b5367b51dc984"
+      },
+      "validation_baseline_best_final_of64": [
+        8,
+        9,
+        6
+      ]
+    }
+  ],
+  "qualified_cells": [],
+  "resources": {
+    "active_task_containers": 0,
+    "retained_task_networks": 6,
+    "retained_task_volumes": 30,
+    "stopped_task_containers": 30
+  },
+  "source_patch_sha256": "e91e02b090f69bf421cb06cacaa14c1d94e1380b18348f7c268301aacec723a1",
+  "stage_counts": {
+    "full_encoder": {
+      "accepted": 0,
+      "admission_rejected": 0,
+      "rejected": 300
+    },
+    "heads": {
+      "accepted": 256,
+      "admission_rejected": 0,
+      "rejected": 44
+    }
+  },
+  "status": "ready for root review",
+  "task_id": "IM02"
+}

@@ -1,0 +1,42 @@
+{
+  "set": "F3",
+  "seed": 10102026,
+  "per_domain": 1000,
+  "faker_version": "40.43.0",
+  "fill": "reimplemented from reading SPY.py (not executed): one Faker value per entity type per row, value function chosen per row from the SPY.py function lists by a seeded RNG; Faker instance seeded per row from sha256(seed:domain:index). SPY.py itself fills with an unseeded random.shuffle, so exact SPY values are not reproduced.",
+  "input_sha256": {
+    "legal": "bb1337d1b289e3da63accc032d614330313fd700612792094a482266fcc389d9",
+    "medical": "230f508921503c1ec6e352c420d639458d89c6cf658b9f0d8ea75bf014c6e15b"
+  },
+  "domains": {
+    "legal_questions": {
+      "rows_in_file": 4197,
+      "selected": 1000,
+      "malformed_skipped": 0
+    },
+    "medical_consultations": {
+      "rows_in_file": 4491,
+      "selected": 1000,
+      "malformed_skipped": 0
+    }
+  },
+  "selected": {
+    "rows": 2000,
+    "entity_count": 13522,
+    "entities_by_label": {
+      "USERNAME": 1878,
+      "ADDRESS": 2137,
+      "NAME": 2020,
+      "EMAIL": 1992,
+      "URL": 1974,
+      "ID_NUM": 1734,
+      "PHONE_NUM": 1787
+    },
+    "length_median": 3015,
+    "length_p90": 3739,
+    "length_max": 10209
+  },
+  "label_basis": "SPY BIO tags converted to character spans; every row contains at least one entity (no clean rows)",
+  "output_sha256": "54506fea00bb6fc9d250ea283810bc7d77f8bab5cb6261a91e25341e04ebb931",
+  "script_sha256": "d2cd1aeafeff94141b2dc700f1aba1b3195615496123d864e0492ce735fb8378"
+}

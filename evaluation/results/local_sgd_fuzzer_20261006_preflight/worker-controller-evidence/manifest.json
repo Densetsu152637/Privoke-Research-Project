@@ -1,0 +1,22 @@
+{
+  "evaluation/run-local-sgd-fuzzer-study.py": {
+    "sha256": "43a7490e9eae6b854aace558e20aabdc47a5d64a94acd2b20796cd684fea3dff",
+    "bytes": 62724,
+    "syntax": "AST passed"
+  },
+  "evaluation/report-local-sgd-fuzzer-study.py": {
+    "sha256": "95e546e9107343b24748831c8cc694d131bc4f2a27ca969bc48363c7f3e847fc",
+    "bytes": 19165,
+    "syntax": "AST passed"
+  },
+  "evaluation/tests/test_local_sgd_fuzzer_study.py": {
+    "sha256": "3ef08d4cfd1fbd73aadd32129e7b1bce3e20ac6ba6bb534392a8efd4a33d39c8",
+    "bytes": 32760,
+    "syntax": "AST passed"
+  },
+  "docs/local-sgd-fuzzer-study-20261006.md": {
+    "sha256": "71f4f8f6f056cdfd6f6d3ce85c38c2294d666e8975cd2a89e1b5834805ef887a",
+    "bytes": 10486,
+    "syntax": "Markdown"
+  }
+}

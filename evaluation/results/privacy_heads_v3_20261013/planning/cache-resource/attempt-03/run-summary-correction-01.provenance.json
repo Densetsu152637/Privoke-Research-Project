@@ -1,0 +1,9 @@
+{
+  "correction": "run-summary-correction-01",
+  "corrects": "run-summary.json",
+  "original_summary_sha256_before_overwrite": null,
+  "original_sha_status": "not captured before the in-place correction, so exact byte restoration is unavailable",
+  "current_summary_sha256": "dc5034743f813fa50b7ea81d1635ec68a3610969f481488687019cb594c18276",
+  "supplement_sha256": "dc5034743f813fa50b7ea81d1635ec68a3610969f481488687019cb594c18276",
+  "count_definition": "480 measured row exposures across 15 worker configurations (32 rows each); 117 measured encoder forward invocations; 15 warmup invocations; 132 total encoder forward invocations"
+}

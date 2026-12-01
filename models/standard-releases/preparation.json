@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "latest": "privoke-v3-balanced",
+  "publication": "local_read_only_inference_distribution",
+  "records": [
+    {
+      "model_id": "privoke-v3-efficient",
+      "manifest_sha256": "1f45a21bd7bd0c931dad215f823008193e7af7359bc68527c1f5dd4e7fbbeffd",
+      "source": "D:\\Git Repositories\\Privoke-Research-Project\\models\\experiments\\audience_v3_20261013\\runs\\cpu-02\\exports\\efficient\\selected",
+      "source_files": {
+        "manifest.json": "1f45a21bd7bd0c931dad215f823008193e7af7359bc68527c1f5dd4e7fbbeffd",
+        "model.safetensors": "dc623640400b268a2a490c214dad872de49d047c01b4d5cd1e361f70741d93c2",
+        "config.json": "191ec8105cc6eb8ce2d64c117f7c5830f6028c06da4d7a0d3672414f2c77ad98",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "evidence.json": "d306abbd1bd8031092be91b4da2a31ea3d37220d3a7e0d94b6c6407565a0ce9e"
+      }
+    },
+    {
+      "model_id": "privoke-v3-balanced",
+      "manifest_sha256": "99b36171056bb0398584a0b0556d9d7ff2640d0acac4b124a126327451a80589",
+      "source": "D:\\Git Repositories\\Privoke-Research-Project\\models\\experiments\\audience_v3_20261013\\runs\\cpu-02\\exports\\balanced\\selected",
+      "source_files": {
+        "manifest.json": "99b36171056bb0398584a0b0556d9d7ff2640d0acac4b124a126327451a80589",
+        "model.safetensors": "e48e7c1aa46310b3b7b1f6422f7aa8902c70cf6ff861f7540a7c4be151de4df2",
+        "config.json": "ba873b4875d069697fa5bab011ea9e3f63b7f8186701bdf5356b4d8622d8f5c1",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "evidence.json": "c82d2e8e760d21c09a7ef1321281d0e5cbcc812c6c73d91f96440eeb420d3cae"
+      }
+    },
+    {
+      "model_id": "privoke-v3-quality",
+      "manifest_sha256": "bb17d355fe1ad13c7052e922fb6de607d82cdafb1f4440fee1a47f35d42caf39",
+      "source": "D:\\Git Repositories\\Privoke-Research-Project\\models\\experiments\\audience_v3_20261013\\runs\\cpu-02\\exports\\quality\\selected",
+      "source_files": {
+        "manifest.json": "bb17d355fe1ad13c7052e922fb6de607d82cdafb1f4440fee1a47f35d42caf39",
+        "model.safetensors": "f9d64c3436b44488c8d94233355a12afb1da56c719b3e000e6580ab9e578c26d",
+        "config.json": "9efa18e50a359c542d79f9c00a23049c2d78aa07c1fd11827c6e2487b3333cd7",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "evidence.json": "0d6803b05dacebef87e18e751bdacf2fba588dff122d490b7b46303b284fd8b7"
+      }
+    }
+  ]
+}

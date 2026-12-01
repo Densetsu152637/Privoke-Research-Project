@@ -1,0 +1,94 @@
+{
+  "protocol": "telemetry-operational-controlled-v1",
+  "protocol_sha256": "8d54d9f677b51f3a828845c1ba64fe453b647f0aa603f6273e23c5a00b143b48",
+  "source_revision": "bf24b1835a25e370cdd64dd26110c7786d59f0aa",
+  "source_hashes": {
+    "evaluation/host_environment.py": "a6d5308411c658629e8c283bc0943eb920afb0505541737d82aed2611a61cae8",
+    "evaluation/run-telemetry-operational-study.py": "6ef3744d2ce940e4528b68546acd873118e0caeb16bfe0053cd912c77e4d73a5",
+    "extension/client-runtime/generated/privoke/v1/telemetry_pb2.py": "386a8881d080f85051eae7e699e478f97422a43abf84dfb069f3af7e4b38d6c3",
+    "extension/client-runtime/generated/privoke/v1/telemetry_pb2_grpc.py": "df2831e0efa787a990b93fa8912f174c2ed32d93200d52a6676fb61bf54156ce",
+    "extension/client-runtime/src/classification/__init__.py": "32aeeb3106d76624893a5892fd426226d77e0ab615f8ad35530e8dda06664ca4",
+    "extension/client-runtime/src/classification/classification_policy.py": "349fbb9c252ecd2d5de57034d596434d07c9ad5322b39c3f3084f01a0e279bf4",
+    "extension/client-runtime/src/classification/classification_results.py": "514c3ea9dd51fe6711709fdcbf385ac1b889cb94ef4c0352f3bb7944abfb8cc0",
+    "extension/client-runtime/src/classification/classification_types.py": "e31131300aba7ac6144e104c4acffd7abba743e09e921052b1c2eba37b0d9c59",
+    "extension/client-runtime/src/classification/external_output.py": "8ccee84bbfec30b4503622d950247b000f3f68ad521457e77e195acb1eb9f201",
+    "extension/client-runtime/src/telemetry/event_emitter.py": "f197ae3bca937187481edcca5ec87f45f1025d6d9aca23d1667f6b32c4283868",
+    "extension/client-runtime/src/telemetry/privacy.py": "e2ae8252e8d971f23e609230bd4754bdcc184822e88b2785870c6b234e642650",
+    "services/telemetry-service/app/config.py": "634a8d6ee4905227ad3d3da82a06740c273fe3a4371db674b19d5ef82d2bb584",
+    "services/telemetry-service/app/server.py": "63236a55471f1a101ed8a8faf2840c93e10fa8f054c581bede32e5b9adb4abcf",
+    "services/telemetry-service/app/storage.py": "3a6cf3dcfd4a6a1a84cecfd4ca2f00de38e8ef13c4abfc196e589247e7df68c6",
+    "services/telemetry-service/app/validation.py": "fe42a4987bb27e4f6637fd6f658c6a046d416d985c6e452f34c1517dbcd65f71",
+    "shared/proto/privoke/v1/telemetry.proto": "10acfc291c500f2646d2b99669596377c69b1a5ffd0aa361aa29355526421ff2",
+    "shared/python/privoke_service/__init__.py": "b819f867e84507bc38f43f49abc643405df5527b7e59759f3ff10227e442b786",
+    "shared/python/privoke_service/environment.py": "41aa41dad4af94dd4bcbc00aa0b21771e5ed6510f6c189052f5ad2d8fe9d54c6",
+    "shared/python/privoke_service/logging.py": "b9a586c8fa9067c95950b2e71b59c24ed0650d9cb88f949aed6c073a26518df4",
+    "shared/python/privoke_service/stack_connection.py": "b3bcecac858f67e1300e5d45cf16c2ef877b4d5b470a168bb67af55b9a07ede2",
+    "shared/python/privoke_service/validation.py": "c8c5f708223f51fcd9a4dba82f7b86be2eae2a36f27ea1f709a1c99254597bc3"
+  },
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "scope": "controlled prototype mechanics, not deployment traffic, monitoring utility or model evaluation",
+  "status": "failed",
+  "phases": {},
+  "timings": {
+    "report_call_ms": {
+      "n": 0
+    },
+    "summary_rpc_ms": {
+      "n": 0
+    },
+    "health_rpc_ms": {
+      "n": 0
+    },
+    "batch_drain_ms": {
+      "n": 0
+    }
+  },
+  "failure": {
+    "type": "AssertionError",
+    "message": "Collector PID does not match owned child"
+  },
+  "lifecycle": [
+    {
+      "event": "stopped",
+      "pid": 5888,
+      "exit_code": 1
+    }
+  ],
+  "collector_reaped": true,
+  "reporter_threads_stopped": true,
+  "counters": {
+    "fixture_report_opportunities": 0
+  },
+  "final_source_hashes": {
+    "evaluation/host_environment.py": "a6d5308411c658629e8c283bc0943eb920afb0505541737d82aed2611a61cae8",
+    "evaluation/run-telemetry-operational-study.py": "6ef3744d2ce940e4528b68546acd873118e0caeb16bfe0053cd912c77e4d73a5",
+    "extension/client-runtime/generated/privoke/v1/telemetry_pb2.py": "386a8881d080f85051eae7e699e478f97422a43abf84dfb069f3af7e4b38d6c3",
+    "extension/client-runtime/generated/privoke/v1/telemetry_pb2_grpc.py": "df2831e0efa787a990b93fa8912f174c2ed32d93200d52a6676fb61bf54156ce",
+    "extension/client-runtime/src/classification/__init__.py": "32aeeb3106d76624893a5892fd426226d77e0ab615f8ad35530e8dda06664ca4",
+    "extension/client-runtime/src/classification/classification_policy.py": "349fbb9c252ecd2d5de57034d596434d07c9ad5322b39c3f3084f01a0e279bf4",
+    "extension/client-runtime/src/classification/classification_results.py": "514c3ea9dd51fe6711709fdcbf385ac1b889cb94ef4c0352f3bb7944abfb8cc0",
+    "extension/client-runtime/src/classification/classification_types.py": "e31131300aba7ac6144e104c4acffd7abba743e09e921052b1c2eba37b0d9c59",
+    "extension/client-runtime/src/classification/external_output.py": "8ccee84bbfec30b4503622d950247b000f3f68ad521457e77e195acb1eb9f201",
+    "extension/client-runtime/src/telemetry/event_emitter.py": "f197ae3bca937187481edcca5ec87f45f1025d6d9aca23d1667f6b32c4283868",
+    "extension/client-runtime/src/telemetry/privacy.py": "e2ae8252e8d971f23e609230bd4754bdcc184822e88b2785870c6b234e642650",
+    "services/telemetry-service/app/config.py": "634a8d6ee4905227ad3d3da82a06740c273fe3a4371db674b19d5ef82d2bb584",
+    "services/telemetry-service/app/server.py": "63236a55471f1a101ed8a8faf2840c93e10fa8f054c581bede32e5b9adb4abcf",
+    "services/telemetry-service/app/storage.py": "3a6cf3dcfd4a6a1a84cecfd4ca2f00de38e8ef13c4abfc196e589247e7df68c6",
+    "services/telemetry-service/app/validation.py": "fe42a4987bb27e4f6637fd6f658c6a046d416d985c6e452f34c1517dbcd65f71",
+    "shared/proto/privoke/v1/telemetry.proto": "10acfc291c500f2646d2b99669596377c69b1a5ffd0aa361aa29355526421ff2",
+    "shared/python/privoke_service/__init__.py": "b819f867e84507bc38f43f49abc643405df5527b7e59759f3ff10227e442b786",
+    "shared/python/privoke_service/environment.py": "41aa41dad4af94dd4bcbc00aa0b21771e5ed6510f6c189052f5ad2d8fe9d54c6",
+    "shared/python/privoke_service/logging.py": "b9a586c8fa9067c95950b2e71b59c24ed0650d9cb88f949aed6c073a26518df4",
+    "shared/python/privoke_service/stack_connection.py": "b3bcecac858f67e1300e5d45cf16c2ef877b4d5b470a168bb67af55b9a07ede2",
+    "shared/python/privoke_service/validation.py": "c8c5f708223f51fcd9a4dba82f7b86be2eae2a36f27ea1f709a1c99254597bc3"
+  },
+  "reporter_failure_log_count": 0,
+  "artifact_hashes": {
+    "collector-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "collector-ready-1.json": "b2d2b50542d7fcd298a0b3aca7b5fb933fe76cf694de2e0a78ba6a6265a3370e",
+    "collector.sqlite3": "402e77a9111500d6f249f0c3464966d8295e23c585e293087bae6e1e4949e404",
+    "protocol.md": "8d54d9f677b51f3a828845c1ba64fe453b647f0aa603f6273e23c5a00b143b48",
+    "reporter.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

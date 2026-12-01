@@ -1,0 +1,14 @@
+GC01 is ready for independent review. Rate overshoot explains the two prescribed unclipped balanced FULL updates within this bounded audit; serving/Torch forward or local direction mismatch is not supported.
+
+| Case | Base | Full step | Quarter step | Sixteenth step |
+| --- | ---: | ---: | ---: | ---: |
+| balanced-legacy | 8.134499695 | 16.163122873 | 8.092196464 | 7.695744475 |
+| balanced-classbalanced | 6.570093581 | 16.496245556 | 7.099640733 | 6.163630583 |
+
+Interpret each row within its objective. The full candidate fingerprints and historical base/candidate losses reconstruct exactly within the fixed tolerance. All30 serving/Torch task-loss comparisons passed; max task gap 8.24264379e-07, max combined objective gap 1.64936885e-06, maximum logit gap5.73e-6. Central differences at1/16,1/64,1/256,1/1024 agree with the retained negative-autograd prediction in both cases. Their forward steps decrease loss and reverse steps increase it. The1/4096 points remain raw evidence but are excluded: actual direction residual1.87%/1.70% exceeds the fixed1% limit. No tolerance was relaxed.
+
+The smallest conditional recommendation is a separately preregistered lower FULL rate using the existing setting, with0.0001875 as an exploratory control candidate. Two captures cannot certify a global rate or improved disclosure. Root owns the decision against the more adaptive bounded TRAIN-loss-aware backtracking alternative. GC01 implemented neither. The quality-profile preupdate TRAIN-exact floor remains a separate issue; no gate changed.
+
+The audit made1920/1920 successful explicit semantic-only AnalyzePrompt fixture calls plus30 auxiliary Torch no-grad states/60microbatches inside the same checked calls. It made0 gradient fixtures,0 liveRPC calls and0 publication attempts. Historical IM04 remains600 physical fits. No product/source/test files changed. The13 pinned relevant source files,30 accepted IM04 source/config files and10 input files still match; the existing iterative doc prefix is byte-preserved. Exact curves include per-row task losses/logits, prompt-free request/response hashes, transported fingerprints and perturbation metrics.
+
+Reproduce with `commands.json`; inspect `plan.json`, `hypothesis-ledger.json`, both `*-curve.json`, `curve-summary.json`, `embedded-source-check.json`, `source-unchanged.json` and `run-01.log`. Immutable image ee8946b03b1a42da626db7b328d0e2bf55012de63ac2353b1a75a13d8ed37578; Torch2.10.0+cpu, NumPy1.26.4. Run exit0,0 recovery retries; diagnostic container wall time65.866s, not compute-time attribution. Exact owned container `privoke-gc01-curve` was removed; all GC01 container/volume/network label postchecks empty exit0; image retained. No pending resources or processes. All writes cease after final evidence manifest/handoff.

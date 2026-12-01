@@ -1,0 +1,59 @@
+{
+  "excludes": [
+    "artifact-manifest.json",
+    "seal.json"
+  ],
+  "file_count": 12,
+  "files": {
+    "README.md": {
+      "bytes": 3774,
+      "sha256": "62531a19d0d1ea2f23f29c2e2215441d8456b4791a8ad45932d547b26c5bf17c"
+    },
+    "actual-scalar-join.json": {
+      "bytes": 1685,
+      "sha256": "432f6c539826095d0e14d80c7ee6bc554a496ca2dfbff589a888568ecf2b33c2"
+    },
+    "actual-scalar01.log": {
+      "bytes": 1542,
+      "sha256": "069478eb2ea610b9dc041c841a9f206068c591a66d792299c75068a1fbdd2d43"
+    },
+    "audit_helpers.py": {
+      "bytes": 10400,
+      "sha256": "fb5f0b5761b8c178c4b79501c9e21989a30ef482fc6d77dcd11101d5b72daaf0"
+    },
+    "check_sealed_scalar.py": {
+      "bytes": 7702,
+      "sha256": "b0c56c3da5d7d9a80a2f5481b282ecc6b6acff1aca24ba35c11965b6fd3494a2"
+    },
+    "focused01.log": {
+      "bytes": 1644,
+      "sha256": "18f31588f92915dd4a2ad1ee077f759149c95350b7813c2631a14e04b79a1935"
+    },
+    "focused02.log": {
+      "bytes": 1644,
+      "sha256": "18f31588f92915dd4a2ad1ee077f759149c95350b7813c2631a14e04b79a1935"
+    },
+    "input-pins.json": {
+      "bytes": 10039,
+      "sha256": "10758322d577014a428df4723259d9d96d4a4b076ef0c3440d1c8d2d1685b3fc"
+    },
+    "result.json": {
+      "bytes": 8173,
+      "sha256": "22888f899641e528eece7be29fe51661fcdce35fabd7464c37af79bb1db5689f"
+    },
+    "source-freeze.json": {
+      "bytes": 1180,
+      "sha256": "0eb9044f5e9fb4c538c1f0990c077d0e6641aafaee345dac6bf33a646f0315a0"
+    },
+    "test_audit_helpers.py": {
+      "bytes": 11145,
+      "sha256": "82af1ef60badf169a01f12708bed71aacc54fa853ba062e32f3c1d6bd0de5590"
+    },
+    "validation-record.json": {
+      "bytes": 2918,
+      "sha256": "81afe28cffe463731a6fde5c17f14bd6a41e61ca82bacf1960e962c3f9b2eb31"
+    }
+  },
+  "task": "SR01-REJECT-AUDIT-REPAIR1",
+  "total_bytes": 61846
+}

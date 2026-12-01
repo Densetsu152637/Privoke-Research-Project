@@ -1,0 +1,203 @@
+{
+  "calls": {
+    "live_rpc": 0,
+    "offline_gradient_fixtures": 0,
+    "publication": 0,
+    "semantic_analyze_attempted": 1920,
+    "semantic_analyze_success": 1920,
+    "torch_forward_states": 30,
+    "torch_microbatches": 60
+  },
+  "cases": [
+    {
+      "all_task_parity": true,
+      "base_loss": 8.134499695461532,
+      "cell": "balanced-legacy",
+      "central_differences": [
+        {
+          "alpha": 1,
+          "backward_loss_change": 23.241460838076705,
+          "direction_residual_acceptable": true,
+          "forward_loss_change": 8.028623177357026,
+          "perturbation_representable": true,
+          "predicted_actual_perturbation": -9.664630443624958,
+          "serving": -7.606418830359839,
+          "serving_agrees_prediction": false,
+          "torch": -7.606420040130615,
+          "torch_agrees_prediction": false
+        },
+        {
+          "alpha": 0.25,
+          "backward_loss_change": 4.313737093889213,
+          "direction_residual_acceptable": true,
+          "forward_loss_change": -0.042303231918740636,
+          "perturbation_representable": true,
+          "predicted_actual_perturbation": -9.664629730076232,
+          "serving": -8.712080651615906,
+          "serving_agrees_prediction": false,
+          "torch": -8.71208143234253,
+          "torch_agrees_prediction": false
+        },
+        {
+          "alpha": 0.0625,
+          "backward_loss_change": 0.7558507900687399,
+          "direction_residual_acceptable": true,
+          "forward_loss_change": -0.4387552207200036,
+          "perturbation_representable": true,
+          "predicted_actual_perturbation": -9.664628607304401,
+          "serving": -9.556848086309948,
+          "serving_agrees_prediction": true,
+          "torch": -9.556844711303711,
+          "torch_agrees_prediction": true
+        },
+        {
+          "alpha": 0.015625,
+          "backward_loss_change": 0.1609335644807075,
+          "direction_residual_acceptable": true,
+          "forward_loss_change": -0.1408661684600654,
+          "perturbation_representable": true,
+          "predicted_actual_perturbation": -9.664645995761038,
+          "serving": -9.657591454104733,
+          "serving_agrees_prediction": true,
+          "torch": -9.657577514648438,
+          "torch_agrees_prediction": true
+        },
+        {
+          "alpha": 0.00390625,
+          "backward_loss_change": 0.038378367114521694,
+          "direction_residual_acceptable": true,
+          "forward_loss_change": -0.03712346233501229,
+          "perturbation_representable": true,
+          "predicted_actual_perturbation": -9.664647551324457,
+          "serving": -9.66423416954035,
+          "serving_agrees_prediction": true,
+          "torch": -9.664276123046875,
+          "torch_agrees_prediction": true
+        },
+        {
+          "alpha": 0.0009765625,
+          "backward_loss_change": 0.009476890882607947,
+          "direction_residual_acceptable": true,
+          "forward_loss_change": -0.009399146249863932,
+          "perturbation_representable": true,
+          "predicted_actual_perturbation": -9.66464700457208,
+          "serving": -9.664531011825602,
+          "serving_agrees_prediction": true,
+          "torch": -9.664306640625,
+          "torch_agrees_prediction": true
+        },
+        {
+          "alpha": 0.000244140625,
+          "backward_loss_change": 0.002361547780518336,
+          "direction_residual_acceptable": false,
+          "forward_loss_change": -0.002356900970630349,
+          "perturbation_representable": true,
+          "predicted_actual_perturbation": -9.663946257261966,
+          "serving": -9.663383042352507,
+          "serving_agrees_prediction": true,
+          "torch": -9.6630859375,
+          "torch_agrees_prediction": true
+        }
+      ],
+      "full_step_loss": 16.16312287281856,
+      "max_logit_discrepancy": 3.814697265625e-06,
+      "states": 15
+    },
+    {
+      "all_task_parity": true,
+      "base_loss": 6.570093581161125,
+      "cell": "balanced-classbalanced",
+      "central_differences": [
+        {
+          "alpha": 1,
+          "backward_loss_change": 28.65691781056813,
+          "direction_residual_acceptable": true,
+          "forward_loss_change": 9.926151974606178,
+          "perturbation_representable": true,
+          "predicted_actual_perturbation": -10.350064375818544,
+          "serving": -9.365382917980977,
+          "serving_agrees_prediction": false,
+          "torch": -9.365382671356201,
+          "torch_agrees_prediction": false
+        },
+        {
+          "alpha": 0.25,
+          "backward_loss_change": 5.2958503525271565,
+          "direction_residual_acceptable": true,
+          "forward_loss_change": 0.5295471522500685,
+          "perturbation_representable": true,
+          "predicted_actual_perturbation": -10.350064967923164,
+          "serving": -9.532606400554176,
+          "serving_agrees_prediction": false,
+          "torch": -9.53260612487793,
+          "torch_agrees_prediction": false
+        },
+        {
+          "alpha": 0.0625,
+          "backward_loss_change": 0.8769037663527355,
+          "direction_residual_acceptable": true,
+          "forward_loss_change": -0.40646299849442524,
+          "perturbation_representable": true,
+          "predicted_actual_perturbation": -10.350065839965035,
+          "serving": -10.266934118777286,
+          "serving_agrees_prediction": true,
+          "torch": -10.26693344116211,
+          "torch_agrees_prediction": true
+        },
+        {
+          "alpha": 0.015625,
+          "backward_loss_change": 0.17665517324877023,
+          "direction_residual_acceptable": true,
+          "forward_loss_change": -0.14661915296658545,
+          "perturbation_representable": true,
+          "predicted_actual_perturbation": -10.350050994161737,
+          "serving": -10.344778438891382,
+          "serving_agrees_prediction": true,
+          "torch": -10.34478759765625,
+          "torch_agrees_prediction": true
+        },
+        {
+          "alpha": 0.00390625,
+          "backward_loss_change": 0.04136805657304965,
+          "direction_residual_acceptable": true,
+          "forward_loss_change": -0.039488779018179265,
+          "perturbation_representable": true,
+          "predicted_actual_perturbation": -10.350121182027005,
+          "serving": -10.349674955677301,
+          "serving_agrees_prediction": true,
+          "torch": -10.34967041015625,
+          "torch_agrees_prediction": true
+        },
+        {
+          "alpha": 0.0009765625,
+          "backward_loss_change": 0.010166599037200186,
+          "direction_residual_acceptable": true,
+          "forward_loss_change": -0.010049060625589412,
+          "perturbation_representable": true,
+          "predicted_actual_perturbation": -10.350142005579322,
+          "serving": -10.350417747348274,
+          "serving_agrees_prediction": true,
+          "torch": -10.35009765625,
+          "torch_agrees_prediction": true
+        },
+        {
+          "alpha": 0.000244140625,
+          "backward_loss_change": 0.002530160344150545,
+          "direction_residual_acceptable": false,
+          "forward_loss_change": -0.002523488954975228,
+          "perturbation_representable": true,
+          "predicted_actual_perturbation": -10.349123334309773,
+          "serving": -10.349873764609583,
+          "serving_agrees_prediction": true,
+          "torch": -10.3505859375,
+          "torch_agrees_prediction": true
+        }
+      ],
+      "full_step_loss": 16.496245555767302,
+      "max_logit_discrepancy": 5.7220458984375e-06,
+      "states": 15
+    }
+  ],
+  "source_inputs_unchanged": true,
+  "status": "passed"
+}

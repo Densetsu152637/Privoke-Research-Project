@@ -1,0 +1,349 @@
+{
+  "runId": "run-2026-10-15T07-43-01-701Z-24d8d377",
+  "status": "complete_local_audit",
+  "sourceRevision": "9a0c9cb32060988f10c106dbe98ef4f3aa13a73b",
+  "imageId": "sha256:2c3cc16ceb9c994e4db702f39a1bf5981920285c4fe03516e71d4c088fd727b7",
+  "receiptSha256": "1a32e73589cca2c08447146d200e4a1d3b7fdbcf86285b0c9deac2e607354f39",
+  "counts": {
+    "cold": 12,
+    "warmMeasured": 360,
+    "firstDecisions": 12,
+    "warmups": 60,
+    "correctness": 33,
+    "original": 14,
+    "additional": 19,
+    "originalReceiverSends": 8,
+    "additionalReceiverSends": 10,
+    "correctnessZeroSends": 15,
+    "allAnalyzeWires": 461,
+    "allReceiverSends": 306,
+    "pageRequests": 465
+  },
+  "warmCosts": {
+    "fetch/ALLOW": {
+      "observations": 60,
+      "sessionClusters": 2,
+      "p99Qualification": "60 observations across 2 fresh profile session clusters; descriptive empirical order statistic, no independent-sample tail confidence interval",
+      "decisionMs": {
+        "n": 60,
+        "p50": 35,
+        "p95": 62.5,
+        "p99": 73.5999999998603
+      },
+      "browserObservedTotalMs": {
+        "n": 60,
+        "p50": 37.300000000046566,
+        "p95": 65.39999999990687,
+        "p99": 77.0999999998603
+      },
+      "runtimeElapsedMs": {
+        "n": 60,
+        "p50": 28.287323000085962,
+        "p95": 55.16527700001461,
+        "p99": 65.18415899995489
+      }
+    },
+    "fetch/WARN": {
+      "observations": 60,
+      "sessionClusters": 2,
+      "p99Qualification": "60 observations across 2 fresh profile session clusters; descriptive empirical order statistic, no independent-sample tail confidence interval",
+      "decisionMs": {
+        "n": 60,
+        "p50": 31.899999999906868,
+        "p95": 36.10000000009313,
+        "p99": 59.39999999990687
+      },
+      "browserObservedTotalMs": {
+        "n": 60,
+        "p50": 34.300000000046566,
+        "p95": 38.800000000046566,
+        "p99": 61.4000000001397
+      },
+      "runtimeElapsedMs": {
+        "n": 60,
+        "p50": 25.6885589999456,
+        "p95": 29.451498999833348,
+        "p99": 54.35188499996002
+      }
+    },
+    "fetch/BLOCK": {
+      "observations": 60,
+      "sessionClusters": 2,
+      "p99Qualification": "60 observations across 2 fresh profile session clusters; descriptive empirical order statistic, no independent-sample tail confidence interval",
+      "decisionMs": {
+        "n": 60,
+        "p50": 27.899999999906868,
+        "p95": 31.5999999998603,
+        "p99": 33.199999999953434
+      },
+      "browserObservedTotalMs": {
+        "n": 60,
+        "p50": 28.100000000093132,
+        "p95": 31.800000000046566,
+        "p99": 33.4000000001397
+      },
+      "runtimeElapsedMs": {
+        "n": 60,
+        "p50": 21.568865000062942,
+        "p95": 24.631142000089312,
+        "p99": 25.78501600009986
+      }
+    },
+    "xhr/ALLOW": {
+      "observations": 60,
+      "sessionClusters": 2,
+      "p99Qualification": "60 observations across 2 fresh profile session clusters; descriptive empirical order statistic, no independent-sample tail confidence interval",
+      "decisionMs": {
+        "n": 60,
+        "p50": 30.799999999813735,
+        "p95": 35.800000000046566,
+        "p99": 57.699999999953434
+      },
+      "browserObservedTotalMs": {
+        "n": 60,
+        "p50": 32.9000000001397,
+        "p95": 38.39999999990687,
+        "p99": 59.60000000009313
+      },
+      "runtimeElapsedMs": {
+        "n": 60,
+        "p50": 24.967246999949566,
+        "p95": 29.427685999962705,
+        "p99": 51.867547000028935
+      }
+    },
+    "xhr/WARN": {
+      "observations": 60,
+      "sessionClusters": 2,
+      "p99Qualification": "60 observations across 2 fresh profile session clusters; descriptive empirical order statistic, no independent-sample tail confidence interval",
+      "decisionMs": {
+        "n": 60,
+        "p50": 31.299999999813735,
+        "p95": 34.60000000009313,
+        "p99": 59.200000000186265
+      },
+      "browserObservedTotalMs": {
+        "n": 60,
+        "p50": 33.89999999990687,
+        "p95": 37.300000000046566,
+        "p99": 61.5
+      },
+      "runtimeElapsedMs": {
+        "n": 60,
+        "p50": 24.854745999846273,
+        "p95": 29.163831999994727,
+        "p99": 51.57189100009418
+      }
+    },
+    "xhr/BLOCK": {
+      "observations": 60,
+      "sessionClusters": 2,
+      "p99Qualification": "60 observations across 2 fresh profile session clusters; descriptive empirical order statistic, no independent-sample tail confidence interval",
+      "decisionMs": {
+        "n": 60,
+        "p50": 28.5,
+        "p95": 32.199999999953434,
+        "p99": 34.0999999998603
+      },
+      "browserObservedTotalMs": {
+        "n": 60,
+        "p50": 28.699999999953434,
+        "p95": 32.39999999990687,
+        "p99": 34.300000000046566
+      },
+      "runtimeElapsedMs": {
+        "n": 60,
+        "p50": 21.820396999828517,
+        "p95": 25.19758199991884,
+        "p99": 27.543606999870462
+      }
+    }
+  },
+  "coldSummaryMs": {
+    "browserLaunchToContextMs": {
+      "n": 12,
+      "min": 1279.5127470000007,
+      "p50": 1300.2596379999886,
+      "max": 9704.48424
+    },
+    "browserLaunchToExtensionWorkerObservationMs": {
+      "n": 12,
+      "min": 1279.7059890000091,
+      "p50": 1300.3657179999864,
+      "max": 9704.878261
+    },
+    "startupTransitionElapsedMs": {
+      "n": 12,
+      "min": 4209.363938000024,
+      "p50": 4367.161103999999,
+      "max": 12209.276134000014
+    },
+    "firstRequestDecisionMs": {
+      "n": 12,
+      "min": 53.60000000009313,
+      "p50": 66.39999999990687,
+      "max": 75.19999999995343
+    }
+  },
+  "resourceSummary": {
+    "scope": "instrumented_whole_container",
+    "sampleCount": 1236,
+    "gapCount": 1224,
+    "cpuUsageSecondsWithinObservedWindows": 193.28628500000002,
+    "observerCpuSecondsWithinObservedWindows": 0.6906091280000001,
+    "sampledMaximumChargedMemoryBytes": 1329500160,
+    "sampledMaximumChargedMemoryMiB": 1267.91015625,
+    "observedSpanSecondsSum": 126.39568622099999,
+    "gapsMs": {
+      "min": 100.856221,
+      "mean": 103.26444952696077,
+      "p50": 101.212965,
+      "p95": 102.375477,
+      "p99": 118.135489,
+      "max": 622.840907,
+      "over200": 6,
+      "over500": 1,
+      "over1000": 0
+    }
+  },
+  "terminalReadCoverage": [
+    {
+      "sessionId": "01-fetch-allow-r1",
+      "endBoundaryNs": 1334923828846,
+      "stopRequestNs": 1334924235443,
+      "finalReadStartNs": 1334927307246,
+      "finalCompletedNs": 1334927708333,
+      "rows": 223
+    },
+    {
+      "sessionId": "02-fetch-warn-r1",
+      "endBoundaryNs": 1539675133786,
+      "stopRequestNs": 1539675184110,
+      "finalReadStartNs": 1539747459163,
+      "finalCompletedNs": 1539748288117,
+      "rows": 195
+    },
+    {
+      "sessionId": "03-fetch-block-r1",
+      "endBoundaryNs": 1549037276837,
+      "stopRequestNs": 1549037328486,
+      "finalReadStartNs": 1549076262716,
+      "finalCompletedNs": 1549076628277,
+      "rows": 83
+    },
+    {
+      "sessionId": "04-xhr-allow-r1",
+      "endBoundaryNs": 1557804299548,
+      "stopRequestNs": 1557804333687,
+      "finalReadStartNs": 1557835161442,
+      "finalCompletedNs": 1557835740045,
+      "rows": 80
+    },
+    {
+      "sessionId": "05-xhr-warn-r1",
+      "endBoundaryNs": 1566649244973,
+      "stopRequestNs": 1566649279013,
+      "finalReadStartNs": 1566665002002,
+      "finalCompletedNs": 1566665532823,
+      "rows": 81
+    },
+    {
+      "sessionId": "06-xhr-block-r1",
+      "endBoundaryNs": 1575945245158,
+      "stopRequestNs": 1575945279857,
+      "finalReadStartNs": 1575951282083,
+      "finalCompletedNs": 1575951619181,
+      "rows": 82
+    },
+    {
+      "sessionId": "07-fetch-allow-r2",
+      "endBoundaryNs": 1584998493454,
+      "stopRequestNs": 1584998530313,
+      "finalReadStartNs": 1585028543043,
+      "finalCompletedNs": 1585029111049,
+      "rows": 83
+    },
+    {
+      "sessionId": "08-fetch-warn-r2",
+      "endBoundaryNs": 1594628815634,
+      "stopRequestNs": 1594628865191,
+      "finalReadStartNs": 1594632951889,
+      "finalCompletedNs": 1594633601190,
+      "rows": 80
+    },
+    {
+      "sessionId": "09-fetch-block-r2",
+      "endBoundaryNs": 1603972791359,
+      "stopRequestNs": 1603972909987,
+      "finalReadStartNs": 1603984684732,
+      "finalCompletedNs": 1603985406276,
+      "rows": 86
+    },
+    {
+      "sessionId": "10-xhr-allow-r2",
+      "endBoundaryNs": 1613006366449,
+      "stopRequestNs": 1613006450335,
+      "finalReadStartNs": 1613010397947,
+      "finalCompletedNs": 1613010819190,
+      "rows": 82
+    },
+    {
+      "sessionId": "11-xhr-warn-r2",
+      "endBoundaryNs": 1622208163251,
+      "stopRequestNs": 1622208195938,
+      "finalReadStartNs": 1622257405772,
+      "finalCompletedNs": 1622258000769,
+      "rows": 77
+    },
+    {
+      "sessionId": "12-xhr-block-r2",
+      "endBoundaryNs": 1631605820543,
+      "stopRequestNs": 1631605849793,
+      "finalReadStartNs": 1631658047317,
+      "finalCompletedNs": 1631658378917,
+      "rows": 84
+    }
+  ],
+  "measuredLayerSignatures": {
+    "fetch/ALLOW": {
+      "DETECTION_LAYER_REGEX:ok:;DETECTION_LAYER_NER:ok:": 60
+    },
+    "fetch/WARN": {
+      "DETECTION_LAYER_REGEX:ok:;DETECTION_LAYER_NER:ok:": 60
+    },
+    "fetch/BLOCK": {
+      "DETECTION_LAYER_REGEX:ok:;DETECTION_LAYER_NER:skipped:Skipped after regex returned BLOCK.": 60
+    },
+    "xhr/ALLOW": {
+      "DETECTION_LAYER_REGEX:ok:;DETECTION_LAYER_NER:ok:": 60
+    },
+    "xhr/WARN": {
+      "DETECTION_LAYER_REGEX:ok:;DETECTION_LAYER_NER:ok:": 60
+    },
+    "xhr/BLOCK": {
+      "DETECTION_LAYER_REGEX:ok:;DETECTION_LAYER_NER:skipped:Skipped after regex returned BLOCK.": 60
+    }
+  },
+  "cleanup": {
+    "sessionProcessesAndListenersVerified": true,
+    "externalRequests": 0,
+    "providerFixtureClosed": true,
+    "certificateDirectoryRemoved": true
+  },
+  "nativeHostCapture": {
+    "evidenceMode": "fresh_profile_registered_native_launcher_extension_triggered_lifecycle",
+    "registeredManifestSha256": "fc97be98b3d89f24951a259bb8b092d3cfb051577922e3ad4cddf840a759eaa7",
+    "launcherSha256": "065595147756beac609859286d85bd75b2e75c344003cdb34fbac907c4ed8a7b",
+    "hostSha256": "65e735a9e24332eb1692753c5321853a4a4ae392d3928f27afd3f82e80942833",
+    "shortLivedHelperProcessSampling": "not_part_of_v9_cost_protocol",
+    "inferenceLimit": "Fresh profile registration and extension-triggered live runtime attest the installed path; no continuous native-helper ancestry or clean-exit claim."
+  },
+  "qualifications": [
+    "60 warm observations per cell in2sessionclusters; descriptive p99=max, no independent tailCI.",
+    "Requestedregex/NER; actual signatures retained.",
+    "Wholecontainer includesresidentservices/cache/observer; no unprotectedbaseline/incrementaloverhead.",
+    "Sampledchargedmemory maximum, notRSS/PSS/kernelmemory.peak.",
+    "Nativebootstrap lifecycleinferred; knownbrowser/controller identities checked onlyatboundaries.",
+    "Nine earlier failedcaptures remainfailed/unpooled."
+  ]
+}

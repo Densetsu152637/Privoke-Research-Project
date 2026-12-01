@@ -1,0 +1,432 @@
+{
+  "set": "F2",
+  "purpose": "blinded rating packets; items carry only an opaque id and the prompt text",
+  "packets": [
+    {
+      "packet": "packet-001.jsonl",
+      "items": 100,
+      "first": "a00001",
+      "last": "a00100",
+      "sha256": "e1508c7330750d7a57c14662dcddf83deba6b6ce1a2a49f774b27da8ea54b9b8"
+    },
+    {
+      "packet": "packet-002.jsonl",
+      "items": 100,
+      "first": "a00101",
+      "last": "a00200",
+      "sha256": "93c6e4c0ed1f24448731451ff3cb4f0e827a397c65ab492038140df7753e2982"
+    },
+    {
+      "packet": "packet-003.jsonl",
+      "items": 100,
+      "first": "a00201",
+      "last": "a00300",
+      "sha256": "8754f8ae4430787edb672f3f70cec2390bda2a1c06e95b6f5f5ce58be4e5acec"
+    },
+    {
+      "packet": "packet-004.jsonl",
+      "items": 100,
+      "first": "a00301",
+      "last": "a00400",
+      "sha256": "2225d9393fa350194a45832e059c6873293ff4bb35371e0316b980454d11a41a"
+    },
+    {
+      "packet": "packet-005.jsonl",
+      "items": 100,
+      "first": "a00401",
+      "last": "a00500",
+      "sha256": "20216f340ece132964116566f29afca307e87eb91c9eeff9afad214b53a58634"
+    },
+    {
+      "packet": "packet-006.jsonl",
+      "items": 100,
+      "first": "a00501",
+      "last": "a00600",
+      "sha256": "cf902b54f441411ac3be42c8e7479bd184b2f0eed4163529ea35609f5c326546"
+    },
+    {
+      "packet": "packet-007.jsonl",
+      "items": 100,
+      "first": "a00601",
+      "last": "a00700",
+      "sha256": "b9b4d42c6cb47b095427cb4df1717c9b058ab7cdfb8193382da1d2d3c19f3d6a"
+    },
+    {
+      "packet": "packet-008.jsonl",
+      "items": 100,
+      "first": "a00701",
+      "last": "a00800",
+      "sha256": "78107b6c7d5e16430c71a5eca027b85ecd1f9ec373b91b8daa92e304050cf8b7"
+    },
+    {
+      "packet": "packet-009.jsonl",
+      "items": 100,
+      "first": "a00801",
+      "last": "a00900",
+      "sha256": "0cd5ac9bd8a56ee731284cb81627bef82122d5b5089d62d4ebaf53d5433f84ff"
+    },
+    {
+      "packet": "packet-010.jsonl",
+      "items": 100,
+      "first": "a00901",
+      "last": "a01000",
+      "sha256": "ccd8c82ad902bbea10ac7576286e1d14d517e5d890d28bba4597b4810b5895a0"
+    },
+    {
+      "packet": "packet-011.jsonl",
+      "items": 100,
+      "first": "a01001",
+      "last": "a01100",
+      "sha256": "9b0f20f8bfa97e1942eef4a2d023303e52a0df1ff036eac48826d4da8f8ac048"
+    },
+    {
+      "packet": "packet-012.jsonl",
+      "items": 100,
+      "first": "a01101",
+      "last": "a01200",
+      "sha256": "047a5aeb7ac4cc8b6e383b516d25d8874eb6b3e7d848b7a431f1c4b26124a32b"
+    },
+    {
+      "packet": "packet-013.jsonl",
+      "items": 100,
+      "first": "a01201",
+      "last": "a01300",
+      "sha256": "66092ff53a4a28d0aee998b861b377489b79c5986802005af2544f990671aebe"
+    },
+    {
+      "packet": "packet-014.jsonl",
+      "items": 100,
+      "first": "a01301",
+      "last": "a01400",
+      "sha256": "3ad56ec10113c42983a6c67160a61a9b425a3d38205cc61340e2774973d9afac"
+    },
+    {
+      "packet": "packet-015.jsonl",
+      "items": 100,
+      "first": "a01401",
+      "last": "a01500",
+      "sha256": "9be105c5373ac7c63442ee0bfe1919fa12bad12f53e0d634ae74d67d17c6ae51"
+    },
+    {
+      "packet": "packet-016.jsonl",
+      "items": 100,
+      "first": "a01501",
+      "last": "a01600",
+      "sha256": "972292672963e75df1dec87a5e701e0a617c466af6b780bdf6e0939746711b9f"
+    },
+    {
+      "packet": "packet-017.jsonl",
+      "items": 100,
+      "first": "a01601",
+      "last": "a01700",
+      "sha256": "8baaa732643c76ca2620fec4040ef0d03caa4ee5d4e390bedc1020987a22ff6f"
+    },
+    {
+      "packet": "packet-018.jsonl",
+      "items": 100,
+      "first": "a01701",
+      "last": "a01800",
+      "sha256": "c8486bba5a216b3538ff6279050de7e2bf8d0df34269adb064abd4f1bf9e121d"
+    },
+    {
+      "packet": "packet-019.jsonl",
+      "items": 100,
+      "first": "a01801",
+      "last": "a01900",
+      "sha256": "3742a71cbfd6a13f450ffc646c1be195ad4c47933a56fc84f142e34dedc0d67c"
+    },
+    {
+      "packet": "packet-020.jsonl",
+      "items": 100,
+      "first": "a01901",
+      "last": "a02000",
+      "sha256": "0dc169bc3e760562d6bb11effb41183579753489663e81533a96e3fdb09feb35"
+    },
+    {
+      "packet": "packet-021.jsonl",
+      "items": 100,
+      "first": "a02001",
+      "last": "a02100",
+      "sha256": "6436b1e651aeeb1a3cc1832a0357e517f1ae99064a5f2cdec6f349df7b6a8843"
+    },
+    {
+      "packet": "packet-022.jsonl",
+      "items": 100,
+      "first": "a02101",
+      "last": "a02200",
+      "sha256": "53dc7b4f37b30e5137791a7a60a22e7886b363f801e618633be82d51834a1fac"
+    },
+    {
+      "packet": "packet-023.jsonl",
+      "items": 100,
+      "first": "a02201",
+      "last": "a02300",
+      "sha256": "03f2c9d50bb3f93f58229c5ff8731c1a3afa5a6b0d2d4ce039bba4a226ff6f76"
+    },
+    {
+      "packet": "packet-024.jsonl",
+      "items": 100,
+      "first": "a02301",
+      "last": "a02400",
+      "sha256": "639a8461fc02bff957bc80c6e62a0d9b93bbb70bd78572ddca21e6d7139bc026"
+    },
+    {
+      "packet": "packet-025.jsonl",
+      "items": 100,
+      "first": "a02401",
+      "last": "a02500",
+      "sha256": "feba61a72876a7a6a7d608b9097d8b7a9c1286ebe045c1ba3f5b6ba29253722a"
+    },
+    {
+      "packet": "packet-026.jsonl",
+      "items": 100,
+      "first": "a02501",
+      "last": "a02600",
+      "sha256": "0952fde4e0c0ee92a902c5f1ac23c962def11b8198634d362e7625bcf571d053"
+    },
+    {
+      "packet": "packet-027.jsonl",
+      "items": 100,
+      "first": "a02601",
+      "last": "a02700",
+      "sha256": "e88786e5edec4f3ed0237f98025d94795f7e0551131e1d5bdd1d586759dbb71b"
+    },
+    {
+      "packet": "packet-028.jsonl",
+      "items": 100,
+      "first": "a02701",
+      "last": "a02800",
+      "sha256": "4fd2dc222c5e2e98cc8372253bf38ea666df865ee059e2c2234959005f0c3dc9"
+    },
+    {
+      "packet": "packet-029.jsonl",
+      "items": 100,
+      "first": "a02801",
+      "last": "a02900",
+      "sha256": "b3ebe3f3b071c640b14c857c8669cef7cd4e7bacdf2fe78579f64a8490c3d322"
+    },
+    {
+      "packet": "packet-030.jsonl",
+      "items": 100,
+      "first": "a02901",
+      "last": "a03000",
+      "sha256": "52c096c5f6d8ca4c6a34d893d95e524c03cbbadfef839003e8da76f36133fc73"
+    },
+    {
+      "packet": "packet-031.jsonl",
+      "items": 100,
+      "first": "a03001",
+      "last": "a03100",
+      "sha256": "d8823d5249edf6592ef7785e770557100fc57fbe8b8eb53fab5969024fab83e5"
+    },
+    {
+      "packet": "packet-032.jsonl",
+      "items": 100,
+      "first": "a03101",
+      "last": "a03200",
+      "sha256": "b157b280e1010c08822996e4328519e521d2452c18f09a2795608c1ea0a7ad24"
+    },
+    {
+      "packet": "packet-033.jsonl",
+      "items": 100,
+      "first": "a03201",
+      "last": "a03300",
+      "sha256": "b3f35d22a54e8d8d4de6ec72ef1c1c0c4d44c5ca16c5e575abf70bf21eb5dd04"
+    },
+    {
+      "packet": "packet-034.jsonl",
+      "items": 100,
+      "first": "a03301",
+      "last": "a03400",
+      "sha256": "128e3be9fb2d0020ab6f6281134fd77e99fcfb5982989c01ec0af2f54e3e89b7"
+    },
+    {
+      "packet": "packet-035.jsonl",
+      "items": 100,
+      "first": "a03401",
+      "last": "a03500",
+      "sha256": "1ddbd25221399c366d4378345ab9e26af016c4d2fc9165d75a188373f9e227a3"
+    },
+    {
+      "packet": "packet-036.jsonl",
+      "items": 100,
+      "first": "a03501",
+      "last": "a03600",
+      "sha256": "dbc371c602f6edafdadadba652b84b4f81fc25064dc707fd073a27aad97704fb"
+    },
+    {
+      "packet": "packet-037.jsonl",
+      "items": 100,
+      "first": "a03601",
+      "last": "a03700",
+      "sha256": "a679736f6135893fc301a163208b25fd18ec0fadde25d6b6f58c67724cac9198"
+    },
+    {
+      "packet": "packet-038.jsonl",
+      "items": 100,
+      "first": "a03701",
+      "last": "a03800",
+      "sha256": "f5b0a9cf7d166651e7651f5226737a67dd946064fa2c8ab8452a27ebba7127ed"
+    },
+    {
+      "packet": "packet-039.jsonl",
+      "items": 100,
+      "first": "a03801",
+      "last": "a03900",
+      "sha256": "0de53017427a37f801084aa84866db5030d00815b31531ce93d620b3d32f80cf"
+    },
+    {
+      "packet": "packet-040.jsonl",
+      "items": 100,
+      "first": "a03901",
+      "last": "a04000",
+      "sha256": "08a85eb11bc5443c5a7cf70c40e5c214119eca7ed771703ee227929c91c9f28f"
+    },
+    {
+      "packet": "packet-041.jsonl",
+      "items": 100,
+      "first": "a04001",
+      "last": "a04100",
+      "sha256": "5b8e3a741b233d0cbd70cf02dadaaaab97c3747edbc806a15d8878410d3143a2"
+    },
+    {
+      "packet": "packet-042.jsonl",
+      "items": 100,
+      "first": "a04101",
+      "last": "a04200",
+      "sha256": "20d4a1dafc7ce5c5869896876c789714802d8cb5d1a34f3129b94c371a6a007c"
+    },
+    {
+      "packet": "packet-043.jsonl",
+      "items": 100,
+      "first": "a04201",
+      "last": "a04300",
+      "sha256": "e843ecbb06a4abbc065e1efc2d74cf6b64cf87eccc83b0fd2e56e3f240022c16"
+    },
+    {
+      "packet": "packet-044.jsonl",
+      "items": 100,
+      "first": "a04301",
+      "last": "a04400",
+      "sha256": "4ff914a490034e020fb8f3f622bfe692127c3888dc4800db0144af2c598f27e3"
+    },
+    {
+      "packet": "packet-045.jsonl",
+      "items": 100,
+      "first": "a04401",
+      "last": "a04500",
+      "sha256": "18fd4678fe257f0209d596e9dc631321c41760d341dbe8ff847de11a8b58141e"
+    },
+    {
+      "packet": "packet-046.jsonl",
+      "items": 100,
+      "first": "a04501",
+      "last": "a04600",
+      "sha256": "5246860c658e590cf3ae929aa9820f4739cb9904b296dc43567f2091e07b0354"
+    },
+    {
+      "packet": "packet-047.jsonl",
+      "items": 100,
+      "first": "a04601",
+      "last": "a04700",
+      "sha256": "387371898e4d304d10450ab37d3abec43a242bc767a549d6eabb1640f98b01cd"
+    },
+    {
+      "packet": "packet-048.jsonl",
+      "items": 100,
+      "first": "a04701",
+      "last": "a04800",
+      "sha256": "26578baa5ee5337671a3a361951b67dd757d19da3fbabc93dd43b9137bc4128e"
+    },
+    {
+      "packet": "packet-049.jsonl",
+      "items": 100,
+      "first": "a04801",
+      "last": "a04900",
+      "sha256": "226df521ef2248df4ae63e9504a4e9af330803ababe2e18562819b0e27965d11"
+    },
+    {
+      "packet": "packet-050.jsonl",
+      "items": 100,
+      "first": "a04901",
+      "last": "a05000",
+      "sha256": "e2754bc9a51803b03eeeb84cb8119ac679e6a9e2a2f692f088d61ca1d0937d60"
+    },
+    {
+      "packet": "packet-051.jsonl",
+      "items": 100,
+      "first": "a05001",
+      "last": "a05100",
+      "sha256": "b5579b693107a91aacea94e74e9129d8ba3b1a6f7cc4d2db6557c2187494aa9e"
+    },
+    {
+      "packet": "packet-052.jsonl",
+      "items": 100,
+      "first": "a05101",
+      "last": "a05200",
+      "sha256": "19a67175089e8a929a175905ea8f9efbc240152ecb9394fc35e3697e7cc1eb37"
+    },
+    {
+      "packet": "packet-053.jsonl",
+      "items": 100,
+      "first": "a05201",
+      "last": "a05300",
+      "sha256": "ab065afa493fa30a377eef9bafb914f61455088ea15bdc72e8797783559769c7"
+    },
+    {
+      "packet": "packet-054.jsonl",
+      "items": 100,
+      "first": "a05301",
+      "last": "a05400",
+      "sha256": "7713fbbebd04fd9136f9fff19107f5f10d0a7816fc0597289e98d9a2f48fcd1e"
+    },
+    {
+      "packet": "packet-055.jsonl",
+      "items": 100,
+      "first": "a05401",
+      "last": "a05500",
+      "sha256": "bd16ff9c5dca3a51dfdcc16de2a8871d76fc65d0fd3b1368f9606b64bb4f6b93"
+    },
+    {
+      "packet": "packet-056.jsonl",
+      "items": 100,
+      "first": "a05501",
+      "last": "a05600",
+      "sha256": "5b9f1c07f1529d895cc94504100eb59de11b43fd8e61b5b8ab74d40a0f7e814e"
+    },
+    {
+      "packet": "packet-057.jsonl",
+      "items": 100,
+      "first": "a05601",
+      "last": "a05700",
+      "sha256": "e166c55faf5d790b0361351797456a78ed8b1fba0efc4e7175f371cec2b34c17"
+    },
+    {
+      "packet": "packet-058.jsonl",
+      "items": 100,
+      "first": "a05701",
+      "last": "a05800",
+      "sha256": "0c6592a6a5546f7884e7fc5318bdfa90e17b987b8cb0088b6760d7db46ffebe4"
+    },
+    {
+      "packet": "packet-059.jsonl",
+      "items": 100,
+      "first": "a05801",
+      "last": "a05900",
+      "sha256": "09611c3f1a17912c260ab536c9da19e2afe0742dd9a27819a10abb4e8719e924"
+    },
+    {
+      "packet": "packet-060.jsonl",
+      "items": 100,
+      "first": "a05901",
+      "last": "a06000",
+      "sha256": "a69c181ae0eaf313cefe7ab9b56e9785c3939a9b445a714d14e695bd7ef31169"
+    }
+  ],
+  "packet_size": 100,
+  "items": 6000,
+  "coordinator_key_sha256": "aba4ac5a650697bc793508137acbf8dff3cb3ca678461fb05549e8bd5e3d8aae",
+  "audit_rule": "audit sample = first 400 items of coordinator audit_order that no frozen configuration flags",
+  "f2_sha256": "6cbf0a5ae551e4148a569c87d5e4308d5ffc8803ec69d161ed392b7ede093914",
+  "script_sha256": "d2cd1aeafeff94141b2dc700f1aba1b3195615496123d864e0492ce735fb8378"
+}

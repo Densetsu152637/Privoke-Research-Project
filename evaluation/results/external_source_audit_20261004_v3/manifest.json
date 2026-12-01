@@ -1,0 +1,130 @@
+{
+  "audit_script_sha256": "4e12418506bf624fb630ff749759bac4ae0ca5b67d7b72c598cc443dee181d6e",
+  "schema_version": 1,
+  "scope": "Pinned source metadata, split file identity, Parquet schema and footer row counts. No corpus rows downloaded or parsed.",
+  "sources": [
+    {
+      "adapter_fields": [
+        "uid",
+        "text",
+        "spans"
+      ],
+      "card_count_consistent_with_footer": false,
+      "card_sha256": "18c6215fb72c66e5c9fc833130f589e407cae906760f8977409deba0f1f5af4e",
+      "card_split_count_claim": {
+        "test": 50000,
+        "train": 50000
+      },
+      "card_url": "https://huggingface.co/datasets/nvidia/Nemotron-PII/resolve/b70ffaf5ff39e079776134c5bf4381f00a9fd1ed/README.md",
+      "config": "default",
+      "excluded_derivatives": [],
+      "file": {
+        "footer_metadata_bytes": 725594,
+        "lfs_sha256": "9cb1a88c339ab84ddbc35ccdde4f6bb713300f5585881f9e02b8db1e0dfdbece",
+        "parquet_size_bytes": 156334329,
+        "parquet_url": "https://huggingface.co/datasets/nvidia/Nemotron-PII/resolve/b70ffaf5ff39e079776134c5bf4381f00a9fd1ed/data/train-00000-of-00001.parquet",
+        "path": "data/train-00000-of-00001.parquet",
+        "row_count": 100000,
+        "schema_fields": [
+          "schema",
+          "uid",
+          "domain",
+          "document_type",
+          "document_description",
+          "document_format",
+          "locale",
+          "text",
+          "spans",
+          "text_tagged"
+        ]
+      },
+      "file_tree_metadata_sha256": "e137d7e0438cb5d8088ae25b875587a55a754a1077253b97ab08b995558311c9",
+      "file_tree_metadata_url": "https://huggingface.co/api/datasets/nvidia/Nemotron-PII/tree/b70ffaf5ff39e079776134c5bf4381f00a9fd1ed?recursive=true&expand=true",
+      "grouping": {
+        "field": "uid",
+        "status": "schema exposes source UID; parser uses uid with row-index fallback"
+      },
+      "license": "cc-by-4.0",
+      "license_evidence": "cardData.license at immutable revision; exact pinned README bytes hashed",
+      "license_source_sha256": "18c6215fb72c66e5c9fc833130f589e407cae906760f8977409deba0f1f5af4e",
+      "positive_parsing": {
+        "supported_by_adapter": true,
+        "verification_scope": "schema plus repository parser/tests; no data rows were scanned"
+      },
+      "repo_id": "nvidia/Nemotron-PII",
+      "revision": "b70ffaf5ff39e079776134c5bf4381f00a9fd1ed",
+      "revision_metadata_sha256": "6f29c220bb7eb5361fc6703fe95386d116ceb2aed19ff5a60c04967eb14a1a35",
+      "revision_metadata_url": "https://huggingface.co/api/datasets/nvidia/Nemotron-PII/revision/b70ffaf5ff39e079776134c5bf4381f00a9fd1ed",
+      "split": "train"
+    },
+    {
+      "adapter_fields": [
+        "language",
+        "document_type",
+        "document_label",
+        "document_length",
+        "text_format",
+        "edge_case",
+        "raw",
+        "label"
+      ],
+      "card_count_consistent_with_footer": true,
+      "card_sha256": "0f948c6c9551a244f8357702e0f1135d9464ba74c0157dc6d1788722bf8f4a87",
+      "card_split_count_claim": null,
+      "card_url": "https://huggingface.co/datasets/Meddies/meddies-pii/resolve/6a5c8f5441e3b421d983c9741770262365acdd77/README.md",
+      "config": "english",
+      "excluded_derivatives": [
+        "data",
+        "eval",
+        "pii-bioes",
+        "grpo*"
+      ],
+      "file": {
+        "footer_metadata_bytes": 24278,
+        "lfs_sha256": "2e6bb9233252362c622ea82551f375546b5e24ae79cbfde389c549d1d9092163",
+        "parquet_size_bytes": 167957282,
+        "parquet_url": "https://huggingface.co/datasets/Meddies/meddies-pii/resolve/6a5c8f5441e3b421d983c9741770262365acdd77/english/train-00000-of-00001.parquet",
+        "path": "english/train-00000-of-00001.parquet",
+        "row_count": 47744,
+        "schema_fields": [
+          "schema",
+          "language",
+          "document_type",
+          "document_label",
+          "document_length",
+          "text_format",
+          "edge_case",
+          "text",
+          "raw",
+          "label"
+        ]
+      },
+      "file_tree_metadata_sha256": "5a3566d307ee18ff2262c1aa0974eabeeeccfe51a6e63ebf7e4afec209587f6b",
+      "file_tree_metadata_url": "https://huggingface.co/api/datasets/Meddies/meddies-pii/tree/6a5c8f5441e3b421d983c9741770262365acdd77?recursive=true&expand=true",
+      "grouping": {
+        "field": null,
+        "status": "no stable id field; adapter falls back to row index. Grouping by document_type, document_label, text_format, edge_case, document_length is only a conservative metadata family proxy, not document identity; assign stable groups before partitioning."
+      },
+      "license": "cc-by-nc-4.0",
+      "license_evidence": "cardData.license at immutable revision; exact pinned README bytes hashed",
+      "license_source_sha256": "0f948c6c9551a244f8357702e0f1135d9464ba74c0157dc6d1788722bf8f4a87",
+      "positive_parsing": {
+        "supported_by_adapter": true,
+        "verification_scope": "schema plus repository parser/tests; no data rows were scanned"
+      },
+      "repo_id": "Meddies/meddies-pii",
+      "revision": "6a5c8f5441e3b421d983c9741770262365acdd77",
+      "revision_metadata_sha256": "b8d9443c2ebe497dc5a52033fe2dccfe4bb4ecec3c542c09207bbed1ec370f86",
+      "revision_metadata_url": "https://huggingface.co/api/datasets/Meddies/meddies-pii/revision/6a5c8f5441e3b421d983c9741770262365acdd77",
+      "split": "train"
+    }
+  ],
+  "status": "audited",
+  "unresolved_checks": [
+    "Actual row-level annotation value encodings and malformed-row rates were not scanned; adapter parsing is supported by declared fields and local parser tests only.",
+    "Meddies has no stable row ID in the Parquet schema; metadata-family grouping is not proof of document/template independence and must be assigned before splitting.",
+    "Nemotron revision provides UID in the schema, but uniqueness/completeness of row-level UIDs was not checked.",
+    "License terms and source cards should be reviewed for intended redistribution/training use; CC-BY-NC-4.0 restricts commercial use of Meddies-derived material.",
+    "nvidia/Nemotron-PII pinned README states 50000 train rows, but pinned Parquet footer reports 100000; use the verified file footer count and investigate the stale/inconsistent card statement."
+  ]
+}

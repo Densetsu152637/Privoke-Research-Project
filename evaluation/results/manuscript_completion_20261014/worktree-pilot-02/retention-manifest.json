@@ -1,0 +1,210 @@
+{
+  "scope": "Worktree pilot and official-source diagnostics; not final integrated PDF",
+  "files": [
+    {
+      "path": "draft-01.png",
+      "bytes": 379032,
+      "sha256": "94af964b095cb79398c462ecfc8c7dd104db8a454302a7707c98ffb1d5d935e1"
+    },
+    {
+      "path": "draft-02.png",
+      "bytes": 375651,
+      "sha256": "711f871854acd7437a56f4b8e4021cffa25a4ed0989aaa0708e6c6e220022919"
+    },
+    {
+      "path": "draft-03.png",
+      "bytes": 364884,
+      "sha256": "d15202939e432b819b2567af2e5cb52df4ac597363431865b6db5876c4514752"
+    },
+    {
+      "path": "draft-04.png",
+      "bytes": 351460,
+      "sha256": "c83d3f173ad5ebee784f01d44a32a1e2fde36e467d339c0580a311b4e6c0d2a2"
+    },
+    {
+      "path": "draft-05.png",
+      "bytes": 387170,
+      "sha256": "9261cb4d154bdaec9427db2218f92a7a4cf8f29113959a3937975655aa4943f1"
+    },
+    {
+      "path": "draft-06.png",
+      "bytes": 231649,
+      "sha256": "c26ff7eeb29f53ab7cc2e5c27e254d4c0736fc9cf3761c8327ce818af41d415c"
+    },
+    {
+      "path": "draft-07.png",
+      "bytes": 272478,
+      "sha256": "86cc31370de9b9d4b02da0aba7781123332534e8ab20b59956ca6ac6a6d89496"
+    },
+    {
+      "path": "draft-08.png",
+      "bytes": 373997,
+      "sha256": "0b08cf98d06a09d13a321a476fb9c0b0fb104605010d2b7d9b3817e54cd3d816"
+    },
+    {
+      "path": "draft-09.png",
+      "bytes": 375191,
+      "sha256": "5a6500bbd5570539ff6293309057d38ed47261fb05bc785e77d05d49479bd4de"
+    },
+    {
+      "path": "draft-10.png",
+      "bytes": 35244,
+      "sha256": "6a05ed6e63dc44fa287b535e7a1ef2e1b3e183c511da7b588f7aa4afdd804dfb"
+    },
+    {
+      "path": "draft-11.png",
+      "bytes": 297443,
+      "sha256": "377bcc753f311d7a6a3875a9fa45f199ddab6611d7f63567ccbdb19f36aa94bc"
+    },
+    {
+      "path": "initial-tokenization-failure.log",
+      "bytes": 772,
+      "sha256": "a52d594445c047c5cfcaf35ec7f7c2d1823e0b60b025db95d2254027f09fcc0b"
+    },
+    {
+      "path": "linux-cgroup-v2-source-20261015.html",
+      "bytes": 172971,
+      "sha256": "1b3fb47df6a5f03bb431cec15455c531369ce76502ff68dd039ae9dbc304026b"
+    },
+    {
+      "path": "main.aux",
+      "bytes": 13136,
+      "sha256": "68878a27ed608c7278b1e015433dbc9b7f983c76ea1ca4526dfe382c8f67cf28"
+    },
+    {
+      "path": "main.bbl",
+      "bytes": 7392,
+      "sha256": "229882769de947b0e83362c6d30cbde88c47f82b08ba4c7571a5919662d9e017"
+    },
+    {
+      "path": "main.blg",
+      "bytes": 1285,
+      "sha256": "01b88b5d912e0ecd63b0c5f9afbb4ce7f1ba30c1cb3ffb4d35d869da160bbcb1"
+    },
+    {
+      "path": "main.log",
+      "bytes": 28418,
+      "sha256": "c9bf5e90b30c2c9d2b1b2f45da1a364c8e146740d68b36fce2099444a6e62043"
+    },
+    {
+      "path": "main.out",
+      "bytes": 5863,
+      "sha256": "37d212945d6d9ee069845c29f4b5afca547fd07e6dddff53604a4e5ca83f4baf"
+    },
+    {
+      "path": "main.pdf",
+      "bytes": 353133,
+      "sha256": "e2cf35c736ea64c8a44559537476e51120c0de21108338294a3a6a4f9638e5c3"
+    },
+    {
+      "path": "methods-11.png",
+      "bytes": 542269,
+      "sha256": "d183e637b73450f8e107d8da028a697aac0dc4c41182483eee4e6f08ada3059d"
+    },
+    {
+      "path": "methods-12.png",
+      "bytes": 300986,
+      "sha256": "b749e69ddeea96d3de5007d0d37bbf83471c943bb7a258cc12ae0b0500aea912"
+    },
+    {
+      "path": "methods-pass1.stdout.log",
+      "bytes": 13511,
+      "sha256": "79445108e0a222baa93788ae6b44e54bdd169a71341d24d5593bcdab25e89d3d"
+    },
+    {
+      "path": "methods-pass2.stdout.log",
+      "bytes": 11446,
+      "sha256": "e637aa03766d411fdbf7a99ee61b3a625e1752f2f93577f4982e2c6a539bb493"
+    },
+    {
+      "path": "piimb-source-card.md",
+      "bytes": 10681,
+      "sha256": "39ef350abe2277d3fee5d0c0464ba1dc199195f945d2566d7a4053c8a075002a"
+    },
+    {
+      "path": "pilot-03.png",
+      "bytes": 504662,
+      "sha256": "70c47ee33772aedd529651e72071dce69ee682a3431359a703929e63c55f667d"
+    },
+    {
+      "path": "pilot-04.png",
+      "bytes": 503608,
+      "sha256": "4a8c721287d45e16e3af994feb224b0bb253690284bbf6b7b21939928829d0d7"
+    },
+    {
+      "path": "repair-02.png",
+      "bytes": 473062,
+      "sha256": "7a91d74bd14f84d76a61ae3594bd0e6679e93a0cffedae0b22a95a2a2807bfff"
+    },
+    {
+      "path": "repair-11.png",
+      "bytes": 620585,
+      "sha256": "0ca2264e98665c6cfc294a61e561244f3636578ac9fdcfe53ebc8d4e287bcfce"
+    },
+    {
+      "path": "repair-12.png",
+      "bytes": 39001,
+      "sha256": "e39f85c239ec419cb8b5211f316d69582ab3a59043b3a0bb47ec24e27a6407ad"
+    },
+    {
+      "path": "review-01.png",
+      "bytes": 501399,
+      "sha256": "e5200981db0c006c4bf1ecaa1f4c674cea7260a223993750e9bf02d97bfeb984"
+    },
+    {
+      "path": "review-02.png",
+      "bytes": 473073,
+      "sha256": "e5f1e25dfbd3737b09ab2f5e5e3bbefa1693cd86f016e115467b30fead86b8b6"
+    },
+    {
+      "path": "review-03.png",
+      "bytes": 511105,
+      "sha256": "038f42f48930cd5ae2196dce50c87acc9b31f2ecdb7d5ccdd1bbb26823970a77"
+    },
+    {
+      "path": "review-04.png",
+      "bytes": 498886,
+      "sha256": "136c609dad53902822826202463b065fdff939c597f151885751e87f0545ee84"
+    },
+    {
+      "path": "review-05.png",
+      "bytes": 515343,
+      "sha256": "fa73ed0c1d4d9ba6ee5f076bf43e13dedcae50417b1454193292d7784e165fd5"
+    },
+    {
+      "path": "review-06.png",
+      "bytes": 503192,
+      "sha256": "aa922d7e26a881bed24f4eb7fc69e27630d36a8e9d108ffda2ea2dfa5b517efb"
+    },
+    {
+      "path": "review-07.png",
+      "bytes": 309442,
+      "sha256": "6d863b4454e3588dce7b04506f03175f84edceed559c1426676113cde5a8599e"
+    },
+    {
+      "path": "review-08.png",
+      "bytes": 352296,
+      "sha256": "40bc99e602ad0009581f790591d8d1844bcd29a23779ed7a0e678d13107f1881"
+    },
+    {
+      "path": "review-09.png",
+      "bytes": 504783,
+      "sha256": "efb9a0f3db8c4d1fe396959e6a6979697f78676e8eae643bcebc13acd51eadce"
+    },
+    {
+      "path": "review-10.png",
+      "bytes": 502653,
+      "sha256": "43dd0504dfacb8033af28b36aac941235ae155699e6e077270f33db2395bfdeb"
+    },
+    {
+      "path": "review-11.png",
+      "bytes": 212927,
+      "sha256": "161ebd431e81c588b6c6772b05d7054d7226fc662a461667ef57813834598ee7"
+    },
+    {
+      "path": "review-12.png",
+      "bytes": 451698,
+      "sha256": "7fcd4a92a94d94ccfe9d20b4b947a5cac83c6466106887070f53ef6352a4e01e"
+    }
+  ]
+}

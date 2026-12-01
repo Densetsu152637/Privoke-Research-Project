@@ -1,0 +1,9 @@
+HL01 completed the prescribed three QUALITY TRAIN probes. Existing four-step HEAD adaptation met utility in **0/3** cases. All twelve steps reduced their own class-balanced SUM loss, but sensitive joint exactness stayed **0/48 at every state**. Aggregate final sensitive recall fell from **112/144 to 96/144**; the fixed first-direction .12 comparator reached93/144, with zero joint exactness.
+
+The probe completed3 logical fits,12 analytic HEAD direction evaluations,0 autograd backwards and1152 checked semantic-only requests. Auxiliary helper work is counted separately:768 direction rows,960 loss rows and1152 scoring rows produced2880 actual NumPy encoder calls/8640 blocks. Raw requests/responses, all intermediate states and original directions are retained.
+
+The independent six-head oracle in the probe had zero recorded gap. The distinct captured-logit float64 oracle had maximum gap1.40449e-6 within the fixed tolerance. Exact transported parameters, encoder/base/cache invariance and historical base parity passed. PC24 accepted the helper-only evidence. RI01 found no token truncation or whole-token target contradiction in the nine examined batches.
+
+The optional nominal .05-cap screen flags142/144 sensitive rows across category/head constraints. This is a descriptive real-arithmetic screen with slack, not a certified floating-point impossibility result. The unchanged zero base TRAIN exact floor remains a separate publication barrier. No four-step admission feature or product/docs change was made; no guard or heldout inference ran.
+
+All three exact HL01 containers were removed after retaining exit0 logs. Task-labeled container/network/volume postchecks are empty. Images were retained. See result.json, commands.json, reconciliation.json and cleanup.json for the complete bounded handoff. All writes cease at the final seal.

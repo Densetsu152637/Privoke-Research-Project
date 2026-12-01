@@ -1,0 +1,27 @@
+# Context and action evidence discovery (2026-10-04)
+
+Bounded evidence inventory and provisional synthetic regression bank. This is not a benchmark or human review. No locked-final prompt text was opened.
+
+## Frozen development predictions
+
+The current matched control is the post-context-rule cbaecf8 run on the pinned 502-row PIIMB development set. The original v0.3.0 checkpoint (checksum `8390b96871c6edd00916e3a6126da1b09c19f9fdbdda8214ebe667a893e5ee2c`) yields semantic **169/60/178/95** and full pipeline **247/53/185/17** (TP/TN/FP/FN; zero errors). The selected lr=.003 seed42 checkpoint (checksum `8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015`) yields semantic **140/77/161/124** and full pipeline **239/70/168/25** (zero errors). Failure-list IDs/truth labels were checked against the locked development metadata; in both matched reports every semantic FP remains an FP in the pipeline (178/178 original; 161/161 selected). Selected model version alone is not a unique artifact identifier; exact checksum is recorded in `counts.json`.
+
+The revised-rule offline diagnostic reports regex+NER **193/225/13/71**, while revised full pipeline/original model is **247/53/185/17**. It provides aggregate metrics, not per-row predictions; do not claim exact rule-vs-semantic per-example causal attribution from these counts. The two current matched result directories, individual report hashes, artifact checksums, and input digest are recorded in `counts.json` and `manifest.json`.
+
+A separate archived five-layer report set in `original_public_development_frozen/` is historical pre-context-rule runtime evidence (source `712ed7212c261e01e12db8c8f3fe7aede8831534`): semantic **169/60/178/95**, regex **179/208/30/85**, NER **55/232/6/209**, regex+NER **198/203/35/66**, pipeline **247/47/191/17**. It independently showed 178/191 historical pipeline FPs also in semantic, but its rule/NER counts must not be substituted for cbaecf8 matched rule counts. Historical report byte hashes and confusion arithmetic are preserved separately.
+
+The pinned development sample has 264 positive / 238 clean rows and 465 groups from the PIIMB test corpus; dataset SHA-256 `65bf02af1f9f7167a5aa5eaaa8aeac54111c90d009585ed36570d3ce0a635095`. By recorded source dataset, the largest clean strata are Nemotron (184/294 clean) and AI4Privacy English (22/103); counts and FP rates per clean row are in `counts.json`. Group/source membership is descriptive and does not establish independent template families.
+
+## Training and validation scope
+
+The saved custom partitions contain 3,832 train rows (1,925 positive / 1,907 clean) and 968 validation rows (475 / 493). `counts.json` records class counts by `group_id` source-prefix proxy: train is positive-skewed for AI4Privacy/Gretel/Privy and clean-skewed for Nemotron; validation has the same imbalance pattern. PIIMB `_load_piimb` reads split `test`; `_span_ground_truth` defines binary truth as presence of entity spans. The prepared curriculum is from that same pinned corpus with protected ID/group/normalized-text/bootstrap exclusions and ambiguous-ID removal, not an official independent training split. This binary annotation-presence scope says nothing by itself about contextual disclosure, visibility, policy action, or whether information should be transmitted.
+
+## Existing authored contextual/action regressions
+
+`extension/client-runtime/test/test_detector_quality.py` has 10 test methods with hand-authored examples for generic workplace/financial/location/health discussion versus personal/structured disclosures. They assert rule triggers and are not independent contextual labels. `test_detector_contract.py` constructs synthetic `ClassificationResult` values to check aggregation and action mapping (private visibility plus identity -> WARN; high-confidence S3 -> BLOCK); `test_pipeline.py` covers synthetic fail-closed errors. These tests validate software behavior, not contextual truth.
+
+## Provisional contrast bank
+
+`provisional-cases.jsonl` contains 48 assistant-authored synthetic cases across 12 families: 24 controls and 24 candidate disclosures (including two explicitly uncertain cases). Four cases are ambiguity-stratified: two controls and two disclosure candidates. It covers public biography, fictional people, quoted sensitive content, general medical advice, private health/finance, third-party information, credentials, implicit disclosure, explicit visibility hints, long context, and ambiguous context. Each row separately records required-sensitive, sensitivity, visibility, categories, minimum action, ambiguity, and explicit original-v0.3.0, selected-checkpoint, and active-gate comparison slots deliberately `not_scored`. Two high-confidence synthetic credential cases use BLOCK; four ambiguous cases use PU/unknown and WARN, never BLOCK. Exact rubric values and rationales are in `rubric.json`.
+
+The labels are provisional assistant-authored annotations, not human-reviewed; there is no agreement statistic or claim of contextual validity or generalization. Exact `training_text_key` overlap check against train (3,832 keys), validation (968), and locked development (502) found zero collisions; case IDs and case normalized keys are unique. Final text was not opened. The bank is a pilot for software regression only; any model comparison should be frozen before scoring, report contextual/action outcomes separately, use family-held-out cases, and receive independent annotation/adjudication. Keep the locked final set excluded.

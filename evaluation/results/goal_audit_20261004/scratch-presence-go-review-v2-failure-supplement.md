@@ -1,0 +1,9 @@
+# Go scratch consumer review v2 — compile failure supplement
+
+Overall verdict: BLOCK at immutable `8cae1b436bd79cbb617786fad44d42b261664d85` until invalid UTF-8 test source is corrected and the affected real Go suite passes. This supplement supersedes the v2 receipt’s unconditional source CLEAR; its consumer predicate findings remain valid. The preceding v2 receipt is preserved unchanged, SHA256 `5b22c0131401227a18dd18da883b6a31f4c487c00c56a0633b84bca9641ef5c4`.
+
+Root’s actual Go V3 setup failed before request tests ran. `scratch-go-tests-v3.log` records illegal UTF-8 at `services/model-streaming-service/cmd/server/scratch_presence_test.go:198:25` and `:228:50`. Independent strict byte decoding now confirms both exact lines/columns have invalid continuation bytes; streaming_server.go is valid UTF-8. Test source canonical LF SHA256 remains `0219acbe29be92ee5500fe513ddbb34bab1bab41906c8bc210eb34c4f607625b`; streaming source remains `5cb96e913665f707086bef81d0286468a08ade0051577b4c28300331dd74b161`.
+
+Reviewer limitation/error: the preceding source read used Python’s default Windows text decoding rather than explicit UTF-8. This missed the encoding defect, despite observing that the handoff’s claimed Unicode escape was absent. The earlier predicate check executed only the actual Python shared metadata validator; no Go request or numeric tests were executed or claimed as passed by this reviewer.
+
+Smallest repair: replace both invalid Unicode literals with explicit ASCII Go Unicode escapes such as `consumer-\u00e9`, save UTF-8, and independently strict-decode all affected Go files before root’s gofmt/compile/race rerun. Keep the boundary cases and consumer predicate unchanged. No source, Docker or service writes by reviewer; no raw model/data/final access. Prior receipts remain immutable. Token telemetry unavailable.

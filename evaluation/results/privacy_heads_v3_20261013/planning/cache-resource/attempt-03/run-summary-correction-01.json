@@ -1,0 +1,105 @@
+{
+  "probe": "PH3-CACHE-RESOURCE",
+  "attempt": "attempt-03",
+  "outer_command": [
+    "evaluation/.venv-v3-study/Scripts/python.exe",
+    "evaluation/results/privacy_heads_v3_20261013/planning/cache-resource/reproducibleprobe.py",
+    "--attempt",
+    "attempt-03"
+  ],
+  "outer_exit_code": 0,
+  "worker_commands": 15,
+  "worker_exit_codes": [],
+  "measured_rows_per_worker": 32,
+  "unique_train_rows_per_tier": 32,
+  "tiers": [
+    "efficient",
+    "balanced",
+    "quality"
+  ],
+  "configurations_per_tier": 5,
+  "source_release_sha256": "3b777f328a8e08140ee964facbd559c694673336b4c5655320befdd84aef66e0",
+  "semantic_scope": {
+    "runtime_actual_execution_claimed": false,
+    "method": "direct native PretrainedV3 encoder.pooler_output",
+    "requested_layers": [
+      4
+    ],
+    "rpc_used": false
+  },
+  "measurement_summary": [
+    {
+      "tier": "efficient",
+      "measured_configs": 5,
+      "feature_width": 128,
+      "finite": true,
+      "best_observed": {
+        "elapsed_seconds": 0.0146,
+        "rows_per_second": 2191.8,
+        "threads": 4,
+        "tokens_per_second": 68220.1,
+        "batch_size": 16
+      },
+      "batch16_threads4": {
+        "peak_rss_bytes": 378077184,
+        "rows_per_second": 2191.8,
+        "tokens_per_second": 68220.1
+      },
+      "max_peak_rss_bytes": 378077184.0
+    },
+    {
+      "tier": "balanced",
+      "measured_configs": 5,
+      "feature_width": 256,
+      "finite": true,
+      "best_observed": {
+        "elapsed_seconds": 0.0209,
+        "rows_per_second": 1529.6,
+        "threads": 8,
+        "tokens_per_second": 47608.1,
+        "batch_size": 16
+      },
+      "batch16_threads4": {
+        "peak_rss_bytes": 430768128,
+        "rows_per_second": 1384.0,
+        "tokens_per_second": 43077.9
+      },
+      "max_peak_rss_bytes": 430870528.0
+    },
+    {
+      "tier": "quality",
+      "measured_configs": 5,
+      "feature_width": 256,
+      "finite": true,
+      "best_observed": {
+        "elapsed_seconds": 0.0757,
+        "rows_per_second": 422.5,
+        "threads": 8,
+        "tokens_per_second": 13151.7,
+        "batch_size": 16
+      },
+      "batch16_threads4": {
+        "peak_rss_bytes": 457240576,
+        "rows_per_second": 375.9,
+        "tokens_per_second": 11700.2
+      },
+      "max_peak_rss_bytes": 463454208.0
+    }
+  ],
+  "limits": [
+    "32 TRAIN-only rows per tier selected systematically from the permanent train partition; each config measured the same rows once.",
+    "Sample contained 996 unpadded WordPiece tokens and maximum input length 48; may not represent the full new dataset length distribution.",
+    "Single-pass small pilot; throughput is resource evidence only, not full-cache ETA or training GO.",
+    "No head predictions, classification metrics, optimizer steps, candidate artifacts, or feature cache files were produced.",
+    "Per-worker peak working set includes process/model load and measured batch; OS-level system RAM was read separately in compute-probe.json."
+  ],
+  "failed_attempts": [
+    "attempt-01 preserved import-path regex shadow failure before encoder forwards.",
+    "attempt-02 preserved a post-forward Windows process-memory API handle failure; no metrics were emitted."
+  ],
+  "measured_row_exposures_total": 480.0,
+  "measured_encoder_forward_invocations": 117,
+  "warmup_encoder_forward_invocations": 15,
+  "total_encoder_forward_invocations": 132,
+  "warmup_row_exposures_total": 243.0
+}

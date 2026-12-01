@@ -1,0 +1,23 @@
+{
+  "excludes": [
+    "artifact-manifest.json",
+    "seal.json"
+  ],
+  "file_count": 3,
+  "files": {
+    "diagnostic-tooling-failures.json": {
+      "bytes": 839,
+      "sha256": "4fd4f3ae6fa0e15ff0ccfe957abb4465192b81f3342385b871fa9caecac5747c"
+    },
+    "input-source-pins.json": {
+      "bytes": 4909,
+      "sha256": "0b9c430ec6cc8bc944a47f56ab09b53c4ff1c5798873efbf842f512d6dcf7624"
+    },
+    "result.json": {
+      "bytes": 14333,
+      "sha256": "40d475efd310a78dbd41f521e8eaf20617f00b8f47985ec9b3dfbfaf7ff3cddd"
+    }
+  },
+  "task": "SR01-PILOT03-REJECT-DIAG1",
+  "total_bytes": 20081
+}

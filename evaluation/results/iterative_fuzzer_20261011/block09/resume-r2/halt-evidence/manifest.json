@@ -1,0 +1,23 @@
+{
+  "clock_sha256": "2a13e99765fb9cf1edcda66db162231e0be216c889e29430569890b0d48cb4b4",
+  "files": {
+    "resume-r2/halt-evidence/balanced-feature-snapshot.json": "692e8ed402e6f1e669535a61cde488e95568c1c0882fa842aa20a1ea2b3958a0",
+    "resume-r2/halt-evidence/diagnose_identity.py": "874c721096218d8e2430cee55c20ba98d52720f5333fe4a24712f0c2ae6638de",
+    "resume-r2/halt-evidence/diagnosis.exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "resume-r2/halt-evidence/diagnosis.log": "c061912f43134e10c3e831f424d750516fc08f29ebc6ba60b84c48f96d49c017",
+    "resume-r2/halt-evidence/expert-feature-snapshot.json": "cbe18bd3631727bd9620335063e0b19b8153a2c84520f1aa8f0bf622a2fc666e",
+    "resume-r2/halt-evidence/identity-diagnosis.json": "02275c6e30654d346ab5ab81f660d6e6e5f7c852f9fee924ec2f737ef13baf85",
+    "resume-r2/halt-evidence/quick-feature-snapshot.json": "c8c204049166de53ba2ad7eccf07b462a36127d465d1cad0701c7d3698fc1b65",
+    "resume-r2/halt-evidence/result.json": "7930479297ecc56e0904b1e8201b93609d1f1060f95c76374883e5d2a74a65c8",
+    "resume-r2/halt-evidence/result.md": "98f15026eaf500eaaafa8f5f9a12cc62063b845748c5050a38aa5660784e20d8",
+    "resume-r2/halt-evidence/seal_halt.py": "e1b37d241387565d6b836f181b87c9502f23c96448fc0e17cc932c79242f5851",
+    "resume-r2/halt-evidence/zero-fit-closure.json": "4d672473f139b924326d483f46994696314b98a165d91fa5536414300fb6c7c7",
+    "resume-r2/numerical-prelaunch.json": "407406e4528b2df29cf9f2ddd89a0fa8ff19b3c258f8c9c9e8ba2ff2f2482b21",
+    "resume-r2/numerical.exit.txt": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "resume-r2/numerical.log": "5aa7003893070b385cd03103c5b9d00e1ac93858d7031b21952edc5fa1ed71de",
+    "resume-r2/warmup-resume-halted.json": "f45188872db81cce2493b578ec4c03899e0e734f182f272c4378618579be9763",
+    "resume-r2/warmup-resume-release.json": "dd9568adb055b2192048e23fe89aecc9a3dc4a7bec9757e5749ff325063d0ba5",
+    "resume-r2/warmup-resume-started.json": "378486c6df2f86d1de6ed1043b6e753e10cdbefc8f4119755fb6fa2cbcdb8982"
+  },
+  "schema": 1
+}

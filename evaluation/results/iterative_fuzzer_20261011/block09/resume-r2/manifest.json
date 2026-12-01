@@ -1,0 +1,25 @@
+{
+  "files": {
+    "README.md": "dba384a3859e697ded8afe6590e03079afb5e31208816d51b65bbcc95e64b355",
+    "chain.json": "df9c6faffaa6db656949b98eb36833957d35496f68c4d698298c0832480b2d6e",
+    "compose.json": "e104b89d388960de40c4cf9394da4aca3c3d50a8698e0263cf4327ea884b9566",
+    "entrypoint.py": "598fc81850be155fe25d2761201e0b7db13ffcfb97e5f63560ccb7839c7e85c4",
+    "fork-canary-release.template.json": "1e7ed1f41e87bc059b6de8cbf212ae1f81d52fd33e7d0645c221f638685bfbc8",
+    "freeze_preparation.py": "1379da6c63e110084052c178b2a69a1329ad57cf634120fb507879bcb908eb7e",
+    "main-release.template.json": "9206e8509e8a401b87ac0a4ff9140d24e26c11e5c9a537822677ce7dd36934ce",
+    "pc48-repair.patch": "39ce9a9891d10be8eb7fef349a5c15626cb6e90624c027f6a8ba34666ef95d51",
+    "pins.json": "1ffb9a93f2c4c72fde526c08c87a5630a5876fc1370ec515718e6d4c811860c8",
+    "result.json": "95eef4e9c06dc8087a5154c14c699fd7259dc670e9d152bf0ebd177ed4bf58a5",
+    "result.md": "33c7bed2ea466142a179559256954e566c530408ead006eae7ed14207b72e098",
+    "root-recovery-acceptance.json": "e1bcd5c13d8c202c31c3f37843a1523880b594236962b8c3e70936f5dfcd559a",
+    "seal_result.py": "8f2d1a4e01447ad568be5d94d04e7e19bf438c231f13f5898c3c4d0cb94b6956",
+    "test_resume.py": "9eef8c08f983e3219fc6e7159ff3b0d021a1b3c34e5f7b76be91452030e1a459",
+    "tests.exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "tests.log": "aa4c3181f6b8a6c8adb8c54a777b06bd243ab8de678d078ed1f48dd260907f6e",
+    "versioned-additions.patch": "13de2dd431ea885c90c4148eba6dbc59dad45726e9fdc6be2791f60bcabacf5b",
+    "warmup-resume-release.template.json": "e3ee42d7132de552c680c8a9aed350581e753d84574c4ddc55c7ce4f09cb0f77"
+  },
+  "schema": 1,
+  "status": "ready_for_review",
+  "task": "IM09-RESUME-PREP1-R1"
+}

@@ -1,0 +1,24 @@
+{
+  "task": "PAPER10-EXPAND",
+  "inputs": [
+    {
+      "path": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\main.tex",
+      "sha256": "20852027bb5e8d01eb065350332b0dd3bc9dd4bd53d1c423b195858395127a04"
+    },
+    {
+      "path": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\ref.bib",
+      "sha256": "84769bf62dbf21c15edcdc213d31a0bcea4ed08d593c1a77d3a789313cfd986e"
+    },
+    {
+      "path": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\figures\\results-pipeline-v1-v3.pdf",
+      "sha256": "0d38be5fc0a8a383e5c5dfa264441722b91f2733a9e7d3547e48d4a15ae0dd15"
+    },
+    {
+      "path": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\figures\\results-pipeline-presidio-reference.pdf",
+      "sha256": "c556a1fa086755b77b780e2c9a2f2b61d227d2307306a16c5ccc752c2ad294fb"
+    }
+  ],
+  "intro_byte_equality": true,
+  "intro_bytes": 7677,
+  "command": "tectonic.exe -X compile paper/main.tex --outdir paper_expand_20261014/build --keep-logs --keep-intermediates --untrusted --only-cached"
+}

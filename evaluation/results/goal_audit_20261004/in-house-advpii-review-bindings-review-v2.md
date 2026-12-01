@@ -1,0 +1,30 @@
+# Independent in-house AdvPII pure bindings review v2
+
+Verdict: **CLEAR for the focused pure correction**, at immutable `104119564e741a5debb980784c27dc934dee9ffd`, parent `96b610fbe77c1aa0f66b6f73103dd5cffb0cec84`, original base `b9f14c91c1293936b13e6c6f018e574b7bb76211`. Clean stable worktree `D:/Git Worktrees/cascade-runtime-docs/Privoke-Research-Project`, branch `codex/in-house-advpii-review-bindings`. Retained reviewer gpt-6.1-sol Specialist/high under balanced ceiling, immediate manager/root. No source edits, actual raw source/fixture/key/data/model/final reads, Docker/network/serving/catalog/Git mutations; only this new ignored receipt written. Root-owned integrated Linux validation and future IO review remain separate.
+
+## V1 defect closed
+
+Shared `_require_pre_review_rows` at lines92–96 requires each retained row be exactly ParsedNativeRow and reviewed_has_pii **is None**. Builder calls it before public legacy build, pool __post_init__ calls it before accepting immutable retained provenance, and public validate_in_house_review_pool calls it immediately after external binding/type checks and before key verification/legacy rebuild. Response-envelope validator calls that public validator before response schema/legacy processing. Both True and False injections reject, including an object reconstructed without constructor checks. No new label or response is inferred; unknown remains None.
+
+Independent V1 counterexample recheck used a genuine synthetic pool and coherently rebuilt full graph after injecting True and False. Ordinary dataclass replacement rejected in both cases. To exercise actual public validators independently of constructor protection, reviewer used object.__new__ plus copied dataclass fields solely for synthetic reconstruction, changed only private rows/graph, retained original external trusted bindings and original expected preparation identity, and called real unpatched public validators. Both validators rejected for both truth values. Assertions confirmed altered graph assignability, unchanged bindings/identity, and zero calls to legacy rebuild/response processing. Only those downstream functions were mocked to raise if reached; no mock supplied a validation result. This closes the exact V1 acceptance mechanism rather than stopping the probe only at construction.
+
+Independent valid unknown-None pool still validates. Explicit synthetic uncertain response remains has_pii=None. Golden unchanged legacy package digest remains `19fd528ea6e3bf9368adf65d086169a0d05089fcbdc2852191a419f8327df04c`. Existing frozen public legacy helpers/allocator/default schema/content/selection remain unchanged. The correction diff is limited to one shared invariant, its three call sites and two focused True/False regression tests.
+
+## Retained pure boundaries
+
+V1 correct-boundary review remains applicable: distinct historical RAW artifact/receipt versus union CONTENT identity, addon RAW/content identities, actual combined four-set plan/internal digests, external trusted binding equality, immutable private source/graph/key/span provenance, public legacy full graph/pool rebuild, separate core commitment recomputation and closed response envelope with separately expected preparation identity. Strong core text/span/member/inventory/stream consistency is retained. Public review packages include no UID/native-category/group/partition/model-score fields. Native span and uncertain-response evidence rules remain supplied-response validation, not invented truth. No allocator, source I/O or model execution is introduced.
+
+This module does not authenticate raw source/receipt/code bytes solely from nominal supplied hashes. Future reviewed twelve-input captures/source attestation/historical-plus-addon proof verification/private publication must derive its trusted bindings and retained parsed provenance from actual protected captures. Coherent replacement of every private source object is not raw-source authentication; the pure module explicitly claims consistency only. Root must freeze actual combined protection/input/source identities before future IO execution. That future boundary is not a pure-A omission. Professor confirmation remains pending without blocking authorized provisional source work; this CLEAR is not permission/evidence for real data preparation/packages/labels/allocation/fitting/scoring/final/deployment.
+
+## Actual checks and immutable evidence
+
+Independent host `C:/Python313/python.exe -B -m unittest discover -s evaluation/tests -p test_in_house_advpii_review.py -v`, exact worktree evaluation/shared PYTHONPATH, bytecode disabled: **15 PASS,0 SKIP,0 failures**. Separate legacy test_advpii_review.py: **11 PASS,0 SKIP,0 failures**. Independent True/False constructor/public-validator probes and valid None/uncertain/golden digest checks PASS. Both source UTF-8/AST parses PASS; `git diff --check 96b610f 1041195` PASS; full correction diff and all common invariant execution paths read. Clean stable exact tip verified before/after. No Docker/Linux/actual scan/publication result claimed.
+
+| Source | Actual RAW and LF SHA256 |
+| --- | --- |
+| evaluation/privoke_eval/in_house_advpii_review.py | 9e53b93a3782da024c0941a7a91a6328a35b2697225f91f5f099aba9c6ae751c |
+| evaluation/tests/test_in_house_advpii_review.py | dbbd282806d422905bd4b9fb5cf070c6c9f3d6c6b8adb8240cbcf4c2d7711e63 |
+
+Read/hash checked preserved V1 review `66480687c34632e8bf9b0f1c1aeb995b5788ac347da94d1bbd33daf62ef64007` and complete V2 handoff `8622859bdf16c81f5f44a0eb983c32d75a2c8ebef8e65b1551d10f0c71a86b3d`. Shared/research/coding/Git/docs/evaluation/design context from V1 remains applicable. V1 reproduced defect remains preserved as historical evidence; only this corrected revision receives focused CLEAR.
+
+Review start2026-10-04 08:27:43 UTC; validation checkpoint2026-10-04 08:28:41 UTC. Actual reviewer token telemetry unavailable; root owns overall elapsed/session accounting. Writes stopped after new receipt. No further pure source correction required for this focused review; root integration/Linux checks and future separately reviewed IO remain next steps.

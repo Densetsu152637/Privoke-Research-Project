@@ -1,0 +1,10 @@
+{
+  "source_revision": "fe515226c4a463e5f4ecedd26ac315cab66e4370",
+  "protocol_source": "paper/research/dataset-expansion-protocol.md",
+  "protocol_source_raw_sha256": "c24f22e57c374f5b14767053b771bc439945edca958cf6793b16cc991887c743",
+  "protocol_execution_sha256": "962198b384aaed7fd5fb98e10c778b295ac6403c0dd1ba5ea376c28ec786eafe",
+  "protocol_execution_normalization": "explicit CRLF to LF, UTF-8 without BOM",
+  "bootstrap_execution_sha256": "75422c421d1a80d0cc3321979fb049f1045f02f334586d6fe62d8832f8a5a7dd",
+  "historical_preparation_manifest_sha256": "330dcb77210aa2f8158a60b4d46980b221dc8a2d78b9b32a1c0c52b7f80de13c",
+  "variant_audit_sha256": "9ebb5fc5412e465c8248eae31494bfc6a075af852e43de4f97465e5e3de25a91"
+}

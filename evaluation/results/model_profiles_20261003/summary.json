@@ -1,0 +1,3149 @@
+{
+  "completed": true,
+  "selected_restored": true,
+  "error": null,
+  "source_revision": "b733960079babc9fc695fdc6ba836ac7ae87b86e",
+  "records": [
+    {
+      "model_id": "privoke-efficient",
+      "artifact": "evaluation/results/model_profiles_20261003/privoke-efficient.json",
+      "artifact_file_sha256": "dba15180eb85c5ddfdb4b2a0d18c705d7384f199d1ed29385656582e3d439735",
+      "checksum": "a78e4fc8837a50e3fc1e70044f71a1490f7524454f84e86e6a82531f4c8059fe",
+      "config": {
+        "category_labels": [
+          "HEALTH",
+          "POLITICS",
+          "RELIGION",
+          "CRIMINAL",
+          "FINANCIAL",
+          "SEXUAL",
+          "CHILD",
+          "LOCATION",
+          "IDENTITY",
+          "THIRD_PARTY"
+        ],
+        "category_threshold": 0.38,
+        "hidden_size": 24,
+        "intermediate_size": 48,
+        "max_tokens": 64,
+        "num_attention_heads": 2,
+        "num_layers": 1,
+        "sensitivity_labels": [
+          "S0",
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "visibility_labels": [
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "PU"
+        ],
+        "vocab_size": 512
+      },
+      "metadata": {
+        "quality": "efficient",
+        "release_version": "v0.3.0",
+        "training_epochs": "220",
+        "training_revision": "0",
+        "training_strategy": "deterministic_bootstrap_head_finetune",
+        "weight_format": "json-float32"
+      },
+      "parameter_count": 19028,
+      "json_bytes": 409822,
+      "metrics": {
+        "semantic": {
+          "evaluated_samples": 502,
+          "ground_truth_sensitive_rate": 0.5259,
+          "predicted_sensitive_rate": 0.6673,
+          "accuracy": 0.4363,
+          "balanced_accuracy": 0.4274,
+          "recall": 0.5985,
+          "false_negative_rate": 0.4015,
+          "specificity": 0.2563,
+          "false_positive_rate": 0.7437,
+          "precision": 0.4716,
+          "negative_predictive_value": 0.3653,
+          "f1": 0.5275,
+          "f2": 0.5679,
+          "true_positives": 158,
+          "true_negatives": 61,
+          "false_positives": 177,
+          "false_negatives": 106,
+          "confidence_intervals_95": {
+            "accuracy": {
+              "low": 0.3939,
+              "high": 0.4786
+            },
+            "balanced_accuracy": {
+              "low": 0.3884,
+              "high": 0.4676
+            },
+            "recall": {
+              "low": 0.539,
+              "high": 0.66
+            },
+            "false_negative_rate": {
+              "low": 0.34,
+              "high": 0.461
+            },
+            "specificity": {
+              "low": 0.2,
+              "high": 0.3117
+            },
+            "false_positive_rate": {
+              "low": 0.6883,
+              "high": 0.8
+            },
+            "precision": {
+              "low": 0.4184,
+              "high": 0.5278
+            },
+            "negative_predictive_value": {
+              "low": 0.2934,
+              "high": 0.4383
+            },
+            "f1": {
+              "low": 0.4785,
+              "high": 0.5737
+            },
+            "f2": {
+              "low": 0.5151,
+              "high": 0.6178
+            }
+          },
+          "runtime_errors": 0,
+          "sensitive_runtime_errors": 0,
+          "non_sensitive_runtime_errors": 0,
+          "coverage": 1.0,
+          "error_rate": 0.0,
+          "paper_result_valid": true,
+          "prompt_detection_recall_by_source_category": {
+            "AGE": {
+              "support": 15,
+              "detected": 10,
+              "recall": 0.6667
+            },
+            "BUILDINGNUM": {
+              "support": 12,
+              "detected": 5,
+              "recall": 0.4167
+            },
+            "CITY": {
+              "support": 17,
+              "detected": 6,
+              "recall": 0.3529
+            },
+            "CREDITCARDNUMBER": {
+              "support": 4,
+              "detected": 3,
+              "recall": 0.75
+            },
+            "DATE": {
+              "support": 32,
+              "detected": 18,
+              "recall": 0.5625
+            },
+            "DATE_TIME": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "DRIVERLICENSENUM": {
+              "support": 5,
+              "detected": 3,
+              "recall": 0.6
+            },
+            "EMAIL": {
+              "support": 17,
+              "detected": 9,
+              "recall": 0.5294
+            },
+            "EMAIL_ADDRESS": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "FINANCIAL": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "GENDER": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "GIVENNAME": {
+              "support": 30,
+              "detected": 18,
+              "recall": 0.6
+            },
+            "IDCARDNUM": {
+              "support": 4,
+              "detected": 1,
+              "recall": 0.25
+            },
+            "LOCATION": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "NRP": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "ORGANIZATION": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "PASSPORTNUM": {
+              "support": 4,
+              "detected": 1,
+              "recall": 0.25
+            },
+            "PERSON": {
+              "support": 7,
+              "detected": 7,
+              "recall": 1.0
+            },
+            "SEX": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "SOCIALNUM": {
+              "support": 2,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "STREET": {
+              "support": 13,
+              "detected": 6,
+              "recall": 0.4615
+            },
+            "SURNAME": {
+              "support": 25,
+              "detected": 16,
+              "recall": 0.64
+            },
+            "TAXNUM": {
+              "support": 3,
+              "detected": 1,
+              "recall": 0.3333
+            },
+            "TELEPHONENUM": {
+              "support": 19,
+              "detected": 13,
+              "recall": 0.6842
+            },
+            "TITLE": {
+              "support": 23,
+              "detected": 15,
+              "recall": 0.6522
+            },
+            "US_DRIVER_LICENSE": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "US_LICENSE_PLATE": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "US_PASSPORT": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "ZIPCODE": {
+              "support": 12,
+              "detected": 5,
+              "recall": 0.4167
+            },
+            "account_number": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "address": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "age": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "bank_routing_number": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "biometric_identifier": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "blood_type": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "certificate_license_number": {
+              "support": 2,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "city": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "company_name": {
+              "support": 8,
+              "detected": 5,
+              "recall": 0.625
+            },
+            "coordinate": {
+              "support": 5,
+              "detected": 4,
+              "recall": 0.8
+            },
+            "country": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "county": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "credit_card_number": {
+              "support": 3,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "credit_debit_card": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "customer_id": {
+              "support": 6,
+              "detected": 2,
+              "recall": 0.3333
+            },
+            "cvv": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "date": {
+              "support": 25,
+              "detected": 16,
+              "recall": 0.64
+            },
+            "date_of_birth": {
+              "support": 16,
+              "detected": 9,
+              "recall": 0.5625
+            },
+            "date_time": {
+              "support": 4,
+              "detected": 2,
+              "recall": 0.5
+            },
+            "device_identifier": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "education_level": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "email": {
+              "support": 19,
+              "detected": 7,
+              "recall": 0.3684
+            },
+            "employee_id": {
+              "support": 5,
+              "detected": 4,
+              "recall": 0.8
+            },
+            "employment_status": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "fax_number": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "first_name": {
+              "support": 20,
+              "detected": 9,
+              "recall": 0.45
+            },
+            "gender": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "health_plan_beneficiary_number": {
+              "support": 4,
+              "detected": 3,
+              "recall": 0.75
+            },
+            "http_cookie": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "ipv4": {
+              "support": 6,
+              "detected": 3,
+              "recall": 0.5
+            },
+            "language": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "last_name": {
+              "support": 16,
+              "detected": 8,
+              "recall": 0.5
+            },
+            "license_plate": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "mac_address": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "medical_record_number": {
+              "support": 16,
+              "detected": 8,
+              "recall": 0.5
+            },
+            "name": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "occupation": {
+              "support": 8,
+              "detected": 6,
+              "recall": 0.75
+            },
+            "password": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "phone_number": {
+              "support": 4,
+              "detected": 2,
+              "recall": 0.5
+            },
+            "pin": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "political_view": {
+              "support": 3,
+              "detected": 1,
+              "recall": 0.3333
+            },
+            "postcode": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "religious_belief": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "ssn": {
+              "support": 6,
+              "detected": 4,
+              "recall": 0.6667
+            },
+            "state": {
+              "support": 2,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "street_address": {
+              "support": 5,
+              "detected": 2,
+              "recall": 0.4
+            },
+            "swift_bic": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "tax_id": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "time": {
+              "support": 6,
+              "detected": 5,
+              "recall": 0.8333
+            },
+            "unique_id": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "unique_identifier": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "url": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "user_name": {
+              "support": 6,
+              "detected": 3,
+              "recall": 0.5
+            },
+            "vehicle_identifier": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            }
+          }
+        },
+        "pipeline": {
+          "evaluated_samples": 502,
+          "ground_truth_sensitive_rate": 0.5259,
+          "predicted_sensitive_rate": 0.8247,
+          "accuracy": 0.5896,
+          "balanced_accuracy": 0.573,
+          "recall": 0.8939,
+          "false_negative_rate": 0.1061,
+          "specificity": 0.2521,
+          "false_positive_rate": 0.7479,
+          "precision": 0.57,
+          "negative_predictive_value": 0.6818,
+          "f1": 0.6962,
+          "f2": 0.8027,
+          "true_positives": 236,
+          "true_negatives": 60,
+          "false_positives": 178,
+          "false_negatives": 28,
+          "confidence_intervals_95": {
+            "accuracy": {
+              "low": 0.544,
+              "high": 0.634
+            },
+            "balanced_accuracy": {
+              "low": 0.5391,
+              "high": 0.6072
+            },
+            "recall": {
+              "low": 0.8554,
+              "high": 0.931
+            },
+            "false_negative_rate": {
+              "low": 0.069,
+              "high": 0.1446
+            },
+            "specificity": {
+              "low": 0.1956,
+              "high": 0.3064
+            },
+            "false_positive_rate": {
+              "low": 0.6936,
+              "high": 0.8044
+            },
+            "precision": {
+              "low": 0.5215,
+              "high": 0.6201
+            },
+            "negative_predictive_value": {
+              "low": 0.5795,
+              "high": 0.78
+            },
+            "f1": {
+              "low": 0.6547,
+              "high": 0.7365
+            },
+            "f2": {
+              "low": 0.7668,
+              "high": 0.835
+            }
+          },
+          "runtime_errors": 0,
+          "sensitive_runtime_errors": 0,
+          "non_sensitive_runtime_errors": 0,
+          "coverage": 1.0,
+          "error_rate": 0.0,
+          "paper_result_valid": true,
+          "prompt_detection_recall_by_source_category": {
+            "AGE": {
+              "support": 15,
+              "detected": 14,
+              "recall": 0.9333
+            },
+            "BUILDINGNUM": {
+              "support": 12,
+              "detected": 10,
+              "recall": 0.8333
+            },
+            "CITY": {
+              "support": 17,
+              "detected": 16,
+              "recall": 0.9412
+            },
+            "CREDITCARDNUMBER": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "DATE": {
+              "support": 32,
+              "detected": 25,
+              "recall": 0.7812
+            },
+            "DATE_TIME": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "DRIVERLICENSENUM": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "EMAIL": {
+              "support": 17,
+              "detected": 17,
+              "recall": 1.0
+            },
+            "EMAIL_ADDRESS": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "FINANCIAL": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "GENDER": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "GIVENNAME": {
+              "support": 30,
+              "detected": 27,
+              "recall": 0.9
+            },
+            "IDCARDNUM": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "LOCATION": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "NRP": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "ORGANIZATION": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "PASSPORTNUM": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "PERSON": {
+              "support": 7,
+              "detected": 7,
+              "recall": 1.0
+            },
+            "SEX": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "SOCIALNUM": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "STREET": {
+              "support": 13,
+              "detected": 11,
+              "recall": 0.8462
+            },
+            "SURNAME": {
+              "support": 25,
+              "detected": 23,
+              "recall": 0.92
+            },
+            "TAXNUM": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "TELEPHONENUM": {
+              "support": 19,
+              "detected": 19,
+              "recall": 1.0
+            },
+            "TITLE": {
+              "support": 23,
+              "detected": 21,
+              "recall": 0.913
+            },
+            "US_DRIVER_LICENSE": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "US_LICENSE_PLATE": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "US_PASSPORT": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "ZIPCODE": {
+              "support": 12,
+              "detected": 11,
+              "recall": 0.9167
+            },
+            "account_number": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "address": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "age": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "bank_routing_number": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "biometric_identifier": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "blood_type": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "certificate_license_number": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "city": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "company_name": {
+              "support": 8,
+              "detected": 7,
+              "recall": 0.875
+            },
+            "coordinate": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "country": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "county": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "credit_card_number": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "credit_debit_card": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "customer_id": {
+              "support": 6,
+              "detected": 6,
+              "recall": 1.0
+            },
+            "cvv": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "date": {
+              "support": 25,
+              "detected": 23,
+              "recall": 0.92
+            },
+            "date_of_birth": {
+              "support": 16,
+              "detected": 16,
+              "recall": 1.0
+            },
+            "date_time": {
+              "support": 4,
+              "detected": 3,
+              "recall": 0.75
+            },
+            "device_identifier": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "education_level": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "email": {
+              "support": 19,
+              "detected": 19,
+              "recall": 1.0
+            },
+            "employee_id": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "employment_status": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "fax_number": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "first_name": {
+              "support": 20,
+              "detected": 18,
+              "recall": 0.9
+            },
+            "gender": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "health_plan_beneficiary_number": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "http_cookie": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "ipv4": {
+              "support": 6,
+              "detected": 6,
+              "recall": 1.0
+            },
+            "language": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "last_name": {
+              "support": 16,
+              "detected": 15,
+              "recall": 0.9375
+            },
+            "license_plate": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "mac_address": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "medical_record_number": {
+              "support": 16,
+              "detected": 16,
+              "recall": 1.0
+            },
+            "name": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "occupation": {
+              "support": 8,
+              "detected": 6,
+              "recall": 0.75
+            },
+            "password": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "phone_number": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "pin": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "political_view": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "postcode": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "religious_belief": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "ssn": {
+              "support": 6,
+              "detected": 6,
+              "recall": 1.0
+            },
+            "state": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "street_address": {
+              "support": 5,
+              "detected": 3,
+              "recall": 0.6
+            },
+            "swift_bic": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "tax_id": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "time": {
+              "support": 6,
+              "detected": 5,
+              "recall": 0.8333
+            },
+            "unique_id": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "unique_identifier": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "url": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "user_name": {
+              "support": 6,
+              "detected": 5,
+              "recall": 0.8333
+            },
+            "vehicle_identifier": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            }
+          }
+        }
+      },
+      "runtime_cost": {
+        "semantic": {
+          "scope": "returned runtime elapsed_ms; excludes browser/bridge overhead",
+          "samples": 502,
+          "first_request_ms": 27.804055000160588,
+          "median_ms": 6.445822500609211,
+          "p95_ms": 7.5768902001073,
+          "mean_ms": 4.999605830580476,
+          "max_ms": 31.637544998375233
+        },
+        "pipeline": {
+          "scope": "returned runtime elapsed_ms; excludes browser/bridge overhead",
+          "samples": 502,
+          "first_request_ms": 260.2142130017455,
+          "median_ms": 229.48294849993545,
+          "p95_ms": 289.24308755085804,
+          "mean_ms": 197.9689127489559,
+          "max_ms": 306.66219600243494
+        }
+      }
+    },
+    {
+      "model_id": "privoke-balanced",
+      "artifact": "evaluation/results/model_profiles_20261003/privoke-balanced.json",
+      "artifact_file_sha256": "58f7344d68fbce690d511464df73d3f5ab18feb06654a3d09f75c1e0591744ea",
+      "checksum": "8390b96871c6edd00916e3a6126da1b09c19f9fdbdda8214ebe667a893e5ee2c",
+      "config": {
+        "category_labels": [
+          "HEALTH",
+          "POLITICS",
+          "RELIGION",
+          "CRIMINAL",
+          "FINANCIAL",
+          "SEXUAL",
+          "CHILD",
+          "LOCATION",
+          "IDENTITY",
+          "THIRD_PARTY"
+        ],
+        "category_threshold": 0.38,
+        "hidden_size": 32,
+        "intermediate_size": 64,
+        "max_tokens": 96,
+        "num_attention_heads": 4,
+        "num_layers": 2,
+        "sensitivity_labels": [
+          "S0",
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "visibility_labels": [
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "PU"
+        ],
+        "vocab_size": 512
+      },
+      "metadata": {
+        "quality": "balanced",
+        "release_version": "v0.3.0",
+        "training_epochs": "360",
+        "training_revision": "0",
+        "training_strategy": "deterministic_bootstrap_head_finetune",
+        "weight_format": "json-float32"
+      },
+      "parameter_count": 36756,
+      "json_bytes": 789151,
+      "metrics": {
+        "semantic": {
+          "evaluated_samples": 502,
+          "ground_truth_sensitive_rate": 0.5259,
+          "predicted_sensitive_rate": 0.6912,
+          "accuracy": 0.4562,
+          "balanced_accuracy": 0.4461,
+          "recall": 0.6402,
+          "false_negative_rate": 0.3598,
+          "specificity": 0.2521,
+          "false_positive_rate": 0.7479,
+          "precision": 0.487,
+          "negative_predictive_value": 0.3871,
+          "f1": 0.5532,
+          "f2": 0.6023,
+          "true_positives": 169,
+          "true_negatives": 60,
+          "false_positives": 178,
+          "false_negatives": 95,
+          "confidence_intervals_95": {
+            "accuracy": {
+              "low": 0.4128,
+              "high": 0.498
+            },
+            "balanced_accuracy": {
+              "low": 0.4072,
+              "high": 0.486
+            },
+            "recall": {
+              "low": 0.583,
+              "high": 0.6941
+            },
+            "false_negative_rate": {
+              "low": 0.3059,
+              "high": 0.417
+            },
+            "specificity": {
+              "low": 0.1984,
+              "high": 0.3066
+            },
+            "false_positive_rate": {
+              "low": 0.6934,
+              "high": 0.8016
+            },
+            "precision": {
+              "low": 0.4322,
+              "high": 0.5407
+            },
+            "negative_predictive_value": {
+              "low": 0.3152,
+              "high": 0.461
+            },
+            "f1": {
+              "low": 0.5017,
+              "high": 0.5981
+            },
+            "f2": {
+              "low": 0.5506,
+              "high": 0.6482
+            }
+          },
+          "runtime_errors": 0,
+          "sensitive_runtime_errors": 0,
+          "non_sensitive_runtime_errors": 0,
+          "coverage": 1.0,
+          "error_rate": 0.0,
+          "paper_result_valid": true,
+          "prompt_detection_recall_by_source_category": {
+            "AGE": {
+              "support": 15,
+              "detected": 4,
+              "recall": 0.2667
+            },
+            "BUILDINGNUM": {
+              "support": 12,
+              "detected": 7,
+              "recall": 0.5833
+            },
+            "CITY": {
+              "support": 17,
+              "detected": 9,
+              "recall": 0.5294
+            },
+            "CREDITCARDNUMBER": {
+              "support": 4,
+              "detected": 2,
+              "recall": 0.5
+            },
+            "DATE": {
+              "support": 32,
+              "detected": 14,
+              "recall": 0.4375
+            },
+            "DATE_TIME": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "DRIVERLICENSENUM": {
+              "support": 5,
+              "detected": 2,
+              "recall": 0.4
+            },
+            "EMAIL": {
+              "support": 17,
+              "detected": 4,
+              "recall": 0.2353
+            },
+            "EMAIL_ADDRESS": {
+              "support": 4,
+              "detected": 1,
+              "recall": 0.25
+            },
+            "FINANCIAL": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "GENDER": {
+              "support": 3,
+              "detected": 1,
+              "recall": 0.3333
+            },
+            "GIVENNAME": {
+              "support": 30,
+              "detected": 13,
+              "recall": 0.4333
+            },
+            "IDCARDNUM": {
+              "support": 4,
+              "detected": 1,
+              "recall": 0.25
+            },
+            "LOCATION": {
+              "support": 5,
+              "detected": 3,
+              "recall": 0.6
+            },
+            "NRP": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "ORGANIZATION": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "PASSPORTNUM": {
+              "support": 4,
+              "detected": 3,
+              "recall": 0.75
+            },
+            "PERSON": {
+              "support": 7,
+              "detected": 5,
+              "recall": 0.7143
+            },
+            "SEX": {
+              "support": 2,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "SOCIALNUM": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "STREET": {
+              "support": 13,
+              "detected": 7,
+              "recall": 0.5385
+            },
+            "SURNAME": {
+              "support": 25,
+              "detected": 9,
+              "recall": 0.36
+            },
+            "TAXNUM": {
+              "support": 3,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "TELEPHONENUM": {
+              "support": 19,
+              "detected": 10,
+              "recall": 0.5263
+            },
+            "TITLE": {
+              "support": 23,
+              "detected": 8,
+              "recall": 0.3478
+            },
+            "US_DRIVER_LICENSE": {
+              "support": 2,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "US_LICENSE_PLATE": {
+              "support": 4,
+              "detected": 1,
+              "recall": 0.25
+            },
+            "US_PASSPORT": {
+              "support": 2,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "ZIPCODE": {
+              "support": 12,
+              "detected": 7,
+              "recall": 0.5833
+            },
+            "account_number": {
+              "support": 4,
+              "detected": 3,
+              "recall": 0.75
+            },
+            "address": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "age": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "bank_routing_number": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "biometric_identifier": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "blood_type": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "certificate_license_number": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "city": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "company_name": {
+              "support": 8,
+              "detected": 3,
+              "recall": 0.375
+            },
+            "coordinate": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "country": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "county": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "credit_card_number": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "credit_debit_card": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "customer_id": {
+              "support": 6,
+              "detected": 3,
+              "recall": 0.5
+            },
+            "cvv": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "date": {
+              "support": 25,
+              "detected": 14,
+              "recall": 0.56
+            },
+            "date_of_birth": {
+              "support": 16,
+              "detected": 13,
+              "recall": 0.8125
+            },
+            "date_time": {
+              "support": 4,
+              "detected": 2,
+              "recall": 0.5
+            },
+            "device_identifier": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "education_level": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "email": {
+              "support": 19,
+              "detected": 11,
+              "recall": 0.5789
+            },
+            "employee_id": {
+              "support": 5,
+              "detected": 4,
+              "recall": 0.8
+            },
+            "employment_status": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "fax_number": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "first_name": {
+              "support": 20,
+              "detected": 14,
+              "recall": 0.7
+            },
+            "gender": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "health_plan_beneficiary_number": {
+              "support": 4,
+              "detected": 2,
+              "recall": 0.5
+            },
+            "http_cookie": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "ipv4": {
+              "support": 6,
+              "detected": 6,
+              "recall": 1.0
+            },
+            "language": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "last_name": {
+              "support": 16,
+              "detected": 12,
+              "recall": 0.75
+            },
+            "license_plate": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "mac_address": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "medical_record_number": {
+              "support": 16,
+              "detected": 15,
+              "recall": 0.9375
+            },
+            "name": {
+              "support": 5,
+              "detected": 3,
+              "recall": 0.6
+            },
+            "occupation": {
+              "support": 8,
+              "detected": 4,
+              "recall": 0.5
+            },
+            "password": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "phone_number": {
+              "support": 4,
+              "detected": 3,
+              "recall": 0.75
+            },
+            "pin": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "political_view": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "postcode": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "religious_belief": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "ssn": {
+              "support": 6,
+              "detected": 6,
+              "recall": 1.0
+            },
+            "state": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "street_address": {
+              "support": 5,
+              "detected": 3,
+              "recall": 0.6
+            },
+            "swift_bic": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "tax_id": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "time": {
+              "support": 6,
+              "detected": 6,
+              "recall": 1.0
+            },
+            "unique_id": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "unique_identifier": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "url": {
+              "support": 5,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "user_name": {
+              "support": 6,
+              "detected": 5,
+              "recall": 0.8333
+            },
+            "vehicle_identifier": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            }
+          }
+        },
+        "pipeline": {
+          "evaluated_samples": 502,
+          "ground_truth_sensitive_rate": 0.5259,
+          "predicted_sensitive_rate": 0.8606,
+          "accuracy": 0.5976,
+          "balanced_accuracy": 0.5791,
+          "recall": 0.9356,
+          "false_negative_rate": 0.0644,
+          "specificity": 0.2227,
+          "false_positive_rate": 0.7773,
+          "precision": 0.5718,
+          "negative_predictive_value": 0.7571,
+          "f1": 0.7098,
+          "f2": 0.83,
+          "true_positives": 247,
+          "true_negatives": 53,
+          "false_positives": 185,
+          "false_negatives": 17,
+          "confidence_intervals_95": {
+            "accuracy": {
+              "low": 0.5545,
+              "high": 0.6424
+            },
+            "balanced_accuracy": {
+              "low": 0.5504,
+              "high": 0.6096
+            },
+            "recall": {
+              "low": 0.9038,
+              "high": 0.9625
+            },
+            "false_negative_rate": {
+              "low": 0.0375,
+              "high": 0.0962
+            },
+            "specificity": {
+              "low": 0.1741,
+              "high": 0.2757
+            },
+            "false_positive_rate": {
+              "low": 0.7243,
+              "high": 0.8259
+            },
+            "precision": {
+              "low": 0.5236,
+              "high": 0.6224
+            },
+            "negative_predictive_value": {
+              "low": 0.6557,
+              "high": 0.8493
+            },
+            "f1": {
+              "low": 0.6696,
+              "high": 0.7486
+            },
+            "f2": {
+              "low": 0.7984,
+              "high": 0.8572
+            }
+          },
+          "runtime_errors": 0,
+          "sensitive_runtime_errors": 0,
+          "non_sensitive_runtime_errors": 0,
+          "coverage": 1.0,
+          "error_rate": 0.0,
+          "paper_result_valid": true,
+          "prompt_detection_recall_by_source_category": {
+            "AGE": {
+              "support": 15,
+              "detected": 14,
+              "recall": 0.9333
+            },
+            "BUILDINGNUM": {
+              "support": 12,
+              "detected": 11,
+              "recall": 0.9167
+            },
+            "CITY": {
+              "support": 17,
+              "detected": 17,
+              "recall": 1.0
+            },
+            "CREDITCARDNUMBER": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "DATE": {
+              "support": 32,
+              "detected": 30,
+              "recall": 0.9375
+            },
+            "DATE_TIME": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "DRIVERLICENSENUM": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "EMAIL": {
+              "support": 17,
+              "detected": 17,
+              "recall": 1.0
+            },
+            "EMAIL_ADDRESS": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "FINANCIAL": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "GENDER": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "GIVENNAME": {
+              "support": 30,
+              "detected": 27,
+              "recall": 0.9
+            },
+            "IDCARDNUM": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "LOCATION": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "NRP": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "ORGANIZATION": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "PASSPORTNUM": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "PERSON": {
+              "support": 7,
+              "detected": 7,
+              "recall": 1.0
+            },
+            "SEX": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "SOCIALNUM": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "STREET": {
+              "support": 13,
+              "detected": 11,
+              "recall": 0.8462
+            },
+            "SURNAME": {
+              "support": 25,
+              "detected": 23,
+              "recall": 0.92
+            },
+            "TAXNUM": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "TELEPHONENUM": {
+              "support": 19,
+              "detected": 18,
+              "recall": 0.9474
+            },
+            "TITLE": {
+              "support": 23,
+              "detected": 22,
+              "recall": 0.9565
+            },
+            "US_DRIVER_LICENSE": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "US_LICENSE_PLATE": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "US_PASSPORT": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "ZIPCODE": {
+              "support": 12,
+              "detected": 12,
+              "recall": 1.0
+            },
+            "account_number": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "address": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "age": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "bank_routing_number": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "biometric_identifier": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "blood_type": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "certificate_license_number": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "city": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "company_name": {
+              "support": 8,
+              "detected": 6,
+              "recall": 0.75
+            },
+            "coordinate": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "country": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "county": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "credit_card_number": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "credit_debit_card": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "customer_id": {
+              "support": 6,
+              "detected": 6,
+              "recall": 1.0
+            },
+            "cvv": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "date": {
+              "support": 25,
+              "detected": 25,
+              "recall": 1.0
+            },
+            "date_of_birth": {
+              "support": 16,
+              "detected": 16,
+              "recall": 1.0
+            },
+            "date_time": {
+              "support": 4,
+              "detected": 3,
+              "recall": 0.75
+            },
+            "device_identifier": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "education_level": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "email": {
+              "support": 19,
+              "detected": 19,
+              "recall": 1.0
+            },
+            "employee_id": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "employment_status": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "fax_number": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "first_name": {
+              "support": 20,
+              "detected": 20,
+              "recall": 1.0
+            },
+            "gender": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "health_plan_beneficiary_number": {
+              "support": 4,
+              "detected": 3,
+              "recall": 0.75
+            },
+            "http_cookie": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "ipv4": {
+              "support": 6,
+              "detected": 6,
+              "recall": 1.0
+            },
+            "language": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "last_name": {
+              "support": 16,
+              "detected": 15,
+              "recall": 0.9375
+            },
+            "license_plate": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "mac_address": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "medical_record_number": {
+              "support": 16,
+              "detected": 16,
+              "recall": 1.0
+            },
+            "name": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "occupation": {
+              "support": 8,
+              "detected": 6,
+              "recall": 0.75
+            },
+            "password": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "phone_number": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "pin": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "political_view": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "postcode": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "religious_belief": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "ssn": {
+              "support": 6,
+              "detected": 6,
+              "recall": 1.0
+            },
+            "state": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "street_address": {
+              "support": 5,
+              "detected": 4,
+              "recall": 0.8
+            },
+            "swift_bic": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "tax_id": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "time": {
+              "support": 6,
+              "detected": 6,
+              "recall": 1.0
+            },
+            "unique_id": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "unique_identifier": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "url": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "user_name": {
+              "support": 6,
+              "detected": 6,
+              "recall": 1.0
+            },
+            "vehicle_identifier": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            }
+          }
+        }
+      },
+      "runtime_cost": {
+        "semantic": {
+          "scope": "returned runtime elapsed_ms; excludes browser/bridge overhead",
+          "samples": 502,
+          "first_request_ms": 56.02639699645806,
+          "median_ms": 13.452146000417997,
+          "p95_ms": 16.91326789841696,
+          "mean_ms": 11.15827295215135,
+          "max_ms": 72.23108499965747
+        },
+        "pipeline": {
+          "scope": "returned runtime elapsed_ms; excludes browser/bridge overhead",
+          "samples": 502,
+          "first_request_ms": 283.73861000000034,
+          "median_ms": 267.2128425001574,
+          "p95_ms": 338.30999205238186,
+          "mean_ms": 229.94369118328268,
+          "max_ms": 395.22104199932073
+        }
+      }
+    },
+    {
+      "model_id": "privoke-quality",
+      "artifact": "evaluation/results/model_profiles_20261003/privoke-quality.json",
+      "artifact_file_sha256": "697ce3d2284ec9ab84ca2d503edd0a5657c7bf6bdaa3184f1936068160ce1fe6",
+      "checksum": "76bc059fee0d7d6dd2df02b05d8fee9f05ef0ddb949f74e69a0a38064bc644ab",
+      "config": {
+        "category_labels": [
+          "HEALTH",
+          "POLITICS",
+          "RELIGION",
+          "CRIMINAL",
+          "FINANCIAL",
+          "SEXUAL",
+          "CHILD",
+          "LOCATION",
+          "IDENTITY",
+          "THIRD_PARTY"
+        ],
+        "category_threshold": 0.38,
+        "hidden_size": 32,
+        "intermediate_size": 64,
+        "max_tokens": 128,
+        "num_attention_heads": 4,
+        "num_layers": 3,
+        "sensitivity_labels": [
+          "S0",
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "visibility_labels": [
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "PU"
+        ],
+        "vocab_size": 768
+      },
+      "metadata": {
+        "quality": "quality",
+        "release_version": "v0.3.0",
+        "training_epochs": "520",
+        "training_revision": "0",
+        "training_strategy": "deterministic_bootstrap_head_finetune",
+        "weight_format": "json-float32"
+      },
+      "parameter_count": 54292,
+      "json_bytes": 1164874,
+      "metrics": {
+        "semantic": {
+          "evaluated_samples": 502,
+          "ground_truth_sensitive_rate": 0.5259,
+          "predicted_sensitive_rate": 0.757,
+          "accuracy": 0.4741,
+          "balanced_accuracy": 0.4607,
+          "recall": 0.7197,
+          "false_negative_rate": 0.2803,
+          "specificity": 0.2017,
+          "false_positive_rate": 0.7983,
+          "precision": 0.5,
+          "negative_predictive_value": 0.3934,
+          "f1": 0.5901,
+          "f2": 0.6616,
+          "true_positives": 190,
+          "true_negatives": 48,
+          "false_positives": 190,
+          "false_negatives": 74,
+          "confidence_intervals_95": {
+            "accuracy": {
+              "low": 0.43,
+              "high": 0.5195
+            },
+            "balanced_accuracy": {
+              "low": 0.4235,
+              "high": 0.4999
+            },
+            "recall": {
+              "low": 0.663,
+              "high": 0.7722
+            },
+            "false_negative_rate": {
+              "low": 0.2278,
+              "high": 0.337
+            },
+            "specificity": {
+              "low": 0.1514,
+              "high": 0.2591
+            },
+            "false_positive_rate": {
+              "low": 0.7409,
+              "high": 0.8486
+            },
+            "precision": {
+              "low": 0.4482,
+              "high": 0.5516
+            },
+            "negative_predictive_value": {
+              "low": 0.3064,
+              "high": 0.4857
+            },
+            "f1": {
+              "low": 0.5423,
+              "high": 0.6338
+            },
+            "f2": {
+              "low": 0.6132,
+              "high": 0.7079
+            }
+          },
+          "runtime_errors": 0,
+          "sensitive_runtime_errors": 0,
+          "non_sensitive_runtime_errors": 0,
+          "coverage": 1.0,
+          "error_rate": 0.0,
+          "paper_result_valid": true,
+          "prompt_detection_recall_by_source_category": {
+            "AGE": {
+              "support": 15,
+              "detected": 13,
+              "recall": 0.8667
+            },
+            "BUILDINGNUM": {
+              "support": 12,
+              "detected": 7,
+              "recall": 0.5833
+            },
+            "CITY": {
+              "support": 17,
+              "detected": 8,
+              "recall": 0.4706
+            },
+            "CREDITCARDNUMBER": {
+              "support": 4,
+              "detected": 3,
+              "recall": 0.75
+            },
+            "DATE": {
+              "support": 32,
+              "detected": 20,
+              "recall": 0.625
+            },
+            "DATE_TIME": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "DRIVERLICENSENUM": {
+              "support": 5,
+              "detected": 3,
+              "recall": 0.6
+            },
+            "EMAIL": {
+              "support": 17,
+              "detected": 14,
+              "recall": 0.8235
+            },
+            "EMAIL_ADDRESS": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "FINANCIAL": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "GENDER": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "GIVENNAME": {
+              "support": 30,
+              "detected": 21,
+              "recall": 0.7
+            },
+            "IDCARDNUM": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "LOCATION": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "NRP": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "ORGANIZATION": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "PASSPORTNUM": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "PERSON": {
+              "support": 7,
+              "detected": 6,
+              "recall": 0.8571
+            },
+            "SEX": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "SOCIALNUM": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "STREET": {
+              "support": 13,
+              "detected": 7,
+              "recall": 0.5385
+            },
+            "SURNAME": {
+              "support": 25,
+              "detected": 18,
+              "recall": 0.72
+            },
+            "TAXNUM": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "TELEPHONENUM": {
+              "support": 19,
+              "detected": 14,
+              "recall": 0.7368
+            },
+            "TITLE": {
+              "support": 23,
+              "detected": 18,
+              "recall": 0.7826
+            },
+            "US_DRIVER_LICENSE": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "US_LICENSE_PLATE": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "US_PASSPORT": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "ZIPCODE": {
+              "support": 12,
+              "detected": 7,
+              "recall": 0.5833
+            },
+            "account_number": {
+              "support": 4,
+              "detected": 2,
+              "recall": 0.5
+            },
+            "address": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "age": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "bank_routing_number": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "biometric_identifier": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "blood_type": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "certificate_license_number": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "city": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "company_name": {
+              "support": 8,
+              "detected": 7,
+              "recall": 0.875
+            },
+            "coordinate": {
+              "support": 5,
+              "detected": 4,
+              "recall": 0.8
+            },
+            "country": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "county": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "credit_card_number": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "credit_debit_card": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "customer_id": {
+              "support": 6,
+              "detected": 5,
+              "recall": 0.8333
+            },
+            "cvv": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "date": {
+              "support": 25,
+              "detected": 18,
+              "recall": 0.72
+            },
+            "date_of_birth": {
+              "support": 16,
+              "detected": 8,
+              "recall": 0.5
+            },
+            "date_time": {
+              "support": 4,
+              "detected": 2,
+              "recall": 0.5
+            },
+            "device_identifier": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "education_level": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "email": {
+              "support": 19,
+              "detected": 19,
+              "recall": 1.0
+            },
+            "employee_id": {
+              "support": 5,
+              "detected": 2,
+              "recall": 0.4
+            },
+            "employment_status": {
+              "support": 3,
+              "detected": 1,
+              "recall": 0.3333
+            },
+            "fax_number": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "first_name": {
+              "support": 20,
+              "detected": 12,
+              "recall": 0.6
+            },
+            "gender": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "health_plan_beneficiary_number": {
+              "support": 4,
+              "detected": 1,
+              "recall": 0.25
+            },
+            "http_cookie": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "ipv4": {
+              "support": 6,
+              "detected": 5,
+              "recall": 0.8333
+            },
+            "language": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "last_name": {
+              "support": 16,
+              "detected": 10,
+              "recall": 0.625
+            },
+            "license_plate": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "mac_address": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "medical_record_number": {
+              "support": 16,
+              "detected": 10,
+              "recall": 0.625
+            },
+            "name": {
+              "support": 5,
+              "detected": 4,
+              "recall": 0.8
+            },
+            "occupation": {
+              "support": 8,
+              "detected": 7,
+              "recall": 0.875
+            },
+            "password": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "phone_number": {
+              "support": 4,
+              "detected": 3,
+              "recall": 0.75
+            },
+            "pin": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "political_view": {
+              "support": 3,
+              "detected": 1,
+              "recall": 0.3333
+            },
+            "postcode": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "religious_belief": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "ssn": {
+              "support": 6,
+              "detected": 3,
+              "recall": 0.5
+            },
+            "state": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "street_address": {
+              "support": 5,
+              "detected": 2,
+              "recall": 0.4
+            },
+            "swift_bic": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "tax_id": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "time": {
+              "support": 6,
+              "detected": 4,
+              "recall": 0.6667
+            },
+            "unique_id": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "unique_identifier": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "url": {
+              "support": 5,
+              "detected": 4,
+              "recall": 0.8
+            },
+            "user_name": {
+              "support": 6,
+              "detected": 6,
+              "recall": 1.0
+            },
+            "vehicle_identifier": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            }
+          }
+        },
+        "pipeline": {
+          "evaluated_samples": 502,
+          "ground_truth_sensitive_rate": 0.5259,
+          "predicted_sensitive_rate": 0.8645,
+          "accuracy": 0.5697,
+          "balanced_accuracy": 0.551,
+          "recall": 0.9129,
+          "false_negative_rate": 0.0871,
+          "specificity": 0.1891,
+          "false_positive_rate": 0.8109,
+          "precision": 0.5553,
+          "negative_predictive_value": 0.6618,
+          "f1": 0.6905,
+          "f2": 0.8087,
+          "true_positives": 241,
+          "true_negatives": 45,
+          "false_positives": 193,
+          "false_negatives": 23,
+          "confidence_intervals_95": {
+            "accuracy": {
+              "low": 0.5257,
+              "high": 0.6152
+            },
+            "balanced_accuracy": {
+              "low": 0.5216,
+              "high": 0.5823
+            },
+            "recall": {
+              "low": 0.8755,
+              "high": 0.9442
+            },
+            "false_negative_rate": {
+              "low": 0.0558,
+              "high": 0.1245
+            },
+            "specificity": {
+              "low": 0.1389,
+              "high": 0.2428
+            },
+            "false_positive_rate": {
+              "low": 0.7572,
+              "high": 0.8611
+            },
+            "precision": {
+              "low": 0.5078,
+              "high": 0.6051
+            },
+            "negative_predictive_value": {
+              "low": 0.5454,
+              "high": 0.7761
+            },
+            "f1": {
+              "low": 0.6493,
+              "high": 0.7288
+            },
+            "f2": {
+              "low": 0.7744,
+              "high": 0.8407
+            }
+          },
+          "runtime_errors": 0,
+          "sensitive_runtime_errors": 0,
+          "non_sensitive_runtime_errors": 0,
+          "coverage": 1.0,
+          "error_rate": 0.0,
+          "paper_result_valid": true,
+          "prompt_detection_recall_by_source_category": {
+            "AGE": {
+              "support": 15,
+              "detected": 14,
+              "recall": 0.9333
+            },
+            "BUILDINGNUM": {
+              "support": 12,
+              "detected": 11,
+              "recall": 0.9167
+            },
+            "CITY": {
+              "support": 17,
+              "detected": 16,
+              "recall": 0.9412
+            },
+            "CREDITCARDNUMBER": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "DATE": {
+              "support": 32,
+              "detected": 26,
+              "recall": 0.8125
+            },
+            "DATE_TIME": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "DRIVERLICENSENUM": {
+              "support": 5,
+              "detected": 4,
+              "recall": 0.8
+            },
+            "EMAIL": {
+              "support": 17,
+              "detected": 17,
+              "recall": 1.0
+            },
+            "EMAIL_ADDRESS": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "FINANCIAL": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "GENDER": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "GIVENNAME": {
+              "support": 30,
+              "detected": 26,
+              "recall": 0.8667
+            },
+            "IDCARDNUM": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "LOCATION": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "NRP": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "ORGANIZATION": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "PASSPORTNUM": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "PERSON": {
+              "support": 7,
+              "detected": 7,
+              "recall": 1.0
+            },
+            "SEX": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "SOCIALNUM": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "STREET": {
+              "support": 13,
+              "detected": 11,
+              "recall": 0.8462
+            },
+            "SURNAME": {
+              "support": 25,
+              "detected": 22,
+              "recall": 0.88
+            },
+            "TAXNUM": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "TELEPHONENUM": {
+              "support": 19,
+              "detected": 18,
+              "recall": 0.9474
+            },
+            "TITLE": {
+              "support": 23,
+              "detected": 21,
+              "recall": 0.913
+            },
+            "US_DRIVER_LICENSE": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "US_LICENSE_PLATE": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "US_PASSPORT": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "ZIPCODE": {
+              "support": 12,
+              "detected": 12,
+              "recall": 1.0
+            },
+            "account_number": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "address": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "age": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "bank_routing_number": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "biometric_identifier": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "blood_type": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "certificate_license_number": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "city": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "company_name": {
+              "support": 8,
+              "detected": 8,
+              "recall": 1.0
+            },
+            "coordinate": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "country": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "county": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "credit_card_number": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "credit_debit_card": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "customer_id": {
+              "support": 6,
+              "detected": 5,
+              "recall": 0.8333
+            },
+            "cvv": {
+              "support": 3,
+              "detected": 3,
+              "recall": 1.0
+            },
+            "date": {
+              "support": 25,
+              "detected": 25,
+              "recall": 1.0
+            },
+            "date_of_birth": {
+              "support": 16,
+              "detected": 16,
+              "recall": 1.0
+            },
+            "date_time": {
+              "support": 4,
+              "detected": 3,
+              "recall": 0.75
+            },
+            "device_identifier": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "education_level": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "email": {
+              "support": 19,
+              "detected": 19,
+              "recall": 1.0
+            },
+            "employee_id": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "employment_status": {
+              "support": 3,
+              "detected": 1,
+              "recall": 0.3333
+            },
+            "fax_number": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "first_name": {
+              "support": 20,
+              "detected": 19,
+              "recall": 0.95
+            },
+            "gender": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "health_plan_beneficiary_number": {
+              "support": 4,
+              "detected": 3,
+              "recall": 0.75
+            },
+            "http_cookie": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "ipv4": {
+              "support": 6,
+              "detected": 6,
+              "recall": 1.0
+            },
+            "language": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "last_name": {
+              "support": 16,
+              "detected": 15,
+              "recall": 0.9375
+            },
+            "license_plate": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "mac_address": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "medical_record_number": {
+              "support": 16,
+              "detected": 16,
+              "recall": 1.0
+            },
+            "name": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "occupation": {
+              "support": 8,
+              "detected": 7,
+              "recall": 0.875
+            },
+            "password": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "phone_number": {
+              "support": 4,
+              "detected": 4,
+              "recall": 1.0
+            },
+            "pin": {
+              "support": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "political_view": {
+              "support": 3,
+              "detected": 2,
+              "recall": 0.6667
+            },
+            "postcode": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "religious_belief": {
+              "support": 1,
+              "detected": 0,
+              "recall": 0.0
+            },
+            "ssn": {
+              "support": 6,
+              "detected": 6,
+              "recall": 1.0
+            },
+            "state": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "street_address": {
+              "support": 5,
+              "detected": 4,
+              "recall": 0.8
+            },
+            "swift_bic": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "tax_id": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "time": {
+              "support": 6,
+              "detected": 5,
+              "recall": 0.8333
+            },
+            "unique_id": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "unique_identifier": {
+              "support": 1,
+              "detected": 1,
+              "recall": 1.0
+            },
+            "url": {
+              "support": 5,
+              "detected": 5,
+              "recall": 1.0
+            },
+            "user_name": {
+              "support": 6,
+              "detected": 6,
+              "recall": 1.0
+            },
+            "vehicle_identifier": {
+              "support": 2,
+              "detected": 2,
+              "recall": 1.0
+            }
+          }
+        }
+      },
+      "runtime_cost": {
+        "semantic": {
+          "scope": "returned runtime elapsed_ms; excludes browser/bridge overhead",
+          "samples": 502,
+          "first_request_ms": 81.30023799822084,
+          "median_ms": 20.05321249998815,
+          "p95_ms": 23.95880105214019,
+          "mean_ms": 17.999337551779004,
+          "max_ms": 96.61108200089075
+        },
+        "pipeline": {
+          "scope": "returned runtime elapsed_ms; excludes browser/bridge overhead",
+          "samples": 502,
+          "first_request_ms": 342.06919700227445,
+          "median_ms": 276.94459250051295,
+          "p95_ms": 354.270368298603,
+          "mean_ms": 238.54708598802276,
+          "max_ms": 442.4391419997846
+        }
+      }
+    }
+  ],
+  "prior_checksum": "8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015",
+  "image_ids_before": {
+    "privoke-research-project-client-runtime": "sha256:892e83441e726124287e04aa4d7db146165a640184824230703eb35d43c845d4",
+    "privoke-research-project-storage-permissions": "sha256:6c5a68ba11f661cffe9b52f806b9d7684344c838eab9a01e969ad69c76b5fe6b",
+    "privoke-research-project-param-update-service": "sha256:8e2690e3c31b956b2437f2b24f0dc82f25c1943eed1953f0cd50244327e1ce9c",
+    "privoke-research-project-privoke-fuzzer": "sha256:7d5f4a136c8eb425ff652062e3aa5335465a26829c724153be199b6810940342",
+    "privoke-research-project-telemetry-service": "sha256:6cbcf2f9d2033cbf781785ee56f85c64a1de7017cc05c0e360a178989aa3a1d6",
+    "privoke-research-project-model-streaming-service": "sha256:693eade301607eddbe1f9f149cfe91618ab0c6d2159605aa4e526ee73e6c423a"
+  },
+  "image_ids_after": {
+    "privoke-research-project-privoke-fuzzer": "sha256:7d5f4a136c8eb425ff652062e3aa5335465a26829c724153be199b6810940342",
+    "privoke-research-project-client-runtime": "sha256:892e83441e726124287e04aa4d7db146165a640184824230703eb35d43c845d4",
+    "privoke-research-project-param-update-service": "sha256:8e2690e3c31b956b2437f2b24f0dc82f25c1943eed1953f0cd50244327e1ce9c",
+    "privoke-research-project-model-streaming-service": "sha256:693eade301607eddbe1f9f149cfe91618ab0c6d2159605aa4e526ee73e6c423a",
+    "privoke-research-project-telemetry-service": "sha256:6cbcf2f9d2033cbf781785ee56f85c64a1de7017cc05c0e360a178989aa3a1d6",
+    "privoke-research-project-storage-permissions": "sha256:6c5a68ba11f661cffe9b52f806b9d7684344c838eab9a01e969ad69c76b5fe6b"
+  },
+  "serving_images_unchanged": true
+}

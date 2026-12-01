@@ -1,0 +1,283 @@
+\documentclass[conference]{IEEEtran}
+% packages
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{comment}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{comment}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xspace}
+\graphicspath{{figures/}{paper/figures/}}
+
+% custom commands
+\newcommand{\privoke}{\textsc{PriVoke}\xspace}
+
+% default setting overrides
+\IEEEoverridecommandlockouts
+
+%
+\begin{document}
+
+\title{\privoke: A Client-Side Semantic Privacy Firewall for User Prompts in Web-Hosted LLMs}
+
+\author{
+\IEEEauthorblockN{Nicholas Bisset\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{Monash University Clayton, Australia\\
+nbis0006@student.monash.edu}
+\and
+\IEEEauthorblockN{Manpreet Sahadevan, Nixon Ngai, and Sanoop Mallissery}
+\IEEEauthorblockA{Monash University Malaysia, Malaysia\\
+\{msah0018, nnga0004\}@student.monash.edu, sanoop.mallissery@monash.edu}
+
+\thanks{This paper was submitted for review on --/--/2026.}
+\thanks{\IEEEauthorrefmark{1}Corresponding author: Nicholas Bisset.}
+\thanks{\href{https://github.com/Densetsu152637/Privoke-Research-Project}{GitHub Repository Link}}
+}
+
+\maketitle
+%----------------------------------------------------------------------%
+\begin{abstract}
+
+Web-hosted Large Language Models (LLMs) can receive sensitive information through outgoing prompts. We present \privoke, a client-side privacy firewall combining rules, Named Entity Recognition (NER), and semantic classification. Its guarded cloud-training path computes bounded updates from supplied labeled examples and redistributes accepted parameters for local inference without collecting users' raw prompts for training. We distinguish update execution, annotation presence, contextual classification and request enforcement. Early contextual grids completed 126 attempts without retaining a candidate; later pretrained-BERT supervision improved agreement on provisional synthetic labels. The latest native product comparison evaluated original V1 and audience-trained V3 packages on the same 1,560 previously opened cases. Joint sensitivity, audience, category and allowed-action correctness increased from 266 to 693, 160 to 717 and 226 to 879 cases for efficient, balanced and quality. All V3 packages nevertheless over-enforced the same 139 cases; efficient/balanced introduced three/six newly incorrect actions. A configured Presidio reference uses shared binary contextual targets with its entity-task mismatch explicit. ALLOW or WARN forwards original requests; BLOCK cancels supported requests. These results demonstrate auditable adaptation and package gains on the tested workload, while leaving independent generalization, contextual safety and complete installed-client validation unresolved.
+
+\end{abstract}
+%----------------------------------------------------------------------%
+\begin{IEEEkeywords}
+Local Differential Privacy, Large Language Models, Named Entity Recognition, Personally Identifiable Information, Adaptive Privacy Detection.
+\end{IEEEkeywords}
+%----------------------------------------------------------------------%
+\section{Introduction}
+\label{sec:introduction}
+
+Web-hosted Large Language Models (LLMs) are increasingly shaping modern AI-assisted workflows, particularly in writing, coding, analysis, and document-centric professional tasks~\cite{Gupta2024, LIANG2025101366, koraag2025comparing}. Their widespread adoption is largely driven by the capabilities of large-scale hosted models, which often provide substantially greater model capacity than locally deployable alternatives such as LLaMA-style models~\cite{Florian2025, MEDEC2024}. This increased capacity enables higher-quality responses, broader task handling, and greater productivity benefits, encouraging users to rely on web-hosted LLMs for everyday work activities~\cite{Crane2025, Zahra2025}. However, this convenience also introduces a critical privacy risk: users may include personal, organizational, or contextually sensitive information in prompts without fully recognizing the implications of sending that data to an external service~\cite{Athey2017}. While major LLM providers such as OpenAI, Google, and Microsoft offer privacy policies, retention controls, and enterprise settings, prompt processing remains largely provider-dependent, and user-submitted data may still be processed, logged, or reused within service improvement pipelines depending on the provider's policy and configuration~\cite{barbera2025ai,King2025}. As a result, prompt-based interaction with web-hosted LLMs poses a practical security challenge: sensitive information can leave the client before effective privacy enforcement can occur.
+
+Recent incidents show that prompt privacy is no longer a hypothetical concern. In 2023, Samsung employees reportedly exposed confidential source code, internal meeting notes, and engineering information by submitting them to Chat-GPT for work-related assistance, prompting the company to restrict the use of generative AI tools within its workplace~\cite{SamsungBans2023}. In the same year, a Chat-GPT service bug exposed parts of users' conversation-history metadata and limited billing-related information for a subset of subscribers, demonstrating that prompt ecosystems can fail not only through user mistakes but also through platform-side vulnerabilities~\cite{BBCChatGPTHistoryBug2023}. Google reportedly warned employees not to enter confidential material into AI chatbots, including its own Bard/Gemini system, and its privacy notice cautioned users against including confidential or sensitive information in Bard conversations~\cite{GoogleWarns2023}. Similar risks have appeared in high-stakes public-sector settings, where sensitive child-protection information was entered into Chat-GPT during the preparation of a court-related report, leading regulators to impose restrictions on generative AI use within the department~\cite{ChatGPTChildProtection}. Claude.ai has also been shown to face prompt-injection and data-exfiltration risks, where chained vulnerabilities could enable sensitive information from conversation history to be extracted through provider-side workflows~\cite{ClaudeDay2026}. Beyond individual incidents, prior studies and provider-side analyses show that sensitive information supplied through prompts may be retained, reproduced, analyzed, or insufficiently sanitized by LLM-based systems~\cite{tamkin2024clio,priyanshu2023chatbots}. These cases highlight a critical gap in current LLM usage: privacy protection still depends on user caution, provider policy, or post-submission controls, while the most effective point of intervention is before sensitive content leaves the client.
+
+Motivated by this gap, we propose \privoke, a client-side semantic privacy firewall that shifts prompt protection to the moment sensitive information is about to leave the user's device. In addition to user caution, organizational policy, and remote service controls, \privoke inspects outgoing prompts locally before they are transmitted to supported web-hosted LLM endpoints and applies warning or blocking decisions. Its design combines real-time prompt analysis on the client with a supporting microservices architecture for model management, privacy-oriented prompt fuzzing, controlled parameter updates, and telemetry protected by Local Differential Privacy (LDP). The current implementation forwards the original request on ALLOW or WARN and cancels a supported request on BLOCK; span masking returned by the runtime is not automatically substituted into browser traffic. This separation allows cloud-side training and robustness experiments to proceed independently of interactive client inference, while deployment cost and usability remain empirical questions. In this way, \privoke provides an endpoint-level intervention within existing web-hosted LLM workflows, with protection bounded by the supported request paths and enabled detector layers.
+
+The principal contribution of \privoke is the design and evaluation of a guarded update path that retrains the privacy classifier in the cloud and distributes revised parameters to deployed clients while continuing to inspect user prompts locally. Labeled generated or prepared examples are processed by a server-side instance of the runtime, and accepted updates are published as versioned artifacts. A client retrieves the selected model and refreshes its cached parameters, so further training does not require an application release or client-side collection of training prompts. Successive updates can therefore support adaptation to newly supplied examples, but improvement is a hypothesis to evaluate: an updated classifier may improve one outcome while regressing another.
+
+Client-side layered inspection has precedent in Casper~\cite{Casper2024}. We build on that established design and examine the additional training, publication, and redistribution path. The resulting research questions concern the contribution of each layer, the effect of controlled cloud-side updates, and whether the extension enforces the intended request decisions. The incident examples above motivate minimizing avoidable outgoing disclosure; billing exposure and exfiltration of information already held by a provider also illustrate downstream risks that a prompt interceptor cannot generally prevent.
+
+The main contributions of this work are as follows:
+\begin{itemize}
+    \item We frame prompt-level privacy leakage as an endpoint security problem in web-hosted LLM workflows, where sensitive information may leave the client before effective safeguards are applied.
+
+    \item We present \privoke, a client-side semantic privacy firewall that inspects supported outgoing prompts and applies ALLOW, WARN, or BLOCK decisions before transmission, with explicit forwarding and failure behavior.
+
+    \item We combine rule-based matching, Named Entity Recognition (NER), and semantic classification with a sensitivity, visibility, and category policy, and distinguish entity-presence detection from contextual disclosure and action correctness.
+
+    \item We introduce a cloud-training and local-inference architecture in which a privacy-focused fuzzer supplies labeled batches, the server runtime computes bounded updates, and validated revisions are streamed to deployed clients. This enables controlled evaluation of adaptation as new data become available, including detection gains and regressions.
+
+    \item We integrate locally randomized categorical telemetry for aggregate deployment monitoring, with an explicit event-tuple privacy scope, composition budget, and exclusions; telemetry is independent of the model-training data path.
+\end{itemize}
+
+%----------------------------------------------------------------------%
+\section{Related Work}
+\label{sec:literature_review}
+Client-side prompt inspection has direct precedent in Casper~\cite{Casper2024}, which combines entity and topic detection with substitution, recovery and warnings. Hide and Seek (HaS)~\cite{HaS2024} studies reversible hiding and adversarial recovery; ProSan~\cite{ProSan2024} balances privacy hiding with task utility. PromptShield~\cite{PromptShield2025} considers enterprise role/policy classification. These works motivate pre-disclosure protection but evaluate different outputs. \privoke investigates a guarded training/publication path for a locally executed classifier and measures whether updates preserve existing coverage; it does not assume that prior systems are uniformly static or ineffective.
+
+Table~\ref{tab:related_results} records selected author-reported outcomes in their own units. Casper and PromptShield use institutional abstracts where published full-text settings are unavailable; HaS and ProSan refer to verified version-one preprints. These systems were not rerun under our protocol. Different tasks, corpora and denominators prevent a shared accuracy ranking. Our locally measured external reference is Presidio with its disclosed small English NLP configuration~\cite{PresidioNlpConfiguration2026}.
+
+\begin{table}[t]
+\centering
+\caption{External reported outcomes on different tasks; no cross-study ranking or local reproduction.}
+\label{tab:related_results}
+\small
+\begin{tabular}{p{.23\columnwidth}p{.29\columnwidth}p{.33\columnwidth}}
+\toprule
+Work & Selected reported outcome & Population / boundary \\
+\midrule
+Casper 2025~\cite{CasperAbstract2026} & PII accuracy 92.6\% & Abstract: 4,500 synthetic/2,000 real-world prompts; per-metric support unavailable. \\
+HaS v1 (2023)~\cite{HaS2024} & Black-box protection 0.4070 (label-based) & 19,703-example corpus, 80/20 split; score is one minus original/recovered-text similarity. \\
+ProSan v1 (2024)~\cite{ProSan2024} & Anonymizer privacy hiding 99.8\% & 1,000 test prompts per augmented dataset; hiding denominator is privacy items. \\
+PromptShield 2025~\cite{PromptShieldAbstract2026} & Policy accuracy 72.92\% & Independent 435-prompt test; full model/class supports unavailable. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Scope and Privacy Representation}
+\label{sec:threat_model}
+We protect supported outgoing prompt requests from inadvertent personal, third-party or organizational disclosure. The workstation, enabled extension, local runtime/supervisor and authenticated model publisher are trusted. Compromised clients, malicious publishers, deliberately replaced hooks and provider-held historical information are outside this boundary. Coverage is limited to recognized prompt POST formats through page \texttt{fetch} and asynchronous \texttt{XMLHttpRequest}; worker traffic, unsupported transports, attachments and endpoint changes require separate validation. Disabling protection bypasses inspection. Optional hosted inference changes the disclosure boundary and is excluded from local-inference measurements.
+
+\label{sec:pii_categorisation}
+Classifications retain three dimensions: sensitivity S0--S3, visibility P0--P4/PU, and a multilabel category set. S0 means no identified risk, S1 low-risk personal context, S2 potentially harmful personal information and S3 highly sensitive/identifying details or secrets. P0--P4 denote public, semi-public, authentication-restricted, group-private and personal-private context; PU denotes unspecified visibility. The ten categories are HEALTH, POLITICS, RELIGION, CRIMINAL, FINANCIAL, SEXUAL, CHILD, LOCATION, IDENTITY and THIRD\_PARTY. These policy labels do not independently establish disclosure authorization.
+
+The deterministic policy maps S3 to BLOCK and S2 to WARN. S0/S1 remain ALLOW unless IDENTITY and LOCATION coexist, or either occurs with P2--P4 visibility. Confidence below 0.5 moderates S3 to WARN and S2 without IDENTITY/LOCATION to ALLOW; other low-confidence classifications map to ALLOW. Confidence is not established as calibrated probability. Aggregation preserves individual enforcement decisions, unions categories and takes the strongest sensitivity/known visibility. Entity presence, contextual labels and appropriate action are therefore distinct targets.
+
+\section{Architecture and Update Path}
+\label{sec:system_architecture}
+\subsection{Local Inspection and Enforcement}
+A browser page hook extracts supported prompt text and sends it through the WebExtension background process and loopback gRPC-Web bridge to a workstation-local Python runtime. A native-messaging supervisor manages bridge/runtime lifecycle. User inference does not fall back to the server-side training runtime. ALLOW and WARN forward the original body; BLOCK cancels it. A returned masked span is evidence rather than automatically substituted browser content. Unavailable analysis blocks supported requests; a streaming outage may retain other enabled layers, reducing semantic coverage rather than guaranteeing it.
+
+The runtime normalizes Unicode, case, separators, digit spacing and whitespace while retaining offsets for original-text evidence. Regex runs first by default; regex BLOCK skips later requested detectors. Otherwise enabled regex, spaCy NER and semantic findings are aggregated. A failed requested layer blocks an otherwise ALLOW response; valid non-ALLOW findings remain visible. Semantic-only experiments explicitly select layer 4 and verify actual sole-layer execution. Product experiments explicitly select [2,3,4] and retain legitimate skip/error records. An empty list implicitly selects the complete pipeline and cannot establish semantic-only evidence.
+
+Historical V1 profiles are repository-owned transformers with seeded-bootstrap encoders. Balanced has 36,756 parameters, two blocks, hidden size 32, vocabulary 512 and a 96-token window; head-only training changes 660 parameters. Later V3 profiles retain complete pretrained Google BERT encoders/poolers~\cite{googleBertL4H128A2,googleBertL2H256A4,googleBertL12H256A4,turc2019WellReadStudents}. They remain classifiers rather than conversational generators. Native tokenizer, capacity, threshold and training-history differences are preserved in package comparisons.
+
+\subsection{Guarded Cloud Training and Redistribution}
+The fuzzer constructs bounded labeled TRAIN and held-out batches, excludes protected rows/text/groups, and requests head or admitted full-model gradients from a separate server runtime. That runtime performs model fetching, execution and differentiation, returning model-bound deltas and candidate metrics. The fuzzer submits eligible updates to an updater that validates exact base identity, trainable tensor inventory/shapes, finite values, magnitude limits and publication guards. Checksums or accepted receipts alone are not efficacy evidence.
+
+The updater atomically publishes each validated artifact revision using compare-and-swap base checks and durable replay receipts. Conflicting/stale bases fail; identical retries do not apply twice. Head and underlying stages are separate publications, so an accepted head revision may remain if the later full stage rejects. Streaming serves versioned parameters and clients refresh cached weights without an application release. The path is labeled examples $\rightarrow$ server computation $\rightarrow$ guarded publication $\rightarrow$ streamed parameters, separate from local user-text inspection. This is centralized training, not federated learning, user-gradient collection or a demonstrated cloud deployment. Experimental retention objectives, samplers and optimizer variants remain documented engineering treatments rather than assumed sources of quality gain.
+
+\subsection{Telemetry Boundary}
+\label{sec:telemetry_mechanism}
+Telemetry is independent of training. Randomized packets contain action, a coarse action/sensitivity risk bucket, one precedence-selected category, bounded release label and four-hour UTC time-of-day bin without date; they exclude raw prompts, identifiers, exact scores and per-layer findings. For public event budget $\varepsilon$, five independently randomized fields receive $\varepsilon_i=\varepsilon/5$. A field with domain size $K_i$ returns its true value with probability
+\begin{equation}
+p_i=\frac{e^{\varepsilon_i}}{e^{\varepsilon_i}+K_i-1},\qquad
+q_i=\frac{1}{e^{\varepsilon_i}+K_i-1}
+\end{equation}
+for each alternative. Ideal product sampling bounds the event-tuple likelihood ratio by $e^{\sum_i\varepsilon_i}=e^\varepsilon$. This nominal pure-LDP statement assumes public input-independent configuration and compliant sampling; exact finite-randomness privacy loss is uncertified. A persistent installation-local ledger reserves budget before construction, defaults to event epsilon 1 and total epsilon 8 per UTC day, and does not refund failures. Report presence, accepted counts, delivery selection and network metadata are excluded; retained state and a trusted clock are required. Clipped inverse-response estimates can be biased, and monitoring utility is unmeasured.
+
+\section{Evaluation Methodology}
+\label{sec:methodology}
+\subsection{Questions, Data and Measurement Units}
+We ask whether controlled updates improve classifier behavior while preserving coverage, how semantic and product decisions differ, and whether supported enforcement matches policy. Per-prompt annotation presence, contextual label exactness, allowed-action correctness and receiver-observed prevention remain separate. A contextual binary positive means non-S0 sensitivity or any category; joint semantic classification requires exact sensitivity, audience and category set, while product joint additionally requires an allowed action. Errors are incorrect in full accuracy/class denominators, with coverage and successful confusion reported separately.
+
+Historical English PIIMB experiments use revision \texttt{4a13e9f}, exact-text/conflict exclusion and source-document grouping. The selected 1,000 rows comprise development 502 (264 positive/238 negative) and protected final 498 (236/262); additional reused validation has 968 rows (475/493). Source annotations define binary presence, not contextual privacy or action truth. Custom within-corpus fitting and threshold selection do not establish untouched official benchmark results. Positive-only source-heldout studies cannot estimate specificity. Final 498 remains unscored.
+
+Authored contextual targets are assistant-provisional rather than human-adjudicated. PH3 initially sealed 1,560 comparison rows after fitting; EN3 reused them as development. AU3 separately sealed a new 1,560-row FRESH workload after all fit/export/native checks. Its 35 scenario families and 24 audience-expression groups introduce dependence. PIPE3 and Presidio reuse that already opened AU3 workload: 810 sensitive/750 clean cases and 260 per audience P0--P4/PU. Repetition or a later prospective protocol does not make reused cases independent confirmation.
+
+\subsection{Training Lineage and Selection}
+Historical online studies bind artifacts, curricula, trainable tensors, seeds, budgets and safety/retention predicates before assessment, retaining accepted and rejected attempts separately. Later paired semantic-only HEADS/FULL and representation studies use explicit execution scopes; publication does not imply qualification. Full specifications and unsuccessful attempts remain in repository research records.
+
+PH3 fits affine privacy heads over frozen pretrained encoders/poolers using 6,240 TRAIN and 1,560 validation rows, AdamW rate 0.001 and validation-selected checkpoints. EN3 continues each selected parent by jointly fitting encoder/pooler/heads on the same data. AU3~\cite{privokeAU3Audience20261013} adds 3,120 audience rows to unchanged 6,240-row PH3 rehearsal and uses new 1,560-row validation. EN3/AU3 CPU-four-thread float32 recipes use encoder/pooler rate $2\times10^{-5}$, head rate $10^{-4}$, weight decay 0.01, dropout 0.1 and microbatch 16/effective batch 64. The final incomplete batch uses its actual loss denominator. AU3 warms up 147 updates, allows 5--30 epochs and stops after five validation epochs without strict $10^{-4}$ loss improvement. Only validation selects trained checkpoints; sealed comparisons select no model, threshold or recipe.
+
+Table~\ref{tab:lineage} gives selected PIPE3 ancestry. AU3 completed 16/11/9 epochs but selected 11/6/4; discarded work is excluded. Cumulative selected encoder/pooler epochs are 30/20/8 and heads 42/27/12. V1 encoders have zero optimizer-trained epochs and bootstrap heads 220/360/520. These doses are not equivalent to unknown upstream linguistic-pretraining counts.
+
+\begin{table}[t]
+\centering
+\caption{Selected V3 ancestry. Parameters are V1/V3 millions; PH3 is head-only, EN3/AU3 jointly train encoder, pooler and heads.}
+\label{tab:lineage}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Tier & Parameters(M) & PH3 & EN3 & AU3 \\
+\midrule
+Efficient &.019/4.785 &12 &19 &11 \\
+Balanced &.037/9.596 &7 &14 &6 \\
+Quality &.054/17.494 &4 &4 &4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Product and External-Reference Protocol}
+\label{sec:pipeline_comparison_methods}
+PIPE3 compares original V1 and AU3-selected V3 efficient/balanced/quality packages through the native regex-first handler and a narrow inference-only V3 adapter. Requests explicitly select [2,3,4], no audience hints and no presence gate; identities, actual layer status and errors are checked. Real installed regex/spaCy detectors are used. First-pass same-case accuracy is primary. Three passes/package yield 28,080 accuracy RPCs plus 24 separate warmups; later identical passes measure repeatability and do not increase independent sample size.
+
+Native V1 windows 64/96/128 and category threshold 0.38 are retained; V3 uses 512 WordPieces and threshold 0.5. Three rows exceed V1 efficient's cap: one regex-skips semantic and two use native truncation; none is removed. Windows, tokenizers, capacities, thresholds and histories prevent causal architecture/pretraining attribution. The CPU host uses Python 3.11.9, Torch 2.11.0, NumPy 1.26.4, spaCy 3.7.5 and \texttt{en\_core\_web\_sm} 3.7.1 with four model threads. V3 runs before V1 in fixed tier order, one loaded process at a time. Host RPC includes product/transport overhead; peak RSS covers the server process. Fixed order, backends, warming and regex shortcuts make cost descriptive.
+
+Independent Presidio 2.2.363 uses the same ordered texts, spaCy 3.7.5, \texttt{en\_core\_web\_sm} 3.7.1, native recognizers and threshold 0.5~\cite{PresidioNlpConfiguration2026}. Any finding predicts positive. Only text/language enter inference: no target hints, PriVoke rules, mapping, tuning or exclusions. Its entity task deliberately differs from contextual binary truth. Severity, audience, category exactness, joint and actions remain unmeasured. Raw same-ID pairing uses existing PIPE3 first passes without rerunning them. Direct analyzer timing is not compared with product RPC latency.
+
+Source closures, package/data/recognizer hashes, raw journals and independent audits bind the studies. The tracked compact aggregate/generator reproduce figures without prompts or weights; inference reproduction additionally requires ignored pinned assets, including historical dirty source bytes. Where reported, separate family/expression bootstrap sensitivities use 2,000 paired draws and describe dependence rather than crossed-cluster independence. New recognizer comparisons use checked point estimates/paired counts without a new interval claim.
+
+\section{Results}
+\label{sec:results}
+\subsection{Update Mechanics and Adaptation Limits}
+Audited runtime computation, bounded publication and client refresh demonstrate that the path can change served parameters, not sustained improvement. Six early contextual grids completed 126 attempts with no retained qualifier. A later semantic-only curriculum/representation comparison completed 900 live attempts and 360 offline steps without qualification. An accelerated normal-batch study completed 2,016 attempts; none of nine revised realizations met its promising criterion. Recall/specificity tradeoffs and casewise harms remained, including zero disclosure joint correctness throughout that accelerated experiment. A frozen pretrained MiniLM package improved provisional disclosure agreement but failed its serious-action veto. These bounded negative results are preserved rather than replaced by later gains.
+
+Supervised PH3/EN3 packages subsequently improved task coverage with component regressions retained. On sealed AU3 semantic-only FRESH, EN3-to-AU3 joint classification rose 262/267/429 to 922/972/1209 of 1,560. Joint improvements/regressions were 680/20, 732/27 and 792/12. Quality had no observed action distance but retained classification regressions; efficient/balanced had new under-restriction harms. These provisional synthetic package outcomes do not establish automatic online-training benefit. PIPE3 below reuses AU3 cases and adds cascade and allowed action to its joint measure.
+
+\subsection{Native V1/V3 Product Comparison}
+\label{sec:pipeline_comparison_results}
+All six PIPE3 runs completed with zero failed accuracy RPCs/layer errors. Table~\ref{tab:pipeline_v1_v3} and Figure~\ref{fig:pipeline_v1_v3} retain correctness and action burdens. V3-minus-V1 joint gains were 427/557/653 cases (27.37/35.71/41.86 percentage points). Paired joint improvements/regressions were 484/57, 573/16 and 671/18; action improvements/regressions were 389/3, 389/6 and 348/0. Quality therefore retained eighteen joint regressions despite no action regression. All repeat passes matched classifications, actions, evidence and traces, establishing fixed-input repeatability.
+
+\begin{table}[t]
+\centering
+\caption{PIPE3 on reused AU3 cases. Entries are V1/V3 counts: joint J and allowed action A of 1,560; sensitive recall R of 810 and clean specificity S of 750.}
+\label{tab:pipeline_v1_v3}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Tier & J & A & R & S \\
+\midrule
+Efficient &266/693 &1029/1415 &544/808 &494/629 \\
+Balanced &160/717 &1026/1409 &771/802 &318/631 \\
+Quality &226/879 &1073/1421 &598/810 &468/641 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{results-pipeline-v1-v3.pdf}
+\caption{Native product correctness and action burdens on 1,560 reused, assistant-provisional cases. Blue circles denote V1; orange triangles V3. Panels(c,d) count under/over-enforced cases on different scales, not ordinal distance. Regex-first execution skips NER/semantic on 289 cases/package/pass. Native packages differ in history, capacity, tokenizer and threshold; connected points do not isolate architecture or detector effects.}
+\label{fig:pipeline_v1_v3}
+\end{figure*}
+
+V3 audience exactness was 1089/1092/1217 of 1,560, category exactness 885/914/979 and category macro F1 .664/.703/.761. Category-bearing joint remained 138/149/237 of 720 and multilabel joint 51/69/125 of 456. Correct PU audience labels decreased by 56/65/21 versus V1; efficient PU joint fell 102 to 98 of 260. Observed tier ordering is workload-specific rather than universal.
+
+Regex ran on all 1,560 cases and early-BLOCKed 289. NER/semantic each ran on 1,271 and skipped 289 without errors. Loaded spaCy produced zero converted PriVoke NER findings after supported-label filtering, which does not imply zero raw entities or inactive NER. These are merged product scores, not isolated semantic results.
+
+V3 under-enforcement affected 6/12/0 cases versus V1's 234/129/236. All V3 packages over-enforced the same 139 IDs, totaling 248 ordinal distance units: 109 S0/ALLOW controls received regex BLOCK and skipped later layers, while thirty S1/ALLOW controls received regex WARN. An individual regex finding supplied the maximum final action on each shared case. This provenance is not a detector-removal ablation. Three efficient and six balanced cases acquired newly incorrect, less restrictive actions. No package was promoted.
+
+\subsection{Matched Recognizer Reference}
+\label{sec:external_comparison}
+Presidio completed 1,560 cases without errors: TP/TN/FP/FN 367/539/211/443, contextual-sensitive recall 45.31\% and clean specificity 71.87\%. Figure~\ref{fig:pipeline_presidio_reference} compares all six product packages under those targets. Presidio specificity exceeded all V1 packages. V3 efficient/balanced/quality recall was 99.75/99.01/100.00\% and specificity 83.87/84.13/85.47\%. Paired binary improvements/regressions versus Presidio were 612/81, 607/80 and 613/68; aggregate gains did not preserve every reference-correct case.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{results-pipeline-presidio-reference.pdf}
+\caption{Shared-case binary reference: recall among 810 contextual-sensitive and specificity among 750 clean targets. Counts label each point; all have zero-error coverage. The dark diamond is configured small-English Presidio with native recognizers/threshold 0.5. Entity ontology differs from contextual disclosure truth; this reused PriVoke-developed workload is not independent external validation. Unsupported audience/category/action/joint predictions are not inferred.}
+\label{fig:pipeline_presidio_reference}
+\end{figure*}
+
+A recognizer can legitimately flag entities that contextual labels call safe; this is not a strongest-baseline or general privacy ranking. Historical 502-row annotation presence showed a different tradeoff: original v0.3.0 product recall/specificity 93.56/19.75\%, versus configured Presidio 78.79/79.41\%. That earlier target and rule/model snapshot are not pooled with current contextual results. Published sanitization/utility outcomes in Table~\ref{tab:related_results} remain separate tasks and data.
+
+\subsection{Descriptive Cost and Request Enforcement}
+Table~\ref{tab:cost} reports lower observed V3 first-pass host RPC medians alongside larger process peak RSS. Fixed V3-first ordering, different NumPy/Torch backends, warming and cascade shortcuts preclude controlled speedup or model-only cost claims. Historical service timers and Linux lifetime memory use different scopes.
+
+\begin{table}[t]
+\centering
+\caption{PIPE3 descriptive cost: V1/V3 host RPC median(p95) ms and server-process peak RSS MiB. Excludes browser operation.}
+\label{tab:cost}
+\small
+\begin{tabular}{lll}
+\toprule
+Tier & Median(p95), V1/V3 & RSS, V1/V3 \\
+\midrule
+Efficient &55.20(70.08)/43.71(50.12) &389.4/466.8 \\
+Balanced &65.87(85.65)/42.73(47.82) &389.8/506.4 \\
+Quality &59.58(90.08)/50.02(59.48) &391.8/523.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An eight-case Chromium page-hook fixture used a real HTTPS loopback receiver and controlled broker. Supported ALLOW/WARN requests forwarded original content; BLOCK prevented forwarding, and a silent broker prevented forwarding after approximately 32 seconds. This does not establish installed native messaging or actual provider compatibility. The last installed-client attempt completed only 3/12 cold sessions and 90/360 requests before failing with incomplete resource capture and unverified cleanup. Its partial observations are diagnostics rather than a latency distribution or deployment result. Action agreement is not prevented disclosure, especially on WARN.
+
+\section{Discussion}
+\label{sec:discussion}
+The evidence distinguishes enabling adaptation from demonstrating a useful revision. Early guarded updates changed parameters without satisfying retention criteria; later supervised pretrained packages improved contextual agreement while retaining errors and action harms. Neither publication nor a better average guarantees protection for a previously covered case. Fixed-base component metrics and paired regressions are necessary acceptance evidence.
+
+The shared 139-case burden locates restrictions that semantic improvement cannot remove on regex-skipped requests. It motivates separately authorized rule review and matched detector analysis without turning trace provenance into causal ablation. AU3 semantic-only and PIPE3 product results answer different questions despite shared text. Actual execution must be labeled where other layers can recover or prevent semantic decisions.
+
+The same-case Presidio reference shows larger V3 binary agreement here, not universal recognizer superiority. Entity detection, contextual disclosure, sanitization and downstream utility require different truth and measurements. PriVoke-authored synthetic cases and native-package differences matter even when IDs match. WARN's original-content forwarding also separates risk communication from prevention; sanitization needs distinct implementation and utility evidence.
+
+\section{Limitations}
+\label{sec:limitations}
+\textit{Labels and generalization.} Contextual targets are assistant-provisional and need independent human adjudication. Reused development/validation, dependent scenario/expression families, synthetic wording and exploratory selection limit generalization. Separate cluster bootstrap sensitivities establish neither crossed independence nor label validity. PIIMB annotations measure presence rather than contextual risk; custom within-corpus fitting and positive-only external sources cannot establish untouched benchmark or deployment specificity. English source/style coverage is limited; protected final 498 remains unscored.
+
+\textit{Attribution and safety.} Packages differ in capacity, tokenizer, threshold, window, initialization and history. Selected task epochs do not quantify unknown upstream pretraining. Offline continuation does not isolate automatic fuzzer benefit, and publication guards do not guarantee contextual safety. Shared restrictions, PU/multilabel errors and paired action regressions prohibit promotion claims. Small-English Presidio is one reference, not its strongest setting; published scores have different tasks and sometimes incomplete supports.
+
+\textit{Deployment, privacy and reproducibility.} Supported-hook trust and endpoint recognition constrain enforcement; WARN forwards originals and unsupported traffic is uncovered. Complete installed-client receiver/outage/latency validation and monitoring utility are unfinished. Nominal telemetry LDP excludes participation/transport metadata and assumes retained state, public configuration and compliant sampling; finite-sampler loss is uncertified. Hashes and audits support computational integrity, not clean-room reproduction or deployment performance. Ignored assets/historical dirty source bytes remain necessary for inference reproduction; tracked aggregates reproduce figures only. Controlled probes use invented identifiers, and source licenses govern research-corpus redistribution.
+
+\section{Extensions}
+\label{sec:extensions}
+Priorities are independently reviewed contextual labels, mixed-class source-heldout evaluation and complete installed-client transmission tests. Semantic studies should retain explicit sole-layer execution; product rule/detector experiments require separate scope. Broader language/domain coverage and casewise required-BLOCK/clean-control checks should precede promotion. Request-body masking, compression and telemetry-guided training remain separate design directions: masking needs verified span/body reconstruction and utility tests, while categorical aggregates supply no corrected training labels. These directions imply neither demonstrated improvement nor an implemented remedy for observed failures.
+
+\section{Conclusion}
+\label{sec:conclusion}
+\privoke implements bounded cloud-side training and guarded redistribution with local prompt inspection. Latest V1/V3 product measurements show joint gains of 427/557/653 cases on a reused 1,560-case synthetic workload, together with 139 shared over-enforced cases and three/six new efficient/balanced action failures. Configured Presidio comparisons preserve the entity-task boundary and paired losses; published outcomes supply context rather than a ranking. The result is auditable adaptation with measured package gains and remaining failures, not established contextual safety or deployment readiness. Independent labels, external generalization and installed-client prevention evidence remain necessary.
+
+% Main-body page boundary: references and appendices are outside the user page limit.
+\clearpage
+\bibliographystyle{ieeetr}
+\bibliography{ref}
+\end{document}

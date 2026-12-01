@@ -1,0 +1,37 @@
+{
+  "evaluation/analyze-controlled-studies.py": {
+    "executed_or_preformat_sha256": "bcc8dfb9a7c2e36ea75d125cccf8d968551aefc837882834b0b022e3b37f7f27",
+    "line_end_and_trailing_blank_equivalent": true,
+    "tracked_projection_sha256": "aa45b997d4b3c9dfb44955cc15f37fa761aaddf79fa7dd6d02ce3b5273a0c281"
+  },
+  "evaluation/collect-controlled-study-summary.py": {
+    "executed_or_preformat_sha256": "59f8c8f588d45e625b4679dd00af3ef41c2decfc7a6e35a6eb6f60a0e65825f5",
+    "line_end_and_trailing_blank_equivalent": true,
+    "tracked_projection_sha256": "411cf0b020f0664ac093aa97eae866229d5e5679c004bbcaedc7431dd0632adc"
+  },
+  "evaluation/run-controlled-adaptation.py": {
+    "executed_or_preformat_sha256": "5897bf9ebcc6ac51f0c41a26655f1b257fbef7abb2ec6358cfa6561321ba8979",
+    "line_end_and_trailing_blank_equivalent": true,
+    "tracked_projection_sha256": "f74d088db047f9a0c01e35fd5157ba7c4cbb086db7c6742ee9fc53257bbe8848"
+  },
+  "evaluation/run-controlled-product-ablation.py": {
+    "executed_or_preformat_sha256": "ec67a41bd0e278320ea4581200d2a707808ed4fcdd8ef5ddbd5095ddeedd36a3",
+    "line_end_and_trailing_blank_equivalent": true,
+    "tracked_projection_sha256": "da32a4f41c778e6f724d07868b54f20d80a32252204e34a49846ef6defd13749"
+  },
+  "evaluation/tests/test_controlled_product_ablation.py": {
+    "executed_or_preformat_sha256": "f7ea3eadeae794c46fd9c08e835ec073d6593f2d65f1960b3146870c716d50de",
+    "line_end_and_trailing_blank_equivalent": true,
+    "tracked_projection_sha256": "c346f06026e3ff36e3d7d26e3cce1dc89ec164523a8dacec4f718e959ca2a19a"
+  },
+  "paper/research/controlled-studies-20261014.json": {
+    "executed_or_preformat_sha256": "899c2056b5afcffe58aec83fb61988091f7e1ec1c388084c0eb32064542370fe",
+    "line_end_and_trailing_blank_equivalent": true,
+    "tracked_projection_sha256": "7d485955e137d7b1f7af41a24cf7ae8532940a05df9fc4a29e0ead0c878ad466"
+  },
+  "paper/research/controlled-studies-20261014.md": {
+    "executed_or_preformat_sha256": "d986b970bd093a247ef3e5de3976d111c0d41ac05ea8dce610f515ce00153f1b",
+    "line_end_and_trailing_blank_equivalent": true,
+    "tracked_projection_sha256": "bf2d132b8b11f90cd65b4d56fab22bc71691796d9e2a47bdf1edecb160282c5e"
+  }
+}

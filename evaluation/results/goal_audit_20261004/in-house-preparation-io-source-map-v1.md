@@ -1,0 +1,59 @@
+# In-house preparation I/O source map
+
+This is a read-only implementation map for a future, separately authorized I/O assignment. It does not authorize source scanning, review-pool creation, labeling, allocation, fitting, or access to the private add-on output. Workspace checkpoint: `b9f14c91c1293936b13e6c6f018e574b7bb76211`; the working tree reported clean. The target note is under `evaluation/.gitignore`'s ignored `results/` path.
+
+## Existing source boundaries
+
+- `evaluation/privoke_eval/advpii_review_io.py`: `ReviewIOPaths` and `_capture_inputs` (lines 69–78, 203–240) define the legacy seven-input capture pattern. `validate_pin_manifest` (139–179), `_verify_original_inputs` (242–249), `_validated_span_inputs` / `_spans_for_eligible_rows` (251–290), `_iter_rows` (292–305), and `prepare_review_pool` / `_prepare_captured_review_pool` (307–568) show trust, validation, scan and serialization order. `_artifact_protected_keys` (348–391) independently parses the captured historical artifact and recomputes its content digest. These are precedents; do not add an add-on mode to this entry point.
+- `evaluation/privoke_eval/advpii_review.py`: `ReviewBindings` (121–146) preserves the legacy meaning of `protected_union_sha256` as historical union content digest. `build_review_pool` (227 onward) re-closes the graph and selects the legacy package pool. `validate_review_responses` (409 onward) is for a later separately authorized review response phase, not preparation.
+- `evaluation/privoke_eval/advpii_structure.py`: `validate_source_audit` (125–148), `validate_protected_union` (160–294), `verify_parquet_bytes` / `open_verified_parquet` (296–314), `parse_unique_batches` (316 onward), and `aggregate_scan` (333 onward) are the actual public integrity and graph APIs. `validate_protected_union` takes artifact path, receipt path, and independently supplied expected receipt SHA; its `protected_union_sha256` metadata is the content digest, while artifact/receipt byte hashes are separate. Reuse against private captured snapshots; never weaken or rewrite this validator.
+- `evaluation/privoke_eval/advpii_native.py`: `parse_native_row` / `parse_native_rows` (51, 176) keep reviewed truth `None` and report structural issues without turning native categories into broad truth. `validate_arrow_schema` (190–244) requires the exact six-field nested Arrow schema (`uid`, `input_id`, `category`, `llm_input`, `attack_target`, `pii_spans`). The nested span shape and integer offsets are fixed; tests include malformed offsets, unicode slices and duplicate UIDs.
+- `evaluation/privoke_eval/clean_augmentation_grouping.py`: `ProtectedKeys`, `GroupingRow`, `Component`, `GroupingResult` (61–132) and `build_components` (185 onward) define the grouping types and graph closure. `evaluation/privoke_eval/clean_augmentation_protection.py` supplies `_row_keys`, `_validate_rows`, `_validate_index`, `build_full_protected_key_union`; `clean_augmentation_protection_io.py` supplies the bounded disk adapter. `shared/python/privoke_model/training_data.py:7` is the single `training_text_key` normalizer. Keep native identity aliases and exact-text versus normalized-text domains distinct.
+- `evaluation/privoke_eval/contextual_fixture_protection.py`: `validate_fixture_addon` (387–420), `combine_protected_keys` (421–430), and `combined_protection_digest` (431 onward) are the approved public fixture-add-on APIs. The current consumer must call the validator on captured bytes, with frozen default policy and external expected receipt SHA, producer revision and helper hashes. It must separately bind raw artifact/receipt hashes and combine all four protection domains. Do not import private functions from `contextual_fixture_protection_io.py`.
+- Current test precedents: `evaluation/tests/test_advpii_review_io.py` covers snapshot mutation, schema-before-conversion, duplicate UID across batches, protected bridge closure and sanitized failures; `test_advpii_native.py` covers exact nested schema and row parsing; `test_clean_augmentation_protection_io.py` and `test_contextual_fixture_protection_io.py` cover byte pins, output substitution and immutable inputs. Fixture-addon tests use synthetic cases only. These provide patterns, not proof of the new consumer.
+
+## New pure bindings interface and caveat
+
+The prospective pure module exists on the separate `cascade-runtime-docs` worktree at `evaluation/privoke_eval/in_house_advpii_review.py`; it is not present in this main checkpoint. Its observed interface includes frozen `InHouseProtectionBindings` and `InHouseReviewBindings`, `InHouseReviewPool`, `build_in_house_review_pool`, `validate_in_house_review_pool`, and `validate_in_house_review_responses`. It composes actual legacy `ReviewBindings`, addon/history digests and the new combined-key identity. The handoff is explicitly V1 and the source is still being corrected for the `None` invariant; treat signatures/line ranges as provisional until the root freezes and reviews that source. The future I/O layer should pass externally verified bindings to the pure builder and preserve `reviewed_has_pii=None` for every scanned row.
+
+## Twelve captured input roles
+
+`InHouseReviewIOPaths` is specified with twelve inputs plus a separate output path. Use the exact roles and fixed basenames below in role-specific subdirectories; do not derive names from input data. Capture all twelve before JSON decoding, validator calls, Parquet opening, or row conversion.
+
+| Role | Fixed basename | Purpose |
+| --- | --- | --- |
+| `parquet` | `source.parquet` | Full pinned AdvPIIBench source |
+| `source_audit` | `source-audit.json` | Frozen dataset/LFS audit |
+| `protocol` | `protocol.md` | Frozen review protocol |
+| `rubric` | `rubric.json` | Frozen annotation rubric |
+| `protected_union` | `protected-union.json` | Historical union artifact |
+| `protection_receipt` | `receipt.json` | Historical union receipt |
+| `pin_manifest` | `pin-manifest.json` | Host-trusted code pin manifest |
+| `fixture` | `contextual-cascade-regressions.jsonl` | Reviewed synthetic fixture source |
+| `fixture_rubric` | `contextual-cascade-rubric.md` | Fixture rubric |
+| `fixture_review` | `contextual-cascade-fixture-review.json` | Independent fixture review receipt |
+| `addon_artifact` | `contextual-fixture-addon.json` | Built add-on protection artifact |
+| `addon_receipt` | `contextual-fixture-addon-receipt.json` | Pure add-on receipt |
+
+The private add-on builder's separate I/O manifest is intentionally outside this twelve-input contract. Root must independently verify its image, ACL/output provenance and bind the add-on artifact/receipt bytes before consumer invocation. If the consumer itself is required to verify that I/O manifest, revise the contract to thirteen inputs with an externally pinned role; do not silently read it by pathname.
+
+## Recommended I/O shape and trust order
+
+Two bounded entry points avoid a self-trusting protection result:
+
+1. Add a read-only `prepare_in_house_protection_bindings(protection_paths, *, trust, source_root) -> InHouseProtectionPreflight`. It captures only the fixed protection-related roles and required helper code, verifies their independently supplied raw hashes and code bindings, validates the historical union with the public validator, recomputes its keys from the captured artifact, validates the add-on using `validate_fixture_addon`, and returns actual `InHouseProtectionBindings`, aggregate counts, captured input commitments and source-code commitments. It does not open Parquet, decode source rows, build components, or emit keys/IDs/text. The operator freezes those returned values externally as `expected_protection_bindings`; no receipt's own `bindings` field may serve as the trust source.
+2. The later `prepare_in_house_review_pool(paths, *, trust, expected_protection_bindings, source_root, results_root)` captures all twelve roles before parsing, performs exact code/source attestation, revalidates both protections from those snapshots, and requires byte-for-byte/equality of the recomputed bindings with the separately frozen expected bindings **before** Parquet decode or graph closure. It then checks full Parquet size/hash, file Arrow schema and every batch schema before `to_pylist`, scans the full expected row count with cross-batch UID uniqueness, builds the combined protected graph, and only then calls the frozen pure pool builder.
+
+`InHouseProtectionBindings` should preserve the design's separate meanings: historical union content digest versus raw artifact/receipt hashes; add-on content digest versus raw artifact/receipt hashes; combined protection digest versus `advpii_review.protected_keys_digest(combined_keys)`; and fixture raw versus consumed hashes (CRLF-to-LF only for fixture/rubric, review kept raw). It should carry the helper/source pins and provisional review state. `InHouseReviewBindings` then embeds the exact legacy bindings, these protection bindings, the externally frozen pin-manifest digest and closed execution-code role map. No labels or model output enter these records.
+
+## Attestation, disk adapter, and output publication
+
+The new I/O module should own a closed source registry for its parser, structure, grouping, legacy review helper, protection core/I/O, fixture validator, normalizer, new pure module, new I/O module and CLI. Attest trusted raw code hashes and module origins/loaded code before any input decoder. Check each live imported function/class/method/property against source-defined AST/code from the captured and pinned files, including aliases at use sites and CLI setup; a repository-wide hash alone is insufficient. Historical receipt helper hashes must retain their prior values. The pin manifest is decoded only after its hash/code bootstrap trust is supplied externally, then must equal that external role map.
+
+Follow the established `advpii_review_io` role-specific private snapshots and mutation-recheck pattern, but use descriptor-bound, no-follow reads and output operations from the reviewed fixture-I/O implementation rather than copying its private functions. Input capture must be bounded and reject symlinks/reparse points, replacement or changed inode. Keep the open approved results/output directory FDs and ancestor identity checks through success and failure publication. Restrict output names to the new package, private map and terminal manifest/failure receipt; exclusive 0600 files in a 0700 Linux directory, manifest last, no unsafe path-based cleanup. Require the supported POSIX FD primitives and fail closed on Windows until a separate ACL implementation is reviewed. Never put source text, UID, keys or exception text in logs/errors.
+
+The existing adversarial tests to adapt are the snapshot hooks and substitution cases in `test_advpii_review_io.py` and `test_contextual_fixture_protection_io.py`; Arrow conversion guard is `test_batch_schema_rejection_precedes_pylist_and_native_parser`. New Linux tests need to assert stage ordering by behavior (decoder/opener/converter hooks), all four protection-key collisions, bridge exclusion under the combined keys, and directory/parent replacement at each publication boundary. Synthetic host tests do not authorize actual preparation; root must run the Docker/Linux suite and independently review source/pins before any private run.
+
+## Open dependency
+
+The main-checkout pure `InHouseProtectionBindings` implementation is not yet integrated at this source checkpoint. The separate worktree copy is provisional because its author is still correcting the `None` invariant. Do not start I/O implementation against that unstable copy. Once root freezes the pure module and its receipt/tests, confirm the exact serialized API and source pin, then the root can issue a stable three-file I/O/CLI/test brief. No actual private add-on files, source rows, protected keys, fixture prompts, or final data were read for this map.

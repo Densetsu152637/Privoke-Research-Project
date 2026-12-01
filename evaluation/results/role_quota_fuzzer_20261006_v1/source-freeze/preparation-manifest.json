@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scope": "Provisional contextual head/last-block training; reused exploratory validation, no final access",
+  "inputs": {
+    "public": {
+      "path": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\public-negative-curriculum\\prompts.jsonl",
+      "sha256": "61b0d5c5f06fe0d948092f86044eb21c64a08c5f6d4f60ec6ecfb1466d42ecda"
+    },
+    "validation": {
+      "path": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\representation_20261004_v3\\prepared\\validation.jsonl",
+      "sha256": "d2d0c538e49f5bbc7a8f85887b9b8cfddb188a5ab9aae55c69ce26ae932be6d1"
+    },
+    "fixture": {
+      "path": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\contextual_fixtures_20261004_v1\\support\\fixture.jsonl",
+      "sha256": "d6c7d5d87235cd6b0f9d24eac43b30c3ace9f0bf4f421ef5d5d812de79827a17"
+    },
+    "index": {
+      "path": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\external_pii_20261004_prepared_v3\\exclusion-index.json",
+      "sha256": "c0700613a965e26b85a2511c8a721b2f808536f215b8fe6f18f0d3890634fc2d"
+    }
+  },
+  "counts": {
+    "retained_public_and_replay": 2172,
+    "excluded_validation_rows": 271,
+    "excluded_validation_groups": 190,
+    "authored_rows": 128,
+    "authored_families": 16,
+    "rows": 2300,
+    "groups": 1683,
+    "sensitivity_counts": {
+      "S0": 2203,
+      "S3": 61,
+      "S2": 36
+    }
+  },
+  "label_limitation": "Public negatives are annotation-proxy S0/PU; bootstrap replay and authored contextual labels are provisional, not independently established human truth.",
+  "final_access": "none; only pinned opaque exclusion index used",
+  "curriculum_sha256": "7b9fd0078bb7e1b7d08ac7c8bc9c14314058a317279f5384728c2d14b1cc23ce"
+}

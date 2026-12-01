@@ -1,0 +1,122 @@
+{
+  "bytes": 76841,
+  "count": 29,
+  "files": {
+    "Dockerfile": {
+      "bytes": 189,
+      "sha256": "1bed94d7f5532f921ced107fd04c0dd48439bb74902c5a08618a5c498d788d43"
+    },
+    "base-after.log": {
+      "bytes": 73,
+      "sha256": "9c5171f782b90e49fd6dfd56abe8d0469de3fded95b8f88aac9890d8d7ae5207"
+    },
+    "base-before.log": {
+      "bytes": 73,
+      "sha256": "9c5171f782b90e49fd6dfd56abe8d0469de3fded95b8f88aac9890d8d7ae5207"
+    },
+    "build01.log": {
+      "bytes": 2220,
+      "sha256": "9bb1002057fa20678887af4426f69cd5ceec7747c0d50ba5a8f1272633fdb783"
+    },
+    "commands.json": {
+      "bytes": 3856,
+      "sha256": "4e0ce04bd2964d487d048a10454133cf576b63e1244fd09014e9d5d03f4ae43f"
+    },
+    "compose.json": {
+      "bytes": 570,
+      "sha256": "c5cb89231ad16f5053f99e32f0fdc53364a9212e856388db93dda93986a9deab"
+    },
+    "corrective-study-record.md": {
+      "bytes": 3799,
+      "sha256": "35c9b9d8294602a4b28e119712c025cadd65c34b26959c3c4458b3331d5136c3"
+    },
+    "current-image-pins.json": {
+      "bytes": 920,
+      "sha256": "dd60f1431dfe0a6145ac7f8f695cef93000fe075aeff867ef600bf3e11151387"
+    },
+    "current-source-authority.json": {
+      "bytes": 5620,
+      "sha256": "6c4ec0e50a71f408b3a31cb04c0d15347578ffd3ce05b988948b8c37b9e715b4"
+    },
+    "diagnosis-observations.json": {
+      "bytes": 12105,
+      "sha256": "0c67ae65a6379b5c4b6555300874479957e41a617b89eb59991d0c4f8e378bc1"
+    },
+    "expected-source-pins.json": {
+      "bytes": 1846,
+      "sha256": "d9ad9180b51855ab59dd0306b21ea51dbb6a1127c70bc92b3ce3c465c0e43d07"
+    },
+    "image-after.log": {
+      "bytes": 4402,
+      "sha256": "a12cbc6912d92ec8e01d4b65808f5ff0c69d6c681450dedd1cf8a61dfa59fbbf"
+    },
+    "import-contract01.log": {
+      "bytes": 5525,
+      "sha256": "8876554dc14220aca87fa2e0de15df4a128eefd44eb60b04ec55457efe4969e8"
+    },
+    "import_boundary.py": {
+      "bytes": 6860,
+      "sha256": "08381ec5f546d0e2e6eda969cd3e4ffbbfac8ef97075a00aa36501e6c9b6e3a5"
+    },
+    "package.ps1": {
+      "bytes": 2415,
+      "sha256": "e322e96e7741fe16b577cc42698a6198e68427e2a600937d8dadc6200292e0e1"
+    },
+    "plan.md": {
+      "bytes": 5135,
+      "sha256": "be79df4099fff069e30f8004c799fb6f877750afb7a5473b8b8b4a59d4e10c36"
+    },
+    "preflight-integrity.json": {
+      "bytes": 3797,
+      "sha256": "ee41e5e0460442c8fcb87f21fa9e5587db2e269ad5a11f475f43737567c48d77"
+    },
+    "resource-and-cessation.json": {
+      "bytes": 592,
+      "sha256": "a7202e4468aefcab9ee51435472257dbccf17e34b8d0be840911a74ce255d154"
+    },
+    "resource-command-exits.json": {
+      "bytes": 51,
+      "sha256": "729487507d2d4a9dc192682034d8229c04ada0dd350cd50ef72227d519d9e785"
+    },
+    "resource-commands.json": {
+      "bytes": 849,
+      "sha256": "c0beafe07da861a87628103709a488bcc2a7b631d55ce69b52957e880b8febf4"
+    },
+    "resource-containers.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "resource-networks.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "result.md": {
+      "bytes": 5153,
+      "sha256": "f0f375892ed2c276838e18f989b29a4fc64f6b430ad54f3caf52801addff7aaf"
+    },
+    "retained-images-after.log": {
+      "bytes": 146,
+      "sha256": "cf7119d4c6c47193d5af25655795a8f0d99e75569b0b6e4927b740c2a7c85bba"
+    },
+    "seal.py": {
+      "bytes": 9189,
+      "sha256": "d7f72f96f7691bfab56a020f5e872ce7c5c991f29700400a682de0a1cb1189fe"
+    },
+    "services.log": {
+      "bytes": 21,
+      "sha256": "77dafa7d5d6c48d4fb9ce121ca2fd7e7970539128ba21ee9fdc2e36f210b485b"
+    },
+    "state-after.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "state-before.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "validation-record.json": {
+      "bytes": 1435,
+      "sha256": "62ca32ddc2ed922d604bb64f1cb9c76aa9c68fe840a6d7bb0e9f7b23aad106b7"
+    }
+  }
+}

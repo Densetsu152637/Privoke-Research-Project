@@ -1,0 +1,1021 @@
+{
+  "artifact_identity": {
+    "artifact_checksum": "14fcfe400a3e74e5236c49252e807dad2f2399fbfad1f2954e93bdbb52f06ea3",
+    "model_id": "privoke-presence-balanced",
+    "model_version": "v1.0.0",
+    "parameter_fingerprint": "5b85b2dc037454dee1e2815c21829436d8b94599ee3dcff32b69e07208fe4d43",
+    "threshold": 0.14451127175440553
+  },
+  "artifact_sha256": "cf37a27cf4add82644ba1deb2b66bae8e6cf6b6e298a3f864f2cb932c7105589",
+  "baseline_fit_manifest_sha256": "5406a1b58d9bc49e8f36ad5da94d6f9f2f36a093ec640b67bd14922c899609b1",
+  "bindings_after_sha256": {
+    "baseline_artifact": "0e78599f8a2b0b37eb391d584f1c50c7b551a0f2d0d82f60de939d0467459098",
+    "baseline_fit_manifest": "5406a1b58d9bc49e8f36ad5da94d6f9f2f36a093ec640b67bd14922c899609b1",
+    "baseline_frozen_files": {
+      "balanced_artifact": {
+        "path": "/workspace/evaluation/results/presence_profiles_20261004_v1/profiles/balanced/artifact.json",
+        "sha256": "0e78599f8a2b0b37eb391d584f1c50c7b551a0f2d0d82f60de939d0467459098"
+      },
+      "balanced_selection": {
+        "path": "/workspace/evaluation/results/presence_profiles_20261004_v1/profiles/balanced/selection.json",
+        "sha256": "bf10fa4569e83631ada45b2b3a5a6254e7f823e1a11b57a83397c9751f007aa0"
+      },
+      "efficient_artifact": {
+        "path": "/workspace/evaluation/results/presence_profiles_20261004_v1/profiles/efficient/artifact.json",
+        "sha256": "bdccb35ae6c98547ced0aa6d88a3742b9e29db014eaf5bdce17da53ab1a6a53c"
+      },
+      "efficient_selection": {
+        "path": "/workspace/evaluation/results/presence_profiles_20261004_v1/profiles/efficient/selection.json",
+        "sha256": "d809a4327eba137e47cdef26a9899c309d394346b4cf66da2ce8ab36d2a2ad7b"
+      },
+      "quality_artifact": {
+        "path": "/workspace/evaluation/results/presence_profiles_20261004_v1/profiles/quality/artifact.json",
+        "sha256": "ab7aac65d569cf32a647ffd52ac4f47e65a37fa49ca365b5775089e1ad7dfb83"
+      },
+      "quality_selection": {
+        "path": "/workspace/evaluation/results/presence_profiles_20261004_v1/profiles/quality/selection.json",
+        "sha256": "5ec4f78a9741d33c063bded403761d05127427a7234d8e8466eb359225d5a628"
+      },
+      "run_manifest": {
+        "path": "/workspace/evaluation/results/presence_profiles_20261004_v1/run-manifest.json",
+        "sha256": "5406a1b58d9bc49e8f36ad5da94d6f9f2f36a093ec640b67bd14922c899609b1"
+      }
+    },
+    "expanded_artifact": "cf37a27cf4add82644ba1deb2b66bae8e6cf6b6e298a3f864f2cb932c7105589",
+    "expanded_fit_manifest": "a8acfe1c0b3922add3e04368f66e638ab0a7d2fce8ddbf55e9db20bb4e534574",
+    "expanded_frozen_files": {
+      "balanced_artifact": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/profiles/balanced/C-10-artifact.json",
+        "sha256": "cf37a27cf4add82644ba1deb2b66bae8e6cf6b6e298a3f864f2cb932c7105589"
+      },
+      "balanced_selection": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/profiles/balanced/selection.json",
+        "sha256": "1ce36a43600994b300be78744d2b937093fb681faa3b650fa20193ac7a1a7dba"
+      },
+      "diagnostics.json": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/diagnostics.json",
+        "sha256": "f1ef06a69b12b9195b8205927f0ccc5f3e2354d76f15b4276c644c8dde23994a"
+      },
+      "efficient_artifact": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/profiles/efficient/C-10-artifact.json",
+        "sha256": "ceb1944c067f264430f87f3b451dfc264f618be325ffe5e8cde40d2e6103864f"
+      },
+      "efficient_selection": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/profiles/efficient/selection.json",
+        "sha256": "274d186ed98a28a7ba41ae361e8aa8c446bcbc81b378001aa1f3dbcb0ab50061"
+      },
+      "fit-freeze.json": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/fit-freeze.json",
+        "sha256": "11a5a5b928eca66be1849cb3305e45852dc6f8404be2d340f0eb27f45d4db73e"
+      },
+      "quality_artifact": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/profiles/quality/C-10-artifact.json",
+        "sha256": "90d5d8e14872119f90b629af31efe6e0234157d6b09a314ac616b627cd422610"
+      },
+      "quality_selection": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/profiles/quality/selection.json",
+        "sha256": "0c607935e6d4ecdc5fab8a22b5a8928fbb510435fe838a6c1c4b4e1c1031d5c1"
+      },
+      "run_manifest": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/run-manifest.json",
+        "sha256": "a8acfe1c0b3922add3e04368f66e638ab0a7d2fce8ddbf55e9db20bb4e534574"
+      }
+    },
+    "partitions": {
+      "meddies_heldout": "cfff4d0ddd694b82c3e3399ccebe800f05c785331d3ec1380cef133cc430073a",
+      "nemotron_heldout": "e55595a9b91f160788422a1ca274577b7fc7383380de2be57915f17e06326a44",
+      "train": "d762747b88e1c55e0877c64e7f0760efac49670a1c3fb33712dba00e29374c8b",
+      "validation": "d2d0c538e49f5bbc7a8f85887b9b8cfddb188a5ab9aae55c69ce26ae932be6d1"
+    },
+    "prepared_manifest": "2b8a63b168d72510ce4e61e03748bf5f7858bdc33b41d15f0095780164658e1c",
+    "protocol": "962198b384aaed7fd5fb98e10c778b295ac6403c0dd1ba5ea376c28ec786eafe"
+  },
+  "bindings_before": {
+    "baseline_artifact": {
+      "path": "/workspace/evaluation/results/presence_profiles_20261004_v1/profiles/balanced/artifact.json",
+      "sha256": "0e78599f8a2b0b37eb391d584f1c50c7b551a0f2d0d82f60de939d0467459098"
+    },
+    "baseline_fit_manifest_sha256": "5406a1b58d9bc49e8f36ad5da94d6f9f2f36a093ec640b67bd14922c899609b1",
+    "baseline_frozen_files": {
+      "balanced_artifact": {
+        "path": "/workspace/evaluation/results/presence_profiles_20261004_v1/profiles/balanced/artifact.json",
+        "sha256": "0e78599f8a2b0b37eb391d584f1c50c7b551a0f2d0d82f60de939d0467459098"
+      },
+      "balanced_selection": {
+        "path": "/workspace/evaluation/results/presence_profiles_20261004_v1/profiles/balanced/selection.json",
+        "sha256": "bf10fa4569e83631ada45b2b3a5a6254e7f823e1a11b57a83397c9751f007aa0"
+      },
+      "efficient_artifact": {
+        "path": "/workspace/evaluation/results/presence_profiles_20261004_v1/profiles/efficient/artifact.json",
+        "sha256": "bdccb35ae6c98547ced0aa6d88a3742b9e29db014eaf5bdce17da53ab1a6a53c"
+      },
+      "efficient_selection": {
+        "path": "/workspace/evaluation/results/presence_profiles_20261004_v1/profiles/efficient/selection.json",
+        "sha256": "d809a4327eba137e47cdef26a9899c309d394346b4cf66da2ce8ab36d2a2ad7b"
+      },
+      "quality_artifact": {
+        "path": "/workspace/evaluation/results/presence_profiles_20261004_v1/profiles/quality/artifact.json",
+        "sha256": "ab7aac65d569cf32a647ffd52ac4f47e65a37fa49ca365b5775089e1ad7dfb83"
+      },
+      "quality_selection": {
+        "path": "/workspace/evaluation/results/presence_profiles_20261004_v1/profiles/quality/selection.json",
+        "sha256": "5ec4f78a9741d33c063bded403761d05127427a7234d8e8466eb359225d5a628"
+      },
+      "run_manifest": {
+        "path": "/workspace/evaluation/results/presence_profiles_20261004_v1/run-manifest.json",
+        "sha256": "5406a1b58d9bc49e8f36ad5da94d6f9f2f36a093ec640b67bd14922c899609b1"
+      }
+    },
+    "expanded_artifact": {
+      "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/profiles/balanced/C-10-artifact.json",
+      "sha256": "cf37a27cf4add82644ba1deb2b66bae8e6cf6b6e298a3f864f2cb932c7105589"
+    },
+    "expanded_fit_manifest_sha256": "a8acfe1c0b3922add3e04368f66e638ab0a7d2fce8ddbf55e9db20bb4e534574",
+    "expanded_frozen_files": {
+      "balanced_artifact": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/profiles/balanced/C-10-artifact.json",
+        "sha256": "cf37a27cf4add82644ba1deb2b66bae8e6cf6b6e298a3f864f2cb932c7105589"
+      },
+      "balanced_selection": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/profiles/balanced/selection.json",
+        "sha256": "1ce36a43600994b300be78744d2b937093fb681faa3b650fa20193ac7a1a7dba"
+      },
+      "diagnostics.json": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/diagnostics.json",
+        "sha256": "f1ef06a69b12b9195b8205927f0ccc5f3e2354d76f15b4276c644c8dde23994a"
+      },
+      "efficient_artifact": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/profiles/efficient/C-10-artifact.json",
+        "sha256": "ceb1944c067f264430f87f3b451dfc264f618be325ffe5e8cde40d2e6103864f"
+      },
+      "efficient_selection": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/profiles/efficient/selection.json",
+        "sha256": "274d186ed98a28a7ba41ae361e8aa8c446bcbc81b378001aa1f3dbcb0ab50061"
+      },
+      "fit-freeze.json": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/fit-freeze.json",
+        "sha256": "11a5a5b928eca66be1849cb3305e45852dc6f8404be2d340f0eb27f45d4db73e"
+      },
+      "quality_artifact": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/profiles/quality/C-10-artifact.json",
+        "sha256": "90d5d8e14872119f90b629af31efe6e0234157d6b09a314ac616b627cd422610"
+      },
+      "quality_selection": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/profiles/quality/selection.json",
+        "sha256": "0c607935e6d4ecdc5fab8a22b5a8928fbb510435fe838a6c1c4b4e1c1031d5c1"
+      },
+      "run_manifest": {
+        "path": "/workspace/evaluation/results/external_pii_profiles_20261004_v1/run-manifest.json",
+        "sha256": "a8acfe1c0b3922add3e04368f66e638ab0a7d2fce8ddbf55e9db20bb4e534574"
+      }
+    },
+    "partitions": {
+      "meddies_heldout": {
+        "path": "/workspace/evaluation/results/external_pii_20261004_prepared_v3/meddies-heldout.jsonl",
+        "sha256": "cfff4d0ddd694b82c3e3399ccebe800f05c785331d3ec1380cef133cc430073a"
+      },
+      "nemotron_heldout": {
+        "path": "/workspace/evaluation/results/external_pii_20261004_prepared_v3/nemotron-heldout.jsonl",
+        "sha256": "e55595a9b91f160788422a1ca274577b7fc7383380de2be57915f17e06326a44"
+      },
+      "train": {
+        "path": "/workspace/evaluation/results/external_pii_20261004_prepared_v3/train.jsonl",
+        "sha256": "d762747b88e1c55e0877c64e7f0760efac49670a1c3fb33712dba00e29374c8b"
+      },
+      "validation": {
+        "path": "/workspace/evaluation/results/external_pii_20261004_prepared_v3/validation.jsonl",
+        "sha256": "d2d0c538e49f5bbc7a8f85887b9b8cfddb188a5ab9aae55c69ce26ae932be6d1"
+      }
+    },
+    "prepared_manifest": {
+      "path": "/workspace/evaluation/results/external_pii_20261004_prepared_v3/manifest.json",
+      "sha256": "2b8a63b168d72510ce4e61e03748bf5f7858bdc33b41d15f0095780164658e1c"
+    },
+    "protocol": {
+      "path": "/workspace/evaluation/results/external_pii_rpc_20261004_v2/dataset-expansion-protocol.md",
+      "sha256": "962198b384aaed7fd5fb98e10c778b295ac6403c0dd1ba5ea376c28ec786eafe"
+    }
+  },
+  "bootstrap": {
+    "iterations": 2000,
+    "method": "shared_metrics_helper_cluster_when_groups_repeat_else_class_stratified_or_wilson",
+    "seed": 10102026
+  },
+  "control": "expanded",
+  "errors": [],
+  "evaluator_image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+  "expanded_fit_manifest_sha256": "a8acfe1c0b3922add3e04368f66e638ab0a7d2fce8ddbf55e9db20bb4e534574",
+  "finished_at_utc": "2026-10-03T20:53:41.704729+00:00",
+  "fit_source_revision": "85c7f475fb8ebd1529254e4135b774d98505ddb1",
+  "metrics": {
+    "by_document_format": {
+      "DICOM_METADATA": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 36,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 1,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 36,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 36,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 36
+      },
+      "FHIR_JSON": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 207,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 8,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 207,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 207,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 207
+      },
+      "HL7_V2": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 20,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 1,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 20,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 20,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 20
+      },
+      "JSON": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 53,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 2,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 53,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 53,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 53
+      },
+      "LIST": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 260,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 8,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 260,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 260,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 260
+      },
+      "MARKDOWN": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 73,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 3,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 73,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 73,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 73
+      },
+      "MESSY_NOTE": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 95,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 3,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 95,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 95,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 95
+      },
+      "PLAIN_TEXT": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 29,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 1,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 29,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 29,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 29
+      },
+      "TABULAR": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 111,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 5,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 111,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 111,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 111
+      },
+      "XML": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 115,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 4,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 115,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 115,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 115
+      }
+    },
+    "by_domain": {
+      "unavailable": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 999,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 36,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 999,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 999,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 999
+      }
+    },
+    "by_source": {
+      "Meddies/meddies-pii": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 999,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 36,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 999,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 999,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 999
+      }
+    },
+    "by_word_length": {
+      "0-19": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 1,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 1,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 1,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 1,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 1
+      },
+      "100+": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 841,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 36,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 841,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 841,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 841
+      },
+      "20-49": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 14,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 10,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 14,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 14,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 14
+      },
+      "50-99": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 143,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 21,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 143,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 143,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 143
+      }
+    },
+    "overall": {
+      "absent_examples": 0,
+      "accuracy": 1.0,
+      "balanced_accuracy": null,
+      "confidence_intervals_95": {
+        "iterations": 0,
+        "reason": "partition_lacks_both_label_strata",
+        "status": "not_computed"
+      },
+      "coverage": 1.0,
+      "error_rate": 0.0,
+      "evaluated_samples": 999,
+      "f1": 1.0,
+      "f2": 1.0,
+      "false_negative_rate": 0.0,
+      "false_negatives": 0,
+      "false_positive_rate": null,
+      "false_positives": 0,
+      "ground_truth_sensitive_rate": 1.0,
+      "group_count": 36,
+      "negative_predictive_value": null,
+      "non_sensitive_runtime_errors": 0,
+      "paper_result_valid": true,
+      "positive_examples": 999,
+      "precision": 1.0,
+      "predicted_sensitive_rate": 1.0,
+      "recall": 1.0,
+      "row_count": 999,
+      "runtime_errors": 0,
+      "sensitive_runtime_errors": 0,
+      "specificity": null,
+      "true_negatives": 0,
+      "true_positives": 999
+    },
+    "prompt_detection_recall_by_source_category": {
+      "address": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 922,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 36,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 922,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 922,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 922
+      },
+      "date": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 896,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 36,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 896,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 896,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 896
+      },
+      "email_address": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 777,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 36,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 777,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 777,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 777
+      },
+      "human_name": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 991,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 36,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 991,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 991,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 991
+      },
+      "id_number": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 955,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 36,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 955,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 955,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 955
+      },
+      "phone_number": {
+        "absent_examples": 0,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "confidence_intervals_95": {
+          "iterations": 0,
+          "reason": "source_stratum_interval_not_in_primary_plan",
+          "status": "not_computed"
+        },
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "evaluated_samples": 915,
+        "f1": 1.0,
+        "f2": 1.0,
+        "false_negative_rate": 0.0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_positives": 0,
+        "ground_truth_sensitive_rate": 1.0,
+        "group_count": 36,
+        "negative_predictive_value": null,
+        "non_sensitive_runtime_errors": 0,
+        "paper_result_valid": true,
+        "positive_examples": 915,
+        "precision": 1.0,
+        "predicted_sensitive_rate": 1.0,
+        "recall": 1.0,
+        "row_count": 915,
+        "runtime_errors": 0,
+        "sensitive_runtime_errors": 0,
+        "specificity": null,
+        "true_negatives": 0,
+        "true_positives": 915
+      }
+    }
+  },
+  "partition": "meddies_heldout",
+  "partition_rows": 999,
+  "partition_sha256": "cfff4d0ddd694b82c3e3399ccebe800f05c785331d3ec1380cef133cc430073a",
+  "predictions_sha256": "b791e043d169841ac2aa383d78ab861cc778af04cef1f9b19a5e43ffe9c03910",
+  "prepared_manifest_sha256": "2b8a63b168d72510ce4e61e03748bf5f7858bdc33b41d15f0095780164658e1c",
+  "prepared_source_revision": "85c7f475fb8ebd1529254e4135b774d98505ddb1",
+  "profile": "balanced",
+  "protocol_file": "/workspace/evaluation/results/external_pii_rpc_20261004_v2/dataset-expansion-protocol.md",
+  "protocol_sha256": "962198b384aaed7fd5fb98e10c778b295ac6403c0dd1ba5ea376c28ec786eafe",
+  "rows": 999,
+  "runtime_image_id": "sha256:a7ac1f2941b833eb98441de32c00464f08718b7c057ed769df385a4258f81eb3",
+  "schema_version": 1,
+  "source_revision": "083ee0c5fb38efdfb63ade634b185eba0c67432d",
+  "started_at_utc": "2026-10-03T20:53:14.024386+00:00",
+  "status": "complete",
+  "successful_rows": 999,
+  "target": "client-runtime:50054"
+}

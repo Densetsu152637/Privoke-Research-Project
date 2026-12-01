@@ -1,0 +1,21 @@
+{
+  "canary_contract.py": "feaa21067648e82f1c8d06ef7a7d23e35b072f83df5f8d957ba4f8a52da2c22f",
+  "continuation-release-template.json": "a6660572bbf1b046a7bd53e416b980e527d3df3a4f9e28dae7c175dd32e84c1c",
+  "continue_canaries.py": "005955a5bbb5ec59824f0d38a0d6ad8d24943865357a535408d731e6dec636ac",
+  "controller_c1r2.py": "90ae0b9fff267a43f1d4a47d4234f002c2c58a522d575c5a30dc92a8f5afd610",
+  "controller_main_c1.py": "af1bf0bd22103ea09aedbdf80e968db0660f74b70f3050ca9e2353d98200ecc6",
+  "freeze_orchestration.py": "c5330d6e95b98fbfa670048c8c2b0bae91a33a9fe2ba48c7709b4490cd41d1b0",
+  "orchestration-additional-checks.exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+  "orchestration-additional-checks.log": "cc7769dd9532c97f951e73a1adb9d8d1430bcdc690607d89e0232fd5fc954afc",
+  "orchestration-checkpoint.json": "4c8f64e4b055fd250ecd4250fef1d9b253f2e8cd5302dd29480d95bedd22dff2",
+  "orchestration-checks.exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+  "orchestration-checks.log": "a8330f8f6b517e8633de508aa6951c8bb12eb2ee7a5aeb1a22309349c13b1c44",
+  "orchestration-commands.json": "9f1ce112da127a6c895001f115e60a7ec3319d9b9663c7bb02ce7f545edaa806",
+  "orchestration-derived-delta.patch": "c6fe552db4b51f9d15fece04f837e0490f3b21e6c0d278ae104f7517ddf26b7c",
+  "orchestration-pins.json": "e6834c16a4dbf2a53b5bec793d4fb115ee6dfca1a742372169b09cba1b2b18dd",
+  "orchestration-result.md": "fb4eee2b2b68c567176859b05a4f751fe5a24893579adc0b6d3203c0f492abcc",
+  "prepare_orchestration.py": "fe106909eb1c664087091e1d896913261b86ad784a5e9e0040442e9b537a24d2",
+  "selection_c1.py": "944a6414a0a60daf4f183be12451513b2901884a40616053dfe8c1d35f231dd9",
+  "test_orchestration.py": "8cba1616250af207285c823c554dafd58d043f37f5a1d659f1869aaa01f03478",
+  "wire_contract.py": "be9156cfc97b7ae5ba62c8307027c9f337a2365669194f6be3cfcba7976cb73e"
+}

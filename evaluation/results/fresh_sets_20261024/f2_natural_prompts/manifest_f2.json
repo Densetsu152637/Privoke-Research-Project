@@ -1,0 +1,78 @@
+{
+  "set": "F2",
+  "label_status": "UNLABELLED - blind human adjudication pending (docs/research/fresh-evaluation-sources-20261024.md 4.1)",
+  "seed": 9102026,
+  "quotas": {
+    "oasst2": 2000,
+    "wildchat": 2500,
+    "dolly": 1500
+  },
+  "length_cap_chars": 433,
+  "length_cap_rule": "99th percentile of stripped length over all English PIIMB sentences (n=122842); prompts longer than the cap are excluded, not truncated",
+  "inputs": {
+    "oasst2": {
+      "path": "D:/Git Repositories/Privoke-Research-Project/evaluation/results/external-data/oasst2/179dd21fc55192153d94adb0e0ce8f69e222bf75/2023-11-05_oasst2_prompts.messages.jsonl.gz"
+    },
+    "dolly": {
+      "path": "D:/Git Repositories/Privoke-Research-Project/evaluation/results/external-data/dolly15k/bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a/databricks-dolly-15k.jsonl"
+    },
+    "wildchat": {
+      "path": "D:/Git Repositories/Privoke-Research-Project/evaluation/results/external-data/wildchat-1m/7d6490e462285cf85d91eabea0f9a954fbddcd1f/train-00000-of-00014.parquet"
+    }
+  },
+  "input_sha256": {
+    "oasst2": "087bb0de13a9491eca7e940378aefd24a6bd92d79da31b7495bb1df4ae7b7a02",
+    "dolly": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec",
+    "wildchat": "abec2a13129db8c0e6a2d3a51ff12644873c748205a6fdf6551fbcb34430e51c",
+    "piimb_sentences": "5ff46f3a80316318794f94596fa374060d70f2f32a85909f958cbabc70bae41f"
+  },
+  "funnel": {
+    "oasst2": {
+      "rows": 64592,
+      "not_english_or_not_initial_user_prompt": 40912,
+      "eligible_language": 23680,
+      "within_cap": 22765,
+      "within_cap_after_dedupe": 22495,
+      "over_length_cap": 915,
+      "duplicate_removed": 270
+    },
+    "dolly": {
+      "rows": 15011,
+      "eligible_language": 15011,
+      "within_cap": 14950,
+      "within_cap_after_dedupe": 14699,
+      "duplicate_removed": 251,
+      "over_length_cap": 61
+    },
+    "wildchat": {
+      "rows": 59857,
+      "eligible_language": 28175,
+      "over_length_cap": 10730,
+      "not_english_or_not_initial_user_prompt": 31682,
+      "within_cap": 17445,
+      "within_cap_after_dedupe": 15819,
+      "duplicate_removed": 1626
+    }
+  },
+  "selected": {
+    "rows": 6000,
+    "by_source": {
+      "wildchat": 2500,
+      "oasst2": 2000,
+      "dolly": 1500
+    },
+    "length_median": 74,
+    "length_p90": 254,
+    "length_max": 433,
+    "groups": 6000
+  },
+  "outputs_sha256": {
+    "f2_natural_prompts.jsonl": "a9510c817704a9c5d7731d846f4f52062069a63bff8b3f77635f3789e405dc39",
+    "f2_dataset_native_hints.jsonl": "86b5d1c1e8363f72d2e13cb8c37c495d726d4cc9224e5c6557b3ae63650adac3"
+  },
+  "notes": [
+    "Dataset-native flags (oasst pii label, WildChat redacted) are stored in a separate hints file and are stratification hints only, never labels.",
+    "WildChat first user turns come from shard train-00000-of-00014 only."
+  ],
+  "script_sha256": "d2cd1aeafeff94141b2dc700f1aba1b3195615496123d864e0492ce735fb8378"
+}

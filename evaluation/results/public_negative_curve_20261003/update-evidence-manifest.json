@@ -1,0 +1,16 @@
+{
+  "receipt_rows": 32,
+  "integrity_check": "ok",
+  "live_identity": {
+    "version": "v0.3.0+train.1",
+    "checksum": "8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015",
+    "file_sha256": "e4363fc47b0b4663f92d923842e2bfe635b0d7b2b165c9cd4a8fb2f4a7e66d93",
+    "canonical_payload_sha256": "bfa4b6f350d78479e45d94df8e9d0bbae08274c1784f37a416d7a040549f6dc6",
+    "parameter_fingerprint": "3b9b63c14e5a5e3e3a82051cdc349a3c9d452b156f355594e5f7b49cb215758c"
+  },
+  "files": {
+    "update-receipts.sqlite3": "e74438c6d6668a15cf25cd501af76b747cee86553e66bf91a35f6e393c9836e4",
+    "update-audit.jsonl": "7660cc0aca2b5981cdd89319327fc0cafae5a79add0cb5a06c88288165d71aab"
+  },
+  "live_matches_selected_payload": true
+}

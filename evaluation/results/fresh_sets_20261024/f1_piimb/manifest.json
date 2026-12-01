@@ -1,0 +1,47 @@
+{
+  "dataset": "piimb",
+  "revision": "4a13e9ffe6fd0d275efbde8afd4d8d8f1ffc2133",
+  "source_file": "data/test_sentences.jsonl",
+  "source_file_sha256": "5ff46f3a80316318794f94596fa374060d70f2f32a85909f958cbabc70bae41f",
+  "seed": 8102026,
+  "name": "piimb_fresh_f1",
+  "quota": {
+    "positives": 10000,
+    "negatives": 6446
+  },
+  "max_per_group": 3,
+  "share_groups_across_classes": true,
+  "groups_in_both_classes": 1313,
+  "exclusion_files": [
+    "D:/Git Repositories/Privoke-Research-Project/evaluation/results/fresh_sets_20261024/exclusion_union.json"
+  ],
+  "exclusion_groups": 13218,
+  "exclusion_groups_sha256": "fd4bd41548cbf883d84c2fccb0f719315f05e0fe3ac43de75048e5b7af91d957",
+  "population": {
+    "conflicting_duplicate": 80,
+    "duplicate": 15274,
+    "eligible_rows": 36836,
+    "excluded_group": 70732,
+    "ids_disambiguated": 38,
+    "non_english": 27180,
+    "rows_seen": 150022
+  },
+  "selected": {
+    "rows": 16446,
+    "positives": 10000,
+    "groups": 8184,
+    "by_source": {
+      "ai4privacy/pii-masking-openpii-1m|pii": 3374,
+      "gretelai/gretel-pii-masking-en-v1|pii": 3325,
+      "piimb/privy|pii": 1614,
+      "piimb/privy|clean": 830,
+      "nvidia/Nemotron-PII|clean": 2088,
+      "ai4privacy/pii-masking-openpii-1m|clean": 1504,
+      "gretelai/gretel-pii-masking-en-v1|clean": 2024,
+      "nvidia/Nemotron-PII|pii": 1687
+    },
+    "entity_count": 24134
+  },
+  "output_sha256": "8ba37b336a321981544d4743c4e6784b03c32132ee44be7bc154b6c1488902fa",
+  "script_sha256": "4e804f6f01536778aa0b534223333881f9fe009ad34b43c075a16f1f8dd85837"
+}

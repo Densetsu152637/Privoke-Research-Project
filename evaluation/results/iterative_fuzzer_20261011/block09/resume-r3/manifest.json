@@ -1,0 +1,24 @@
+{
+  "files": {
+    "README.md": "64856619a85141c57cb286d0af88786b6f88f0ba44cd662681e716746185b043",
+    "chain.json": "69b2331a021c799ef1b194539118048b065c35b5e167bec3dbae7a12e9a31bef",
+    "compose.json": "e104b89d388960de40c4cf9394da4aca3c3d50a8698e0263cf4327ea884b9566",
+    "entrypoint.py": "06d26cf63ada5810541a117d28d5539e6f9b95b50993f5c4c6b3056bdf1f2c55",
+    "fork-canary-release.template.json": "d14da32cb33c182950594b5f01a8ab4eee690aa5c08c5b178e18ded14fc64d08",
+    "freeze_preparation.py": "763db276d5624cfd947a23d9d906c2906b1b9b5cc3df7617fede657eeb8afac7",
+    "main-release.template.json": "9984d54a1ba677790b587ee32b923edb9fa8c73d9b56421cfca048ee484778d5",
+    "pins.json": "7f4132293ffe3198d62f4ecff37bd49cbad99c44a7e3f1348ea0b423a9bfc605",
+    "r3-repair.patch": "9059e91ade7cbbfef9ec5a24fdb9971d114b95a857b5b943dc19c2b4184daf85",
+    "result.json": "4afdd8da43859ba8e61e1fcf0a3579c017830989d29ad6c8efea42aae5f16961",
+    "result.md": "2451e9032eb554206f68f3c3db93fe04133785df7944a4b1092bc25b9c2f5685",
+    "root-recovery-acceptance.json": "e1bcd5c13d8c202c31c3f37843a1523880b594236962b8c3e70936f5dfcd559a",
+    "root-zero-fit-acceptance.json": "c90ecc212c5f781c080d490f02e0763d1252afc9bccc5af43dfa5d9888d3b9c6",
+    "seal_result.py": "0f9e719e4a3b47d2f0b821856c29fba9e949f1a9d06bde3f061087b76f931df3",
+    "test_resume.py": "2765d584afc7ed03295bbd241791d54f24cb5b44efc1737a65ccb7370e8a3e1e",
+    "tests.exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "tests.log": "46f2ed1b629ecc978f204ec0aed5dc395eaa32a91844abc7a5bc11dc45de70b0",
+    "warmup-resume-release.template.json": "8719d41ebd2851b447953d654f29f2d98e3ed148bd64544a73f5defaa04801a0"
+  },
+  "schema": 1,
+  "task": "IM09-RESUME-R3-PREP"
+}

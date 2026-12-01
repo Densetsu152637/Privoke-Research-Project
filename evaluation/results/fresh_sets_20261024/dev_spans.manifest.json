@@ -1,0 +1,9 @@
+{
+  "development_rows": 502,
+  "joined": 502,
+  "uid_with_multiple_piimb_rows": 12,
+  "output_sha256": "43e1d382da6b9ae29d6cb6e76ae16876388b430f1476e1ef32bcc107a109a4fe",
+  "development_sha256": "65bf02af1f9f7167a5aa5eaaa8aeac54111c90d009585ed36570d3ce0a635095",
+  "sentences_sha256": "5ff46f3a80316318794f94596fa374060d70f2f32a85909f958cbabc70bae41f",
+  "script_sha256": "d2cd1aeafeff94141b2dc700f1aba1b3195615496123d864e0492ce735fb8378"
+}

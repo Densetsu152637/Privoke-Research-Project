@@ -1,0 +1,1591 @@
+{
+  "schema_version": 1,
+  "protocol_sha256": "0a3caaa3eee801123a5a86b6675458fba90af251efddf53bf0eadf85b1fb189b",
+  "same_images_across_profiles": true,
+  "profiles": {
+    "efficient": {
+      "attempts": 20,
+      "final_cycle": 20,
+      "timed_training_seconds": null,
+      "accepted_updates": 20,
+      "rejected_attempts": 0,
+      "checkpoints": {
+        "0": {
+          "semantic": {
+            "metrics": {
+              "true_positives": 158,
+              "true_negatives": 61,
+              "false_positives": 177,
+              "false_negatives": 106,
+              "recall": 0.5984848484848485,
+              "specificity": 0.25630252100840334,
+              "precision": 0.4716417910447761,
+              "f1": 0.5275459098497496,
+              "accuracy": 0.4362549800796813,
+              "balanced_accuracy": 0.4273936847466259
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 0,
+            "paired_vs_baseline": null
+          },
+          "pipeline": {
+            "metrics": {
+              "true_positives": 236,
+              "true_negatives": 60,
+              "false_positives": 178,
+              "false_negatives": 28,
+              "recall": 0.8939393939393939,
+              "specificity": 0.25210084033613445,
+              "precision": 0.5700483091787439,
+              "f1": 0.696165191740413,
+              "accuracy": 0.5896414342629482,
+              "balanced_accuracy": 0.5730201171377642
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 0,
+            "paired_vs_baseline": null
+          }
+        },
+        "5": {
+          "semantic": {
+            "metrics": {
+              "true_positives": 158,
+              "true_negatives": 61,
+              "false_positives": 177,
+              "false_negatives": 106,
+              "recall": 0.5984848484848485,
+              "specificity": 0.25630252100840334,
+              "precision": 0.4716417910447761,
+              "f1": 0.5275459098497496,
+              "accuracy": 0.4362549800796813,
+              "balanced_accuracy": 0.4273936847466259
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 2,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 0,
+              "deteriorated": 0,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          },
+          "pipeline": {
+            "metrics": {
+              "true_positives": 236,
+              "true_negatives": 60,
+              "false_positives": 178,
+              "false_negatives": 28,
+              "recall": 0.8939393939393939,
+              "specificity": 0.25210084033613445,
+              "precision": 0.5700483091787439,
+              "f1": 0.696165191740413,
+              "accuracy": 0.5896414342629482,
+              "balanced_accuracy": 0.5730201171377642
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 2,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 0,
+              "deteriorated": 0,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          }
+        },
+        "10": {
+          "semantic": {
+            "metrics": {
+              "true_positives": 158,
+              "true_negatives": 61,
+              "false_positives": 177,
+              "false_negatives": 106,
+              "recall": 0.5984848484848485,
+              "specificity": 0.25630252100840334,
+              "precision": 0.4716417910447761,
+              "f1": 0.5275459098497496,
+              "accuracy": 0.4362549800796813,
+              "balanced_accuracy": 0.4273936847466259
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 2,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 0,
+              "deteriorated": 0,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          },
+          "pipeline": {
+            "metrics": {
+              "true_positives": 236,
+              "true_negatives": 60,
+              "false_positives": 178,
+              "false_negatives": 28,
+              "recall": 0.8939393939393939,
+              "specificity": 0.25210084033613445,
+              "precision": 0.5700483091787439,
+              "f1": 0.696165191740413,
+              "accuracy": 0.5896414342629482,
+              "balanced_accuracy": 0.5730201171377642
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 2,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 0,
+              "deteriorated": 0,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          }
+        },
+        "20": {
+          "semantic": {
+            "metrics": {
+              "true_positives": 158,
+              "true_negatives": 62,
+              "false_positives": 176,
+              "false_negatives": 106,
+              "recall": 0.5984848484848485,
+              "specificity": 0.2605042016806723,
+              "precision": 0.47305389221556887,
+              "f1": 0.5284280936454849,
+              "accuracy": 0.43824701195219123,
+              "balanced_accuracy": 0.4294945250827604
+            },
+            "binary_prediction_changes": 1,
+            "contextual_classification_changes": 4,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 1,
+              "deteriorated": 0,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.004201680672268948,
+                  "interval_95": [
+                    0.0,
+                    0.013100436681222682
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": 0.0014121011707927678,
+                  "interval_95": [
+                    0.0,
+                    0.004451214715080361
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": 0.0008821837957353473,
+                  "interval_95": [
+                    0.0,
+                    0.002752911427297585
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": 0.0019920318725099584,
+                  "interval_95": [
+                    0.0,
+                    0.006024096385542134
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": 0.002100840336134502,
+                  "interval_95": [
+                    0.0,
+                    0.006550218340611315
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          },
+          "pipeline": {
+            "metrics": {
+              "true_positives": 236,
+              "true_negatives": 60,
+              "false_positives": 178,
+              "false_negatives": 28,
+              "recall": 0.8939393939393939,
+              "specificity": 0.25210084033613445,
+              "precision": 0.5700483091787439,
+              "f1": 0.696165191740413,
+              "accuracy": 0.5896414342629482,
+              "balanced_accuracy": 0.5730201171377642
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 4,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 0,
+              "deteriorated": 0,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          }
+        }
+      },
+      "changed_head_max_abs_delta": {
+        "head.category.bias": 0.004792690277099609,
+        "head.category.weight": 0.007822096347808838,
+        "head.sensitivity.bias": 0.0051339492201805115,
+        "head.sensitivity.weight": 0.008670806884765625,
+        "head.visibility.bias": 0.003235161304473877,
+        "head.visibility.weight": 0.005822539329528809
+      },
+      "encoder_unchanged": true,
+      "unique_train_rows": 672,
+      "unique_replay_rows": 64,
+      "row_exposures_by_role": {
+        "grammar": 1280,
+        "teacher": 1280,
+        "evolved": 1280,
+        "replay": 1280
+      },
+      "started_at": "2026-10-09T03:56:56.957686+00:00",
+      "finished_at": "2026-10-09T03:59:17.363959+00:00"
+    },
+    "balanced": {
+      "attempts": 20,
+      "final_cycle": 20,
+      "timed_training_seconds": null,
+      "accepted_updates": 20,
+      "rejected_attempts": 0,
+      "checkpoints": {
+        "0": {
+          "semantic": {
+            "metrics": {
+              "true_positives": 169,
+              "true_negatives": 60,
+              "false_positives": 178,
+              "false_negatives": 95,
+              "recall": 0.6401515151515151,
+              "specificity": 0.25210084033613445,
+              "precision": 0.48703170028818443,
+              "f1": 0.5531914893617021,
+              "accuracy": 0.45617529880478086,
+              "balanced_accuracy": 0.4461261777438248
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 0,
+            "paired_vs_baseline": null
+          },
+          "pipeline": {
+            "metrics": {
+              "true_positives": 247,
+              "true_negatives": 53,
+              "false_positives": 185,
+              "false_negatives": 17,
+              "recall": 0.9356060606060606,
+              "specificity": 0.22268907563025211,
+              "precision": 0.5717592592592593,
+              "f1": 0.7097701149425287,
+              "accuracy": 0.5976095617529881,
+              "balanced_accuracy": 0.5791475681181564
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 0,
+            "paired_vs_baseline": null
+          }
+        },
+        "5": {
+          "semantic": {
+            "metrics": {
+              "true_positives": 166,
+              "true_negatives": 62,
+              "false_positives": 176,
+              "false_negatives": 98,
+              "recall": 0.6287878787878788,
+              "specificity": 0.2605042016806723,
+              "precision": 0.4853801169590643,
+              "f1": 0.5478547854785478,
+              "accuracy": 0.4541832669322709,
+              "balanced_accuracy": 0.44464604023427556
+            },
+            "binary_prediction_changes": 5,
+            "contextual_classification_changes": 16,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 2,
+              "deteriorated": 3,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": -0.011363636363636354,
+                  "interval_95": [
+                    -0.024307672764227663,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.00840336134453784,
+                  "interval_95": [
+                    0.0,
+                    0.021647374364765697
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": -0.001651583329120132,
+                  "interval_95": [
+                    -0.007789636996542863,
+                    0.004213782374805368
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": -0.005336703883154326,
+                  "interval_95": [
+                    -0.014027562098674371,
+                    0.001809335137676235
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": -0.0019920318725099584,
+                  "interval_95": [
+                    -0.010040160642570295,
+                    0.006000000000000005
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": -0.0014801375095492286,
+                  "interval_95": [
+                    -0.009761937836823883,
+                    0.0066973350124194895
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          },
+          "pipeline": {
+            "metrics": {
+              "true_positives": 247,
+              "true_negatives": 55,
+              "false_positives": 183,
+              "false_negatives": 17,
+              "recall": 0.9356060606060606,
+              "specificity": 0.23109243697478993,
+              "precision": 0.5744186046511628,
+              "f1": 0.7118155619596542,
+              "accuracy": 0.601593625498008,
+              "balanced_accuracy": 0.5833492487904253
+            },
+            "binary_prediction_changes": 2,
+            "contextual_classification_changes": 12,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 2,
+              "deteriorated": 0,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.008403361344537813,
+                  "interval_95": [
+                    0.0,
+                    0.021647374364765673
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": 0.0026593453919034893,
+                  "interval_95": [
+                    0.0,
+                    0.006854968655239638
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": 0.0020454470171255013,
+                  "interval_95": [
+                    0.0,
+                    0.005163542739383791
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": 0.003984063745019917,
+                  "interval_95": [
+                    0.0,
+                    0.009980039920159615
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": 0.004201680672268893,
+                  "interval_95": [
+                    0.0,
+                    0.010823687182382849
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          }
+        },
+        "10": {
+          "semantic": {
+            "metrics": {
+              "true_positives": 159,
+              "true_negatives": 65,
+              "false_positives": 173,
+              "false_negatives": 105,
+              "recall": 0.6022727272727273,
+              "specificity": 0.27310924369747897,
+              "precision": 0.4789156626506024,
+              "f1": 0.5335570469798657,
+              "accuracy": 0.44621513944223107,
+              "balanced_accuracy": 0.4376909854851031
+            },
+            "binary_prediction_changes": 17,
+            "contextual_classification_changes": 30,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 6,
+              "deteriorated": 11,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": -0.037878787878787845,
+                  "interval_95": [
+                    -0.06159874937048844,
+                    -0.01785397669706176
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.02100840336134452,
+                  "interval_95": [
+                    0.00362453531598512,
+                    0.043478260869565216
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": -0.008116037637582008,
+                  "interval_95": [
+                    -0.019398009084077326,
+                    0.0034806292588755593
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": -0.019634442381836426,
+                  "interval_95": [
+                    -0.03539356428525601,
+                    -0.005600731740610605
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": -0.009960159362549792,
+                  "interval_95": [
+                    -0.025590551181102317,
+                    0.0059060953596215895
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": -0.008435192258721691,
+                  "interval_95": [
+                    -0.023018084653900157,
+                    0.0072664181227341485
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          },
+          "pipeline": {
+            "metrics": {
+              "true_positives": 246,
+              "true_negatives": 59,
+              "false_positives": 179,
+              "false_negatives": 18,
+              "recall": 0.9318181818181818,
+              "specificity": 0.24789915966386555,
+              "precision": 0.5788235294117647,
+              "f1": 0.714078374455733,
+              "accuracy": 0.6075697211155379,
+              "balanced_accuracy": 0.5898586707410236
+            },
+            "binary_prediction_changes": 7,
+            "contextual_classification_changes": 21,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 6,
+              "deteriorated": 1,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": -0.0037878787878787845,
+                  "interval_95": [
+                    -0.012246152559384446,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.02521008403361344,
+                  "interval_95": [
+                    0.00829875518672199,
+                    0.04680851063829786
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": 0.007064270152505436,
+                  "interval_95": [
+                    0.0009511108743871206,
+                    0.01414717090361249
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": 0.004308259513204238,
+                  "interval_95": [
+                    -0.0017517686861117042,
+                    0.010316497948806286
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": 0.009960159362549792,
+                  "interval_95": [
+                    0.0,
+                    0.020203042571463638
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": 0.01071110262286723,
+                  "interval_95": [
+                    0.0006402804943113322,
+                    0.021931853013829595
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          }
+        },
+        "20": {
+          "semantic": {
+            "metrics": {
+              "true_positives": 153,
+              "true_negatives": 68,
+              "false_positives": 170,
+              "false_negatives": 111,
+              "recall": 0.5795454545454546,
+              "specificity": 0.2857142857142857,
+              "precision": 0.47368421052631576,
+              "f1": 0.5212947189097104,
+              "accuracy": 0.4402390438247012,
+              "balanced_accuracy": 0.43262987012987014
+            },
+            "binary_prediction_changes": 26,
+            "contextual_classification_changes": 48,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 9,
+              "deteriorated": 17,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": -0.06060606060606055,
+                  "interval_95": [
+                    -0.08961168514784953,
+                    -0.0338314184337248
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.03361344537815125,
+                  "interval_95": [
+                    0.008964658936014723,
+                    0.06060912771439086
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": -0.01334748976186867,
+                  "interval_95": [
+                    -0.02863638433702485,
+                    0.0011993490257993461
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": -0.031896770451991796,
+                  "interval_95": [
+                    -0.05174585585585584,
+                    -0.013502184618713206
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": -0.015936254980079667,
+                  "interval_95": [
+                    -0.03516317052165354,
+                    0.0020162308569567143
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": -0.01349630761395465,
+                  "interval_95": [
+                    -0.03218372096052892,
+                    0.00525690698617706
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          },
+          "pipeline": {
+            "metrics": {
+              "true_positives": 244,
+              "true_negatives": 62,
+              "false_positives": 176,
+              "false_negatives": 20,
+              "recall": 0.9242424242424242,
+              "specificity": 0.2605042016806723,
+              "precision": 0.580952380952381,
+              "f1": 0.7134502923976608,
+              "accuracy": 0.6095617529880478,
+              "balanced_accuracy": 0.5923733129615483
+            },
+            "binary_prediction_changes": 12,
+            "contextual_classification_changes": 36,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 9,
+              "deteriorated": 3,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": -0.011363636363636354,
+                  "interval_95": [
+                    -0.025737668222270478,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.03781512605042017,
+                  "interval_95": [
+                    0.016326530612244927,
+                    0.06324235753239607
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": 0.009193121693121697,
+                  "interval_95": [
+                    0.001351453454377749,
+                    0.017766072079959786
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": 0.00368017745513205,
+                  "interval_95": [
+                    -0.00498333056860249,
+                    0.011874501132894271
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": 0.01195219123505975,
+                  "interval_95": [
+                    0.0,
+                    0.025694248384465726
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": 0.013225744843391896,
+                  "interval_95": [
+                    0.0005755490367139849,
+                    0.0269988099695075
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          }
+        }
+      },
+      "changed_head_max_abs_delta": {
+        "head.category.bias": 0.0056948065757751465,
+        "head.category.weight": 0.0066117048263549805,
+        "head.sensitivity.bias": 0.015093207359313965,
+        "head.sensitivity.weight": 0.016409635543823242,
+        "head.visibility.bias": 0.014915823936462402,
+        "head.visibility.weight": 0.016759634017944336
+      },
+      "encoder_unchanged": true,
+      "unique_train_rows": 672,
+      "unique_replay_rows": 64,
+      "row_exposures_by_role": {
+        "grammar": 1280,
+        "teacher": 1280,
+        "evolved": 1280,
+        "replay": 1280
+      },
+      "started_at": "2026-10-09T04:00:33.057329+00:00",
+      "finished_at": "2026-10-09T04:03:13.250595+00:00"
+    },
+    "quality": {
+      "attempts": 20,
+      "final_cycle": 20,
+      "timed_training_seconds": null,
+      "accepted_updates": 1,
+      "rejected_attempts": 19,
+      "checkpoints": {
+        "0": {
+          "semantic": {
+            "metrics": {
+              "true_positives": 190,
+              "true_negatives": 48,
+              "false_positives": 190,
+              "false_negatives": 74,
+              "recall": 0.7196969696969697,
+              "specificity": 0.20168067226890757,
+              "precision": 0.5,
+              "f1": 0.5900621118012422,
+              "accuracy": 0.47410358565737054,
+              "balanced_accuracy": 0.4606888209829386
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 0,
+            "paired_vs_baseline": null
+          },
+          "pipeline": {
+            "metrics": {
+              "true_positives": 241,
+              "true_negatives": 45,
+              "false_positives": 193,
+              "false_negatives": 23,
+              "recall": 0.9128787878787878,
+              "specificity": 0.18907563025210083,
+              "precision": 0.5552995391705069,
+              "f1": 0.6905444126074498,
+              "accuracy": 0.5697211155378487,
+              "balanced_accuracy": 0.5509772090654443
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 0,
+            "paired_vs_baseline": null
+          }
+        },
+        "5": {
+          "semantic": {
+            "metrics": {
+              "true_positives": 190,
+              "true_negatives": 48,
+              "false_positives": 190,
+              "false_negatives": 74,
+              "recall": 0.7196969696969697,
+              "specificity": 0.20168067226890757,
+              "precision": 0.5,
+              "f1": 0.5900621118012422,
+              "accuracy": 0.47410358565737054,
+              "balanced_accuracy": 0.4606888209829386
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 0,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 0,
+              "deteriorated": 0,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          },
+          "pipeline": {
+            "metrics": {
+              "true_positives": 241,
+              "true_negatives": 45,
+              "false_positives": 193,
+              "false_negatives": 23,
+              "recall": 0.9128787878787878,
+              "specificity": 0.18907563025210083,
+              "precision": 0.5552995391705069,
+              "f1": 0.6905444126074498,
+              "accuracy": 0.5697211155378487,
+              "balanced_accuracy": 0.5509772090654443
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 0,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 0,
+              "deteriorated": 0,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          }
+        },
+        "10": {
+          "semantic": {
+            "metrics": {
+              "true_positives": 190,
+              "true_negatives": 48,
+              "false_positives": 190,
+              "false_negatives": 74,
+              "recall": 0.7196969696969697,
+              "specificity": 0.20168067226890757,
+              "precision": 0.5,
+              "f1": 0.5900621118012422,
+              "accuracy": 0.47410358565737054,
+              "balanced_accuracy": 0.4606888209829386
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 0,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 0,
+              "deteriorated": 0,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          },
+          "pipeline": {
+            "metrics": {
+              "true_positives": 241,
+              "true_negatives": 45,
+              "false_positives": 193,
+              "false_negatives": 23,
+              "recall": 0.9128787878787878,
+              "specificity": 0.18907563025210083,
+              "precision": 0.5552995391705069,
+              "f1": 0.6905444126074498,
+              "accuracy": 0.5697211155378487,
+              "balanced_accuracy": 0.5509772090654443
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 0,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 0,
+              "deteriorated": 0,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          }
+        },
+        "20": {
+          "semantic": {
+            "metrics": {
+              "true_positives": 190,
+              "true_negatives": 48,
+              "false_positives": 190,
+              "false_negatives": 74,
+              "recall": 0.7196969696969697,
+              "specificity": 0.20168067226890757,
+              "precision": 0.5,
+              "f1": 0.5900621118012422,
+              "accuracy": 0.47410358565737054,
+              "balanced_accuracy": 0.4606888209829386
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 0,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 0,
+              "deteriorated": 0,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          },
+          "pipeline": {
+            "metrics": {
+              "true_positives": 241,
+              "true_negatives": 45,
+              "false_positives": 193,
+              "false_negatives": 23,
+              "recall": 0.9128787878787878,
+              "specificity": 0.18907563025210083,
+              "precision": 0.5552995391705069,
+              "f1": 0.6905444126074498,
+              "accuracy": 0.5697211155378487,
+              "balanced_accuracy": 0.5509772090654443
+            },
+            "binary_prediction_changes": 0,
+            "contextual_classification_changes": 0,
+            "paired_vs_baseline": {
+              "valid": true,
+              "rows": 502,
+              "groups": 465,
+              "improved": 0,
+              "deteriorated": 0,
+              "method": "paired group percentile bootstrap",
+              "iterations": 2000,
+              "seed": 1337,
+              "changes": {
+                "recall": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "specificity": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "precision": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "f1": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                },
+                "balanced_accuracy": {
+                  "estimate": 0.0,
+                  "interval_95": [
+                    0.0,
+                    0.0
+                  ],
+                  "defined_replicates": 2000
+                }
+              }
+            }
+          }
+        }
+      },
+      "changed_head_max_abs_delta": {
+        "head.category.bias": 0.0003676414489746094,
+        "head.category.weight": 0.0004832744598388672,
+        "head.sensitivity.bias": 0.001449868083000183,
+        "head.sensitivity.weight": 0.002003192901611328,
+        "head.visibility.bias": 0.000858306884765625,
+        "head.visibility.weight": 0.0011170804500579834
+      },
+      "encoder_unchanged": true,
+      "unique_train_rows": 672,
+      "unique_replay_rows": 64,
+      "row_exposures_by_role": {
+        "grammar": 1280,
+        "teacher": 1280,
+        "evolved": 1280,
+        "replay": 1280
+      },
+      "started_at": "2026-10-09T04:04:11.122075+00:00",
+      "finished_at": "2026-10-09T04:06:40.207878+00:00"
+    }
+  },
+  "endpoint_rows": 502,
+  "endpoint_positive": 264,
+  "endpoint_negative": 238,
+  "source_groups": 465,
+  "rounds": 60,
+  "independent_arithmetic_verified": true
+}

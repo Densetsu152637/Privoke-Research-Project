@@ -1,0 +1,30 @@
+# Independent residual-evidence review
+
+Read-only review at root `af91493b39ec9004ee22fc28c46f187ed4286c22`. Verdict: CLEAR for the measured residual counts and conditional specificity bound. This does not validate a new model, establish joint 90%/90% performance, or authorize a new experiment without its prospective protocol.
+
+## Evidence and independent checks
+
+- Analysis script SHA-256: `beadea0bf2e8160a5c46a689b8583888a6a2da73447effb0166c202a31923d84`.
+- Aggregate SHA-256: `203912b9cd0c2601f12aca95ce7b327cdbf569fe96e84c92664a4874e714ad8f`.
+- Source-only metadata manifest SHA-256: `72dc1361bbcfedb9cd5e00f46d5145268ab6f98934f2beb1e7c8822ae32eedbf`; both archived source files matched their declared hashes and lengths. These are source-document commitments, not a row-level audit of the new dataset.
+- Independent standard-library calculations, without importing the producer/caller, verified nine original-control report/prediction sets, 17,532 raw-file SHA commitments, pinned validation/development/selection/manifest hashes, exact ordered ID/truth/group joins, confusion counts/rates, returned-layer detection union, documented skipped-layer error strings, all six selected layer-pattern/overlap/path tables, trace-count tables, and descriptive source-prefix tables. This is a subset of the full historical primary study, not 17,532 new inferences. Unknown prefixes remain aggregated into `other_source` as documented.
+
+The validation regex/NER control is TP/TN/FP/FN **365/466/27/110**; the development returned regex/NER union is **193/225/13/71**. The conditional specificity ceilings are **94.5233%** and **94.5378%**. The 90% specificity budgets are respectively **49** and **23** total false positives. Thus the immutable nonsemantic floor does not itself rule out 90% specificity; it does not show a learnable solution or preserved recall. Suppressing every semantic-only finding would leave recall at 76.8421% and 73.1061%, below the target.
+
+Selected full-pipeline validation E/B/Q counts recompute as **428/364/129/47**, **428/366/127/47**, **428/337/156/47**. Development counts recompute as **242/175/63/22**, **242/169/69/22**, **242/159/79/22**. Exact semantic-only clean detections are validation **102/100/129** and development **50/56/66**. Semantic-involved totals include overlaps; they are descriptive co-occurrences, not independent causes.
+
+Under the unchanged nonsemantic detections, the joint target requires at least **63** additional validation positive detections while allowing at most **22** additional clean detections; development requires at least **45** additional positives while allowing at most **10** additional clean detections. These are necessary arithmetic conditions on the existing binary annotation proxy, not achieved results or contextual/action truth.
+
+`pipeline.py::strongest_result` merges classifications and preserves strongest individual enforcement; `analyse_text` leaves regex/NER execution intact under the semantic gate. The residual script independently checks the binary aggregate equals returned-layer OR on every reviewed archived payload. `evaluate-contextual-cascade.py::project` uses ordinary versus nonsemantic outcomes with `probability >= threshold`; this supports the bound only for that fixed behavior. Stronger actions require their separate contextual evaluation.
+
+## Next-experiment contract and remaining correction
+
+The recommendation in `model-next-step-options.md` is justified as a bounded hypothesis about reviewed clean augmentation, not as evidence it will improve the pipeline. It correctly distinguishes five native identifier types from PriVoke's broader whole-prompt target, generated labels from human truth, and positive-only diagnostics from specificity evidence. Its fresh grouped validation/test design, connected-component deduplication, exclusion of unknown labels, fixed profile/C, no test retuning, and provisional contextual limitations are appropriate conditional requirements.
+
+Before execution, explicitly freeze whether threshold selection and retention outcomes are **presence-only** or the **fixed contextual full pipeline**. The current plan's steps 3–5 do not name that endpoint sufficiently to turn an isolated presence score into the stated joint full-pipeline target. If pipeline precision is the decision, bind the original contextual model, unchanged regex/NER/policy, and combined-pipeline validation threshold selection. Presence-only scores may be secondary diagnostics. A positive paired specificity interval with recall >=90% establishes improvement under its declared endpoint, not attainment of 90% specificity unless separately required and achieved.
+
+The exclusion-index supplement correctly distinguishes the original protected 1,000-row index from reference train/validation/bootstrap additions, and notes later external train/heldout selections are absent from that original combined index. A future protocol must bind an extended union covering those external rows/groups as well. Do not obtain missing keys from protected development/final files. Native text stays unchanged for span correspondence; normalized text is a separate deduplication key. Group/template independence and broad-target labels remain to be established.
+
+Nonblocking reproducibility correction: `analyze-v2.py:217–219` refuses existing outputs, but `analysis-v2.md:47` advertises the fixed-output command as a recomputation command. Document a fresh versioned output path or provide a read-only verification mode; preserve existing successful and failed evidence. This review used independent read-only calculations instead of invoking that write-producing main function.
+
+No source/model/catalog changes, Docker/RPC, new fits, source-row downloads, protected final reads, threshold tuning, or confidence-interval calculations were performed. Earlier failed-private artifacts were neither opened nor used. No human/IEEE readiness, generalization, deployment safety, or default promotion claim follows. Child token telemetry is unavailable.

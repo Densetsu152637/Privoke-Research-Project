@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "support_copied",
+  "source_revision": "c723a8e96d31e3e347597238f83ffbe6623f70c2",
+  "created_utc": "2026-10-04T02:48:45.2045531Z",
+  "files": [
+    {
+      "source": "paper/research/clean-augmentation-protocol.md",
+      "file": "protocol.md",
+      "raw_source_sha256": "881a227543eada8d88b7db007c52657a1b5589092e31959916785b6a883ff07b",
+      "canonical_lf_sha256": "3991777aedadc8d50b7395a9ce8ef2aebfec946603229b823f1b6c118a16cbdf"
+    },
+    {
+      "source": "paper/research/clean-augmentation-rubric.json",
+      "file": "rubric.json",
+      "raw_source_sha256": "10889c78f1823dd6989a50c6e9683887341bdcbb579ecf59b516d6d3cb025388",
+      "canonical_lf_sha256": "203f37b4c77789a0f9c0838905954b9e1b76acf4f7906ab7717849e94616fcd7"
+    }
+  ],
+  "scope": "Approved protocol/rubric copies only; no dataset examples, fits or model operations"
+}

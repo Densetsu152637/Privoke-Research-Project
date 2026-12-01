@@ -1,0 +1,129 @@
+{
+  "base_artifact": "/workspace/evaluation/results/presence_profiles_20261004_v1/profiles/quality/artifact.json",
+  "base_artifact_sha256": "ab7aac65d569cf32a647ffd52ac4f47e65a37fa49ca365b5775089e1ad7dfb83",
+  "candidate": {
+    "base_identity": {
+      "artifact_checksum": "e8f718a436dbbe90850d4824cfff63113226f145ee633fd230a7b386347bc553",
+      "model_id": "privoke-presence-quality",
+      "model_version": "v1.0.0",
+      "parameter_fingerprint": "3700310da4a5d7168e4b1beb5a854fdadfebad47a23883991f1607995e7b518d",
+      "threshold": 0.342865870443245
+    },
+    "candidate_identity": {
+      "artifact_checksum": "33c0a8b1f643a575fe24c6afd19e8e7848881320deff3c3c386009d02a7212e4",
+      "model_id": "privoke-presence-quality",
+      "model_version": "v1.0.0+train.1",
+      "parameter_fingerprint": "edb9ed66b8c6a03cab0094fdd70854a09e5e73442a67dc4fb50d50a86fc6665c",
+      "threshold": 0.342865870443245
+    },
+    "candidate_sha256": "780048f49e6ea4bdcba5ca8ecc2b30acc013e10e8b490510eecc9eb0bbe5e1b8",
+    "changed": true,
+    "fit_manifest_sha256": "5406a1b58d9bc49e8f36ad5da94d6f9f2f36a093ec640b67bd14922c899609b1",
+    "fit_source_revision": "d52bf84d83addb827cc21b96f0be8ecc995bfaaa"
+  },
+  "candidate_artifact": "/workspace/evaluation/results/presence_updates_20261004_v1/quality/seed44/artifact.json",
+  "candidate_artifact_sha256": "780048f49e6ea4bdcba5ca8ecc2b30acc013e10e8b490510eecc9eb0bbe5e1b8",
+  "dataset_file": "/workspace/evaluation/results/representation_20261004_v3/prepared/validation.jsonl",
+  "dataset_sha256": "d2d0c538e49f5bbc7a8f85887b9b8cfddb188a5ab9aae55c69ce26ae932be6d1",
+  "elapsed_ms": {
+    "median": 14.674898498924449,
+    "p95": 18.703799996728776
+  },
+  "errors": [],
+  "finished_at_utc": "2026-10-03T17:16:35.623341+00:00",
+  "fit_manifest": "/workspace/evaluation/results/presence_profiles_20261004_v1/run-manifest.json",
+  "fit_manifest_sha256": "5406a1b58d9bc49e8f36ad5da94d6f9f2f36a093ec640b67bd14922c899609b1",
+  "fit_source_revision": "d52bf84d83addb827cc21b96f0be8ecc995bfaaa",
+  "metrics": {
+    "absent_examples": 493,
+    "balanced_accuracy": 0.8490680046973418,
+    "fn": 48,
+    "fp": 99,
+    "positive_examples": 475,
+    "recall": 0.8989473684210526,
+    "specificity": 0.7991886409736308,
+    "tn": 394,
+    "tp": 427
+  },
+  "partition": "validation",
+  "protocol_sha256": "d4c1035c42ef49b0af7992f76bc5332645f2047b3dc313b2679c58a3f14a5f75",
+  "report_sha256": "753377db49da3ff16eb30fa15b8e97ea4fc628880e6453d3b0f7bdcd11fc7f18",
+  "returned_identity": {
+    "artifact_checksum": "33c0a8b1f643a575fe24c6afd19e8e7848881320deff3c3c386009d02a7212e4",
+    "model_id": "privoke-presence-quality",
+    "model_version": "v1.0.0+train.1",
+    "parameter_fingerprint": "edb9ed66b8c6a03cab0094fdd70854a09e5e73442a67dc4fb50d50a86fc6665c",
+    "threshold": 0.342865870443245
+  },
+  "rows": 968,
+  "script_sha256": "9334053860ac5f5054b64628c18fb804cd4a33b101d2ce7b1ea0fed722a204c7",
+  "selection": "/workspace/evaluation/results/presence_profiles_20261004_v1/profiles/quality/selection.json",
+  "source_family_metrics": {
+    "ai4privacy-en": {
+      "absent_examples": 37,
+      "balanced_accuracy": 0.7615830115830116,
+      "fn": 9,
+      "fp": 15,
+      "positive_examples": 126,
+      "recall": 0.9285714285714286,
+      "rows": 163,
+      "specificity": 0.5945945945945946,
+      "tn": 22,
+      "tp": 117
+    },
+    "ai4privacy-multi": {
+      "absent_examples": 2,
+      "balanced_accuracy": 0.75,
+      "fn": 0,
+      "fp": 1,
+      "positive_examples": 7,
+      "recall": 1.0,
+      "rows": 9,
+      "specificity": 0.5,
+      "tn": 1,
+      "tp": 7
+    },
+    "gretel": {
+      "absent_examples": 54,
+      "balanced_accuracy": 0.8911564625850341,
+      "fn": 5,
+      "fp": 9,
+      "positive_examples": 98,
+      "recall": 0.9489795918367347,
+      "rows": 152,
+      "specificity": 0.8333333333333334,
+      "tn": 45,
+      "tp": 93
+    },
+    "nemotron-pii": {
+      "absent_examples": 384,
+      "balanced_accuracy": 0.8404758292880259,
+      "fn": 33,
+      "fp": 61,
+      "positive_examples": 206,
+      "recall": 0.8398058252427184,
+      "rows": 590,
+      "specificity": 0.8411458333333334,
+      "tn": 323,
+      "tp": 173
+    },
+    "privy": {
+      "absent_examples": 16,
+      "balanced_accuracy": 0.580592105263158,
+      "fn": 1,
+      "fp": 13,
+      "positive_examples": 38,
+      "recall": 0.9736842105263158,
+      "rows": 54,
+      "specificity": 0.1875,
+      "tn": 3,
+      "tp": 37
+    }
+  },
+  "source_revision": "e519a77ff0d542d39d6a031bf862bbcd92ca758b",
+  "stage": "scored",
+  "started_at_utc": "2026-10-03T17:16:16.139030+00:00",
+  "status": "complete",
+  "successful_rows": 968,
+  "target": "client-runtime:50054"
+}

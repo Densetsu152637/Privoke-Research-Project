@@ -1,0 +1,30 @@
+{
+  "runtime_fit_evaluation": false,
+  "status": "copied and hash verified",
+  "tracked_writes": false,
+  "files": [
+    {
+      "file": "handoff.json",
+      "sha256": "59cc179bb0d93c9630d4d6a9867573d458e6844cf144611dacc908649bccc705",
+      "source": "D:\\Git Worktrees\\contextual-secondary-fix\\Privoke-Research-Project\\evaluation\\results\\st4_secondary_fix\\handoff.json",
+      "bytes": 1828,
+      "destination": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\semantic_pretrained_20261010\\secondary-amendment-review\\st4\\handoff.json"
+    },
+    {
+      "file": "focused-tests.log",
+      "sha256": "4c033522a86eca127686b72087616e69f16ef9b50b89b5a69dd5b9b11cd3494e",
+      "source": "D:\\Git Worktrees\\contextual-secondary-fix\\Privoke-Research-Project\\evaluation\\results\\st4_secondary_fix\\focused-tests.log",
+      "bytes": 3850,
+      "destination": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\semantic_pretrained_20261010\\secondary-amendment-review\\st4\\focused-tests.log"
+    },
+    {
+      "file": "0001-fix-evaluation-isolate-reviewed-secondary-fixture-am.patch",
+      "sha256": "4311bb88d6d1dcede696f2112f7f7dd2c5c7e7aafbff0e32aac12e9c16db4996",
+      "source": "D:\\Git Worktrees\\contextual-secondary-fix\\Privoke-Research-Project\\evaluation\\results\\st4_secondary_fix\\0001-fix-evaluation-isolate-reviewed-secondary-fixture-am.patch",
+      "bytes": 25012,
+      "destination": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\semantic_pretrained_20261010\\secondary-amendment-review\\st4\\0001-fix-evaluation-isolate-reviewed-secondary-fixture-am.patch"
+    }
+  ],
+  "accepted_amendment_created": false,
+  "task": "ST4 evidence preservation"
+}

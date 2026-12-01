@@ -1,0 +1,27 @@
+{
+  "owned_paths": [
+    "shared/python/privoke_model/contextual_training.py",
+    "shared/python/privoke_model/__init__.py",
+    "shared/python/tests/test_contextual_training.py",
+    "extension/client-runtime/src/LLM/privoke/training.py",
+    "extension/client-runtime/src/LLM/privoke/supervised_training.py",
+    "extension/client-runtime/test/test_decision_margin_training.py",
+    "services/model-streaming-service/cmd/server/contextual_training.go",
+    "services/model-streaming-service/cmd/server/contextual_training_test.go"
+  ],
+  "shared_tests": "43 passed",
+  "adaptation_tests": "11 passed; 8 Torch skipped",
+  "local_sgd_tests": "16 passed; 3 Torch skipped",
+  "decision_margin_tests": "9 passed; 4 Torch skipped",
+  "python_source_compile": "all six owned Python files passed",
+  "legacy_complete_response_parity": "54 exact byte comparisons to frozen primary baseline",
+  "trace_budget": "24 actual synthetic cases maximum1671bytes; conservative finite numeric-width schema stress1873bytes; unchanged2048limit",
+  "metadata_budget": "no extra standalone key; old/new metrics and metadata key sets equal; existing synthetic quota shape64/64 test passed",
+  "unrun": [
+    "real CPU Torch checks (root-owned)",
+    "Go gofmt/build/tests (host formatter unavailable; root-owned)"
+  ],
+  "failed_checks": [],
+  "write_state": "STOPPED at this handoff",
+  "restrictions": "No Docker, fits, research-partition inference, decoder/model/sampler/controller/paper/protected-final writes or reads"
+}

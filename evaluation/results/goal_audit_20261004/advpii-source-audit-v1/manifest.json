@@ -1,0 +1,150 @@
+{
+  "audit_script_sha256": "00c32c2f6a3c66c10de1cb4ffec5dba47cbaa87657cde61418e50d362c45399c",
+  "card_sha256": "f9398ce0313a25b987f5fb96193b488f5f0755e09116a78de665165772dd044d",
+  "completed_utc": "2026-10-04T01:20:54.908066+00:00",
+  "dataset_row_buffers_read": 0,
+  "file_inventory": [
+    {
+      "git_blob_oid": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+      "lfs": null,
+      "path": ".gitattributes",
+      "size": 2504
+    },
+    {
+      "git_blob_oid": "7b8e601dd2d62459ad222619b6e158a2b209257c",
+      "lfs": null,
+      "path": "README.md",
+      "size": 12550
+    },
+    {
+      "git_blob_oid": "23f189e6599250b0a2d46c4a12f8b97304717bdf",
+      "lfs": {
+        "oid": "e97f6a32132e7fa058919798c030fca54aaad3318c47954d281717a435bfeb69",
+        "pointerSize": 132,
+        "size": 4258476
+      },
+      "path": "data/train-00000-of-00001.parquet",
+      "size": 4258476
+    },
+    {
+      "git_blob_oid": "cd9ea3cfe0d0ab87acb851ef4fde74e159397624",
+      "lfs": null,
+      "path": "make_parquet.py",
+      "size": 9868
+    },
+    {
+      "git_blob_oid": "4d3e6ae0d06329e6532181c19247e8311dafa79b",
+      "lfs": null,
+      "path": "stats.json",
+      "size": 1597
+    },
+    {
+      "git_blob_oid": "3ca5947e891fb28318b605d41613d4923e029aa8",
+      "lfs": null,
+      "path": "validate_release.py",
+      "size": 11233
+    }
+  ],
+  "file_tree_metadata_sha256": "d97c6f467f028a5b9eda20b23bc651a4d79111407b2d15bef3b0405dc9d21238",
+  "http_receipts": [
+    {
+      "final_url_without_query": "https://huggingface.co/api/datasets/roei-ar/AdvPIIBench/revision/02741d9f99a91b8fdcf48f4316a2c73be7a7449a",
+      "headers": {
+        "content-length": "2741",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sun, 04 Oct 2026 01:20:51 GMT"
+      },
+      "observed_utc": "2026-10-04T01:20:51.401808+00:00",
+      "source_url": "https://huggingface.co/api/datasets/roei-ar/AdvPIIBench/revision/02741d9f99a91b8fdcf48f4316a2c73be7a7449a",
+      "status": 200
+    },
+    {
+      "final_url_without_query": "https://huggingface.co/api/datasets/roei-ar/AdvPIIBench/tree/02741d9f99a91b8fdcf48f4316a2c73be7a7449a",
+      "headers": {
+        "content-length": "3539",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sun, 04 Oct 2026 01:20:51 GMT"
+      },
+      "observed_utc": "2026-10-04T01:20:51.764227+00:00",
+      "source_url": "https://huggingface.co/api/datasets/roei-ar/AdvPIIBench/tree/02741d9f99a91b8fdcf48f4316a2c73be7a7449a?recursive=true&expand=true",
+      "status": 200
+    },
+    {
+      "body_bytes_read": 8,
+      "body_sha256": "d9d08b8a7d518e9d3c58dc3d7e3454d499fc384671af592a013752bc477fafd1",
+      "final_url_without_query": "https://us.aws.cdn.hf.co/xet-bridge-us/6a6ca1fb2cd5f0967a5571b0/61b72c702868026d66e38b62ae22d44bd3c578fce6a12643b53d134fb24b9fd0",
+      "headers": {
+        "content-length": "8",
+        "content-range": "bytes 4258468-4258475/4258476",
+        "content-type": "application/octet-stream",
+        "date": "Sun, 04 Oct 2026 01:20:52 GMT"
+      },
+      "observed_utc": "2026-10-04T01:20:53.303721+00:00",
+      "requested_range": "bytes=4258468-4258475",
+      "source_url": "https://huggingface.co/datasets/roei-ar/AdvPIIBench/resolve/02741d9f99a91b8fdcf48f4316a2c73be7a7449a/data/train-00000-of-00001.parquet",
+      "status": 206
+    },
+    {
+      "body_bytes_read": 3254,
+      "body_sha256": "0401ee269ec463ae53ac25ae9f9bbd943e616442ff5042dfe47bf0bdd7ec01c1",
+      "final_url_without_query": "https://us.aws.cdn.hf.co/xet-bridge-us/6a6ca1fb2cd5f0967a5571b0/61b72c702868026d66e38b62ae22d44bd3c578fce6a12643b53d134fb24b9fd0",
+      "headers": {
+        "content-length": "3254",
+        "content-range": "bytes 4255214-4258467/4258476",
+        "content-type": "application/octet-stream",
+        "date": "Sun, 04 Oct 2026 01:20:54 GMT"
+      },
+      "observed_utc": "2026-10-04T01:20:54.900829+00:00",
+      "requested_range": "bytes=4255214-4258467",
+      "source_url": "https://huggingface.co/datasets/roei-ar/AdvPIIBench/resolve/02741d9f99a91b8fdcf48f4316a2c73be7a7449a/data/train-00000-of-00001.parquet",
+      "status": 206
+    }
+  ],
+  "inference_calls": 0,
+  "license": "cc-by-4.0",
+  "limitations": [
+    "LFS hash is an exact-commit metadata commitment, not a downloaded-file checksum.",
+    "Schema field names and aggregate row count only; types/row encodings not verified.",
+    "No native category counts, IDs, texts, values, groups or span integrity audited.",
+    "Card describes USENIX poster 2026/full paper forthcoming; not verified published full paper.",
+    "Footer not archived: may contain column statistics, which are never emitted."
+  ],
+  "parquet": {
+    "footer_bytes": 3254,
+    "footer_sha256": "0401ee269ec463ae53ac25ae9f9bbd943e616442ff5042dfe47bf0bdd7ec01c1",
+    "full_file_hash_verified_by_download": false,
+    "lfs_sha256": "e97f6a32132e7fa058919798c030fca54aaad3318c47954d281717a435bfeb69",
+    "path": "data/train-00000-of-00001.parquet",
+    "row_count": 104728,
+    "schema_fields": [
+      "schema",
+      "uid",
+      "input_id",
+      "category",
+      "attack_target",
+      "pii",
+      "list",
+      "element",
+      "context",
+      "list",
+      "element",
+      "llm_input",
+      "pii_spans",
+      "list",
+      "element",
+      "type",
+      "start",
+      "end",
+      "value",
+      "value_fuzzy"
+    ],
+    "size_bytes": 4258476
+  },
+  "repo_id": "roei-ar/AdvPIIBench",
+  "revision": "02741d9f99a91b8fdcf48f4316a2c73be7a7449a",
+  "revision_metadata_sha256": "2b082933e388a3f48f8266d1957f2197d18aced6e1ae2b4be339d128f7313a60",
+  "status": "metadata_audited",
+  "trusted_compact_reader_source_sha256": "cae68aea244c5908b6f6604cd1c3c9fee8c2b2b9ce3fda84325b838497a0beb9",
+  "validator_executed": false,
+  "validator_source_sha256": "cf3f2b65d0cd5bd608d73b373ce5d7e1d81b1a02e45e0615718958ffb7a922dc"
+}

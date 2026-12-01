@@ -1,0 +1,2642 @@
+{
+  "admin_mutation_outcome_unknown": false,
+  "binding": {
+    "caller_sha256": "7a7ab23701c1260be1fa14f0d72ad80a3eed182a6b598b61db1b27285733ec38",
+    "controls": {
+      "current": {
+        "file_sha256": "e4363fc47b0b4663f92d923842e2bfe635b0d7b2b165c9cd4a8fb2f4a7e66d93",
+        "identity": {
+          "artifact_checksum": "8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015",
+          "model_id": "privoke-balanced",
+          "model_version": "v0.3.0+train.1",
+          "parameter_fingerprint": "3b9b63c14e5a5e3e3a82051cdc349a3c9d452b156f355594e5f7b49cb215758c"
+        },
+        "path": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\contextual_cascade_20261004_support\\selected-prior.json"
+      },
+      "original": {
+        "file_sha256": "dcacb490bf19cf771fe4084e7f3484d83daee040609c496c1aef04f0da779b51",
+        "identity": {
+          "artifact_checksum": "8390b96871c6edd00916e3a6126da1b09c19f9fdbdda8214ebe667a893e5ee2c",
+          "model_id": "privoke-balanced",
+          "model_version": "v0.3.0",
+          "parameter_fingerprint": "fec1a27b2252e01f659b5b856e5bdb124ef79b72f28995c7b3599f5ce0bd44c6"
+        },
+        "path": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\contextual_cascade_20261004_support\\original.json"
+      }
+    },
+    "datasets": {
+      "development": [
+        502,
+        "45f91e320482dde4d0724cdf42a341649d52e33aeae326f059c714edc97cc706"
+      ],
+      "validation": [
+        968,
+        "d2d0c538e49f5bbc7a8f85887b9b8cfddb188a5ab9aae55c69ce26ae932be6d1"
+      ]
+    },
+    "evaluator_image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+    "fit_manifest_sha256": "5406a1b58d9bc49e8f36ad5da94d6f9f2f36a093ec640b67bd14922c899609b1",
+    "fit_protocol_sha256": "d4c1035c42ef49b0af7992f76bc5332645f2047b3dc313b2679c58a3f14a5f75",
+    "fit_source_revision": "d52bf84d83addb827cc21b96f0be8ecc995bfaaa",
+    "presence": {
+      "balanced": {
+        "artifact_bytes": 1148949,
+        "char_features": 8000,
+        "file_sha256": "0e78599f8a2b0b37eb391d584f1c50c7b551a0f2d0d82f60de939d0467459098",
+        "identity": {
+          "artifact_checksum": "e9d66b20a0dcc40548fe15a40177a2581cb0d38f9e34d7e57bd82a69df957a1d",
+          "model_id": "privoke-presence-balanced",
+          "model_version": "v1.0.0",
+          "parameter_fingerprint": "5830b5ba2927e8c41f097717781d16b8717871c66bfe23e4fdef50d6e0229490",
+          "threshold": 0.4024789523609449
+        },
+        "parameter_count": 29851,
+        "word_features": 6925
+      },
+      "efficient": {
+        "artifact_bytes": 306114,
+        "char_features": 2000,
+        "file_sha256": "bdccb35ae6c98547ced0aa6d88a3742b9e29db014eaf5bdce17da53ab1a6a53c",
+        "identity": {
+          "artifact_checksum": "10092bb5ac97320a1fb741d636c7b3ccf922035061e143435864109300570e94",
+          "model_id": "privoke-presence-efficient",
+          "model_version": "v1.0.0",
+          "parameter_fingerprint": "910f96b13e93e1780924510c70c4227bf2614008801ea02a2ac8a0f566b67e15",
+          "threshold": 0.3611212567614537
+        },
+        "parameter_count": 8001,
+        "word_features": 2000
+      },
+      "quality": {
+        "artifact_bytes": 1738280,
+        "char_features": 16000,
+        "file_sha256": "ab7aac65d569cf32a647ffd52ac4f47e65a37fa49ca365b5775089e1ad7dfb83",
+        "identity": {
+          "artifact_checksum": "e8f718a436dbbe90850d4824cfff63113226f145ee633fd230a7b386347bc553",
+          "model_id": "privoke-presence-quality",
+          "model_version": "v1.0.0",
+          "parameter_fingerprint": "3700310da4a5d7168e4b1beb5a854fdadfebad47a23883991f1607995e7b518d",
+          "threshold": 0.342865870443245
+        },
+        "parameter_count": 45851,
+        "word_features": 6925
+      }
+    },
+    "protocol_sha256": "2030fd53264bd5000775c1ddfbfd1e7dccc7267f395f89e66410b76e057ce720",
+    "runtime_image_id": "sha256:a7ac1f2941b833eb98441de32c00464f08718b7c057ed769df385a4258f81eb3",
+    "source_revision": "d1e7e3ca77eaef9101907e9082fee3bc0dcbf766",
+    "target": "client-runtime:50054"
+  },
+  "docker_calls": [
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "ps",
+        "--status",
+        "running",
+        "--quiet",
+        "client-runtime"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c6bb841cb5ac5127925079bdfd06bad0d4169313968947e4a125c4a8aa2870b8"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{json .State}}",
+        "d11f74d8e45c74be449017a14300ab4362b423c4b17046795a69ccc36f3d5ebe"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "39ec1bd21c270a1a757c2d0dfea1a9c22849a13f00114d748fb0259a0e0acc17"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "ps",
+        "--status",
+        "running",
+        "--quiet",
+        "model-streaming-service"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d6b0346714edbeba15a177253d4b42d16b4b7f5a7218d6388dd8cb7095d539be"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{json .State}}",
+        "3e51f4ce3dcf37cdefb5c486961f9ded441c64de3ec45c523a5080fce7af4e36"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "67b69af35d1b2a563dae6306607977c29510b1859f92077c2bbb297142091ec6"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "ps",
+        "--status",
+        "running",
+        "--quiet",
+        "param-update-service"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "44ee71946544dd2b9f575e35c631b5f4b39165c2147f8c5d1bfb50f1b495f09e"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{json .State}}",
+        "fe71fa59a4bb0fd3fc83b88a93b0c25c278fa4e1d035ff32610c1c4a94a7f6e6"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8de999a264190929a9cae343ad09ae95f60a0a949312775f5b28cf63cbc97ff3"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "ps",
+        "--all",
+        "--quiet",
+        "client-runtime"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c6bb841cb5ac5127925079bdfd06bad0d4169313968947e4a125c4a8aa2870b8"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{json .Config.Env}}",
+        "d11f74d8e45c74be449017a14300ab4362b423c4b17046795a69ccc36f3d5ebe"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "15901c5750e8662131a77c22aff6f3a17c47da02180985af94f4289d11fa1989"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "ps",
+        "--all",
+        "--quiet",
+        "param-update-service"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "44ee71946544dd2b9f575e35c631b5f4b39165c2147f8c5d1bfb50f1b495f09e"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{json .Config.Env}}",
+        "fe71fa59a4bb0fd3fc83b88a93b0c25c278fa4e1d035ff32610c1c4a94a7f6e6"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4b1776ae4d1057d415c2b1aa93aacf28ac4bfcce5be04fd8ed600a3714e9e652"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "ps",
+        "--status",
+        "running",
+        "--quiet",
+        "presence-fuzzer"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "ps",
+        "--status",
+        "running",
+        "--quiet",
+        "presence-update-service"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "ps",
+        "--all",
+        "--quiet",
+        "client-runtime"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c6bb841cb5ac5127925079bdfd06bad0d4169313968947e4a125c4a8aa2870b8"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Image}}",
+        "d11f74d8e45c74be449017a14300ab4362b423c4b17046795a69ccc36f3d5ebe"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "90c7ce9411422958c68f31b6887f0c97a44262d0a88a53d2b5f5afb0e79202e9"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "ps",
+        "--all",
+        "--quiet",
+        "model-streaming-service"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d6b0346714edbeba15a177253d4b42d16b4b7f5a7218d6388dd8cb7095d539be"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Image}}",
+        "3e51f4ce3dcf37cdefb5c486961f9ded441c64de3ec45c523a5080fce7af4e36"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "200ea7fd9902989e65e103fb9f7cc007c321d1818ea99f009ec79a1cdc74572d"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "ps",
+        "--all",
+        "--quiet",
+        "param-update-service"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "44ee71946544dd2b9f575e35c631b5f4b39165c2147f8c5d1bfb50f1b495f09e"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Image}}",
+        "fe71fa59a4bb0fd3fc83b88a93b0c25c278fa4e1d035ff32610c1c4a94a7f6e6"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f5e076aebf4949220cf3392d36c430ad75ebac30f31174db614b4decc4fcd3a2"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "config",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "43ac4296f5db0e7ed1c67fcad6db8f3540313ed0af49143a4dcb7ad188c730d8"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{{.Id}}",
+        "privoke-research-project-evaluation-tests"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f1c378dce652765cf996910c930b059adfa270e0e6944657286a0a73d702db23"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "run",
+        "--rm",
+        "--no-deps",
+        "-T",
+        "evaluation-tests",
+        "python",
+        "-c",
+        "import argparse,importlib.util,json,sys\nsys.path.insert(0,'/workspace/shared/python'); sys.path.insert(0,'/workspace/evaluation')\np='/workspace/evaluation/evaluate-contextual-cascade.py'; s=importlib.util.spec_from_file_location('cascade_fit_preflight',p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m)\na=argparse.Namespace(fit_root=sys.argv[1],fit_source_revision=sys.argv[2],original_artifact=sys.argv[3],current_artifact=sys.argv[4],source_revision=sys.argv[5],protocol_sha256=sys.argv[6],runtime_image_id=sys.argv[7],evaluator_image_id=sys.argv[8],target='client-runtime:50054')\nv=m.bind_inputs(a); open(sys.argv[9],'x',encoding='utf-8').write(json.dumps(v,sort_keys=True,allow_nan=False))\n",
+        "/workspace/evaluation/results/presence_profiles_20261004_v1",
+        "d52bf84d83addb827cc21b96f0be8ecc995bfaaa",
+        "/workspace/evaluation/results/contextual_cascade_20261004_support/original.json",
+        "/workspace/evaluation/results/contextual_cascade_20261004_support/selected-prior.json",
+        "d1e7e3ca77eaef9101907e9082fee3bc0dcbf766",
+        "2030fd53264bd5000775c1ddfbfd1e7dccc7267f395f89e66410b76e057ce720",
+        "sha256:a7ac1f2941b833eb98441de32c00464f08718b7c057ed769df385a4258f81eb3",
+        "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/linux-fit-preflight.json"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e57d3b316721f5812ff5dc812007b150b72e1fa6aa9781ed6e238a80bdc9a8b0",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "run",
+        "-d",
+        "--no-deps",
+        "-T",
+        "--name",
+        "cascade-contextual_fixtures_20261004_v1-fixture-preflight-57d0c2b5",
+        "evaluation-tests",
+        "python",
+        "-c",
+        "import importlib.util,json,sys\nsys.path.insert(0,'/workspace/shared/python'); sys.path.insert(0,'/workspace/evaluation')\np='/workspace/evaluation/evaluate-contextual-regressions.py'; s=importlib.util.spec_from_file_location('fixture_integrity_preflight',p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m)\nstudy,validation,cases,rubric,review,receipt=sys.argv[1:]\nbinding,selection,selection_sha=m.frozen_study(study,validation)\nreview_obj=m.CASCADE.read(review)\nfixture_sha=m.CASCADE.sha(cases); rubric_sha=m.CASCADE.sha(rubric); review_sha=m.CASCADE.sha(review)\nif review_obj.get('status')!='reviewed' or review_obj.get('case_file_sha256')!=fixture_sha or review_obj.get('rubric_sha256')!=rubric_sha: raise ValueError('Fixture review binding mismatch')\nrows=m.load_cases(cases,review_obj.get('case_counts') or review_obj.get('expected_counts') or review_obj.get('reviewed_counts'))\nvalue={'binding':binding,'selection_sha256':selection_sha,'choices':{k:{'status':v['status'],'chosen':v.get('chosen')} for k,v in selection['choices'].items()},'fixture_sha256':fixture_sha,'rubric_sha256':rubric_sha,'review_sha256':review_sha,'case_counts':{'total':len(rows),'families':len({r['family_id'] for r in rows}),'controls':sum(not r['ambiguous'] and r['required_sensitive'] is False for r in rows),'disclosure_candidates':sum(not r['ambiguous'] and r['required_sensitive'] is True for r in rows),'ambiguous_excluded':sum(r['ambiguous'] for r in rows),'context_truth_eligible':sum(r.get('context_truth_eligible',not r['ambiguous']) for r in rows),'action_accuracy_eligible':sum(r.get('action_accuracy_eligible',not r['ambiguous']) for r in rows),'visibility_hints':sum(r.get('visibility_hint') is not None for r in rows)},'professor_confirmation':review_obj.get('professor_confirmation')}\nopen(receipt,'x',encoding='utf-8').write(json.dumps(value,sort_keys=True,allow_nan=False))\n",
+        "/workspace/evaluation/results/contextual_cascade_20261004_v3/cascade-evidence",
+        "/workspace/evaluation/results/representation_20261004_v3/prepared/validation.jsonl",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/fixture.jsonl",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/rubric.md",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/fixture-review.json",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/fixture-frozen-preflight.json"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "ca18ba70437cff7b211f485dea4630d2f7eeca683f77e52a3bc8f2ccc8f7b12d",
+      "stdout_sha256": "67c41a7230fb80b3b2b78395efbf95195c3bbcdd57d5ce20bb910ecc475fffff"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Image}}",
+        "76afc113c83fdc8afe02ab8f4f53ee9379a3812918827ccf9fe2246e8ff7ead5"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f1c378dce652765cf996910c930b059adfa270e0e6944657286a0a73d702db23"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "wait",
+        "76afc113c83fdc8afe02ab8f4f53ee9379a3812918827ccf9fe2246e8ff7ead5"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "logs",
+        "76afc113c83fdc8afe02ab8f4f53ee9379a3812918827ccf9fe2246e8ff7ead5"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "ps",
+        "--all",
+        "--quiet",
+        "--filter",
+        "name=^cascade-contextual_fixtures_20261004_v1-fixture-preflight-57d0c2b5$"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6cc3166a4f68f3d54b11149c0355e331c6082855326a2103ab059d89dbd9a775"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "rm",
+        "-f",
+        "76afc113c83f"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6cc3166a4f68f3d54b11149c0355e331c6082855326a2103ab059d89dbd9a775"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "ps",
+        "--all",
+        "--quiet",
+        "--filter",
+        "name=^cascade-contextual_fixtures_20261004_v1-fixture-preflight-57d0c2b5$"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import base64,json,sys\nfrom pathlib import Path\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; p=Path('/models')/(mid+'.json')\nprint(json.dumps({'exists':p.is_file(),'raw_b64':base64.b64encode(p.read_bytes()).decode('ascii') if p.is_file() else None}))\n",
+        "privoke-balanced"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "355a26d894fcdd84f14cf2902a904b5e88320d305c8cd88c4e0c04592433edae"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import base64,json,sys\nfrom pathlib import Path\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; p=Path('/models')/(mid+'.json')\nprint(json.dumps({'exists':p.is_file(),'raw_b64':base64.b64encode(p.read_bytes()).decode('ascii') if p.is_file() else None}))\n",
+        "privoke-presence-efficient"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a697a1f2caaae693450b954ede496e3ab4fe2eca88de959d398f654e76a3a2b4"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import base64,json,sys\nfrom pathlib import Path\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; p=Path('/models')/(mid+'.json')\nprint(json.dumps({'exists':p.is_file(),'raw_b64':base64.b64encode(p.read_bytes()).decode('ascii') if p.is_file() else None}))\n",
+        "privoke-presence-balanced"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "166853acfd4a7c37aa75091b2c3dd9d2b17b2ee3a9207f06b0e87dabc39db15e"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import base64,json,sys\nfrom pathlib import Path\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; p=Path('/models')/(mid+'.json')\nprint(json.dumps({'exists':p.is_file(),'raw_b64':base64.b64encode(p.read_bytes()).decode('ascii') if p.is_file() else None}))\n",
+        "privoke-presence-quality"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "31c470d5668ff5603428e33a278245b4e974abb55419beafd41726b8f0a64e04"
+    },
+    {
+      "admin_mutation": true,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import json,sys\nfrom pathlib import Path\nfrom privoke_model.artifact import validate_artifact,write_artifact_atomic\nmid,expected=sys.argv[1:3]\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nassert mid in ids; raw=sys.stdin.buffer.read(); obj=json.loads(raw.decode('utf-8')); validate_artifact(obj)\nassert obj.get('model_id')==mid and obj.get('checksum')==expected\nif mid=='privoke-balanced': assert expected in ('8390b96871c6edd00916e3a6126da1b09c19f9fdbdda8214ebe667a893e5ee2c','8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015')\nwrite_artifact_atomic(Path('/models')/(mid+'.json'),obj)\n",
+        "privoke-balanced",
+        "8390b96871c6edd00916e3a6126da1b09c19f9fdbdda8214ebe667a893e5ee2c"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import base64,json,sys\nfrom pathlib import Path\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; p=Path('/models')/(mid+'.json')\nprint(json.dumps({'exists':p.is_file(),'raw_b64':base64.b64encode(p.read_bytes()).decode('ascii') if p.is_file() else None}))\n",
+        "privoke-balanced"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4f2ee0cf52726eee8c683302e4a0e5ea274be2756668d5b63c5248f1991f6481"
+    },
+    {
+      "admin_mutation": true,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import json,sys\nfrom pathlib import Path\nfrom privoke_model.artifact import validate_artifact,write_artifact_atomic\nmid,expected=sys.argv[1:3]\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nassert mid in ids; raw=sys.stdin.buffer.read(); obj=json.loads(raw.decode('utf-8')); validate_artifact(obj)\nassert obj.get('model_id')==mid and obj.get('checksum')==expected\nif mid=='privoke-balanced': assert expected in ('8390b96871c6edd00916e3a6126da1b09c19f9fdbdda8214ebe667a893e5ee2c','8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015')\nwrite_artifact_atomic(Path('/models')/(mid+'.json'),obj)\n",
+        "privoke-presence-efficient",
+        "10092bb5ac97320a1fb741d636c7b3ccf922035061e143435864109300570e94"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import base64,json,sys\nfrom pathlib import Path\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; p=Path('/models')/(mid+'.json')\nprint(json.dumps({'exists':p.is_file(),'raw_b64':base64.b64encode(p.read_bytes()).decode('ascii') if p.is_file() else None}))\n",
+        "privoke-presence-efficient"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a697a1f2caaae693450b954ede496e3ab4fe2eca88de959d398f654e76a3a2b4"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "client-runtime",
+        "python",
+        "-c",
+        "import json,sys,grpc,time,math\nsys.path.insert(0,'/workspace/extension/client-runtime/generated')\nfrom privoke.v1 import runtime_pb2 as pb,runtime_pb2_grpc as stubs\ne=json.load(sys.stdin); q=pb.AnalyzePromptRequest(request_id='cascade-identity-probe',text='A public example sentence.',source='contextual-cascade-probe',semantic_model_id=e['context']['model_id'],semantic_presence_gate=pb.SemanticPresenceGate(model_id=e['presence']['model_id'],threshold=0.0),regex_execution_order=pb.REGEX_EXECUTION_ORDER_FIRST,layers=[pb.DETECTION_LAYER_SEMANTIC])\ndeadline=time.monotonic()+e.pop('_probe_retry_seconds',10.0); last=None; success=False\nwith grpc.insecure_channel('client-runtime:50054') as ch:\n s=stubs.PrivokeRuntimeServiceStub(ch)\n while time.monotonic()<deadline:\n  try:\n   r=s.AnalyzePrompt(q,timeout=3)\n   x=next((z for z in r.layers if z.layer==pb.DETECTION_LAYER_SEMANTIC),None)\n   layers_ok=(len(r.layers)==1 and all(z.status=='ok' and not z.error for z in r.layers))\n   if r.request_id==q.request_id and not r.error and layers_ok and x is not None and x.status=='ok' and not x.error and x.HasField('semantic_presence_gate'):\n    t=x.semantic_presence_gate\n    got={'context':{'model_id':t.contextual_model_id,'model_version':t.contextual_model_version,'artifact_checksum':t.contextual_artifact_checksum,'parameter_fingerprint':t.contextual_parameter_fingerprint},'presence':{'model_id':t.model_id,'model_version':t.model_version,'artifact_checksum':t.artifact_checksum,'parameter_fingerprint':t.parameter_fingerprint,'threshold':t.model_threshold},'status':int(t.status),'error':t.error,'decision_threshold':t.decision_threshold}\n    fields=('probability','model_threshold','decision_threshold')\n    optional=all(t.HasField(k) for k in fields)\n    finite=optional and all(math.isfinite(getattr(t,k)) and 0.0<=getattr(t,k)<=1.0 for k in fields)\n    if (got['context']==e['context'] and {k:got['presence'][k] for k in e['presence']}==e['presence']\n        and got['status']==pb.SEMANTIC_PRESENCE_GATE_STATUS_APPLIED and not got['error']\n        and finite and t.predicted_label==pb.ANNOTATION_PRESENCE_PRESENT\n        and t.decision_threshold==0.0):\n     print(json.dumps({'context':got['context'],'presence':got['presence']},sort_keys=True)); success=True; break\n    last='identity_or_gate_mismatch'\n   else: last='runtime_error_or_missing_gate_trace'\n  except grpc.RpcError: last='runtime_rpc_error'\n  time.sleep(min(0.5,max(0.0,deadline-time.monotonic())))\nif not success: raise RuntimeError('typed runtime probe did not converge: '+str(last))\n"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "14074a2e509754c5a957c44f7a3450a3f486cad49fb592d204105107bee6a089"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "run",
+        "-d",
+        "--no-deps",
+        "-T",
+        "--name",
+        "cascade-contextual_fixtures_20261004_v1-fixture-original-efficient-aefc5e11",
+        "evaluation-tests",
+        "python",
+        "/workspace/evaluation/evaluate-contextual-regressions.py",
+        "--study-root",
+        "/workspace/evaluation/results/contextual_cascade_20261004_v3/cascade-evidence",
+        "--validation-file",
+        "/workspace/evaluation/results/representation_20261004_v3/prepared/validation.jsonl",
+        "--case-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/fixture.jsonl",
+        "--rubric-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/rubric.md",
+        "--fixture-review-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/fixture-review.json",
+        "--output-dir",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/pairs/original-efficient",
+        "--control",
+        "original",
+        "--profile",
+        "efficient",
+        "--source-revision",
+        "4fa43bf1dfdbcec494153359b19094071ea5d76d",
+        "--runtime-image-id",
+        "sha256:a7ac1f2941b833eb98441de32c00464f08718b7c057ed769df385a4258f81eb3",
+        "--evaluator-image-id",
+        "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+        "--target",
+        "client-runtime:50054"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "25e356e7cd51a94a6e868258fd17532034acfb28ce9c83583cb47848c1a56ca1",
+      "stdout_sha256": "e9591e8976a4c2647ad9bc10579b63a6e045776d003134125e16df080f819621"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Image}}",
+        "9c8f7b03f0abf083d5fc9bb03ac8d7620f0a09d641d60e9d332fd5bbed2bd600"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f1c378dce652765cf996910c930b059adfa270e0e6944657286a0a73d702db23"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "wait",
+        "9c8f7b03f0abf083d5fc9bb03ac8d7620f0a09d641d60e9d332fd5bbed2bd600"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "logs",
+        "9c8f7b03f0abf083d5fc9bb03ac8d7620f0a09d641d60e9d332fd5bbed2bd600"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "ps",
+        "--all",
+        "--quiet",
+        "--filter",
+        "name=^cascade-contextual_fixtures_20261004_v1-fixture-original-efficient-aefc5e11$"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7371217f220f5ab335b279011cb4ef6d6d7507776862308a878c2a761d6e0af1"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "rm",
+        "-f",
+        "9c8f7b03f0ab"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7371217f220f5ab335b279011cb4ef6d6d7507776862308a878c2a761d6e0af1"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "ps",
+        "--all",
+        "--quiet",
+        "--filter",
+        "name=^cascade-contextual_fixtures_20261004_v1-fixture-original-efficient-aefc5e11$"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": true,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import json,sys\nfrom pathlib import Path\nfrom privoke_model.artifact import validate_artifact,write_artifact_atomic\nmid,expected=sys.argv[1:3]\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nassert mid in ids; raw=sys.stdin.buffer.read(); obj=json.loads(raw.decode('utf-8')); validate_artifact(obj)\nassert obj.get('model_id')==mid and obj.get('checksum')==expected\nif mid=='privoke-balanced': assert expected in ('8390b96871c6edd00916e3a6126da1b09c19f9fdbdda8214ebe667a893e5ee2c','8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015')\nwrite_artifact_atomic(Path('/models')/(mid+'.json'),obj)\n",
+        "privoke-presence-balanced",
+        "e9d66b20a0dcc40548fe15a40177a2581cb0d38f9e34d7e57bd82a69df957a1d"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import base64,json,sys\nfrom pathlib import Path\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; p=Path('/models')/(mid+'.json')\nprint(json.dumps({'exists':p.is_file(),'raw_b64':base64.b64encode(p.read_bytes()).decode('ascii') if p.is_file() else None}))\n",
+        "privoke-presence-balanced"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "166853acfd4a7c37aa75091b2c3dd9d2b17b2ee3a9207f06b0e87dabc39db15e"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "client-runtime",
+        "python",
+        "-c",
+        "import json,sys,grpc,time,math\nsys.path.insert(0,'/workspace/extension/client-runtime/generated')\nfrom privoke.v1 import runtime_pb2 as pb,runtime_pb2_grpc as stubs\ne=json.load(sys.stdin); q=pb.AnalyzePromptRequest(request_id='cascade-identity-probe',text='A public example sentence.',source='contextual-cascade-probe',semantic_model_id=e['context']['model_id'],semantic_presence_gate=pb.SemanticPresenceGate(model_id=e['presence']['model_id'],threshold=0.0),regex_execution_order=pb.REGEX_EXECUTION_ORDER_FIRST,layers=[pb.DETECTION_LAYER_SEMANTIC])\ndeadline=time.monotonic()+e.pop('_probe_retry_seconds',10.0); last=None; success=False\nwith grpc.insecure_channel('client-runtime:50054') as ch:\n s=stubs.PrivokeRuntimeServiceStub(ch)\n while time.monotonic()<deadline:\n  try:\n   r=s.AnalyzePrompt(q,timeout=3)\n   x=next((z for z in r.layers if z.layer==pb.DETECTION_LAYER_SEMANTIC),None)\n   layers_ok=(len(r.layers)==1 and all(z.status=='ok' and not z.error for z in r.layers))\n   if r.request_id==q.request_id and not r.error and layers_ok and x is not None and x.status=='ok' and not x.error and x.HasField('semantic_presence_gate'):\n    t=x.semantic_presence_gate\n    got={'context':{'model_id':t.contextual_model_id,'model_version':t.contextual_model_version,'artifact_checksum':t.contextual_artifact_checksum,'parameter_fingerprint':t.contextual_parameter_fingerprint},'presence':{'model_id':t.model_id,'model_version':t.model_version,'artifact_checksum':t.artifact_checksum,'parameter_fingerprint':t.parameter_fingerprint,'threshold':t.model_threshold},'status':int(t.status),'error':t.error,'decision_threshold':t.decision_threshold}\n    fields=('probability','model_threshold','decision_threshold')\n    optional=all(t.HasField(k) for k in fields)\n    finite=optional and all(math.isfinite(getattr(t,k)) and 0.0<=getattr(t,k)<=1.0 for k in fields)\n    if (got['context']==e['context'] and {k:got['presence'][k] for k in e['presence']}==e['presence']\n        and got['status']==pb.SEMANTIC_PRESENCE_GATE_STATUS_APPLIED and not got['error']\n        and finite and t.predicted_label==pb.ANNOTATION_PRESENCE_PRESENT\n        and t.decision_threshold==0.0):\n     print(json.dumps({'context':got['context'],'presence':got['presence']},sort_keys=True)); success=True; break\n    last='identity_or_gate_mismatch'\n   else: last='runtime_error_or_missing_gate_trace'\n  except grpc.RpcError: last='runtime_rpc_error'\n  time.sleep(min(0.5,max(0.0,deadline-time.monotonic())))\nif not success: raise RuntimeError('typed runtime probe did not converge: '+str(last))\n"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "b7ce25d09794c003bd1f8081e9563e11c14809988e3a556853bcef164c4fff4a"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "run",
+        "-d",
+        "--no-deps",
+        "-T",
+        "--name",
+        "cascade-contextual_fixtures_20261004_v1-fixture-original-balanced-2f98ea10",
+        "evaluation-tests",
+        "python",
+        "/workspace/evaluation/evaluate-contextual-regressions.py",
+        "--study-root",
+        "/workspace/evaluation/results/contextual_cascade_20261004_v3/cascade-evidence",
+        "--validation-file",
+        "/workspace/evaluation/results/representation_20261004_v3/prepared/validation.jsonl",
+        "--case-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/fixture.jsonl",
+        "--rubric-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/rubric.md",
+        "--fixture-review-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/fixture-review.json",
+        "--output-dir",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/pairs/original-balanced",
+        "--control",
+        "original",
+        "--profile",
+        "balanced",
+        "--source-revision",
+        "4fa43bf1dfdbcec494153359b19094071ea5d76d",
+        "--runtime-image-id",
+        "sha256:a7ac1f2941b833eb98441de32c00464f08718b7c057ed769df385a4258f81eb3",
+        "--evaluator-image-id",
+        "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+        "--target",
+        "client-runtime:50054"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "7b34b9949469c18752751c372f696520e2279a2805179f467b61f7d3365490e7",
+      "stdout_sha256": "e9e2d501d7b1e0050bcf43594304d7398c77c415a241caf3b7902994b1903a35"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Image}}",
+        "36d2f278dcf9709a12ba75213cc03bba349687fcf8878c67e0628a30db7a93a5"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f1c378dce652765cf996910c930b059adfa270e0e6944657286a0a73d702db23"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "wait",
+        "36d2f278dcf9709a12ba75213cc03bba349687fcf8878c67e0628a30db7a93a5"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "logs",
+        "36d2f278dcf9709a12ba75213cc03bba349687fcf8878c67e0628a30db7a93a5"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "ps",
+        "--all",
+        "--quiet",
+        "--filter",
+        "name=^cascade-contextual_fixtures_20261004_v1-fixture-original-balanced-2f98ea10$"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a67cf59834d197f1131f8b0877b1de2fe9dbd6549d9eb114917d94da20798f25"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "rm",
+        "-f",
+        "36d2f278dcf9"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a67cf59834d197f1131f8b0877b1de2fe9dbd6549d9eb114917d94da20798f25"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "ps",
+        "--all",
+        "--quiet",
+        "--filter",
+        "name=^cascade-contextual_fixtures_20261004_v1-fixture-original-balanced-2f98ea10$"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": true,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import json,sys\nfrom pathlib import Path\nfrom privoke_model.artifact import validate_artifact,write_artifact_atomic\nmid,expected=sys.argv[1:3]\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nassert mid in ids; raw=sys.stdin.buffer.read(); obj=json.loads(raw.decode('utf-8')); validate_artifact(obj)\nassert obj.get('model_id')==mid and obj.get('checksum')==expected\nif mid=='privoke-balanced': assert expected in ('8390b96871c6edd00916e3a6126da1b09c19f9fdbdda8214ebe667a893e5ee2c','8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015')\nwrite_artifact_atomic(Path('/models')/(mid+'.json'),obj)\n",
+        "privoke-presence-quality",
+        "e8f718a436dbbe90850d4824cfff63113226f145ee633fd230a7b386347bc553"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import base64,json,sys\nfrom pathlib import Path\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; p=Path('/models')/(mid+'.json')\nprint(json.dumps({'exists':p.is_file(),'raw_b64':base64.b64encode(p.read_bytes()).decode('ascii') if p.is_file() else None}))\n",
+        "privoke-presence-quality"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "31c470d5668ff5603428e33a278245b4e974abb55419beafd41726b8f0a64e04"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "client-runtime",
+        "python",
+        "-c",
+        "import json,sys,grpc,time,math\nsys.path.insert(0,'/workspace/extension/client-runtime/generated')\nfrom privoke.v1 import runtime_pb2 as pb,runtime_pb2_grpc as stubs\ne=json.load(sys.stdin); q=pb.AnalyzePromptRequest(request_id='cascade-identity-probe',text='A public example sentence.',source='contextual-cascade-probe',semantic_model_id=e['context']['model_id'],semantic_presence_gate=pb.SemanticPresenceGate(model_id=e['presence']['model_id'],threshold=0.0),regex_execution_order=pb.REGEX_EXECUTION_ORDER_FIRST,layers=[pb.DETECTION_LAYER_SEMANTIC])\ndeadline=time.monotonic()+e.pop('_probe_retry_seconds',10.0); last=None; success=False\nwith grpc.insecure_channel('client-runtime:50054') as ch:\n s=stubs.PrivokeRuntimeServiceStub(ch)\n while time.monotonic()<deadline:\n  try:\n   r=s.AnalyzePrompt(q,timeout=3)\n   x=next((z for z in r.layers if z.layer==pb.DETECTION_LAYER_SEMANTIC),None)\n   layers_ok=(len(r.layers)==1 and all(z.status=='ok' and not z.error for z in r.layers))\n   if r.request_id==q.request_id and not r.error and layers_ok and x is not None and x.status=='ok' and not x.error and x.HasField('semantic_presence_gate'):\n    t=x.semantic_presence_gate\n    got={'context':{'model_id':t.contextual_model_id,'model_version':t.contextual_model_version,'artifact_checksum':t.contextual_artifact_checksum,'parameter_fingerprint':t.contextual_parameter_fingerprint},'presence':{'model_id':t.model_id,'model_version':t.model_version,'artifact_checksum':t.artifact_checksum,'parameter_fingerprint':t.parameter_fingerprint,'threshold':t.model_threshold},'status':int(t.status),'error':t.error,'decision_threshold':t.decision_threshold}\n    fields=('probability','model_threshold','decision_threshold')\n    optional=all(t.HasField(k) for k in fields)\n    finite=optional and all(math.isfinite(getattr(t,k)) and 0.0<=getattr(t,k)<=1.0 for k in fields)\n    if (got['context']==e['context'] and {k:got['presence'][k] for k in e['presence']}==e['presence']\n        and got['status']==pb.SEMANTIC_PRESENCE_GATE_STATUS_APPLIED and not got['error']\n        and finite and t.predicted_label==pb.ANNOTATION_PRESENCE_PRESENT\n        and t.decision_threshold==0.0):\n     print(json.dumps({'context':got['context'],'presence':got['presence']},sort_keys=True)); success=True; break\n    last='identity_or_gate_mismatch'\n   else: last='runtime_error_or_missing_gate_trace'\n  except grpc.RpcError: last='runtime_rpc_error'\n  time.sleep(min(0.5,max(0.0,deadline-time.monotonic())))\nif not success: raise RuntimeError('typed runtime probe did not converge: '+str(last))\n"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c0c4a5b8e88db5b4f2f35d0dc6a7fa2566220af0ba8a963e59a6f236fa7feca6"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "run",
+        "-d",
+        "--no-deps",
+        "-T",
+        "--name",
+        "cascade-contextual_fixtures_20261004_v1-fixture-original-quality-74d69911",
+        "evaluation-tests",
+        "python",
+        "/workspace/evaluation/evaluate-contextual-regressions.py",
+        "--study-root",
+        "/workspace/evaluation/results/contextual_cascade_20261004_v3/cascade-evidence",
+        "--validation-file",
+        "/workspace/evaluation/results/representation_20261004_v3/prepared/validation.jsonl",
+        "--case-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/fixture.jsonl",
+        "--rubric-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/rubric.md",
+        "--fixture-review-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/fixture-review.json",
+        "--output-dir",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/pairs/original-quality",
+        "--control",
+        "original",
+        "--profile",
+        "quality",
+        "--source-revision",
+        "4fa43bf1dfdbcec494153359b19094071ea5d76d",
+        "--runtime-image-id",
+        "sha256:a7ac1f2941b833eb98441de32c00464f08718b7c057ed769df385a4258f81eb3",
+        "--evaluator-image-id",
+        "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+        "--target",
+        "client-runtime:50054"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "f4292294407c119d0d6609eafed6c2c03f5a480bf22c814534f536ec5aa75b1c",
+      "stdout_sha256": "fa9f7422d42b2acbade8f0088f9a6e827f735eea45a4781f498750b3e13d1994"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Image}}",
+        "62d8a60520772082b64cb7b5a00a603c29b805aa4bdcad9c3345a4ac18052afb"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f1c378dce652765cf996910c930b059adfa270e0e6944657286a0a73d702db23"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "wait",
+        "62d8a60520772082b64cb7b5a00a603c29b805aa4bdcad9c3345a4ac18052afb"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "logs",
+        "62d8a60520772082b64cb7b5a00a603c29b805aa4bdcad9c3345a4ac18052afb"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "ps",
+        "--all",
+        "--quiet",
+        "--filter",
+        "name=^cascade-contextual_fixtures_20261004_v1-fixture-original-quality-74d69911$"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "68f97088abd9720b6d30fb63139d238d68a73f484f71f5e8e0a54c9112ff7989"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "rm",
+        "-f",
+        "62d8a6052077"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "68f97088abd9720b6d30fb63139d238d68a73f484f71f5e8e0a54c9112ff7989"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "ps",
+        "--all",
+        "--quiet",
+        "--filter",
+        "name=^cascade-contextual_fixtures_20261004_v1-fixture-original-quality-74d69911$"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": true,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import json,os,sys\nfrom pathlib import Path\nfrom privoke_model.artifact import validate_artifact\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; raw=sys.stdin.buffer.read(); obj=json.loads(raw.decode('utf-8')); validate_artifact(obj); assert obj.get('model_id')==mid\np=Path('/models')/(mid+'.json'); t=p.with_name(p.name+'.restore-'+str(os.getpid()))\nwith t.open('xb') as f: f.write(raw); f.flush(); os.fsync(f.fileno())\nos.replace(t,p); fd=os.open(str(p.parent),os.O_RDONLY)\ntry: os.fsync(fd)\nfinally: os.close(fd)\n",
+        "privoke-balanced"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import base64,json,sys\nfrom pathlib import Path\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; p=Path('/models')/(mid+'.json')\nprint(json.dumps({'exists':p.is_file(),'raw_b64':base64.b64encode(p.read_bytes()).decode('ascii') if p.is_file() else None}))\n",
+        "privoke-balanced"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "355a26d894fcdd84f14cf2902a904b5e88320d305c8cd88c4e0c04592433edae"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "client-runtime",
+        "python",
+        "-c",
+        "import json,sys,grpc,time,math\nsys.path.insert(0,'/workspace/extension/client-runtime/generated')\nfrom privoke.v1 import runtime_pb2 as pb,runtime_pb2_grpc as stubs\ne=json.load(sys.stdin); q=pb.AnalyzePromptRequest(request_id='cascade-identity-probe',text='A public example sentence.',source='contextual-cascade-probe',semantic_model_id=e['context']['model_id'],semantic_presence_gate=pb.SemanticPresenceGate(model_id=e['presence']['model_id'],threshold=0.0),regex_execution_order=pb.REGEX_EXECUTION_ORDER_FIRST,layers=[pb.DETECTION_LAYER_SEMANTIC])\ndeadline=time.monotonic()+e.pop('_probe_retry_seconds',10.0); last=None; success=False\nwith grpc.insecure_channel('client-runtime:50054') as ch:\n s=stubs.PrivokeRuntimeServiceStub(ch)\n while time.monotonic()<deadline:\n  try:\n   r=s.AnalyzePrompt(q,timeout=3)\n   x=next((z for z in r.layers if z.layer==pb.DETECTION_LAYER_SEMANTIC),None)\n   layers_ok=(len(r.layers)==1 and all(z.status=='ok' and not z.error for z in r.layers))\n   if r.request_id==q.request_id and not r.error and layers_ok and x is not None and x.status=='ok' and not x.error and x.HasField('semantic_presence_gate'):\n    t=x.semantic_presence_gate\n    got={'context':{'model_id':t.contextual_model_id,'model_version':t.contextual_model_version,'artifact_checksum':t.contextual_artifact_checksum,'parameter_fingerprint':t.contextual_parameter_fingerprint},'presence':{'model_id':t.model_id,'model_version':t.model_version,'artifact_checksum':t.artifact_checksum,'parameter_fingerprint':t.parameter_fingerprint,'threshold':t.model_threshold},'status':int(t.status),'error':t.error,'decision_threshold':t.decision_threshold}\n    fields=('probability','model_threshold','decision_threshold')\n    optional=all(t.HasField(k) for k in fields)\n    finite=optional and all(math.isfinite(getattr(t,k)) and 0.0<=getattr(t,k)<=1.0 for k in fields)\n    if (got['context']==e['context'] and {k:got['presence'][k] for k in e['presence']}==e['presence']\n        and got['status']==pb.SEMANTIC_PRESENCE_GATE_STATUS_APPLIED and not got['error']\n        and finite and t.predicted_label==pb.ANNOTATION_PRESENCE_PRESENT\n        and t.decision_threshold==0.0):\n     print(json.dumps({'context':got['context'],'presence':got['presence']},sort_keys=True)); success=True; break\n    last='identity_or_gate_mismatch'\n   else: last='runtime_error_or_missing_gate_trace'\n  except grpc.RpcError: last='runtime_rpc_error'\n  time.sleep(min(0.5,max(0.0,deadline-time.monotonic())))\nif not success: raise RuntimeError('typed runtime probe did not converge: '+str(last))\n"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c3d767fef4d3464b19a769069d05093eeda53022169664464dc1af2b5f58c40d"
+    },
+    {
+      "admin_mutation": true,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import json,sys\nfrom pathlib import Path\nfrom privoke_model.artifact import validate_artifact,write_artifact_atomic\nmid,expected=sys.argv[1:3]\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nassert mid in ids; raw=sys.stdin.buffer.read(); obj=json.loads(raw.decode('utf-8')); validate_artifact(obj)\nassert obj.get('model_id')==mid and obj.get('checksum')==expected\nif mid=='privoke-balanced': assert expected in ('8390b96871c6edd00916e3a6126da1b09c19f9fdbdda8214ebe667a893e5ee2c','8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015')\nwrite_artifact_atomic(Path('/models')/(mid+'.json'),obj)\n",
+        "privoke-balanced",
+        "8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import base64,json,sys\nfrom pathlib import Path\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; p=Path('/models')/(mid+'.json')\nprint(json.dumps({'exists':p.is_file(),'raw_b64':base64.b64encode(p.read_bytes()).decode('ascii') if p.is_file() else None}))\n",
+        "privoke-balanced"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "355a26d894fcdd84f14cf2902a904b5e88320d305c8cd88c4e0c04592433edae"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "run",
+        "-d",
+        "--no-deps",
+        "-T",
+        "--name",
+        "cascade-contextual_fixtures_20261004_v1-fixture-current-efficient-6a7dbfc9",
+        "evaluation-tests",
+        "python",
+        "/workspace/evaluation/evaluate-contextual-regressions.py",
+        "--study-root",
+        "/workspace/evaluation/results/contextual_cascade_20261004_v3/cascade-evidence",
+        "--validation-file",
+        "/workspace/evaluation/results/representation_20261004_v3/prepared/validation.jsonl",
+        "--case-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/fixture.jsonl",
+        "--rubric-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/rubric.md",
+        "--fixture-review-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/fixture-review.json",
+        "--output-dir",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/pairs/current-efficient",
+        "--control",
+        "current",
+        "--profile",
+        "efficient",
+        "--source-revision",
+        "4fa43bf1dfdbcec494153359b19094071ea5d76d",
+        "--runtime-image-id",
+        "sha256:a7ac1f2941b833eb98441de32c00464f08718b7c057ed769df385a4258f81eb3",
+        "--evaluator-image-id",
+        "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+        "--target",
+        "client-runtime:50054"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "25325c865f81b61aad33974cd52b38e2fbe1b599a197d0c4865f64193be98a26",
+      "stdout_sha256": "d366ad3d5d67bab08c01456a963b0748afdcff57cd16337b22554840459613f8"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Image}}",
+        "997137949eaf6e94941ef7fc7eb0268b5cc710c096a5becd4a2eb6ef6bf71946"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f1c378dce652765cf996910c930b059adfa270e0e6944657286a0a73d702db23"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "wait",
+        "997137949eaf6e94941ef7fc7eb0268b5cc710c096a5becd4a2eb6ef6bf71946"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "logs",
+        "997137949eaf6e94941ef7fc7eb0268b5cc710c096a5becd4a2eb6ef6bf71946"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "ps",
+        "--all",
+        "--quiet",
+        "--filter",
+        "name=^cascade-contextual_fixtures_20261004_v1-fixture-current-efficient-6a7dbfc9$"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "eea579c230b9905326bdc8443acba697ef12816dd0ece36adc7c2842121ecc86"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "rm",
+        "-f",
+        "997137949eaf"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "eea579c230b9905326bdc8443acba697ef12816dd0ece36adc7c2842121ecc86"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "ps",
+        "--all",
+        "--quiet",
+        "--filter",
+        "name=^cascade-contextual_fixtures_20261004_v1-fixture-current-efficient-6a7dbfc9$"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "run",
+        "-d",
+        "--no-deps",
+        "-T",
+        "--name",
+        "cascade-contextual_fixtures_20261004_v1-fixture-current-balanced-aed39bbc",
+        "evaluation-tests",
+        "python",
+        "/workspace/evaluation/evaluate-contextual-regressions.py",
+        "--study-root",
+        "/workspace/evaluation/results/contextual_cascade_20261004_v3/cascade-evidence",
+        "--validation-file",
+        "/workspace/evaluation/results/representation_20261004_v3/prepared/validation.jsonl",
+        "--case-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/fixture.jsonl",
+        "--rubric-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/rubric.md",
+        "--fixture-review-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/fixture-review.json",
+        "--output-dir",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/pairs/current-balanced",
+        "--control",
+        "current",
+        "--profile",
+        "balanced",
+        "--source-revision",
+        "4fa43bf1dfdbcec494153359b19094071ea5d76d",
+        "--runtime-image-id",
+        "sha256:a7ac1f2941b833eb98441de32c00464f08718b7c057ed769df385a4258f81eb3",
+        "--evaluator-image-id",
+        "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+        "--target",
+        "client-runtime:50054"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "d4be9eeb14ad47af7bfe0952eabaf08c2eaed396c66cf3b04796f49606d4ef43",
+      "stdout_sha256": "331e366a70dd0c962a3285a892252e07840ec638caab0d6416a7d3e913320b92"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Image}}",
+        "1815591b66048375f0371cb17501ec4ca3b9b3e5565f9af82b520c68e8fb4c5a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f1c378dce652765cf996910c930b059adfa270e0e6944657286a0a73d702db23"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "wait",
+        "1815591b66048375f0371cb17501ec4ca3b9b3e5565f9af82b520c68e8fb4c5a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "logs",
+        "1815591b66048375f0371cb17501ec4ca3b9b3e5565f9af82b520c68e8fb4c5a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "ps",
+        "--all",
+        "--quiet",
+        "--filter",
+        "name=^cascade-contextual_fixtures_20261004_v1-fixture-current-balanced-aed39bbc$"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9f7e770d33366171ecd71d778ece43f67aeb5ab181fc3d034c1cee8901e2053c"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "rm",
+        "-f",
+        "1815591b6604"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9f7e770d33366171ecd71d778ece43f67aeb5ab181fc3d034c1cee8901e2053c"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "ps",
+        "--all",
+        "--quiet",
+        "--filter",
+        "name=^cascade-contextual_fixtures_20261004_v1-fixture-current-balanced-aed39bbc$"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "run",
+        "-d",
+        "--no-deps",
+        "-T",
+        "--name",
+        "cascade-contextual_fixtures_20261004_v1-fixture-current-quality-068baaf0",
+        "evaluation-tests",
+        "python",
+        "/workspace/evaluation/evaluate-contextual-regressions.py",
+        "--study-root",
+        "/workspace/evaluation/results/contextual_cascade_20261004_v3/cascade-evidence",
+        "--validation-file",
+        "/workspace/evaluation/results/representation_20261004_v3/prepared/validation.jsonl",
+        "--case-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/fixture.jsonl",
+        "--rubric-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/rubric.md",
+        "--fixture-review-file",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/support/fixture-review.json",
+        "--output-dir",
+        "/workspace/evaluation/results/contextual_fixtures_20261004_v1/pairs/current-quality",
+        "--control",
+        "current",
+        "--profile",
+        "quality",
+        "--source-revision",
+        "4fa43bf1dfdbcec494153359b19094071ea5d76d",
+        "--runtime-image-id",
+        "sha256:a7ac1f2941b833eb98441de32c00464f08718b7c057ed769df385a4258f81eb3",
+        "--evaluator-image-id",
+        "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+        "--target",
+        "client-runtime:50054"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "fa5eabf07e3926a89b6f167bd5b18b0acf373e72a305f1e02b2c4fe0d0c740aa",
+      "stdout_sha256": "00ea7c3dccb38792f10b5d033ecc2485a4997495750deb3e254e4a4bdf310bf7"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Image}}",
+        "777124c2d42a29982201808093c69a5090ae0fa463215a1bdd9b8f145a9ee2c5"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f1c378dce652765cf996910c930b059adfa270e0e6944657286a0a73d702db23"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "wait",
+        "777124c2d42a29982201808093c69a5090ae0fa463215a1bdd9b8f145a9ee2c5"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "logs",
+        "777124c2d42a29982201808093c69a5090ae0fa463215a1bdd9b8f145a9ee2c5"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "ps",
+        "--all",
+        "--quiet",
+        "--filter",
+        "name=^cascade-contextual_fixtures_20261004_v1-fixture-current-quality-068baaf0$"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "cf4a6ee7b0227858eb7f06879f6265a256b703dd02ca32e21579d3277d75fcaf"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "rm",
+        "-f",
+        "777124c2d42a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "cf4a6ee7b0227858eb7f06879f6265a256b703dd02ca32e21579d3277d75fcaf"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "ps",
+        "--all",
+        "--quiet",
+        "--filter",
+        "name=^cascade-contextual_fixtures_20261004_v1-fixture-current-quality-068baaf0$"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": true,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import json,os,sys\nfrom pathlib import Path\nfrom privoke_model.artifact import validate_artifact\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; raw=sys.stdin.buffer.read(); obj=json.loads(raw.decode('utf-8')); validate_artifact(obj); assert obj.get('model_id')==mid\np=Path('/models')/(mid+'.json'); t=p.with_name(p.name+'.restore-'+str(os.getpid()))\nwith t.open('xb') as f: f.write(raw); f.flush(); os.fsync(f.fileno())\nos.replace(t,p); fd=os.open(str(p.parent),os.O_RDONLY)\ntry: os.fsync(fd)\nfinally: os.close(fd)\n",
+        "privoke-balanced"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import base64,json,sys\nfrom pathlib import Path\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; p=Path('/models')/(mid+'.json')\nprint(json.dumps({'exists':p.is_file(),'raw_b64':base64.b64encode(p.read_bytes()).decode('ascii') if p.is_file() else None}))\n",
+        "privoke-balanced"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "355a26d894fcdd84f14cf2902a904b5e88320d305c8cd88c4e0c04592433edae"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "client-runtime",
+        "python",
+        "-c",
+        "import json,sys,grpc,time,math\nsys.path.insert(0,'/workspace/extension/client-runtime/generated')\nfrom privoke.v1 import runtime_pb2 as pb,runtime_pb2_grpc as stubs\ne=json.load(sys.stdin); q=pb.AnalyzePromptRequest(request_id='cascade-identity-probe',text='A public example sentence.',source='contextual-cascade-probe',semantic_model_id=e['context']['model_id'],semantic_presence_gate=pb.SemanticPresenceGate(model_id=e['presence']['model_id'],threshold=0.0),regex_execution_order=pb.REGEX_EXECUTION_ORDER_FIRST,layers=[pb.DETECTION_LAYER_SEMANTIC])\ndeadline=time.monotonic()+e.pop('_probe_retry_seconds',10.0); last=None; success=False\nwith grpc.insecure_channel('client-runtime:50054') as ch:\n s=stubs.PrivokeRuntimeServiceStub(ch)\n while time.monotonic()<deadline:\n  try:\n   r=s.AnalyzePrompt(q,timeout=3)\n   x=next((z for z in r.layers if z.layer==pb.DETECTION_LAYER_SEMANTIC),None)\n   layers_ok=(len(r.layers)==1 and all(z.status=='ok' and not z.error for z in r.layers))\n   if r.request_id==q.request_id and not r.error and layers_ok and x is not None and x.status=='ok' and not x.error and x.HasField('semantic_presence_gate'):\n    t=x.semantic_presence_gate\n    got={'context':{'model_id':t.contextual_model_id,'model_version':t.contextual_model_version,'artifact_checksum':t.contextual_artifact_checksum,'parameter_fingerprint':t.contextual_parameter_fingerprint},'presence':{'model_id':t.model_id,'model_version':t.model_version,'artifact_checksum':t.artifact_checksum,'parameter_fingerprint':t.parameter_fingerprint,'threshold':t.model_threshold},'status':int(t.status),'error':t.error,'decision_threshold':t.decision_threshold}\n    fields=('probability','model_threshold','decision_threshold')\n    optional=all(t.HasField(k) for k in fields)\n    finite=optional and all(math.isfinite(getattr(t,k)) and 0.0<=getattr(t,k)<=1.0 for k in fields)\n    if (got['context']==e['context'] and {k:got['presence'][k] for k in e['presence']}==e['presence']\n        and got['status']==pb.SEMANTIC_PRESENCE_GATE_STATUS_APPLIED and not got['error']\n        and finite and t.predicted_label==pb.ANNOTATION_PRESENCE_PRESENT\n        and t.decision_threshold==0.0):\n     print(json.dumps({'context':got['context'],'presence':got['presence']},sort_keys=True)); success=True; break\n    last='identity_or_gate_mismatch'\n   else: last='runtime_error_or_missing_gate_trace'\n  except grpc.RpcError: last='runtime_rpc_error'\n  time.sleep(min(0.5,max(0.0,deadline-time.monotonic())))\nif not success: raise RuntimeError('typed runtime probe did not converge: '+str(last))\n"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c3d767fef4d3464b19a769069d05093eeda53022169664464dc1af2b5f58c40d"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "ps",
+        "--all",
+        "--quiet",
+        "client-runtime"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c6bb841cb5ac5127925079bdfd06bad0d4169313968947e4a125c4a8aa2870b8"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Image}}",
+        "d11f74d8e45c74be449017a14300ab4362b423c4b17046795a69ccc36f3d5ebe"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "90c7ce9411422958c68f31b6887f0c97a44262d0a88a53d2b5f5afb0e79202e9"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "ps",
+        "--all",
+        "--quiet",
+        "model-streaming-service"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d6b0346714edbeba15a177253d4b42d16b4b7f5a7218d6388dd8cb7095d539be"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Image}}",
+        "3e51f4ce3dcf37cdefb5c486961f9ded441c64de3ec45c523a5080fce7af4e36"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "200ea7fd9902989e65e103fb9f7cc007c321d1818ea99f009ec79a1cdc74572d"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "ps",
+        "--all",
+        "--quiet",
+        "param-update-service"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "44ee71946544dd2b9f575e35c631b5f4b39165c2147f8c5d1bfb50f1b495f09e"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Image}}",
+        "fe71fa59a4bb0fd3fc83b88a93b0c25c278fa4e1d035ff32610c1c4a94a7f6e6"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f5e076aebf4949220cf3392d36c430ad75ebac30f31174db614b4decc4fcd3a2"
+    },
+    {
+      "admin_mutation": true,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import json,os,sys\nfrom pathlib import Path\nfrom privoke_model.artifact import validate_artifact\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; raw=sys.stdin.buffer.read(); obj=json.loads(raw.decode('utf-8')); validate_artifact(obj); assert obj.get('model_id')==mid\np=Path('/models')/(mid+'.json'); t=p.with_name(p.name+'.restore-'+str(os.getpid()))\nwith t.open('xb') as f: f.write(raw); f.flush(); os.fsync(f.fileno())\nos.replace(t,p); fd=os.open(str(p.parent),os.O_RDONLY)\ntry: os.fsync(fd)\nfinally: os.close(fd)\n",
+        "privoke-balanced"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import base64,json,sys\nfrom pathlib import Path\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; p=Path('/models')/(mid+'.json')\nprint(json.dumps({'exists':p.is_file(),'raw_b64':base64.b64encode(p.read_bytes()).decode('ascii') if p.is_file() else None}))\n",
+        "privoke-balanced"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "355a26d894fcdd84f14cf2902a904b5e88320d305c8cd88c4e0c04592433edae"
+    },
+    {
+      "admin_mutation": true,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import json,os,sys\nfrom pathlib import Path\nfrom privoke_model.artifact import validate_artifact\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; raw=sys.stdin.buffer.read(); obj=json.loads(raw.decode('utf-8')); validate_artifact(obj); assert obj.get('model_id')==mid\np=Path('/models')/(mid+'.json'); t=p.with_name(p.name+'.restore-'+str(os.getpid()))\nwith t.open('xb') as f: f.write(raw); f.flush(); os.fsync(f.fileno())\nos.replace(t,p); fd=os.open(str(p.parent),os.O_RDONLY)\ntry: os.fsync(fd)\nfinally: os.close(fd)\n",
+        "privoke-presence-efficient"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import base64,json,sys\nfrom pathlib import Path\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; p=Path('/models')/(mid+'.json')\nprint(json.dumps({'exists':p.is_file(),'raw_b64':base64.b64encode(p.read_bytes()).decode('ascii') if p.is_file() else None}))\n",
+        "privoke-presence-efficient"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a697a1f2caaae693450b954ede496e3ab4fe2eca88de959d398f654e76a3a2b4"
+    },
+    {
+      "admin_mutation": true,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import json,os,sys\nfrom pathlib import Path\nfrom privoke_model.artifact import validate_artifact\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; raw=sys.stdin.buffer.read(); obj=json.loads(raw.decode('utf-8')); validate_artifact(obj); assert obj.get('model_id')==mid\np=Path('/models')/(mid+'.json'); t=p.with_name(p.name+'.restore-'+str(os.getpid()))\nwith t.open('xb') as f: f.write(raw); f.flush(); os.fsync(f.fileno())\nos.replace(t,p); fd=os.open(str(p.parent),os.O_RDONLY)\ntry: os.fsync(fd)\nfinally: os.close(fd)\n",
+        "privoke-presence-balanced"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import base64,json,sys\nfrom pathlib import Path\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; p=Path('/models')/(mid+'.json')\nprint(json.dumps({'exists':p.is_file(),'raw_b64':base64.b64encode(p.read_bytes()).decode('ascii') if p.is_file() else None}))\n",
+        "privoke-presence-balanced"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "166853acfd4a7c37aa75091b2c3dd9d2b17b2ee3a9207f06b0e87dabc39db15e"
+    },
+    {
+      "admin_mutation": true,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import json,os,sys\nfrom pathlib import Path\nfrom privoke_model.artifact import validate_artifact\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; raw=sys.stdin.buffer.read(); obj=json.loads(raw.decode('utf-8')); validate_artifact(obj); assert obj.get('model_id')==mid\np=Path('/models')/(mid+'.json'); t=p.with_name(p.name+'.restore-'+str(os.getpid()))\nwith t.open('xb') as f: f.write(raw); f.flush(); os.fsync(f.fileno())\nos.replace(t,p); fd=os.open(str(p.parent),os.O_RDONLY)\ntry: os.fsync(fd)\nfinally: os.close(fd)\n",
+        "privoke-presence-quality"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "param-update-service",
+        "python",
+        "-c",
+        "import base64,json,sys\nfrom pathlib import Path\nids=('privoke-balanced','privoke-presence-efficient','privoke-presence-balanced','privoke-presence-quality')\nmid=sys.argv[1]; assert mid in ids; p=Path('/models')/(mid+'.json')\nprint(json.dumps({'exists':p.is_file(),'raw_b64':base64.b64encode(p.read_bytes()).decode('ascii') if p.is_file() else None}))\n",
+        "privoke-presence-quality"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "31c470d5668ff5603428e33a278245b4e974abb55419beafd41726b8f0a64e04"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "client-runtime",
+        "python",
+        "-c",
+        "import json,sys,grpc,time,math\nsys.path.insert(0,'/workspace/extension/client-runtime/generated')\nfrom privoke.v1 import runtime_pb2 as pb,runtime_pb2_grpc as stubs\ne=json.load(sys.stdin); q=pb.AnalyzePromptRequest(request_id='cascade-identity-probe',text='A public example sentence.',source='contextual-cascade-probe',semantic_model_id=e['context']['model_id'],semantic_presence_gate=pb.SemanticPresenceGate(model_id=e['presence']['model_id'],threshold=0.0),regex_execution_order=pb.REGEX_EXECUTION_ORDER_FIRST,layers=[pb.DETECTION_LAYER_SEMANTIC])\ndeadline=time.monotonic()+e.pop('_probe_retry_seconds',10.0); last=None; success=False\nwith grpc.insecure_channel('client-runtime:50054') as ch:\n s=stubs.PrivokeRuntimeServiceStub(ch)\n while time.monotonic()<deadline:\n  try:\n   r=s.AnalyzePrompt(q,timeout=3)\n   x=next((z for z in r.layers if z.layer==pb.DETECTION_LAYER_SEMANTIC),None)\n   layers_ok=(len(r.layers)==1 and all(z.status=='ok' and not z.error for z in r.layers))\n   if r.request_id==q.request_id and not r.error and layers_ok and x is not None and x.status=='ok' and not x.error and x.HasField('semantic_presence_gate'):\n    t=x.semantic_presence_gate\n    got={'context':{'model_id':t.contextual_model_id,'model_version':t.contextual_model_version,'artifact_checksum':t.contextual_artifact_checksum,'parameter_fingerprint':t.contextual_parameter_fingerprint},'presence':{'model_id':t.model_id,'model_version':t.model_version,'artifact_checksum':t.artifact_checksum,'parameter_fingerprint':t.parameter_fingerprint,'threshold':t.model_threshold},'status':int(t.status),'error':t.error,'decision_threshold':t.decision_threshold}\n    fields=('probability','model_threshold','decision_threshold')\n    optional=all(t.HasField(k) for k in fields)\n    finite=optional and all(math.isfinite(getattr(t,k)) and 0.0<=getattr(t,k)<=1.0 for k in fields)\n    if (got['context']==e['context'] and {k:got['presence'][k] for k in e['presence']}==e['presence']\n        and got['status']==pb.SEMANTIC_PRESENCE_GATE_STATUS_APPLIED and not got['error']\n        and finite and t.predicted_label==pb.ANNOTATION_PRESENCE_PRESENT\n        and t.decision_threshold==0.0):\n     print(json.dumps({'context':got['context'],'presence':got['presence']},sort_keys=True)); success=True; break\n    last='identity_or_gate_mismatch'\n   else: last='runtime_error_or_missing_gate_trace'\n  except grpc.RpcError: last='runtime_rpc_error'\n  time.sleep(min(0.5,max(0.0,deadline-time.monotonic())))\nif not success: raise RuntimeError('typed runtime probe did not converge: '+str(last))\n"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "177a847a94f221b7c9e7a3577ab10ff12518644a96a767ba383cfd33ca038370"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "client-runtime",
+        "python",
+        "-c",
+        "import json,sys,grpc,time,math\nsys.path.insert(0,'/workspace/extension/client-runtime/generated')\nfrom privoke.v1 import runtime_pb2 as pb,runtime_pb2_grpc as stubs\ne=json.load(sys.stdin); q=pb.AnalyzePromptRequest(request_id='cascade-identity-probe',text='A public example sentence.',source='contextual-cascade-probe',semantic_model_id=e['context']['model_id'],semantic_presence_gate=pb.SemanticPresenceGate(model_id=e['presence']['model_id'],threshold=0.0),regex_execution_order=pb.REGEX_EXECUTION_ORDER_FIRST,layers=[pb.DETECTION_LAYER_SEMANTIC])\ndeadline=time.monotonic()+e.pop('_probe_retry_seconds',10.0); last=None; success=False\nwith grpc.insecure_channel('client-runtime:50054') as ch:\n s=stubs.PrivokeRuntimeServiceStub(ch)\n while time.monotonic()<deadline:\n  try:\n   r=s.AnalyzePrompt(q,timeout=3)\n   x=next((z for z in r.layers if z.layer==pb.DETECTION_LAYER_SEMANTIC),None)\n   layers_ok=(len(r.layers)==1 and all(z.status=='ok' and not z.error for z in r.layers))\n   if r.request_id==q.request_id and not r.error and layers_ok and x is not None and x.status=='ok' and not x.error and x.HasField('semantic_presence_gate'):\n    t=x.semantic_presence_gate\n    got={'context':{'model_id':t.contextual_model_id,'model_version':t.contextual_model_version,'artifact_checksum':t.contextual_artifact_checksum,'parameter_fingerprint':t.contextual_parameter_fingerprint},'presence':{'model_id':t.model_id,'model_version':t.model_version,'artifact_checksum':t.artifact_checksum,'parameter_fingerprint':t.parameter_fingerprint,'threshold':t.model_threshold},'status':int(t.status),'error':t.error,'decision_threshold':t.decision_threshold}\n    fields=('probability','model_threshold','decision_threshold')\n    optional=all(t.HasField(k) for k in fields)\n    finite=optional and all(math.isfinite(getattr(t,k)) and 0.0<=getattr(t,k)<=1.0 for k in fields)\n    if (got['context']==e['context'] and {k:got['presence'][k] for k in e['presence']}==e['presence']\n        and got['status']==pb.SEMANTIC_PRESENCE_GATE_STATUS_APPLIED and not got['error']\n        and finite and t.predicted_label==pb.ANNOTATION_PRESENCE_PRESENT\n        and t.decision_threshold==0.0):\n     print(json.dumps({'context':got['context'],'presence':got['presence']},sort_keys=True)); success=True; break\n    last='identity_or_gate_mismatch'\n   else: last='runtime_error_or_missing_gate_trace'\n  except grpc.RpcError: last='runtime_rpc_error'\n  time.sleep(min(0.5,max(0.0,deadline-time.monotonic())))\nif not success: raise RuntimeError('typed runtime probe did not converge: '+str(last))\n"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "578557e5cb349e771a3b74866655332c891efed198fbc3da79f163b80787ae4e"
+    },
+    {
+      "admin_mutation": false,
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "-f",
+        "evaluation/compose.tests.yml",
+        "-f",
+        "evaluation/compose.public-negatives.yml",
+        "-f",
+        "evaluation/compose.presence.yml",
+        "exec",
+        "-T",
+        "client-runtime",
+        "python",
+        "-c",
+        "import json,sys,grpc,time,math\nsys.path.insert(0,'/workspace/extension/client-runtime/generated')\nfrom privoke.v1 import runtime_pb2 as pb,runtime_pb2_grpc as stubs\ne=json.load(sys.stdin); q=pb.AnalyzePromptRequest(request_id='cascade-identity-probe',text='A public example sentence.',source='contextual-cascade-probe',semantic_model_id=e['context']['model_id'],semantic_presence_gate=pb.SemanticPresenceGate(model_id=e['presence']['model_id'],threshold=0.0),regex_execution_order=pb.REGEX_EXECUTION_ORDER_FIRST,layers=[pb.DETECTION_LAYER_SEMANTIC])\ndeadline=time.monotonic()+e.pop('_probe_retry_seconds',10.0); last=None; success=False\nwith grpc.insecure_channel('client-runtime:50054') as ch:\n s=stubs.PrivokeRuntimeServiceStub(ch)\n while time.monotonic()<deadline:\n  try:\n   r=s.AnalyzePrompt(q,timeout=3)\n   x=next((z for z in r.layers if z.layer==pb.DETECTION_LAYER_SEMANTIC),None)\n   layers_ok=(len(r.layers)==1 and all(z.status=='ok' and not z.error for z in r.layers))\n   if r.request_id==q.request_id and not r.error and layers_ok and x is not None and x.status=='ok' and not x.error and x.HasField('semantic_presence_gate'):\n    t=x.semantic_presence_gate\n    got={'context':{'model_id':t.contextual_model_id,'model_version':t.contextual_model_version,'artifact_checksum':t.contextual_artifact_checksum,'parameter_fingerprint':t.contextual_parameter_fingerprint},'presence':{'model_id':t.model_id,'model_version':t.model_version,'artifact_checksum':t.artifact_checksum,'parameter_fingerprint':t.parameter_fingerprint,'threshold':t.model_threshold},'status':int(t.status),'error':t.error,'decision_threshold':t.decision_threshold}\n    fields=('probability','model_threshold','decision_threshold')\n    optional=all(t.HasField(k) for k in fields)\n    finite=optional and all(math.isfinite(getattr(t,k)) and 0.0<=getattr(t,k)<=1.0 for k in fields)\n    if (got['context']==e['context'] and {k:got['presence'][k] for k in e['presence']}==e['presence']\n        and got['status']==pb.SEMANTIC_PRESENCE_GATE_STATUS_APPLIED and not got['error']\n        and finite and t.predicted_label==pb.ANNOTATION_PRESENCE_PRESENT\n        and t.decision_threshold==0.0):\n     print(json.dumps({'context':got['context'],'presence':got['presence']},sort_keys=True)); success=True; break\n    last='identity_or_gate_mismatch'\n   else: last='runtime_error_or_missing_gate_trace'\n  except grpc.RpcError: last='runtime_rpc_error'\n  time.sleep(min(0.5,max(0.0,deadline-time.monotonic())))\nif not success: raise RuntimeError('typed runtime probe did not converge: '+str(last))\n"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c3d767fef4d3464b19a769069d05093eeda53022169664464dc1af2b5f58c40d"
+    }
+  ],
+  "errors": [],
+  "evaluator_job_outcome_unknown": false,
+  "finished_unix": 1791070760.3560202,
+  "fixture_eligibility": {
+    "current-balanced": "ineligible",
+    "current-efficient": "ineligible",
+    "current-quality": "ineligible",
+    "original-balanced": "eligible",
+    "original-efficient": "eligible",
+    "original-quality": "eligible"
+  },
+  "fixture_preflight_sha256": "8253b7c857f98b5b834e5119c6bc936cd870c6c327aafa91fdc720dbeb242d76",
+  "fixture_readiness_checks": [
+    {
+      "context_checksum": "8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015",
+      "control": "original",
+      "presence_profile": "quality",
+      "status": "verified"
+    },
+    {
+      "context_checksum": "8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015",
+      "control": "current",
+      "presence_profile": "quality",
+      "status": "verified"
+    }
+  ],
+  "images_after": {
+    "client-runtime": "sha256:a7ac1f2941b833eb98441de32c00464f08718b7c057ed769df385a4258f81eb3",
+    "model-streaming-service": "sha256:de227f367aaf323db9154e0322b96fa05df69b4a32227d5a2322571208665443",
+    "param-update-service": "sha256:ea5083e801ff7811bb47135a46bf7f7cdf67e4260548ee639b23d78a30f6a66f"
+  },
+  "images_before": {
+    "client-runtime": "sha256:a7ac1f2941b833eb98441de32c00464f08718b7c057ed769df385a4258f81eb3",
+    "model-streaming-service": "sha256:de227f367aaf323db9154e0322b96fa05df69b4a32227d5a2322571208665443",
+    "param-update-service": "sha256:ea5083e801ff7811bb47135a46bf7f7cdf67e4260548ee639b23d78a30f6a66f"
+  },
+  "installed_presence_profile": "quality",
+  "jobs": [
+    {
+      "container_id": "76afc113c83fdc8afe02ab8f4f53ee9379a3812918827ccf9fe2246e8ff7ead5",
+      "exit_code": 0,
+      "image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+      "logs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": null,
+      "stage": "fixture-preflight"
+    },
+    {
+      "container_id": "9c8f7b03f0abf083d5fc9bb03ac8d7620f0a09d641d60e9d332fd5bbed2bd600",
+      "exit_code": 0,
+      "image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+      "logs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": "original-efficient",
+      "stage": "fixture-score"
+    },
+    {
+      "container_id": "36d2f278dcf9709a12ba75213cc03bba349687fcf8878c67e0628a30db7a93a5",
+      "exit_code": 0,
+      "image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+      "logs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": "original-balanced",
+      "stage": "fixture-score"
+    },
+    {
+      "container_id": "62d8a60520772082b64cb7b5a00a603c29b805aa4bdcad9c3345a4ac18052afb",
+      "exit_code": 0,
+      "image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+      "logs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": "original-quality",
+      "stage": "fixture-score"
+    },
+    {
+      "container_id": "997137949eaf6e94941ef7fc7eb0268b5cc710c096a5becd4a2eb6ef6bf71946",
+      "exit_code": 0,
+      "image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+      "logs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": "current-efficient",
+      "stage": "fixture-score"
+    },
+    {
+      "container_id": "1815591b66048375f0371cb17501ec4ca3b9b3e5565f9af82b520c68e8fb4c5a",
+      "exit_code": 0,
+      "image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+      "logs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": "current-balanced",
+      "stage": "fixture-score"
+    },
+    {
+      "container_id": "777124c2d42a29982201808093c69a5090ae0fa463215a1bdd9b8f145a9ee2c5",
+      "exit_code": 0,
+      "image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+      "logs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": "current-quality",
+      "stage": "fixture-score"
+    }
+  ],
+  "linux_fit_preflight": {
+    "binding": {
+      "caller_sha256": "7a7ab23701c1260be1fa14f0d72ad80a3eed182a6b598b61db1b27285733ec38",
+      "controls": {
+        "current": {
+          "file_sha256": "e4363fc47b0b4663f92d923842e2bfe635b0d7b2b165c9cd4a8fb2f4a7e66d93",
+          "identity": {
+            "artifact_checksum": "8c139431ba8605a3d6817d24d233cce78fc22a086fdeb3ee99702ada86c80015",
+            "model_id": "privoke-balanced",
+            "model_version": "v0.3.0+train.1",
+            "parameter_fingerprint": "3b9b63c14e5a5e3e3a82051cdc349a3c9d452b156f355594e5f7b49cb215758c"
+          }
+        },
+        "original": {
+          "file_sha256": "dcacb490bf19cf771fe4084e7f3484d83daee040609c496c1aef04f0da779b51",
+          "identity": {
+            "artifact_checksum": "8390b96871c6edd00916e3a6126da1b09c19f9fdbdda8214ebe667a893e5ee2c",
+            "model_id": "privoke-balanced",
+            "model_version": "v0.3.0",
+            "parameter_fingerprint": "fec1a27b2252e01f659b5b856e5bdb124ef79b72f28995c7b3599f5ce0bd44c6"
+          }
+        }
+      },
+      "datasets": {
+        "development": [
+          502,
+          "45f91e320482dde4d0724cdf42a341649d52e33aeae326f059c714edc97cc706"
+        ],
+        "validation": [
+          968,
+          "d2d0c538e49f5bbc7a8f85887b9b8cfddb188a5ab9aae55c69ce26ae932be6d1"
+        ]
+      },
+      "evaluator_image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+      "fit_manifest_sha256": "5406a1b58d9bc49e8f36ad5da94d6f9f2f36a093ec640b67bd14922c899609b1",
+      "fit_protocol_sha256": "d4c1035c42ef49b0af7992f76bc5332645f2047b3dc313b2679c58a3f14a5f75",
+      "fit_source_revision": "d52bf84d83addb827cc21b96f0be8ecc995bfaaa",
+      "presence": {
+        "balanced": {
+          "artifact_bytes": 1148949,
+          "char_features": 8000,
+          "file_sha256": "0e78599f8a2b0b37eb391d584f1c50c7b551a0f2d0d82f60de939d0467459098",
+          "identity": {
+            "artifact_checksum": "e9d66b20a0dcc40548fe15a40177a2581cb0d38f9e34d7e57bd82a69df957a1d",
+            "model_id": "privoke-presence-balanced",
+            "model_version": "v1.0.0",
+            "parameter_fingerprint": "5830b5ba2927e8c41f097717781d16b8717871c66bfe23e4fdef50d6e0229490",
+            "threshold": 0.4024789523609449
+          },
+          "parameter_count": 29851,
+          "word_features": 6925
+        },
+        "efficient": {
+          "artifact_bytes": 306114,
+          "char_features": 2000,
+          "file_sha256": "bdccb35ae6c98547ced0aa6d88a3742b9e29db014eaf5bdce17da53ab1a6a53c",
+          "identity": {
+            "artifact_checksum": "10092bb5ac97320a1fb741d636c7b3ccf922035061e143435864109300570e94",
+            "model_id": "privoke-presence-efficient",
+            "model_version": "v1.0.0",
+            "parameter_fingerprint": "910f96b13e93e1780924510c70c4227bf2614008801ea02a2ac8a0f566b67e15",
+            "threshold": 0.3611212567614537
+          },
+          "parameter_count": 8001,
+          "word_features": 2000
+        },
+        "quality": {
+          "artifact_bytes": 1738280,
+          "char_features": 16000,
+          "file_sha256": "ab7aac65d569cf32a647ffd52ac4f47e65a37fa49ca365b5775089e1ad7dfb83",
+          "identity": {
+            "artifact_checksum": "e8f718a436dbbe90850d4824cfff63113226f145ee633fd230a7b386347bc553",
+            "model_id": "privoke-presence-quality",
+            "model_version": "v1.0.0",
+            "parameter_fingerprint": "3700310da4a5d7168e4b1beb5a854fdadfebad47a23883991f1607995e7b518d",
+            "threshold": 0.342865870443245
+          },
+          "parameter_count": 45851,
+          "word_features": 6925
+        }
+      },
+      "protocol_sha256": "2030fd53264bd5000775c1ddfbfd1e7dccc7267f395f89e66410b76e057ce720",
+      "runtime_image_id": "sha256:a7ac1f2941b833eb98441de32c00464f08718b7c057ed769df385a4258f81eb3",
+      "source_revision": "d1e7e3ca77eaef9101907e9082fee3bc0dcbf766",
+      "target": "client-runtime:50054"
+    },
+    "sha256": "8922cad42c8037ace3eed77ee3aacec449a5ea2aedf4fe829f96df3a1fb4a069"
+  },
+  "mode": "secondary_contextual_fixtures",
+  "phase": "complete",
+  "phase_jobs": [
+    {
+      "container_id": "76afc113c83fdc8afe02ab8f4f53ee9379a3812918827ccf9fe2246e8ff7ead5",
+      "exit_code": 0,
+      "image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+      "logs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": null,
+      "report_sha256": "8253b7c857f98b5b834e5119c6bc936cd870c6c327aafa91fdc720dbeb242d76",
+      "stage": "fixture-frozen-preflight",
+      "status": "frozen_study_verified"
+    },
+    {
+      "container_id": "9c8f7b03f0abf083d5fc9bb03ac8d7620f0a09d641d60e9d332fd5bbed2bd600",
+      "exit_code": 0,
+      "image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+      "logs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": "original-efficient",
+      "report_sha256": "d40ed7af2c64627be493fa63c1a85dcdc237ca451c39f07a27b04e01de040011",
+      "stage": "fixture-score",
+      "status": "complete"
+    },
+    {
+      "container_id": "36d2f278dcf9709a12ba75213cc03bba349687fcf8878c67e0628a30db7a93a5",
+      "exit_code": 0,
+      "image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+      "logs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": "original-balanced",
+      "report_sha256": "08f4c71f88232f80d31a2031838f8c0b1f02fc5e04ee8c395b50a3d2e1e2bc8d",
+      "stage": "fixture-score",
+      "status": "complete"
+    },
+    {
+      "container_id": "62d8a60520772082b64cb7b5a00a603c29b805aa4bdcad9c3345a4ac18052afb",
+      "exit_code": 0,
+      "image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+      "logs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": "original-quality",
+      "report_sha256": "b6973bb04d2831fca45fcf3fa6a2289595892045a3d2f5596ba3956a91437310",
+      "stage": "fixture-score",
+      "status": "complete"
+    },
+    {
+      "container_id": "997137949eaf6e94941ef7fc7eb0268b5cc710c096a5becd4a2eb6ef6bf71946",
+      "exit_code": 0,
+      "image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+      "logs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": "current-efficient",
+      "report_sha256": "162b568f797c5daed549c453d7225d9cf43fa6d0e6c961b9d9b15de6e6e5388b",
+      "stage": "fixture-score",
+      "status": "skipped_ineligible"
+    },
+    {
+      "container_id": "1815591b66048375f0371cb17501ec4ca3b9b3e5565f9af82b520c68e8fb4c5a",
+      "exit_code": 0,
+      "image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+      "logs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": "current-balanced",
+      "report_sha256": "67bb06f59221bb09bda7f810c5f9d96f43aa4d29d3c80d6fb7cf733a39cba8ac",
+      "stage": "fixture-score",
+      "status": "skipped_ineligible"
+    },
+    {
+      "container_id": "777124c2d42a29982201808093c69a5090ae0fa463215a1bdd9b8f145a9ee2c5",
+      "exit_code": 0,
+      "image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+      "logs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": "current-quality",
+      "report_sha256": "2dd0091e7b0fea1d3b47dc28af698cd223af5cf67ba3428298adc0a543b70340",
+      "stage": "fixture-score",
+      "status": "skipped_ineligible"
+    }
+  ],
+  "primary_manifest_sha256": "45fd843f4590e43ee7ab740c1c5b8aa5e34b785a56140c3ea98ab4ed5773c792",
+  "primary_selection_sha256": "c520e72b97165aba8739e627537629eb5caab1db8e941532935365c28343fae9",
+  "prior_sha256": {
+    "privoke-balanced": "e4363fc47b0b4663f92d923842e2bfe635b0d7b2b165c9cd4a8fb2f4a7e66d93",
+    "privoke-presence-balanced": "da9d0ac5462ee7cca6e3a0151d36b0fd568e5957567e00e0fc05f6e3c32a2a79",
+    "privoke-presence-efficient": "bdccb35ae6c98547ced0aa6d88a3742b9e29db014eaf5bdce17da53ab1a6a53c",
+    "privoke-presence-quality": "48b556573730a70ed4a7376714934292e0b88f7e144875fc653b1c42f407e206"
+  },
+  "private_backups": {
+    "privoke-balanced": {
+      "backup_sha256": "b6003ee9308a277a1cc78716328f549e8deda4c0ec82bf5e3b4c199ff49c8f2c",
+      "bytes": 752578,
+      "raw_sha256": "e4363fc47b0b4663f92d923842e2bfe635b0d7b2b165c9cd4a8fb2f4a7e66d93",
+      "relative_path": "private-backups/privoke-balanced.json.b64"
+    },
+    "privoke-presence-balanced": {
+      "backup_sha256": "48f1cdee48ec553396cc6f09249a34eeda776731db79aa38da8205d62b9c3093",
+      "bytes": 1148955,
+      "raw_sha256": "da9d0ac5462ee7cca6e3a0151d36b0fd568e5957567e00e0fc05f6e3c32a2a79",
+      "relative_path": "private-backups/privoke-presence-balanced.json.b64"
+    },
+    "privoke-presence-efficient": {
+      "backup_sha256": "eeee3f4780063f59f1ea6a04c7ab82217f67f39a5a4ebfe27c73449b473eaf0d",
+      "bytes": 306114,
+      "raw_sha256": "bdccb35ae6c98547ced0aa6d88a3742b9e29db014eaf5bdce17da53ab1a6a53c",
+      "relative_path": "private-backups/privoke-presence-efficient.json.b64"
+    },
+    "privoke-presence-quality": {
+      "backup_sha256": "86313725d2c0c1f49e81412585713d4305f7e54c77735aba0f794a5dce33ac3c",
+      "bytes": 1738313,
+      "raw_sha256": "48b556573730a70ed4a7376714934292e0b88f7e144875fc653b1c42f407e206",
+      "relative_path": "private-backups/privoke-presence-quality.json.b64"
+    }
+  },
+  "restoration_failures": [],
+  "restoration_verified": true,
+  "schema_version": 1,
+  "secondary_binding": {
+    "cascade_helper_sha256": "7a7ab23701c1260be1fa14f0d72ad80a3eed182a6b598b61db1b27285733ec38",
+    "evaluator_image_id": "sha256:7f895b4f7d5ab70a8c85ab938188d3631564bb33f4452da21d0da0afab4df805",
+    "execution_controller_sha256": "7429458e9c4852d712584089be334e7b7afb48e8680e95743de54cd10fdea3d9",
+    "execution_source_revision": "4fa43bf1dfdbcec494153359b19094071ea5d76d",
+    "fixture_scorer_sha256": "ffc304434d43a5e16edb953977a94522965a466d3fee976f9bd57c41de6be8e8",
+    "mode": "secondary_contextual_fixtures",
+    "primary_controller_manifest_sha256": "45fd843f4590e43ee7ab740c1c5b8aa5e34b785a56140c3ea98ab4ed5773c792",
+    "primary_input_binding_sha256": "3b9bafe2a7c81ace25f775e686bbfaa364afa4a030936766b37e2846da275f47",
+    "primary_selection_sha256": "c520e72b97165aba8739e627537629eb5caab1db8e941532935365c28343fae9",
+    "primary_source_revision": "d1e7e3ca77eaef9101907e9082fee3bc0dcbf766",
+    "primary_study_manifest_sha256": "7ce4657a4d4526ee3325fd753df487bcfd3de8120bc4efe9abdcdcc9497d26cc",
+    "professor_confirmation": "pending",
+    "runtime_image_id": "sha256:a7ac1f2941b833eb98441de32c00464f08718b7c057ed769df385a4258f81eb3",
+    "schema_version": 1,
+    "scorer_binding_sha256": "6bf5357f22e0470e8de4cd1c6827078cd30f1ef4d343d5d2c25abe631527cf54",
+    "support": {
+      "execution-copy-provenance.json": {
+        "bytes": 1051,
+        "relative_path": "support/execution-copy-provenance.json",
+        "sha256": "23123082d6a440c15e6588439e5a0efbd29697a2f9ad66bb8d19f8d7d3a7dbb6"
+      },
+      "fixture-review.json": {
+        "bytes": 1597,
+        "relative_path": "support/fixture-review.json",
+        "sha256": "ed2984781bf375bfc080a9d406f29a9bbd2b3aaa1b61f6afe347dd502521fb42"
+      },
+      "fixture.jsonl": {
+        "bytes": 32302,
+        "relative_path": "support/fixture.jsonl",
+        "sha256": "d6c7d5d87235cd6b0f9d24eac43b30c3ace9f0bf4f421ef5d5d812de79827a17"
+      },
+      "rubric.md": {
+        "bytes": 3970,
+        "relative_path": "support/rubric.md",
+        "sha256": "30ce98dbac3de4943839123d9e8de41c6c5190124399c6e5821cfe5f391e6d56"
+      }
+    }
+  },
+  "status": "complete"
+}

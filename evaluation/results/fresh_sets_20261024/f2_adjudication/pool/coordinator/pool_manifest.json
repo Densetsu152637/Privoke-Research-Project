@@ -1,0 +1,208 @@
+{
+ "audit_items": 400,
+ "audit_rule": "first 400 items of the key's audit_order that no configuration flags (union layer, positive rule)",
+ "configurations": [
+  "O",
+  "N",
+  "N+strip",
+  "N+digits",
+  "N+email",
+  "N+caseless",
+  "N+all",
+  "N+lg",
+  "N+trf"
+ ],
+ "flagged_union": 2049,
+ "packet_size": 100,
+ "packets": [
+  {
+   "first": "a00002",
+   "items": 100,
+   "last": "a00271",
+   "packet": "pool-packet-001.jsonl",
+   "sha256": "91fcd30caa7b675bf0dbd79e55076f74f6a974c5e063c13e2a560412ae614011"
+  },
+  {
+   "first": "a00273",
+   "items": 100,
+   "last": "a00532",
+   "packet": "pool-packet-002.jsonl",
+   "sha256": "e40bb32c47181803b56325242452babb4c9ed41ff6309228176a22f3e1335025"
+  },
+  {
+   "first": "a00539",
+   "items": 100,
+   "last": "a00765",
+   "packet": "pool-packet-003.jsonl",
+   "sha256": "4938e36561c527bf3a936dc90fbd4126b0030ba195cdc143fbad79831324ad04"
+  },
+  {
+   "first": "a00766",
+   "items": 100,
+   "last": "a01015",
+   "packet": "pool-packet-004.jsonl",
+   "sha256": "ee1d0c4c9c77f29103cb84cc98fe81d5662e4dc835a284db38c32c80cf69d22f"
+  },
+  {
+   "first": "a01016",
+   "items": 100,
+   "last": "a01269",
+   "packet": "pool-packet-005.jsonl",
+   "sha256": "62551b54dd2cf49afd6aaf2ec7fe3d8cc29716d96bf97f28f78df834d5bca375"
+  },
+  {
+   "first": "a01270",
+   "items": 100,
+   "last": "a01498",
+   "packet": "pool-packet-006.jsonl",
+   "sha256": "a118839c09b3260ddd95c7ec52a56804136d0b0c434767e0762613e4e7c3cbbd"
+  },
+  {
+   "first": "a01499",
+   "items": 100,
+   "last": "a01751",
+   "packet": "pool-packet-007.jsonl",
+   "sha256": "305521cd6623088edd957d27c96f84c45b691a9973d0544900029ec8f38a5b75"
+  },
+  {
+   "first": "a01753",
+   "items": 100,
+   "last": "a02015",
+   "packet": "pool-packet-008.jsonl",
+   "sha256": "cfe7427d0e8343a653ca236090b0666cf3f9d342cb9a42bd3320fa01e8d1882f"
+  },
+  {
+   "first": "a02017",
+   "items": 100,
+   "last": "a02265",
+   "packet": "pool-packet-009.jsonl",
+   "sha256": "bac613e746e72cf9f2a7fc3b9e1d524fa31fc25bc4825c187efb6ade5485aeb2"
+  },
+  {
+   "first": "a02266",
+   "items": 100,
+   "last": "a02513",
+   "packet": "pool-packet-010.jsonl",
+   "sha256": "49bd2777655453824d47b1091ec49852333c0df33d8daf223d2e55876ae68f88"
+  },
+  {
+   "first": "a02514",
+   "items": 100,
+   "last": "a02754",
+   "packet": "pool-packet-011.jsonl",
+   "sha256": "44031d4687ef44e08fa6806fe7673e5aa4f656c7f900a359931087e577cf17b0"
+  },
+  {
+   "first": "a02755",
+   "items": 100,
+   "last": "a02958",
+   "packet": "pool-packet-012.jsonl",
+   "sha256": "247d2899e8d2ea72e48c56a8265458a55b81bfc9a6635eac48eda214be2f522a"
+  },
+  {
+   "first": "a02959",
+   "items": 100,
+   "last": "a03196",
+   "packet": "pool-packet-013.jsonl",
+   "sha256": "555df17e1f3dc645b46e91fedf4ab174d7ce83634baa486fd678fb459d91a8b3"
+  },
+  {
+   "first": "a03198",
+   "items": 100,
+   "last": "a03454",
+   "packet": "pool-packet-014.jsonl",
+   "sha256": "bae8cfa5037dc52260d73f8dacb1b19391e96111cd85267dcda113ea8df88d75"
+  },
+  {
+   "first": "a03457",
+   "items": 100,
+   "last": "a03706",
+   "packet": "pool-packet-015.jsonl",
+   "sha256": "13d24436e7f1f5733af127160b1dd25e6c373e56a48e13aa8bb660a8ab60de4f"
+  },
+  {
+   "first": "a03708",
+   "items": 100,
+   "last": "a03963",
+   "packet": "pool-packet-016.jsonl",
+   "sha256": "d997a6fb4ecfd1a0549f02543832673883286ea1bc039ce684a95c972770e428"
+  },
+  {
+   "first": "a03965",
+   "items": 100,
+   "last": "a04222",
+   "packet": "pool-packet-017.jsonl",
+   "sha256": "372ed04570e3f17837af7a1e32d00d1ab42bc144ed7a025c377aa39ac3afd07c"
+  },
+  {
+   "first": "a04224",
+   "items": 100,
+   "last": "a04438",
+   "packet": "pool-packet-018.jsonl",
+   "sha256": "8d2690ee4a2006d0e2578d6f86f1e469a99d380b15585e12fd14f0a8bd33225b"
+  },
+  {
+   "first": "a04443",
+   "items": 100,
+   "last": "a04687",
+   "packet": "pool-packet-019.jsonl",
+   "sha256": "9796d1df721aad6d877a05a61279d833f9cd53ad8275067b896061a1e9791bcd"
+  },
+  {
+   "first": "a04688",
+   "items": 100,
+   "last": "a04890",
+   "packet": "pool-packet-020.jsonl",
+   "sha256": "53137ec943995fca3d17c64ac885905cb33130b392d4d251eb89025b8486a0f5"
+  },
+  {
+   "first": "a04892",
+   "items": 100,
+   "last": "a05095",
+   "packet": "pool-packet-021.jsonl",
+   "sha256": "489badf8dc242ce4e2bb24bd045d51ff9c4835b44af170ba9f7ba095d3295704"
+  },
+  {
+   "first": "a05097",
+   "items": 100,
+   "last": "a05352",
+   "packet": "pool-packet-022.jsonl",
+   "sha256": "94aa54715b0c62da6007a6e3b2774b9a83b5bb816aa390d26e095ff4ad8297bf"
+  },
+  {
+   "first": "a05354",
+   "items": 100,
+   "last": "a05618",
+   "packet": "pool-packet-023.jsonl",
+   "sha256": "c63d23a1c2c8d15245c9dae635646db5fe89edc9c853acf88f25ff31e6ff3c23"
+  },
+  {
+   "first": "a05623",
+   "items": 100,
+   "last": "a05898",
+   "packet": "pool-packet-024.jsonl",
+   "sha256": "eb5390993152e38e292e296a3f6d931f79a44c075b0da33b02f87b7ae8171dbe"
+  },
+  {
+   "first": "a05900",
+   "items": 49,
+   "last": "a05996",
+   "packet": "pool-packet-025.jsonl",
+   "sha256": "80fbae5f8b29200bc96fa86838df7302bc20a4f8c159aa21b82bdff53ab89425"
+  }
+ ],
+ "per_config_flagged_union_layer": {
+  "N": 1001,
+  "N+all": 1002,
+  "N+caseless": 1002,
+  "N+digits": 1001,
+  "N+email": 1001,
+  "N+lg": 1037,
+  "N+strip": 1001,
+  "N+trf": 934,
+  "O": 1465
+ },
+ "pool_size": 2449,
+ "purpose": "blinded rating packets for the pooled adjudication; items carry only an opaque id and the prompt text; no labels, no detector output",
+ "set": "F2 review pool"
+}

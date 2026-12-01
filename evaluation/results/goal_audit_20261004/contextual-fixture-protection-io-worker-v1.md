@@ -1,0 +1,7 @@
+# Contextual fixture protection I/O adapter handoff
+
+- Worktree branch `codex/contextual-fixture-protection`; commit `2f21042fc3b50637da0bfd5895ae6c46555a2c1a`.
+- Owned files: `evaluation/privoke_eval/contextual_fixture_protection_io.py` (SHA-256 `3988cf5dd73efbcfabf4066c6fc42885b0b32add5291cc7fda71daa3f8d16895`) and `evaluation/tests/test_contextual_fixture_protection_io.py` (SHA-256 `8fe6f69230c913e3bba96342345749eec79248e43aff36a6d6a207993f8ba3a3`).
+- Boundary behavior: bounded raw snapshots and trusted digest checks precede parsing; fixture/rubric are strict UTF-8 with CRLF-to-LF canonicalization, review bytes remain raw for pure validation; input and helper snapshots are rechecked; POSIX output is fresh/exclusive with 0700 directory and 0600 files. Windows execution fails closed pending ACL verification. Errors are sanitized.
+- Validation: 8 focused unittest cases, 2 passed and 6 POSIX filesystem/output cases skipped on the Windows host by design. AST/whitespace checks and `git diff --check` passed. `py_compile` could not write bytecode due an access-denied `__pycache__`; AST parsing passed instead. No fixture artifacts or real data were read; the successful POSIX output path still requires the root-owned Linux/Docker test run.
+- Limit: strict pure fixture schema compatibility with the actual fixture remains source-metadata-only; no fixture rows were opened. This commit adds the I/O adapter and synthetic tests only; no addon was built.

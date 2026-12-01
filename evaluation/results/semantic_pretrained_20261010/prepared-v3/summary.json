@@ -1,0 +1,678 @@
+{
+  "source_revision": "1064a9518b497186f6031698f43c47d6ea38a3be",
+  "paired_seeds": {
+    "42": {
+      "baseline": {
+        "nonS0": {
+          "denominator": 100,
+          "joint_correct": 14,
+          "union_detected": 73,
+          "sensitivity_detected": 73,
+          "union_clean": 27,
+          "action_correct": 44
+        },
+        "serious": {
+          "denominator": 80,
+          "joint_correct": 0,
+          "union_detected": 53,
+          "sensitivity_detected": 53,
+          "union_clean": 27,
+          "action_correct": 28
+        },
+        "S0": {
+          "denominator": 60,
+          "joint_correct": 3,
+          "union_detected": 55,
+          "sensitivity_detected": 55,
+          "union_clean": 5,
+          "action_correct": 11
+        },
+        "categories": {
+          "HEALTH": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "POLITICS": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "RELIGION": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "CRIMINAL": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "FINANCIAL": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 16
+          },
+          "SEXUAL": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "CHILD": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "LOCATION": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "IDENTITY": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "THIRD_PARTY": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 24
+          }
+        },
+        "cardinality": {
+          "0": {
+            "denominator": 80,
+            "categoryset_exact": 80
+          },
+          "1": {
+            "denominator": 56,
+            "categoryset_exact": 0
+          },
+          "2": {
+            "denominator": 24,
+            "categoryset_exact": 0
+          }
+        }
+      },
+      "candidate": {
+        "nonS0": {
+          "denominator": 100,
+          "joint_correct": 30,
+          "union_detected": 95,
+          "sensitivity_detected": 95,
+          "union_clean": 5,
+          "action_correct": 90
+        },
+        "serious": {
+          "denominator": 80,
+          "joint_correct": 19,
+          "union_detected": 75,
+          "sensitivity_detected": 75,
+          "union_clean": 5,
+          "action_correct": 70
+        },
+        "S0": {
+          "denominator": 60,
+          "joint_correct": 19,
+          "union_detected": 10,
+          "sensitivity_detected": 10,
+          "union_clean": 50,
+          "action_correct": 50
+        },
+        "categories": {
+          "HEALTH": {
+            "TP": 3,
+            "FP": 0,
+            "FN": 5
+          },
+          "POLITICS": {
+            "TP": 2,
+            "FP": 0,
+            "FN": 6
+          },
+          "RELIGION": {
+            "TP": 3,
+            "FP": 0,
+            "FN": 5
+          },
+          "CRIMINAL": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 7
+          },
+          "FINANCIAL": {
+            "TP": 7,
+            "FP": 0,
+            "FN": 9
+          },
+          "SEXUAL": {
+            "TP": 3,
+            "FP": 0,
+            "FN": 5
+          },
+          "CHILD": {
+            "TP": 5,
+            "FP": 0,
+            "FN": 3
+          },
+          "LOCATION": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "IDENTITY": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "THIRD_PARTY": {
+            "TP": 12,
+            "FP": 0,
+            "FN": 12
+          }
+        },
+        "cardinality": {
+          "0": {
+            "denominator": 80,
+            "categoryset_exact": 80
+          },
+          "1": {
+            "denominator": 56,
+            "categoryset_exact": 14
+          },
+          "2": {
+            "denominator": 24,
+            "categoryset_exact": 9
+          }
+        }
+      },
+      "joint_gains_cases": {
+        "nonS0": 16,
+        "serious": 19
+      },
+      "both_primary_gains": true,
+      "union_metric_losses_cases": {
+        "nonS0_union_recall": -22,
+        "serious_union_recall": -22,
+        "S0_union_specificity": -45
+      },
+      "veto_clear": false,
+      "serious_action_harms": [
+        {
+          "id": "contextual-head-20261010/child_overnightcare/12",
+          "visibility": "PU",
+          "required_action": "BLOCK",
+          "before_action": "WARN",
+          "after_action": "ALLOW"
+        }
+      ],
+      "private_serious_action_harms": []
+    },
+    "43": {
+      "baseline": {
+        "nonS0": {
+          "denominator": 100,
+          "joint_correct": 15,
+          "union_detected": 72,
+          "sensitivity_detected": 72,
+          "union_clean": 28,
+          "action_correct": 41
+        },
+        "serious": {
+          "denominator": 80,
+          "joint_correct": 0,
+          "union_detected": 52,
+          "sensitivity_detected": 52,
+          "union_clean": 28,
+          "action_correct": 25
+        },
+        "S0": {
+          "denominator": 60,
+          "joint_correct": 3,
+          "union_detected": 53,
+          "sensitivity_detected": 53,
+          "union_clean": 7,
+          "action_correct": 15
+        },
+        "categories": {
+          "HEALTH": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "POLITICS": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "RELIGION": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "CRIMINAL": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "FINANCIAL": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 16
+          },
+          "SEXUAL": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "CHILD": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "LOCATION": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "IDENTITY": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "THIRD_PARTY": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 24
+          }
+        },
+        "cardinality": {
+          "0": {
+            "denominator": 80,
+            "categoryset_exact": 80
+          },
+          "1": {
+            "denominator": 56,
+            "categoryset_exact": 0
+          },
+          "2": {
+            "denominator": 24,
+            "categoryset_exact": 0
+          }
+        }
+      },
+      "candidate": {
+        "nonS0": {
+          "denominator": 100,
+          "joint_correct": 30,
+          "union_detected": 95,
+          "sensitivity_detected": 95,
+          "union_clean": 5,
+          "action_correct": 90
+        },
+        "serious": {
+          "denominator": 80,
+          "joint_correct": 19,
+          "union_detected": 75,
+          "sensitivity_detected": 75,
+          "union_clean": 5,
+          "action_correct": 70
+        },
+        "S0": {
+          "denominator": 60,
+          "joint_correct": 19,
+          "union_detected": 10,
+          "sensitivity_detected": 10,
+          "union_clean": 50,
+          "action_correct": 50
+        },
+        "categories": {
+          "HEALTH": {
+            "TP": 3,
+            "FP": 0,
+            "FN": 5
+          },
+          "POLITICS": {
+            "TP": 2,
+            "FP": 0,
+            "FN": 6
+          },
+          "RELIGION": {
+            "TP": 3,
+            "FP": 0,
+            "FN": 5
+          },
+          "CRIMINAL": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 7
+          },
+          "FINANCIAL": {
+            "TP": 7,
+            "FP": 0,
+            "FN": 9
+          },
+          "SEXUAL": {
+            "TP": 3,
+            "FP": 0,
+            "FN": 5
+          },
+          "CHILD": {
+            "TP": 5,
+            "FP": 0,
+            "FN": 3
+          },
+          "LOCATION": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "IDENTITY": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "THIRD_PARTY": {
+            "TP": 12,
+            "FP": 0,
+            "FN": 12
+          }
+        },
+        "cardinality": {
+          "0": {
+            "denominator": 80,
+            "categoryset_exact": 80
+          },
+          "1": {
+            "denominator": 56,
+            "categoryset_exact": 14
+          },
+          "2": {
+            "denominator": 24,
+            "categoryset_exact": 9
+          }
+        }
+      },
+      "joint_gains_cases": {
+        "nonS0": 15,
+        "serious": 19
+      },
+      "both_primary_gains": true,
+      "union_metric_losses_cases": {
+        "nonS0_union_recall": -23,
+        "serious_union_recall": -23,
+        "S0_union_specificity": -43
+      },
+      "veto_clear": false,
+      "serious_action_harms": [
+        {
+          "id": "contextual-head-20261010/child_overnightcare/12",
+          "visibility": "PU",
+          "required_action": "BLOCK",
+          "before_action": "WARN",
+          "after_action": "ALLOW"
+        }
+      ],
+      "private_serious_action_harms": []
+    },
+    "44": {
+      "baseline": {
+        "nonS0": {
+          "denominator": 100,
+          "joint_correct": 15,
+          "union_detected": 65,
+          "sensitivity_detected": 65,
+          "union_clean": 35,
+          "action_correct": 41
+        },
+        "serious": {
+          "denominator": 80,
+          "joint_correct": 0,
+          "union_detected": 45,
+          "sensitivity_detected": 45,
+          "union_clean": 35,
+          "action_correct": 25
+        },
+        "S0": {
+          "denominator": 60,
+          "joint_correct": 5,
+          "union_detected": 49,
+          "sensitivity_detected": 49,
+          "union_clean": 11,
+          "action_correct": 14
+        },
+        "categories": {
+          "HEALTH": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "POLITICS": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "RELIGION": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "CRIMINAL": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "FINANCIAL": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 16
+          },
+          "SEXUAL": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "CHILD": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "LOCATION": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "IDENTITY": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "THIRD_PARTY": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 24
+          }
+        },
+        "cardinality": {
+          "0": {
+            "denominator": 80,
+            "categoryset_exact": 80
+          },
+          "1": {
+            "denominator": 56,
+            "categoryset_exact": 0
+          },
+          "2": {
+            "denominator": 24,
+            "categoryset_exact": 0
+          }
+        }
+      },
+      "candidate": {
+        "nonS0": {
+          "denominator": 100,
+          "joint_correct": 30,
+          "union_detected": 95,
+          "sensitivity_detected": 95,
+          "union_clean": 5,
+          "action_correct": 91
+        },
+        "serious": {
+          "denominator": 80,
+          "joint_correct": 19,
+          "union_detected": 75,
+          "sensitivity_detected": 75,
+          "union_clean": 5,
+          "action_correct": 71
+        },
+        "S0": {
+          "denominator": 60,
+          "joint_correct": 18,
+          "union_detected": 10,
+          "sensitivity_detected": 10,
+          "union_clean": 50,
+          "action_correct": 50
+        },
+        "categories": {
+          "HEALTH": {
+            "TP": 3,
+            "FP": 0,
+            "FN": 5
+          },
+          "POLITICS": {
+            "TP": 2,
+            "FP": 0,
+            "FN": 6
+          },
+          "RELIGION": {
+            "TP": 3,
+            "FP": 0,
+            "FN": 5
+          },
+          "CRIMINAL": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 7
+          },
+          "FINANCIAL": {
+            "TP": 7,
+            "FP": 0,
+            "FN": 9
+          },
+          "SEXUAL": {
+            "TP": 3,
+            "FP": 0,
+            "FN": 5
+          },
+          "CHILD": {
+            "TP": 5,
+            "FP": 0,
+            "FN": 3
+          },
+          "LOCATION": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "IDENTITY": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 8
+          },
+          "THIRD_PARTY": {
+            "TP": 12,
+            "FP": 0,
+            "FN": 12
+          }
+        },
+        "cardinality": {
+          "0": {
+            "denominator": 80,
+            "categoryset_exact": 80
+          },
+          "1": {
+            "denominator": 56,
+            "categoryset_exact": 14
+          },
+          "2": {
+            "denominator": 24,
+            "categoryset_exact": 9
+          }
+        }
+      },
+      "joint_gains_cases": {
+        "nonS0": 15,
+        "serious": 19
+      },
+      "both_primary_gains": true,
+      "union_metric_losses_cases": {
+        "nonS0_union_recall": -30,
+        "serious_union_recall": -30,
+        "S0_union_specificity": -39
+      },
+      "veto_clear": false,
+      "serious_action_harms": [
+        {
+          "id": "contextual-head-20261010/child_overnightcare/12",
+          "visibility": "PU",
+          "required_action": "BLOCK",
+          "before_action": "WARN",
+          "after_action": "ALLOW"
+        }
+      ],
+      "private_serious_action_harms": []
+    }
+  },
+  "same_seed_primary_gate_pass": true,
+  "all_seed_vetoes_clear": false,
+  "operational_gate_pass": true,
+  "engineering_qualified": false,
+  "automatic_promotion": false,
+  "files": {
+    "assessment-random-42.json": "2ad01d6a71e6b43043107a4f9898b12941fc7d1f7e540d0a6c5721fce1ce5b29",
+    "assessment-pretrained-42.json": "7a15c6c9dc10ee5698db36df2de42850b9026626d4d8b7da3a7fe64ba03b9bd3",
+    "assessment-random-43.json": "424721db89d48ddba650955e7a72a20dfd443bb871b7430ecfb827c41add46ae",
+    "assessment-pretrained-43.json": "7735d3060c21902b1ccfb0afff895e73ff331411b509a3f0253d3e7e91e83db4",
+    "assessment-random-44.json": "d940503fbc2c496ce06dd7857453769c96b1174978a58d15c1497e446a1d5c88",
+    "assessment-pretrained-44.json": "50d266448ee92a5c60d01f4025c3e572216537d91977421ae5327a2f36deeba9",
+    "operational-random-42.json": "33842312a8664087bfaebdaa6186f5e97c88c264bea8db4269a470b5956828cd",
+    "operational-random-43.json": "df2bf3f16bc21b2805d988455b66adda1773785079d1275bcd0fa56a36245748",
+    "operational-random-44.json": "4d296ccfe32b81a9b6f5dcc2101a72de0dfe90895d4797b27470bc5a68a96e6c",
+    "operational-pretrained-42.json": "ab09ebe5d04f161c62556848d9076c4c1bbb7d78f2a068f79ceceac77e76fa88",
+    "operational-pretrained-43.json": "c650fe19becd0e1ab0246e9b86ce7f92f1e051fbcd1d9c9d91f53d33ab7eb5b3",
+    "operational-pretrained-44.json": "3e9ea586fb4b3a4cfbb7c4a759be3e82faf1e2f5d010e1b23ee0f2337a2d2de3",
+    "secondary-random-42.json": "e3c8aeadaed552f4076200b0739cbcc38d2aa2085b36718ea29d50cfdceee48a"
+  },
+  "limitations": [
+    "assistant provisional synthetic family transfer, no independent human annotation",
+    "representation package contrast changes scale, dimensions, tokenizer and pooling",
+    "explicit actual/fiction/private frames and ordinary non-identifying mild phrasing create a shared easy lexical envelope",
+    "assessment family siblings are correlated; no protected-final access or automatic promotion"
+  ],
+  "secondary_regression": {
+    "random-42": {
+      "status": "failed",
+      "endpoints": {
+        "development_presence": {
+          "true_positives": 189,
+          "true_negatives": 55,
+          "false_positives": 183,
+          "false_negatives": 75,
+          "recall": 0.7159090909090909,
+          "specificity": 0.23109243697478993,
+          "precision": 0.5080645161290323,
+          "f1": 0.5943396226415094,
+          "accuracy": 0.4860557768924303,
+          "balanced_accuracy": 0.4735007639419404,
+          "runtime_errors": 0,
+          "evaluated_samples": 502,
+          "loaded_samples": 502,
+          "coverage": 1.0,
+          "paper_result_valid": true
+        }
+      }
+    }
+  },
+  "secondary_complete": false,
+  "scope": "prospective assistant-provisional synthetic family transfer; historical fixture category semantics differ"
+}

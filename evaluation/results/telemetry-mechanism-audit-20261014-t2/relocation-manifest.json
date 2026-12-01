@@ -1,0 +1,1191 @@
+{
+  "status": "PASS",
+  "files": 197,
+  "bytes": 10082140,
+  "records": [
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014\\failure.json",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-1\\failure.json",
+      "sha256": "0033965d66f4109bccf24d638bda7e94de7fe5563e649e6dbe2e86008bdb81fb",
+      "bytes": 339
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014\\frozen-protocol.md",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-1\\frozen-protocol.md",
+      "sha256": "5ca11808d21b55bd8d3d4472eb13684dc91ee6ca79f51ca8face37cca14726d3",
+      "bytes": 3221
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\finite-kernel.json",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\finite-kernel.json",
+      "sha256": "8b0e1da172cccde45ae3f3dd3fea5b0a92744c745ec336fa13548fc2ed859e5f",
+      "bytes": 14643
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\frozen-protocol.md",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\frozen-protocol.md",
+      "sha256": "5ca11808d21b55bd8d3d4472eb13684dc91ee6ca79f51ca8face37cca14726d3",
+      "bytes": 3221
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\independent-check.json",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\independent-check.json",
+      "sha256": "24fce6cdfea8c807886a40e12034ab496afabf445803e2c232dab54d15559c87",
+      "bytes": 558
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\ledger-tests\\budget.sqlite3",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\ledger-tests\\budget.sqlite3",
+      "sha256": "fb52a469892b05d5c978b966ab2cc1f030135c9cf358ed5cc2a645053713a41b",
+      "bytes": 8192
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\ledger-tests\\build.sqlite3",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\ledger-tests\\build.sqlite3",
+      "sha256": "380326e121de49eb9bd9bc078b2c30b484cb146e7c44219bc88d57a7cb28366a",
+      "bytes": 8192
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\ledger-tests\\concurrent.sqlite3",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\ledger-tests\\concurrent.sqlite3",
+      "sha256": "edda483218419a7f96ef0d1019bb1c1e576303ce14b81e00794cc8ce08911f2a",
+      "bytes": 8192
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\ledger-tests\\corrupt.sqlite3",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\ledger-tests\\corrupt.sqlite3",
+      "sha256": "9eaed1a500d1c88f2a68f5ca13875fe38fc1b5f9b394555c8d34618d634f6586",
+      "bytes": 14
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\ledger-tests\\delivery.sqlite3",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\ledger-tests\\delivery.sqlite3",
+      "sha256": "380326e121de49eb9bd9bc078b2c30b484cb146e7c44219bc88d57a7cb28366a",
+      "bytes": 8192
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\ledger-tests\\queue.sqlite3",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\ledger-tests\\queue.sqlite3",
+      "sha256": "380326e121de49eb9bd9bc078b2c30b484cb146e7c44219bc88d57a7cb28366a",
+      "bytes": 8192
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\manifest.json",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\manifest.json",
+      "sha256": "5cdc2499d3bd86932f10fddaedbdecd85c7a48a9a66e6d8076337bfd4b346801",
+      "bytes": 5317
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\output-hashes.json",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\output-hashes.json",
+      "sha256": "c5398cb0c4fdeaae5b7330943ee70573a56363c7476009f38a8600a65ae4b86a",
+      "bytes": 22067
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\simulation-cells.json",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\simulation-cells.json",
+      "sha256": "35bf3c5ecbce0e6abfa93e5e4c4261b8e14f0d2cf6593f314d9ff1c1761bc505",
+      "bytes": 697570
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\summary.json",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\summary.json",
+      "sha256": "0edeca00f00cfb5424bc290085ec4e4de88072987a7a6c1c99abe2c37db56c3b",
+      "bytes": 216254
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8-point_mass-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8-point_mass-action.npz",
+      "sha256": "d96181b4b451b9416348ef698ee73a622f5d786e7c8afb2a03885c4c34fee28d",
+      "bytes": 16197
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8-point_mass-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8-point_mass-model_version.npz",
+      "sha256": "98b221ec405bc716d800cf2054408e4d4f0aa8b4589ccca4e941a8df1f4c2472",
+      "bytes": 7603
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8-point_mass-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8-point_mass-primary_category.npz",
+      "sha256": "d9cbb7f6a647a21fe4a9d78392331f19744b3f1c685d210561fca1c85dd4bbd5",
+      "bytes": 48589
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8-point_mass-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8-point_mass-risk_bucket.npz",
+      "sha256": "7c7fda44d48c1264615ca16c581b26946ccad12b69f114658d4da05dd7fcf367",
+      "bytes": 22125
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8-point_mass-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8-point_mass-time_bucket.npz",
+      "sha256": "06ea2721c8cf6bb71c2ce27bf9296b901c3b3175fe352e3af45de6549c4db714",
+      "bytes": 31508
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8-rare_first-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8-rare_first-action.npz",
+      "sha256": "de7710a33d995c67b6d5881515329eacf8bff19b2a3982e269c19ed302a7c7bf",
+      "bytes": 16329
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8-rare_first-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8-rare_first-model_version.npz",
+      "sha256": "1ee98215726db1535bbed6901ae283c81e9ecad1015e5055f7983ccc1a29289e",
+      "bytes": 7700
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8-rare_first-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8-rare_first-primary_category.npz",
+      "sha256": "284970bcb6ecd19db6c2d1c78da77e81bdd19d38cc9f3d6cf2137eb094f32905",
+      "bytes": 48679
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8-rare_first-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8-rare_first-risk_bucket.npz",
+      "sha256": "61ad1526c802fd8744de0c7ee06c7e4eae7d470a3659934cef61ec5a5c10ef34",
+      "bytes": 22291
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8-rare_first-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8-rare_first-time_bucket.npz",
+      "sha256": "eff1c6040b21fa4c289a35c038b9c96b1879e5979dfb9207347d8db4f883acfa",
+      "bytes": 31640
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8-uniform-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8-uniform-action.npz",
+      "sha256": "a28cec455c229b6fa394198270559280490107fa38306c9c54785f809812df48",
+      "bytes": 16327
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8-uniform-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8-uniform-model_version.npz",
+      "sha256": "42549f64e9c0947bc275944d85a0c9336f3d1ea36d3034e3a4294c96e104bcb2",
+      "bytes": 7630
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8-uniform-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8-uniform-primary_category.npz",
+      "sha256": "dfe99fdbfe0c141c72158ffc004ef44de20618452f8d7ba9681f59f3e68ca825",
+      "bytes": 48547
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8-uniform-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8-uniform-risk_bucket.npz",
+      "sha256": "2da3e61be198c6dfc8461084e251e0b4d226e01e176a61364091691a8c6dfa75",
+      "bytes": 22201
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8-uniform-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8-uniform-time_bucket.npz",
+      "sha256": "3d0fa0a79dfab17673b7ac499aa249027523cb94cdab3f0f0d1f1b82f4c620ef",
+      "bytes": 31581
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n80-point_mass-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n80-point_mass-action.npz",
+      "sha256": "61145fd7e4d6b6a2e55e8e09772b096d6f20580ba432c4a319a3a82294632b01",
+      "bytes": 24715
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n80-point_mass-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n80-point_mass-model_version.npz",
+      "sha256": "840e1cfef531442cb2bce425fa2cfcbb018f24fe180e7de0e94919ae3b302866",
+      "bytes": 11294
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n80-point_mass-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n80-point_mass-primary_category.npz",
+      "sha256": "8e09eef12b479fdaade9e3f688fb9db8b1a21b580041c314f162f343ee51c642",
+      "bytes": 83449
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n80-point_mass-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n80-point_mass-risk_bucket.npz",
+      "sha256": "50da782ee037f5509fc3491ef085f90daedc0eec776f95957768c7740b1e97a1",
+      "bytes": 34548
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n80-point_mass-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n80-point_mass-time_bucket.npz",
+      "sha256": "9c8aa3406e0f5bdce18e7286a89f17db1924e7b1c0dfe043009b530e8afc1674",
+      "bytes": 50143
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n80-rare_first-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n80-rare_first-action.npz",
+      "sha256": "c2b764746a3485bb586f6ea8a19672b8231146028ad684aab2f3c7a999279d38",
+      "bytes": 24490
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n80-rare_first-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n80-rare_first-model_version.npz",
+      "sha256": "0e45b1afc4eb82b3658b450638122bfd2063426eb173a55c91408f9d5102f487",
+      "bytes": 11581
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n80-rare_first-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n80-rare_first-primary_category.npz",
+      "sha256": "046a1043440a748d96e1a9d1cf3957f49ba4e29fe9f71d959206772f9e966e37",
+      "bytes": 83155
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n80-rare_first-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n80-rare_first-risk_bucket.npz",
+      "sha256": "f1b132f881654ad3fdaaaca8b11b7da3739fcc9a7c2eb2dc58036476a2e19b40",
+      "bytes": 34408
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n80-rare_first-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n80-rare_first-time_bucket.npz",
+      "sha256": "d1ee01065cf9960e5d5ecea9b00ebe537ac71bf94b0f8e1df662a75b938d3288",
+      "bytes": 50014
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n80-uniform-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n80-uniform-action.npz",
+      "sha256": "c9c82d03a839b130144ac2cccb0b9d1baabc505a267c3d4cf254b9c1a29fe960",
+      "bytes": 24659
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n80-uniform-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n80-uniform-model_version.npz",
+      "sha256": "04e246bf6653e0d23406881e0eedaea699da926b627d8290c9a9bc2a72187da3",
+      "bytes": 11477
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n80-uniform-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n80-uniform-primary_category.npz",
+      "sha256": "747d989ec07b9e9bd156a698350927988e03675def6cb18be1e6c5d08389eee4",
+      "bytes": 83476
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n80-uniform-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n80-uniform-risk_bucket.npz",
+      "sha256": "40b8cc08dba7c824791700e060993d1b5fc345bcbb73016824c1eac3292f60fd",
+      "bytes": 34346
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n80-uniform-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n80-uniform-time_bucket.npz",
+      "sha256": "4fdd223aa39e46eef95bc416897fc56b995ebe8e663612bec4f43dfe64235ca1",
+      "bytes": 49907
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n800-point_mass-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n800-point_mass-action.npz",
+      "sha256": "a0befcd4542563d1a84954a7d87e9cb8d82edde4a2fb52c2b950deb27a32cbfc",
+      "bytes": 36613
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n800-point_mass-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n800-point_mass-model_version.npz",
+      "sha256": "264345127cea663f85f23156c80519a5b1308fe9870b0631faa7affbab41e303",
+      "bytes": 15226
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n800-point_mass-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n800-point_mass-primary_category.npz",
+      "sha256": "01ace01ad877373fbe2f87788da03ab1999520dac037d3041463bd38cd5772e7",
+      "bytes": 117937
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n800-point_mass-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n800-point_mass-risk_bucket.npz",
+      "sha256": "37b6440bb0fd0f51b5fb37327f4208d75cfb4c456364fcaac9fa1ab780cec100",
+      "bytes": 50255
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n800-point_mass-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n800-point_mass-time_bucket.npz",
+      "sha256": "97f58f9ecfdeadd7102a673bed05a2a16762653f19b5346656ab492fd6164eb2",
+      "bytes": 70194
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n800-rare_first-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n800-rare_first-action.npz",
+      "sha256": "968a8f5841f8f774689f997bfec447c882717a92888207b2c02528fa52082d70",
+      "bytes": 35048
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n800-rare_first-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n800-rare_first-model_version.npz",
+      "sha256": "5ad0957afbef20558a428a92ed1c7653e0cb8fb71bd2e8bf702482e666748c6a",
+      "bytes": 15260
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n800-rare_first-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n800-rare_first-primary_category.npz",
+      "sha256": "c56d22902f96271a3a9360a8702fed5cbb010c9264ecab50eed55ecde5c4c5b4",
+      "bytes": 116793
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n800-rare_first-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n800-rare_first-risk_bucket.npz",
+      "sha256": "eee98ecc7c923b990929bed359b8816dbad6511ac637658bbf7442c916b345dc",
+      "bytes": 47748
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n800-rare_first-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n800-rare_first-time_bucket.npz",
+      "sha256": "36a69452ef07ab3ed7be53e95d522ee91ca3a2fedc5068ec6eae834932119cbc",
+      "bytes": 68378
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n800-uniform-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n800-uniform-action.npz",
+      "sha256": "72a75d611df8d9fa6dbd22215110127e302966b2b2dbfb3aa44f1c92510d487e",
+      "bytes": 34325
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n800-uniform-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n800-uniform-model_version.npz",
+      "sha256": "4f31de7b296cb5b0a2b18f173b478495d6621840a10371eb1df517ba5a4ca7a8",
+      "bytes": 15291
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n800-uniform-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n800-uniform-primary_category.npz",
+      "sha256": "6acbcf454b8f3cfa429bfb5a30607bd626e17493976bbc1f82d6fbd45ead89d7",
+      "bytes": 116952
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n800-uniform-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n800-uniform-risk_bucket.npz",
+      "sha256": "02a7f2467c5cae7d6c7632a05541e677f27faab0c4eab5951e651baa8cb40900",
+      "bytes": 47532
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n800-uniform-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n800-uniform-time_bucket.npz",
+      "sha256": "4663a4ee89e42671d1a18bdd65f6bdcd39a5c6184b1cf0652849f74bd2beaf1b",
+      "bytes": 68391
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8000-point_mass-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8000-point_mass-action.npz",
+      "sha256": "8d1cdc624bc8665d7181d4032654d609624ead6ed2ddd738a552352de387dcf6",
+      "bytes": 51562
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8000-point_mass-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8000-point_mass-model_version.npz",
+      "sha256": "2a7248b8396147747d49331dd089b1d139bf231ecdf482addcefa9b2976d8d21",
+      "bytes": 19807
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8000-point_mass-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8000-point_mass-primary_category.npz",
+      "sha256": "f20856d9fa06a459546e406274a1388072ce843edecc12cadbad4df0174a1c23",
+      "bytes": 161458
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8000-point_mass-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8000-point_mass-risk_bucket.npz",
+      "sha256": "35285df55939fee0cf3a8b8657c26e3aecb29133c1da308f76f01006bbc0bab1",
+      "bytes": 67319
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8000-point_mass-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8000-point_mass-time_bucket.npz",
+      "sha256": "42bf90872896d107a36dd0668fc3f21b34c310720bb6884019c90a9c168882e2",
+      "bytes": 96015
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8000-rare_first-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8000-rare_first-action.npz",
+      "sha256": "ec356dcb227686d65d04903aa55a22ee8413b08005e6bbc332b325e119403d41",
+      "bytes": 50417
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8000-rare_first-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8000-rare_first-model_version.npz",
+      "sha256": "450a408fc10c6cf7fa4674dfff7352d4ec70ae688846b993f27625866801b64f",
+      "bytes": 19930
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8000-rare_first-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8000-rare_first-primary_category.npz",
+      "sha256": "50ed305df0ec9f5c97aa73e57687358afe181bc929c6100a7aab0c8df9b9dc76",
+      "bytes": 154559
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8000-rare_first-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8000-rare_first-risk_bucket.npz",
+      "sha256": "b927ff8251e5216fb224d08a090b54257902cd2f398efd8c9d70ba9e3325315d",
+      "bytes": 63582
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8000-rare_first-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8000-rare_first-time_bucket.npz",
+      "sha256": "8aef87757e42fb4d257133203a98b3fc1888ba65218e6d7d0657bd903451dd07",
+      "bytes": 89858
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8000-uniform-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8000-uniform-action.npz",
+      "sha256": "09cdf1aa7d50f648ce8729ea9c3f8b17a462f1a9f9f407b2ba2d57466bda40eb",
+      "bytes": 46763
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8000-uniform-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8000-uniform-model_version.npz",
+      "sha256": "70d1d722d2f44e9a6a364526d5a8479bf51b082e1ebd7230b1515d0439021977",
+      "bytes": 19882
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8000-uniform-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8000-uniform-primary_category.npz",
+      "sha256": "70bf77aec862d148003c60736dfca7c7a9c442c33c9a0a3784d2f13ca8fc6078",
+      "bytes": 154426
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8000-uniform-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8000-uniform-risk_bucket.npz",
+      "sha256": "f6742825132c26eefbbb1cb7521d1cb1868f5724ff22440369080f1d153e6165",
+      "bytes": 61488
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e0.5-n8000-uniform-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e0.5-n8000-uniform-time_bucket.npz",
+      "sha256": "a0be7402ee875ba3c413301ef96556a6123d5fedec242675c03e7f53e94cb0f1",
+      "bytes": 89292
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8-point_mass-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8-point_mass-action.npz",
+      "sha256": "0435426c21a3f9b77f4c99fcfffbc237a8acc251394ce2eb95a3219c7af53542",
+      "bytes": 16071
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8-point_mass-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8-point_mass-model_version.npz",
+      "sha256": "43fa757d042a3faa392b8c75bc22b41e8781257a794ac4da84fb8203d8640ca2",
+      "bytes": 7608
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8-point_mass-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8-point_mass-primary_category.npz",
+      "sha256": "98655eaaf72ee880b9761d176f7ce2f1ea7b88129c6be136f75c55e60b633cae",
+      "bytes": 48519
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8-point_mass-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8-point_mass-risk_bucket.npz",
+      "sha256": "4ee58a9d490ca62902694a715f6bddee95d36399a59f5ef8fbbbf1d958b83997",
+      "bytes": 22200
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8-point_mass-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8-point_mass-time_bucket.npz",
+      "sha256": "dbc853990c52b337a73207c78faf67fc9c8cb468f2bbbd5ecc9042cafc8182e6",
+      "bytes": 31786
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8-rare_first-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8-rare_first-action.npz",
+      "sha256": "e6c45a6308b68d2fe955f4e28773b46524c46fc253555fb3560379aff509a89d",
+      "bytes": 16253
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8-rare_first-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8-rare_first-model_version.npz",
+      "sha256": "ce48232b5b978c5d1fbaba2dd5b3dce6a2776ebc78b5e50cbe31c93eb9c41362",
+      "bytes": 7684
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8-rare_first-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8-rare_first-primary_category.npz",
+      "sha256": "d9581ef6653ca597f44fca4068734bb3008ddb899764a5dc429b5b845ffb8dbd",
+      "bytes": 48511
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8-rare_first-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8-rare_first-risk_bucket.npz",
+      "sha256": "c56ac0204da4620ddd95746ad5298889619c95f413bb1bcca76706293ce55720",
+      "bytes": 22275
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8-rare_first-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8-rare_first-time_bucket.npz",
+      "sha256": "e12d59bf9dd0aea334455f290c643ebcc6e15aeeb72c3edb72d2c271714022fc",
+      "bytes": 31640
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8-uniform-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8-uniform-action.npz",
+      "sha256": "2f1b697cee66e2f1c9d0ecde1795e09fbfb561e06681346dad7fe8e19fd3a61a",
+      "bytes": 16237
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8-uniform-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8-uniform-model_version.npz",
+      "sha256": "c6dc334a7c240ec8df38fe0ffd52b8021eea8016fb13c3dad3a200bb35bbdf58",
+      "bytes": 7589
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8-uniform-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8-uniform-primary_category.npz",
+      "sha256": "0657ff7924165786386c375c6a5ab93a6296528f21b955d86be514e9ceeb2ec3",
+      "bytes": 48481
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8-uniform-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8-uniform-risk_bucket.npz",
+      "sha256": "301e724f416da13f1da2276da0363a90b3df8471570aaec4ed7bae71c222abb1",
+      "bytes": 22257
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8-uniform-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8-uniform-time_bucket.npz",
+      "sha256": "6ce8fedfe7eabd605150c8d7e1b8b1d00dfbf4905993749373c87c3e60b271a9",
+      "bytes": 31572
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n80-point_mass-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n80-point_mass-action.npz",
+      "sha256": "7cfdb1cae9c0646f42b8aeb5b401a53974e81bde25e4961e8d91a299a8dcee9b",
+      "bytes": 25116
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n80-point_mass-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n80-point_mass-model_version.npz",
+      "sha256": "8c4438b8fcc1b6fbc98e05cff193beac0e6ec9f3455aa6c913b65c41cc11ccc1",
+      "bytes": 11069
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n80-point_mass-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n80-point_mass-primary_category.npz",
+      "sha256": "6f2507d92c5b53151ad9814cfd1ead0c58ba09f1726a189f0ef565e6e7b2707a",
+      "bytes": 83681
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n80-point_mass-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n80-point_mass-risk_bucket.npz",
+      "sha256": "41eabe8602358ca3c8626f1888aa8b36e49f176b50a99e0259de3da6039368c0",
+      "bytes": 34958
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n80-point_mass-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n80-point_mass-time_bucket.npz",
+      "sha256": "dfebfd3ad51a22d805b0fd5b92b37f2b249a583f7b90643663202023c757e07c",
+      "bytes": 50630
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n80-rare_first-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n80-rare_first-action.npz",
+      "sha256": "71bda72b3617d6892e326fbeb42c66480e267eaa6d37497c70f766658b2323a9",
+      "bytes": 24321
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n80-rare_first-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n80-rare_first-model_version.npz",
+      "sha256": "9030dcfaf9057c7c9cc722268c414af71c43cda714c61087488246ade03e3eca",
+      "bytes": 11588
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n80-rare_first-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n80-rare_first-primary_category.npz",
+      "sha256": "a898bd357e0c04ef74106bd245893b9f3354c7ac5d3a8a8069b7a51ca4d96ad1",
+      "bytes": 83255
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n80-rare_first-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n80-rare_first-risk_bucket.npz",
+      "sha256": "3d42920caa327e36c55e63153c10477606319d4f792eb30fada3cea09518310b",
+      "bytes": 34341
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n80-rare_first-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n80-rare_first-time_bucket.npz",
+      "sha256": "5e856ca7f5102aa871641708740bb3093e9dc1f1cacb7c7b68b25fad9ce1df09",
+      "bytes": 50080
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n80-uniform-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n80-uniform-action.npz",
+      "sha256": "a1fc144ec573baeb4c93f63bbe7be555d43c167c6c67ced43f80d2acf80043da",
+      "bytes": 24552
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n80-uniform-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n80-uniform-model_version.npz",
+      "sha256": "25da3409425855fcb9efc65169ffcd8edf921be0f3abf8d65ff2981cfc40e10b",
+      "bytes": 11469
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n80-uniform-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n80-uniform-primary_category.npz",
+      "sha256": "7701914d791c8db3b956676100915f4cf2b391fe6f9199a9bda32708ec9dc59d",
+      "bytes": 83200
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n80-uniform-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n80-uniform-risk_bucket.npz",
+      "sha256": "406b9719d1841796aff337fd51526be96087c40419c669a910a3acac041bfe1d",
+      "bytes": 34330
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n80-uniform-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n80-uniform-time_bucket.npz",
+      "sha256": "9977c99a89513475bfe4a050cd6b852801154fba8eced7f88818c0935cdd3ba8",
+      "bytes": 49919
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n800-point_mass-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n800-point_mass-action.npz",
+      "sha256": "74534b25f021d9eb64d788199e16721c31835cb6146fbf1a927d3260c3426af2",
+      "bytes": 38869
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n800-point_mass-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n800-point_mass-model_version.npz",
+      "sha256": "7283af8032c770bf4ec869420cfbb5ef8ece352ba0e641c89feed7fc1975e2a4",
+      "bytes": 15338
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n800-point_mass-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n800-point_mass-primary_category.npz",
+      "sha256": "660af4f7450a1eeeb24ad662d78c32a7038e791d1e921baeedf5ade505e28447",
+      "bytes": 120912
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n800-point_mass-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n800-point_mass-risk_bucket.npz",
+      "sha256": "acafae71ccbd2e5de9f46e8df8cf12a545cac46d03b8131f48cefae6bb29a88e",
+      "bytes": 53805
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n800-point_mass-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n800-point_mass-time_bucket.npz",
+      "sha256": "2228f25d3352ea48d181b57b6db126df05735f4d6debf2fe5c6992d7fac952c4",
+      "bytes": 74258
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n800-rare_first-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n800-rare_first-action.npz",
+      "sha256": "1f83a04cbf21b3f4177e56fb382015ebc4006544b54229035b643544b25345d2",
+      "bytes": 36803
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n800-rare_first-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n800-rare_first-model_version.npz",
+      "sha256": "b53fa445e2f0d2a5d3a85d026fe2668f657732ef311a35ee202da95c3c83ebba",
+      "bytes": 15373
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n800-rare_first-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n800-rare_first-primary_category.npz",
+      "sha256": "4c34445ca9535526b4a541cc1bd6c7332fa8d096981e7723c693de511d96bde3",
+      "bytes": 116934
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n800-rare_first-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n800-rare_first-risk_bucket.npz",
+      "sha256": "1138ddb0037fd20f8e52b670ccb6a5f6521ad4b8d18a40b16aa751b1a875b31d",
+      "bytes": 48678
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n800-rare_first-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n800-rare_first-time_bucket.npz",
+      "sha256": "051d1a72075c7cf664cde7ab193692593701537d1f5c6534461402ad8b1b660b",
+      "bytes": 68556
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n800-uniform-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n800-uniform-action.npz",
+      "sha256": "5c86f3ed958d4790df799d88ac92cffcae25a22afa6d9f7cde14e95f42d247e9",
+      "bytes": 34321
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n800-uniform-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n800-uniform-model_version.npz",
+      "sha256": "693f1d8b827799a8d66a41d4d259df69753c68465f4e1dae4ef7aeb6f65f7989",
+      "bytes": 15284
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n800-uniform-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n800-uniform-primary_category.npz",
+      "sha256": "9d99371851e11670745e699adba67101482b76ca8aed9db765e1c6651afd0156",
+      "bytes": 116959
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n800-uniform-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n800-uniform-risk_bucket.npz",
+      "sha256": "b8305e83d9f39b9886ec23f76ef2063ea018da58e085654b39ebbbb16853cea3",
+      "bytes": 47459
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n800-uniform-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n800-uniform-time_bucket.npz",
+      "sha256": "bd67e60b979e2b9b9ef56fc689d1ab64ace5d97acd3109e6960b07d62a959beb",
+      "bytes": 68343
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8000-point_mass-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8000-point_mass-action.npz",
+      "sha256": "cfc89ddc0221a2087b50684b76953de3373c599bf47e9370d16a162654a00dac",
+      "bytes": 51541
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8000-point_mass-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8000-point_mass-model_version.npz",
+      "sha256": "474e9737437ad6625250036f2c97ad887e461c0f75181b2fe30acec9451aa52f",
+      "bytes": 19864
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8000-point_mass-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8000-point_mass-primary_category.npz",
+      "sha256": "57672d26f093784661d10a905cf918f84134c70bea92499a84926164db517cdf",
+      "bytes": 164438
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8000-point_mass-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8000-point_mass-risk_bucket.npz",
+      "sha256": "5c522c536f949f8f548ae1a44971bd93bac531d47868635b6abf7568e8e932ea",
+      "bytes": 67451
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8000-point_mass-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8000-point_mass-time_bucket.npz",
+      "sha256": "63cf4d2ba3c6883be04cfb13bea721d60eb51bef3d7592632112f5db588d991a",
+      "bytes": 97128
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8000-rare_first-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8000-rare_first-action.npz",
+      "sha256": "fea5a161962c63397a3fd109950e91a632bea4401ac3c649c847d90fa1e1243a",
+      "bytes": 51597
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8000-rare_first-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8000-rare_first-model_version.npz",
+      "sha256": "860c1032705c4776971f5b19515b0cf93d0ed4d88c1dd67a3cf1af4731fd7f66",
+      "bytes": 19916
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8000-rare_first-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8000-rare_first-primary_category.npz",
+      "sha256": "b46c9a2c490ee780f2e4c38451cf8e3538a135e62c896872ffb0a3021363063f",
+      "bytes": 154635
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8000-rare_first-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8000-rare_first-risk_bucket.npz",
+      "sha256": "292d8a50cb7be356bea74afefbf2bad51af9642d0111f0b659774e9339bc3217",
+      "bytes": 66357
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8000-rare_first-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8000-rare_first-time_bucket.npz",
+      "sha256": "897ecc59e29c7b5be25fc3262a7b17b40f29083861b304282d46edaa7ae693f4",
+      "bytes": 91814
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8000-uniform-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8000-uniform-action.npz",
+      "sha256": "ee8bf9c90be7c876eea7d7a29cfe0efcdfef8227c7d854539e7c2a854067a395",
+      "bytes": 46679
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8000-uniform-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8000-uniform-model_version.npz",
+      "sha256": "fcf2f06d9ae2fc24f33f4eaa9ad000b4e78bda09b6d661fefcb1181f8001a246",
+      "bytes": 19803
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8000-uniform-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8000-uniform-primary_category.npz",
+      "sha256": "72e4f07511fbf679be124175d944d0e22534e8634b837cd99fdabf5bc42945de",
+      "bytes": 154049
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8000-uniform-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8000-uniform-risk_bucket.npz",
+      "sha256": "f93bb80ee54e43b87886b2c3cdc1ab69f338e97b77aeb63e4e7f60775036ae85",
+      "bytes": 61401
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e1-n8000-uniform-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e1-n8000-uniform-time_bucket.npz",
+      "sha256": "68c81b62a5611bd67428aa3fd58e643b1cdb3694056b4ced5d3a9fc624732b97",
+      "bytes": 89432
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8-point_mass-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8-point_mass-action.npz",
+      "sha256": "ced2bf85aaa9546f447041488c7681dd202778fda74ab4126f8427197cb49b28",
+      "bytes": 15962
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8-point_mass-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8-point_mass-model_version.npz",
+      "sha256": "b3d17e1dbba2f0ef7bc4264fd207f16bb894346ac7480262cf808c82c502778d",
+      "bytes": 7473
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8-point_mass-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8-point_mass-primary_category.npz",
+      "sha256": "0824695daaefa39ca3b0b4ed12f88189511896387e7848c3e0288aa51a4a5f4d",
+      "bytes": 48634
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8-point_mass-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8-point_mass-risk_bucket.npz",
+      "sha256": "c4446a72782d9c36124116c36e059ade833266b916408b757f8648210d761301",
+      "bytes": 22075
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8-point_mass-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8-point_mass-time_bucket.npz",
+      "sha256": "c23a45f7a5a3b1e3f722f5e20cedbecfcc23265b7277354bbbd7752f0b1c7a46",
+      "bytes": 31630
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8-rare_first-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8-rare_first-action.npz",
+      "sha256": "7040856749a09ab12a9d019f7009d26a0edfa5a7137cefec6cc0e28e90708524",
+      "bytes": 16262
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8-rare_first-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8-rare_first-model_version.npz",
+      "sha256": "b5ac4d25aab7cf426f694d1e8ead759e3531caa1be15e4d739db7a3c4dd5613c",
+      "bytes": 7700
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8-rare_first-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8-rare_first-primary_category.npz",
+      "sha256": "c900c088bc72118b64256c5da0eda7961ab0a56eb5b717c91205fa3dd9f3e41a",
+      "bytes": 48420
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8-rare_first-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8-rare_first-risk_bucket.npz",
+      "sha256": "748e1a8c0fa3246c030784e3e4324407f06b4066f22799bd24e085972330f132",
+      "bytes": 22102
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8-rare_first-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8-rare_first-time_bucket.npz",
+      "sha256": "f31d8fc394fad99846af320b8b578b61f94a1b7d6ec301eb0870d7f1f0bc9284",
+      "bytes": 31539
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8-uniform-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8-uniform-action.npz",
+      "sha256": "052cb53650fbe143ed4c832ef5cc04fbe3b4359f29dc6b099b80a4e0370641a2",
+      "bytes": 16174
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8-uniform-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8-uniform-model_version.npz",
+      "sha256": "d0c086eceee5872524f429b56829c3a658d2736df0852ae5be88c93cda6e2cf6",
+      "bytes": 7553
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8-uniform-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8-uniform-primary_category.npz",
+      "sha256": "18ce37d450e1b45b89157584526d8b0176483117e7da857fe10f21f0c08e15dd",
+      "bytes": 48375
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8-uniform-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8-uniform-risk_bucket.npz",
+      "sha256": "3984f6dc5e7545411157da1501a067559b7184ee7b03ce578522b8126f7a3d29",
+      "bytes": 22210
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8-uniform-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8-uniform-time_bucket.npz",
+      "sha256": "3dbab59f87abdc68f7826fd9e0487f32e1e65d57ee6c5babe944520624b17260",
+      "bytes": 31542
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n80-point_mass-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n80-point_mass-action.npz",
+      "sha256": "1aff3b06eed32b98e8315526af474911eb580f81f4a9a6d6ceafb1079516cd6f",
+      "bytes": 25405
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n80-point_mass-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n80-point_mass-model_version.npz",
+      "sha256": "0574feed3c79c74c651c5d92482e3ba280a05fb2253cc25d3a16b8725a99fc05",
+      "bytes": 10869
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n80-point_mass-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n80-point_mass-primary_category.npz",
+      "sha256": "d8ebd3551e89c1187af2da367269970ff7a4f219d4e6b06efad4da9990f197f5",
+      "bytes": 85080
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n80-point_mass-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n80-point_mass-risk_bucket.npz",
+      "sha256": "bb47bf29c2d2102e77cac70d196dac6351dedae3f3efa864227a03fb7051525a",
+      "bytes": 36328
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n80-point_mass-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n80-point_mass-time_bucket.npz",
+      "sha256": "58a4009429a0decc6a7c4a679c879391a3cc424c8c8b15611a623ee309efacf9",
+      "bytes": 52341
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n80-rare_first-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n80-rare_first-action.npz",
+      "sha256": "c4748f6658c8836ea17fa0b087945c437db4c763beb8af0b9d636b07d077d2c4",
+      "bytes": 24329
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n80-rare_first-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n80-rare_first-model_version.npz",
+      "sha256": "1c26dc9e755897edd1eb29e38c80d5ff0c399f7061d51260ebd3856ee484f4a9",
+      "bytes": 11507
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n80-rare_first-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n80-rare_first-primary_category.npz",
+      "sha256": "d1a8e07af8d75a5679f01d88c7571e19ffb1bda265b45a8fe68ebf28c59ad68f",
+      "bytes": 83304
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n80-rare_first-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n80-rare_first-risk_bucket.npz",
+      "sha256": "f9b436a039f9aa1d49d448a0bb9a540a9feef8c45f42c4d620941d6f6b5cfdd4",
+      "bytes": 34587
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n80-rare_first-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n80-rare_first-time_bucket.npz",
+      "sha256": "cc18133d310b5f52d8320d306cc1665cdecbd5ccd1eb9b57a69041ef3a17474d",
+      "bytes": 50043
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n80-uniform-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n80-uniform-action.npz",
+      "sha256": "c4212fe9871509e362a170b1b29d103c0bac32d2ff0c3680b6cdfa289d052711",
+      "bytes": 24492
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n80-uniform-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n80-uniform-model_version.npz",
+      "sha256": "f86c6ce4008dd4fe97422e5494a9234d4eca4c3857abfbaa02148f973644527e",
+      "bytes": 11421
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n80-uniform-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n80-uniform-primary_category.npz",
+      "sha256": "120486725c6858b03a066b4eae3e516502c68624e06884b36687b38e527317ea",
+      "bytes": 83197
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n80-uniform-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n80-uniform-risk_bucket.npz",
+      "sha256": "c9c1eed23d0445c91e051bd68d4ecb5e6acdcf999051bf5127f6093104c0c843",
+      "bytes": 34297
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n80-uniform-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n80-uniform-time_bucket.npz",
+      "sha256": "d4447a750b0624ee80e648a6b78592dddd4a4d3fef31ff21f64300fc6b652273",
+      "bytes": 50051
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n800-point_mass-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n800-point_mass-action.npz",
+      "sha256": "fb25928f9944ffb1bc1f4840960d6d25a65f0f507a45f2fb4eb6395fb3bc3e8d",
+      "bytes": 38963
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n800-point_mass-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n800-point_mass-model_version.npz",
+      "sha256": "caf52cb8e1b1bb78d68706eb21ac31296888f4efb619416c25bbedbb71190b6b",
+      "bytes": 15288
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n800-point_mass-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n800-point_mass-primary_category.npz",
+      "sha256": "b30b8440fbb6d062cfa11de0529de88ae4a8e359675693895c8c9a2a322505ec",
+      "bytes": 127165
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n800-point_mass-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n800-point_mass-risk_bucket.npz",
+      "sha256": "cd34aa5f591f6d66a49fcd96ed7642c4ebed3a088f3abb855fb8d9e0f8db8e77",
+      "bytes": 54580
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n800-point_mass-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n800-point_mass-time_bucket.npz",
+      "sha256": "ff9bf92d7e078118d5206a70923aaa37cbe8df7701273dc7e4cddb0ca8ead731",
+      "bytes": 77575
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n800-rare_first-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n800-rare_first-action.npz",
+      "sha256": "a3151d386754b7742bbb975e028e133a124d7126f49d64845f3d55eb1bd97c46",
+      "bytes": 39506
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n800-rare_first-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n800-rare_first-model_version.npz",
+      "sha256": "d8b183e77fc560f80469691be6b1310ffb10fa60e322d1441887db194dc87141",
+      "bytes": 15340
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n800-rare_first-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n800-rare_first-primary_category.npz",
+      "sha256": "5086a329e0295daa41759ecb5cfe479f5bccf3a6ce9fe21acc8474ae79ec39fb",
+      "bytes": 116977
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n800-rare_first-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n800-rare_first-risk_bucket.npz",
+      "sha256": "d758e28427be0f0b8a03de9106c6e8029b9f5ceb40dc5126fdc956bb9fa19f18",
+      "bytes": 51458
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n800-rare_first-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n800-rare_first-time_bucket.npz",
+      "sha256": "5d7a39869853951ab01b0c2ac6f839a2149f547efd033303062102de24c7fffa",
+      "bytes": 69674
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n800-uniform-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n800-uniform-action.npz",
+      "sha256": "3462dc531ec64439f3c25afd740bc0cfb31fa0ffe20ab3df9a4a626998661751",
+      "bytes": 34351
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n800-uniform-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n800-uniform-model_version.npz",
+      "sha256": "cd932a7d38f5e58520182b16e395f5745d914841db62b01a8bdb8d431a90f488",
+      "bytes": 15228
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n800-uniform-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n800-uniform-primary_category.npz",
+      "sha256": "274a82a6362f54125b33036080f751fdc706205446f654c237eec189f1e21e6a",
+      "bytes": 116715
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n800-uniform-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n800-uniform-risk_bucket.npz",
+      "sha256": "76c56e671420f87318decfd85bca51f181592c3267dd09e096daa7ebd894e6ba",
+      "bytes": 47421
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n800-uniform-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n800-uniform-time_bucket.npz",
+      "sha256": "820732d89da7e7dc1896b25ff1dfe876e4b5d70bb8fd7dac01a3701a45dabd41",
+      "bytes": 68226
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8000-point_mass-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8000-point_mass-action.npz",
+      "sha256": "f0c7f12ce65bc0d79b3c6afa7e4c07f84abc45b2df638c657c4171843b6d9612",
+      "bytes": 51413
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8000-point_mass-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8000-point_mass-model_version.npz",
+      "sha256": "40da92622cc97286112971a777f10bfb1b60a0ed9cbed0b2899302c3818c4437",
+      "bytes": 19856
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8000-point_mass-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8000-point_mass-primary_category.npz",
+      "sha256": "e25209f952080d7720c978e8c4fd657c0028bcf83ea907b3120bee6d185e9d9c",
+      "bytes": 164541
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8000-point_mass-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8000-point_mass-risk_bucket.npz",
+      "sha256": "98190a2cab153d43c093338f785d764c99c8ce1585fea0e447e0870f6e1b91e7",
+      "bytes": 67226
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8000-point_mass-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8000-point_mass-time_bucket.npz",
+      "sha256": "79a77d0bea7149b8e51dc069d64da76d83d339083ca768636ab7fbe5bedab23c",
+      "bytes": 96932
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8000-rare_first-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8000-rare_first-action.npz",
+      "sha256": "fa7bb5bc7bad78f5edf6e1d1da717d6df23f70f86fdbec18a226f179530b5510",
+      "bytes": 51556
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8000-rare_first-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8000-rare_first-model_version.npz",
+      "sha256": "016213034c617cadd92916c019762d7542a4b3b2117a6e6ef17692baba8e37c4",
+      "bytes": 19882
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8000-rare_first-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8000-rare_first-primary_category.npz",
+      "sha256": "2a2791332b80eb17da61100b2521dc6540393f8a923b043c3327360f632e3d77",
+      "bytes": 156293
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8000-rare_first-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8000-rare_first-risk_bucket.npz",
+      "sha256": "e61653c424603887fce94a1d3555fe0a562e0e6ae27d30149ff146b1c4cb479a",
+      "bytes": 67559
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8000-rare_first-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8000-rare_first-time_bucket.npz",
+      "sha256": "ab40edf187accb0507ce36d2080d2552575fd696867486db02f2f2857729e36c",
+      "bytes": 95432
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8000-uniform-action.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8000-uniform-action.npz",
+      "sha256": "f24bd921349d642e33b55fffc1d0f0c96913ab6e17d54ba6059b9a3e5a5c4b9a",
+      "bytes": 46704
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8000-uniform-model_version.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8000-uniform-model_version.npz",
+      "sha256": "1da3454b953a47923824a58c4a90d3d1c6267aa71ecf2a6a4a9186da55b1d34f",
+      "bytes": 19891
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8000-uniform-primary_category.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8000-uniform-primary_category.npz",
+      "sha256": "ef4a99295e5b42e7dc94c5cd1ba293ee753d5ee4931fed23cb8a31244700a5c2",
+      "bytes": 154249
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8000-uniform-risk_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8000-uniform-risk_bucket.npz",
+      "sha256": "5e1f313a06ce0b3457ca72367833f6800e7f1a64c2d2eb4571b41b29ef84e35e",
+      "bytes": 61320
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-v2\\trials\\e2-n8000-uniform-time_bucket.npz",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\attempt-2\\trials\\e2-n8000-uniform-time_bucket.npz",
+      "sha256": "f0c4f09955b6d8441f9863fac27942a7308c4f8b1046e0fc62b1c70bad9bd60d",
+      "bytes": 89147
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\analysis\\audit-telemetry-mechanism.py",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\computation-sources\\audit-telemetry-mechanism.py",
+      "sha256": "ae2cf1902fe8b978a661008fc4782e3c3a5d32f497f6f6a0dc5a7137a0fae94c",
+      "bytes": 17664,
+      "note": "exact pre-whitespace-finalization computational source"
+    },
+    {
+      "original": "D:\\Git Worktrees\\paper-evidence\\Privoke-Research-Project\\evaluation\\analysis\\verify-telemetry-audit-results.py",
+      "durable": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\telemetry-mechanism-audit-20261014-t2\\computation-sources\\verify-telemetry-audit-results.py",
+      "sha256": "97186f1031bf76424b1faf7cbe602ff1e20c3719a4497a97bddd67fa8451e4e1",
+      "bytes": 2843,
+      "note": "exact pre-whitespace-finalization computational source"
+    }
+  ]
+}

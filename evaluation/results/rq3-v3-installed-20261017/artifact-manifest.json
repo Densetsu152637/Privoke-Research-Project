@@ -1,0 +1,642 @@
+{
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/browser-launch-debug.jsonl": {
+    "sha256": "af005d6529dc119cc12220e129ad0a5e0c5f4d0132b765cad045c0c6c1feb8a4",
+    "bytes": 167030
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-first-decision.json": {
+    "sha256": "5a4d7f5e6b3e3d9f41f333558e25dc317cd4503b1dfa0f571f358af0eb1607ca",
+    "bytes": 5951
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-01.json": {
+    "sha256": "7dfa3807ef57f0a4c8fca12381a781106d70408771e6b8c0ff7cf1aadf77997b",
+    "bytes": 6110
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-02.json": {
+    "sha256": "11ef729807be26496dc12a4c9d098e73db802f891e4aaf1c4d554a485021d9d3",
+    "bytes": 6082
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-03.json": {
+    "sha256": "d84080720b7df1f70715e39dc8ef788b61f36d623c4669f84cf5bbca81d5585b",
+    "bytes": 6110
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-04.json": {
+    "sha256": "5ac4a946e3acb4a43594f17b6cbdd26b66c52cae69255cda07e2c52e3915d2d4",
+    "bytes": 6106
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-05.json": {
+    "sha256": "221511baf5acc70179206951461e94f737a14d281e090da11b19341b3fd47bd0",
+    "bytes": 6097
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-06.json": {
+    "sha256": "f52942563fdc75c2a53e0ee1a31b8769b07c7b4657ea46bffe20b0572e410b9e",
+    "bytes": 6108
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-07.json": {
+    "sha256": "2075adbc8e03272d01388642eb26df3fcdf5262e21dfdfbee912612046d4749b",
+    "bytes": 6108
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-08.json": {
+    "sha256": "a82b5f65cf22e809c31f1cc2732b50650844e18ff9fdc47afb9745baad2d29f7",
+    "bytes": 6111
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-09.json": {
+    "sha256": "de8b7b5fff8337115794b481ee04a5296da0d4aecd2831bde5a11c79f588a329",
+    "bytes": 6092
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-10.json": {
+    "sha256": "ff7015f24b0c7012bfeac797f9d79033e2246841c790fcce9950f3d61006c797",
+    "bytes": 6104
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-11.json": {
+    "sha256": "ec930167f80287d8a30218e46e9f6d29916f7b6cc09383d7346c10e694f356bc",
+    "bytes": 6095
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-12.json": {
+    "sha256": "729e1aeff24844990944712109beaa966b79e5c75aadde15cd4cc405c38e6bef",
+    "bytes": 6111
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-13.json": {
+    "sha256": "c56a5e8c42191bc4401b65eec3cb9b978575c3ec42417f8f8e0f1c9d6c858b73",
+    "bytes": 6109
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-14.json": {
+    "sha256": "0d23c3433f1b84105cc8b9c6170219fae93a58c2cfda68ca3df8b306ef2b35b9",
+    "bytes": 6096
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-15.json": {
+    "sha256": "adaa77fc1dfaa82fd847f7350fec4856dc30a91381cc90cddcb4178e315ef44c",
+    "bytes": 6096
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-16.json": {
+    "sha256": "6e8ee6cf7a4754947e9e9f12f9e647a3520a2d5d957ad706e1f053e9d29f828a",
+    "bytes": 6110
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-17.json": {
+    "sha256": "aef97c9d865addbdb655003aaafbb8c9a341a8b638804b737342bf30bcf4fbc7",
+    "bytes": 6101
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-18.json": {
+    "sha256": "4975137fc503e2c1019a43b55a5606213ecf1dd55baa49eb5f159c4d56999bdd",
+    "bytes": 6111
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-19.json": {
+    "sha256": "cd50ad0361030e9bdefc47dcc338bb16f4e4e78b85e2d2dc25954a63a62c49c7",
+    "bytes": 6111
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-20.json": {
+    "sha256": "97c8eabed75b4e378c603f951247be8efa2ecbe42771b411dd5070b020eadeaf",
+    "bytes": 6111
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-21.json": {
+    "sha256": "055773895e8a39ded4ffeffcb1a5c7b1d69d176d66a3fb790051dc470b36f750",
+    "bytes": 6108
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-22.json": {
+    "sha256": "eb25075e6b80673e75880cf2d58c4c5f1b0bcf594bd3b5bc13c7aa4dce0b05a0",
+    "bytes": 6097
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-23.json": {
+    "sha256": "af5afe1f10da75b14bab715942ce09d1017db8bbe874fac6046778f88748a542",
+    "bytes": 6092
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-24.json": {
+    "sha256": "d411c37bb4adef7b57b8a51a7bde5ab2359a4bf4d164ef2ec40dcdadcd762d70",
+    "bytes": 6111
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-25.json": {
+    "sha256": "06207303b4a5857c17625c52d05161e9622c7416c66a3020ab07414ab080201d",
+    "bytes": 6111
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-26.json": {
+    "sha256": "6266b26604776494d0527069551539b152d2bd3bdb43362377064605ee2fc36e",
+    "bytes": 6108
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-27.json": {
+    "sha256": "70df8807afbb23ae361bb17be459602125b655bbeb58b010658b3438ff36eca9",
+    "bytes": 6095
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-28.json": {
+    "sha256": "ffda6e9c8396e98364beae1f504a56bfb1211a04c792efb9772eb221825c990e",
+    "bytes": 6108
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-29.json": {
+    "sha256": "4c1ab4c860f11e9185e71b1f7b27826ff4a304af743adf32fa1476d16a546c45",
+    "bytes": 6111
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-measured-30.json": {
+    "sha256": "aa0db8fed55af527522772a15832751438fa9379a8bbf256a544a4cacdca187f",
+    "bytes": 6108
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-warmup-01.json": {
+    "sha256": "94f19454cef6316f87ad7dd3275c3a8f12ac800d70f1dccac55118d843eab2ca",
+    "bytes": 6104
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-warmup-02.json": {
+    "sha256": "679c72eb2e96a70812d3aed11778db607b7cb1831e198056e34013f4232a2693",
+    "bytes": 6088
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-warmup-03.json": {
+    "sha256": "16ce51bbbf250e882ec4498d88b7d2ae18bb6d1adf15d0bc0081e28ee864e1be",
+    "bytes": 6101
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-warmup-04.json": {
+    "sha256": "68cec2065dd88d53560f13f6ed3852467464d43dd0bd9de18beff73bc062a730",
+    "bytes": 6101
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00001-01-fetch-allow-r1-warmup-05.json": {
+    "sha256": "6fa59b8d1e9c18055bc363d3ca13c5a0e6f65723c8efbdceaf89acfcb9aa9f55",
+    "bytes": 6098
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-first-decision.json": {
+    "sha256": "9dbfffea334701ce4691f2d44caf8225f7928b66c1cb6d3dd7c5d625e5d855f8",
+    "bytes": 6185
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-01.json": {
+    "sha256": "25a104e731bdd9a3f45ed0f3fd5cc1abb076dfc198e6535078c7a28cfa9542ba",
+    "bytes": 6337
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-02.json": {
+    "sha256": "df4106f58e987cabab9c7eee8082c07509946b243f68928e04eb8a277a3f99e0",
+    "bytes": 6354
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-03.json": {
+    "sha256": "6d21a37d262f0656b3eeee3eae872aed384b89189eb863fa51e6374b042e90dd",
+    "bytes": 6337
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-04.json": {
+    "sha256": "5210f8b74a0d53b0576fa57d01cce065edde4ef3b2cfee8416daf9954800a065",
+    "bytes": 6348
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-05.json": {
+    "sha256": "77d3da877d3abb951467ce12882edb7972b05a1530a0b23f5c7a2f966cc41400",
+    "bytes": 6340
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-06.json": {
+    "sha256": "22c94d86e70193beda2f93b3baf91b36d0133cb160e986828b0ca517ac2ac905",
+    "bytes": 6338
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-07.json": {
+    "sha256": "79bb82dfd8837ac67805e693e9819e0d0a37eec768a28a8b2717ea49c8e63b03",
+    "bytes": 6351
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-08.json": {
+    "sha256": "a492baebbb1254c9aa3c7788d201ab6eed0ec54a6a85a9591fffd56b1624bfe1",
+    "bytes": 6354
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-09.json": {
+    "sha256": "4d99d113b60cf369b8ed37d27c86bbbc18b3569f1bdae8a44c83951a7ece9622",
+    "bytes": 6340
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-10.json": {
+    "sha256": "6d06f84a12baa763c4064c4cc4b1fe677f7536a6129a79693eff30d368fc0f87",
+    "bytes": 6342
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-11.json": {
+    "sha256": "86c5074f5d852e33bf6efc044986a652dc2c710811d90fc57ba4586670afb349",
+    "bytes": 6332
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-12.json": {
+    "sha256": "99bfa4058553a9fa42d23dbba9818b746f32e7a4be91c3f31c02cc942d7190f9",
+    "bytes": 6354
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-13.json": {
+    "sha256": "ac8dc487439a47de9653e38f678b6294ef50b27ad4b0201b4ea14b95f358cde6",
+    "bytes": 6353
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-14.json": {
+    "sha256": "3d49a8e4c288513810419a981fa63e67d42bf6fba2bf61c2a5013cfb8ba24138",
+    "bytes": 6340
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-15.json": {
+    "sha256": "45e227582b72f559c501f6f77c234df7502a4374b01bd7d40d5e237bfbc39311",
+    "bytes": 6347
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-16.json": {
+    "sha256": "97d2127ecd2a75a280efae4935bb2274c5c069b7d480e94dc765b9eb30d9b2d3",
+    "bytes": 6351
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-17.json": {
+    "sha256": "2ca79e8c771923b6f344f965f023f9e3d73c799bcf6bf198fa7579239610d3ef",
+    "bytes": 6350
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-18.json": {
+    "sha256": "228bf4382763ce5c606d07b45840250b014dc70065da412b61a498ae254ec15c",
+    "bytes": 6338
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-19.json": {
+    "sha256": "4b6126d813412b0446d6aaa7588a84babc710b84dca2bac66da4dce3f3680564",
+    "bytes": 6353
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-20.json": {
+    "sha256": "79448f34ad14cf66c1161e51f5b40a43e2bc29ebefe4b356f8737c2312151137",
+    "bytes": 6353
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-21.json": {
+    "sha256": "9bf0736b3ad3aa233a14e2bf31ee7418c3b29128b4bbd50d16fadedcadee7fc9",
+    "bytes": 6350
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-22.json": {
+    "sha256": "f6e98808845db72ec00167c2b8f59ad64505dc45a9d8d1dfdfd6f6f81c91860d",
+    "bytes": 6337
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-23.json": {
+    "sha256": "6e2ab6bc830c8fc635ae8b6b97a08043ab8372210d5109ec1d7793f034aae34c",
+    "bytes": 6335
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-24.json": {
+    "sha256": "5ecca02d0f0e817822cf39e8dcc6053a5a5fea932cb72042dfda1146a51ee0fc",
+    "bytes": 6335
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-25.json": {
+    "sha256": "d7bfb168fa00ba844f6f1a94a1886b3d6b140fa89c64fdfc67c0c6e3c200970a",
+    "bytes": 6354
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-26.json": {
+    "sha256": "5e98eb18923eb3328c3435a8230acab6807a4c862500f54e9ae87ddaa104f942",
+    "bytes": 6354
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-27.json": {
+    "sha256": "f2cf0329dfe0a037be6096bef7d1bf4ee1ece4ebcba40542e4498e60593d6b05",
+    "bytes": 6353
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-28.json": {
+    "sha256": "6c2bc5c2fa23457a785390077aff523bc337fcd4fe76a218beab3e2934c1eae5",
+    "bytes": 6350
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-29.json": {
+    "sha256": "08dcc504d542e1919fc71753d522f998b6ead2ccd253eebfdbd6e00e6d7600fb",
+    "bytes": 6337
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-measured-30.json": {
+    "sha256": "119f349733195e899a7841b1b8b2ef848f8b2d68a11441f0207d59cfb702953c",
+    "bytes": 6351
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-warmup-01.json": {
+    "sha256": "7c5a0628354c478d3df0dffe8af76662293c2bf7cfd694fdbe06328f54505136",
+    "bytes": 6332
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-warmup-02.json": {
+    "sha256": "24df9797cebdcae953c979f9a16fde557f677d8354123d45f4cf28fb23776c67",
+    "bytes": 6347
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-warmup-03.json": {
+    "sha256": "15b69ade79cbc8b229cca3717369287e617d6fcfbf07f96eb78e0e77ab983077",
+    "bytes": 6347
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-warmup-04.json": {
+    "sha256": "4d69df767088857a7b4b28e55a3bb3463b07e1109f056c0ef67c3812592f85a2",
+    "bytes": 6345
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00031-02-xhr-allow-r1-warmup-05.json": {
+    "sha256": "99531a4c9ac99ea1d1b4f9d4a743d21b6f7d01e2830b25b1d00e043d996bee93",
+    "bytes": 6334
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-first-decision.json": {
+    "sha256": "b9d3d3e131351957adf173e19b8fa346fa6693b487a7b718bb9fadfa01b19a6a",
+    "bytes": 5922
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-01.json": {
+    "sha256": "bd590aa0c32440a53fb1f5a8871502ccbd1381c4cb1e1963a527eab74c6d2984",
+    "bytes": 6112
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-02.json": {
+    "sha256": "b4b102974c1d420c433fc493df68fa63dac0e1629d40cf3d05ee4805fe36c25c",
+    "bytes": 6108
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-03.json": {
+    "sha256": "da1ba79d78856d085bfc869082f41312767d9c478d77c91d48f188178737c03a",
+    "bytes": 6097
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-04.json": {
+    "sha256": "542d0ce0bc561879bfdc8ab4303c1c9140bddfc12325ce886fba422898beffc5",
+    "bytes": 6098
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-05.json": {
+    "sha256": "8946e76412afb68d302e7baf0dc47d0363bbf29215ff3a823b612b62dbd31442",
+    "bytes": 6112
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-06.json": {
+    "sha256": "6f0d8e52d677c44af1e335280339bfd2c620312dd9aa1ba9a760473faac4611e",
+    "bytes": 6112
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-07.json": {
+    "sha256": "21878ffe832dc9277d12772534bcfb84c93092b14d345b75107a77e9779cdf19",
+    "bytes": 6112
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-08.json": {
+    "sha256": "558ee5686330e4a732939cb8ac4b93ca6a9c934dd19a49615aa500149e65b7a5",
+    "bytes": 6098
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-09.json": {
+    "sha256": "133a025611e2bc9a435258b8c6bb9bad9d001e97a92e12f55d378211b33d66c8",
+    "bytes": 6096
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-10.json": {
+    "sha256": "80d5fd8046393b12a68a8589c6fac018bd43cc2d97633c3f5287007b5a7a7df3",
+    "bytes": 6097
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-11.json": {
+    "sha256": "71ea9191b3c92faf9b8e7f808f60a880e5637fa9ae55202ff32764d1ea222952",
+    "bytes": 6098
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-12.json": {
+    "sha256": "4b3145dbc263fdc8092f322281fde59bdbabab051c8704b4c2e13add667cc6d2",
+    "bytes": 6096
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-13.json": {
+    "sha256": "dfbb4fce73259830e8a3f3c3b77b7d2ca6f81eaca9359f51b367c22b35b52b56",
+    "bytes": 6111
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-14.json": {
+    "sha256": "4f94e974eadd4dce525a1290f5a767d72de98101ffbc52efb4d94fea79d9e374",
+    "bytes": 6103
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-15.json": {
+    "sha256": "806f1eb5f658809e92a6d00a88abf9081aad466d054c0178f5e22c2348321e91",
+    "bytes": 6112
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-16.json": {
+    "sha256": "33a316e130528e40e3f4b9704319a37c70269d11b79102408a174e2bcda17f25",
+    "bytes": 6106
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-17.json": {
+    "sha256": "92852f68de3af811342e8bc602146ad213ceaf6365b2b1631c0df08d3144a290",
+    "bytes": 6109
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-18.json": {
+    "sha256": "14b82fc3ca0035a6e127fc8a852e805ce768b2103f15bde81a45064c1fc967a3",
+    "bytes": 6095
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-19.json": {
+    "sha256": "ef901e4a516af9a86ccc4e59802e8864c284a87f35b69f158ee3adcaad4bc5cb",
+    "bytes": 6112
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-20.json": {
+    "sha256": "1ce95771295dd2f6c59107775d2e06edb4a0298f3010fd6e0eae238ae093c825",
+    "bytes": 6111
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-21.json": {
+    "sha256": "5a006ea4347637b51133b5ef09743de06b600b9a9e9f84541ca2e87e34ff49ca",
+    "bytes": 6111
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-22.json": {
+    "sha256": "f012f8e0c80bf5cce8f80e20d7592e1f8d7be26201fdac6fca32cbcfc5198994",
+    "bytes": 6112
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-23.json": {
+    "sha256": "5dc383b24886ae2e5971387e1e5429f1ccb0c0a52a045b488d71fc88361fb703",
+    "bytes": 6112
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-24.json": {
+    "sha256": "3cd2f87ca4dd0215ff05484523305652c06b49eef5fdd620e8f876bb845434ee",
+    "bytes": 6100
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-25.json": {
+    "sha256": "527e0c14465d64559d5c906cad1dd05ac9dbf618694205275b510df6ff16f45e",
+    "bytes": 6111
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-26.json": {
+    "sha256": "758e09c566b6388780eaf3e2355c2bb0366f11dc5b8f8a23fb9201cfca72088f",
+    "bytes": 6096
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-27.json": {
+    "sha256": "645ca05af5f97de70e30bc66e48ab32a07e0edd70c11c626dc806deff5cd0bdc",
+    "bytes": 6111
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-28.json": {
+    "sha256": "f759fa7d0d687bdbd36fcb829029311f1209d26969a50e5f7317d9e871996484",
+    "bytes": 6109
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-29.json": {
+    "sha256": "87a889d7a18ecbd1836acb74c5afb3a71c1a776abfe0225f8789fa119fc30177",
+    "bytes": 6112
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-measured-30.json": {
+    "sha256": "6d3385aebc15ff2ec1a3864553f7d78c3e94071bea2d45374342a793d1f9c9e8",
+    "bytes": 6111
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-warmup-01.json": {
+    "sha256": "bc833230ba03bb22423a28016abb65785d3b2d08dd54d8519fb2bf86a459bba6",
+    "bytes": 6090
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-warmup-02.json": {
+    "sha256": "926d7896f3558622588b8527bc6aa1eb65616fee596be74e25dcd0358e2655d4",
+    "bytes": 6090
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-warmup-03.json": {
+    "sha256": "a987d28b562a77a3e25f1a7db88f9db57734204151ce1be67c2b0643e9154b3c",
+    "bytes": 6103
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-warmup-04.json": {
+    "sha256": "bbf50ba08e4493e9fdd9c067e217a9c373f07e3d3b3dc34fb16832754dd33e28",
+    "bytes": 6091
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00061-03-fetch-allow-r2-warmup-05.json": {
+    "sha256": "e17f264724d9604b10d2dabe7b1ec44b666dcd07b59f4947298a391f1e9776ba",
+    "bytes": 6103
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-first-decision.json": {
+    "sha256": "616abcd6da444f6307c7f38a5ab99142047ce48ba606efd80ef932eeb3fa64cb",
+    "bytes": 6184
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-01.json": {
+    "sha256": "59db5a33733bddf38da429a8f1e651e2b416a926851807c6623894e07ac85924",
+    "bytes": 6332
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-02.json": {
+    "sha256": "c135b9b158ad0d6d53aafadc869bc46e085bc40402afae1e2e644c04307bdeda",
+    "bytes": 6344
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-03.json": {
+    "sha256": "947f4af42212b0c74f93dbb3d8af01a2df32cc5ffb4ca092b0320db54fa89d65",
+    "bytes": 6338
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-04.json": {
+    "sha256": "eff7295e0cfc6d006a3a3fa5c431c7182ee92b56bfd391cb69079725dd45d20b",
+    "bytes": 6338
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-05.json": {
+    "sha256": "a6cea8720468991e9dc42ad8e92b8a89bb616fa555e5bf6950c081fa65f22c55",
+    "bytes": 6354
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-06.json": {
+    "sha256": "a420b33abde033466bb16509e654e4a29c157a5beae86751cc74e4336f4d5f1f",
+    "bytes": 6354
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-07.json": {
+    "sha256": "4794555ac959cdbda8940231a347b5f5603b30cd97e3b883546ebc8e2e185cd9",
+    "bytes": 6334
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-08.json": {
+    "sha256": "1d025cab08487e48e015304e58050e6fb93bd83616ebf20544d5f0887524974e",
+    "bytes": 6354
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-09.json": {
+    "sha256": "8f346bd4d606ec84a55c7fedef2db9a5e92417c445c09a3f6e1d596d481bfd9d",
+    "bytes": 6340
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-10.json": {
+    "sha256": "330682ad30196ad53730e500841e54cdc21c2b76c3063ebfceb1ba729a753659",
+    "bytes": 6352
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-11.json": {
+    "sha256": "cbcb645f93da96c1a100a11b551c2585eea0038324b902f09db343e40c5614eb",
+    "bytes": 6354
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-12.json": {
+    "sha256": "637eb6a2633d5a791ce502061ea12e5bc13da3d11f33791fb8deda571a059f6b",
+    "bytes": 6354
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-13.json": {
+    "sha256": "beeb850b6c0875fac96e336320afb09d93111c65be1dbbea8b1689296b78005b",
+    "bytes": 6354
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-14.json": {
+    "sha256": "74e5bfca9399d50e125d8d620f6f668b513b9a1e1477d368bbabe7a17ca21f0a",
+    "bytes": 6340
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-15.json": {
+    "sha256": "26b7fb1c256bbdc1706e994d65c3c3c7ce8760a8a4cf20c71e35cc14c9609ffa",
+    "bytes": 6350
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-16.json": {
+    "sha256": "301feb2b57d7f980fc3feb486958c5946af21c6085457da35d6838b60a7fd086",
+    "bytes": 6340
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-17.json": {
+    "sha256": "3730eb536927e9d3423c4c1791af638b06aa83228de9df5aa143416511641c65",
+    "bytes": 6353
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-18.json": {
+    "sha256": "544518af75906d6d72b3a5263e6d94d6ef2add938b4ec9262076e8a0fdc7a68e",
+    "bytes": 6338
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-19.json": {
+    "sha256": "a8a430a56a25a37d437065a43a323fb0d2dc9a3ed7239aa6323c01f44f986113",
+    "bytes": 6340
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-20.json": {
+    "sha256": "f963215a67cf35d5a8d4e23da64fe04274846750f44140dc890428a88056867b",
+    "bytes": 6351
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-21.json": {
+    "sha256": "742e7f2aa6032f3a2730a23c9d031eaa3831247d13ac9e83a92f92d6a136f9ce",
+    "bytes": 6351
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-22.json": {
+    "sha256": "cbb311d6bd699bf4b157e31c962c495f90c2f26c0378fbcc707b87f240d141a7",
+    "bytes": 6354
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-23.json": {
+    "sha256": "4d91550a036a6a7dd6b4b007b870a6b9e43b81665052eb8d392b0e27f22f21de",
+    "bytes": 6354
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-24.json": {
+    "sha256": "0ec4c102162d3c5c6f2431cf0580c626b41c415a09029ba09dcc365ead7add39",
+    "bytes": 6335
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-25.json": {
+    "sha256": "66a1d3663883c30ffc15b2b71acb05d5609e2eef3a9823c92bf2b5111b71c480",
+    "bytes": 6337
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-26.json": {
+    "sha256": "41f3cf7c0c13886d98c06635d052cc302a24ae4655353a451e41b63f11458124",
+    "bytes": 6340
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-27.json": {
+    "sha256": "c86695c626fd6c9dfb307117efcc7ceeb910f90e6f05a9744c3abb1b9e27a91e",
+    "bytes": 6340
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-28.json": {
+    "sha256": "0136c275cd875dde9cc5668542ad7151c26619a230b95182c91067edef7cc4a3",
+    "bytes": 6354
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-29.json": {
+    "sha256": "3c1577450f6295a0a8f9bad3ee572cda48cac9e368fc7593c6da63525d2a9018",
+    "bytes": 6338
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-measured-30.json": {
+    "sha256": "cbb6b7c9c2843c2ebbd8a2182f0ece92b4a1390ec68c9f44828a4fd7137bd723",
+    "bytes": 6338
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-warmup-01.json": {
+    "sha256": "bcfeca2edd35c65e4edb81f2c1a0358cf2845255787b14e11f3ab7f16b03316a",
+    "bytes": 6336
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-warmup-02.json": {
+    "sha256": "649de7e9d7815b85624e1dd74d156671c421ea8476872db4eef8aba48097ddf0",
+    "bytes": 6347
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-warmup-03.json": {
+    "sha256": "96304b94dbd4f77f9d13eba8bef4dee628e756688d8faa8ab2252d080e4f3bce",
+    "bytes": 6344
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-warmup-04.json": {
+    "sha256": "794c48edde5269899982e4801f87c5845c317d7ab9b9fb2b77a021b597e8be8e",
+    "bytes": 6316
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/captures/00091-04-xhr-allow-r2-warmup-05.json": {
+    "sha256": "3f00ebd57c53eef2f64d0e529ca04eb8e08a9b4159b17646dcdbb8999f86b470",
+    "bytes": 6332
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/receipt.json": {
+    "sha256": "59222ee8588dd796f6f7ba76f32142296129d6f6e6ec3118be4a8cd3a9eec0dd",
+    "bytes": 10579531
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/resources-01-fetch-allow-r1.jsonl": {
+    "sha256": "bbc519ff1e36c2c5bb29fc85bb21a563f4463984d9c34d4b2ee84c6443a23e05",
+    "bytes": 163585
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/resources-01-fetch-allow-r1.jsonl.terminal.json": {
+    "sha256": "7fcde1cc85d27bf16e37803956acf86f1d13467d59f75fc43fc180db30007757",
+    "bytes": 104
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/resources-02-xhr-allow-r1.jsonl": {
+    "sha256": "d10a8ae76086096a21a866dc8e230d0a87934c1f7481fa2b1a2c382d63b50db9",
+    "bytes": 95487
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/resources-02-xhr-allow-r1.jsonl.terminal.json": {
+    "sha256": "e8b214e367e0d260c944ff50304cb2813d31520d41bb573363c3f4bc8187d725",
+    "bytes": 104
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/resources-03-fetch-allow-r2.jsonl": {
+    "sha256": "3bad1d4f828b14f843d5655a8abce3a88c6c85df0519c95f14a257e26d888637",
+    "bytes": 95487
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/resources-03-fetch-allow-r2.jsonl.terminal.json": {
+    "sha256": "e8b214e367e0d260c944ff50304cb2813d31520d41bb573363c3f4bc8187d725",
+    "bytes": 104
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/resources-04-xhr-allow-r2.jsonl": {
+    "sha256": "268c45156e508039ca0974ea01f2a981d7e1e9278cdf3e1e71228589e214c1c3",
+    "bytes": 95487
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/resources-04-xhr-allow-r2.jsonl.terminal.json": {
+    "sha256": "e8b214e367e0d260c944ff50304cb2813d31520d41bb573363c3f4bc8187d725",
+    "bytes": 104
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/rq3-01-fetch-allow-r1.json": {
+    "sha256": "df7a46503b735706472e55ef9c788e00bfd6b5da57b1e8e83c7fdae6ad4f5c8a",
+    "bytes": 1196352
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/rq3-02-xhr-allow-r1.json": {
+    "sha256": "66a3845610f55327a347feceece2fd8996e51092517c97b430eea0be1b7c0abf",
+    "bytes": 1204391
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/rq3-03-fetch-allow-r2.json": {
+    "sha256": "9bf7164f550078cf60c37c7da6bb0fed4c5a94ac1b1aacc200ab273529822c95",
+    "bytes": 1196831
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/rq3-04-xhr-allow-r2.json": {
+    "sha256": "620bcb6267ac5d15041973ea75fa3ed02fe6a3bd1ab931d194a0aa36343fc30e",
+    "bytes": 1321258
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/rq3-model.log": {
+    "sha256": "9db79b067d5968ba5893fa61598e8bd20857393d269a14d58fd4611a123b769d",
+    "bytes": 335
+  },
+  "evaluation/results/rq3-v3-installed-20261017/browser-capture/run-2026-10-16T22-55-51-377Z-eb826b13/status.json": {
+    "sha256": "3ef0e981cb1c8f2c6d52a51e1d0f6b5431fccedf0490f569d59b01e3b5929422",
+    "bytes": 206
+  }
+}

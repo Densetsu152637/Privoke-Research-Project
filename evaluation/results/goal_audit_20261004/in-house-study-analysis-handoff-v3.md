@@ -1,0 +1,6 @@
+# In-house study analysis handoff v3
+
+- Branch `codex/in-house-study-analysis`, corrective tip `6afd97df5e9bb0e5852fde6bea99aadd69a71bbe`, parent `745495ed7ce6ba33a820d1fa49e36999bece8f15`; original implementation commit `51f51ffff7c9d9665cf6b95dc8b9a3f24868d71b` remains in history. Worktree clean.
+- Owned files only: `evaluation/privoke_eval/in_house_study_analysis.py` and `evaluation/tests/test_in_house_study_analysis.py`. Final raw and canonical-LF SHA-256: module `f0c8585d003540f0b16028a5a4e32444376ab0f8cabc4204174c32106ec0d61a`; tests `66d2242390d2c7bb865865a8be2fa92ac5bb02afe75a18857a0d0e04981a2bad`.
+- Live selected-parity validation now requires the ABSENT branch's observed semantic layer to commit exactly to empty findings: SHA-256 of canonical JSON `[]` is `4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945`. Tests reject both the raw ordinary semantic hash and a different digest when the gate predicts ABSENT. PRESENT still requires the observed semantic hash to match the APPLIED trace. Removed the unreachable post-verifier return.
+- Checks: focused suite **16 passed**; AST parse passed; `git diff --check` passed. No Docker, data, models, fixtures, final endpoint, or live scoring accessed. Evidence inputs remain preauthenticated claims; root retains independent review and integrated validation ownership.

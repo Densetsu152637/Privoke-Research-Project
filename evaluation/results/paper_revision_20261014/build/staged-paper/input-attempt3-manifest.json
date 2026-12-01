@@ -1,0 +1,55 @@
+{
+  "scope": "owned-head-projection",
+  "inputs": [
+    {
+      "source": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\paper_revision_20261014\\planning\\main.tex.owned-head",
+      "target": "main.tex",
+      "sha256": "f751b534d409f5357a4a1ada303f4d95540bcf76328c98cfda845d4cf3e9f2e0"
+    },
+    {
+      "source": "D:\\Git Repositories\\Privoke-Research-Project\\evaluation\\results\\paper_revision_20261014\\planning\\ref.bib.owned-head",
+      "target": "ref.bib",
+      "sha256": "b239d46823f69dc5f9ba9748dfc8b85cb74c51f474a86d1eadc476bd5f499182"
+    },
+    {
+      "source": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\figures\\results-layer-ablation.png",
+      "target": "figures/results-layer-ablation.png",
+      "sha256": "f7cbc6d8ce708ffc20015fba05eb876e6e1930f5b2165edc1034c8a3d092e406"
+    },
+    {
+      "source": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\figures\\results-long-fuzzer-trajectories.png",
+      "target": "figures/results-long-fuzzer-trajectories.png",
+      "sha256": "e9aabc8ad5c97ca7911166e0dfce7201f3f5e98eeb8454bfd1aaa977db26dd53"
+    },
+    {
+      "source": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\figures\\results-update-outcomes.png",
+      "target": "figures/results-update-outcomes.png",
+      "sha256": "e75413faba3ae673e3970cb8d28de0f2c2820a9bfda44035bf603b8b18b136ec"
+    },
+    {
+      "source": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\figures\\results-pipeline-v1-v3.pdf",
+      "target": "figures/results-pipeline-v1-v3.pdf",
+      "sha256": "0d38be5fc0a8a383e5c5dfa264441722b91f2733a9e7d3547e48d4a15ae0dd15"
+    },
+    {
+      "source": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\figures\\results-pipeline-v1-v3-cost.pdf",
+      "target": "figures/results-pipeline-v1-v3-cost.pdf",
+      "sha256": "f920d9320aa149e238cb86d9bbbdc56d716097b0a73669946d140f3d17c8a2dc"
+    },
+    {
+      "source": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\figures\\results-pipeline-presidio-reference.pdf",
+      "target": "figures/results-pipeline-presidio-reference.pdf",
+      "sha256": "c556a1fa086755b77b780e2c9a2f2b61d227d2307306a16c5ccc752c2ad294fb"
+    },
+    {
+      "source": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\figures\\results-external-specificity.png",
+      "target": "figures/results-external-specificity.png",
+      "sha256": "9b4c4b49bb7ccabb3706e65cc8e3b7ce2186281971afccd50c0c3191529a520a"
+    },
+    {
+      "source": "D:\\Git Repositories\\Privoke-Research-Project\\paper\\figures\\results-cascade-errors.png",
+      "target": "figures/results-cascade-errors.png",
+      "sha256": "75576d05215500bdbad4bd70ffa85c499e437205910df8cfc9518730ab44e5ea"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "task": "SR01-PILOT05-MANAGER1",
+  "status": "ready for review",
+  "files": [
+    {
+      "path": "buildinputs/Dockerfile",
+      "bytes": 248,
+      "sha256": "11d99013179e57bd6bb3f6b642d2f94c41f64551d698d9354e466ff76d1b258f"
+    },
+    {
+      "path": "buildinputs/sensitive_retention_training.py",
+      "bytes": 6872,
+      "sha256": "a2858295e96586360fb2477b01b784190ae489fce609ddd4e24f220c1c390618"
+    },
+    {
+      "path": "buildinputs/training.py",
+      "bytes": 63084,
+      "sha256": "b0c2fa98601157a64ad64d58600f5930bc693839eeafd95e0144da86922ad0b1"
+    },
+    {
+      "path": "config-fixtures.json",
+      "bytes": 1448,
+      "sha256": "6030dc3a2af31e47428fcb34e5d5241250f8de75ed6e52e54a7d096f48063bc9"
+    },
+    {
+      "path": "evidence/base-before.json",
+      "bytes": 2230,
+      "sha256": "c82aafa402e5234abc301b6535b1149fab84f5bd24aac013dc9a210db5ef269b"
+    },
+    {
+      "path": "evidence/build-01.json",
+      "bytes": 2781,
+      "sha256": "5ec7eec04e6984292cce1c6cc032228a80f3448e8e3927ae2c9dfc8e7487f3e7"
+    },
+    {
+      "path": "evidence/commands.json",
+      "bytes": 3495,
+      "sha256": "4f17c0acf3a2dfd00165fba94b8b423aeb11be11e00d86ec9142be590b30c936"
+    },
+    {
+      "path": "evidence/defaults-after.json",
+      "bytes": 5184,
+      "sha256": "867bc3f551d6738f174091eb973a946002b5651e3ebc15d64b9a1ebb072370b8"
+    },
+    {
+      "path": "evidence/defaults-execution.json",
+      "bytes": 21,
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "path": "evidence/input-pins.json",
+      "bytes": 1614,
+      "sha256": "46cac0c63716ac748205324b16dd97746caed4172dd1ea54d5a522aaa0894c6f"
+    },
+    {
+      "path": "evidence/layout-contract.json",
+      "bytes": 4258,
+      "sha256": "4cb571d5ae4a8c931dfbf8e2e235ea0b09e52fff4ce64c2ca863ea4fe9428b81"
+    },
+    {
+      "path": "evidence/metadata-record-recovery.json",
+      "bytes": 520,
+      "sha256": "f2bdc58c71a4746ce9acde847c769ed53586cf0999bb4ea1a0f31ad1df1b6d02"
+    },
+    {
+      "path": "evidence/probe-01.json",
+      "bytes": 1320,
+      "sha256": "867185aca4b90e3d83ae6bd7c80c872bb5013a0bfdef92c97400c03e79c6f1c8"
+    },
+    {
+      "path": "evidence/source-copy-pins.json",
+      "bytes": 543,
+      "sha256": "473ed0ad45f6ab1a3421938b946b804bac7dbaae3d7840d0718eeb7db075e561"
+    },
+    {
+      "path": "probe_runtime.py",
+      "bytes": 5465,
+      "sha256": "c35db1e8f80a8b9eed83907050b459879383843955f7a0bfad2e2c9e4e4a8878"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2227,
+      "sha256": "8cf0a2c6d72c412077015c2f4f6d4e6877dc0056a2dcb1dd33d610ba45cbf500"
+    },
+    {
+      "path": "result.json",
+      "bytes": 5481,
+      "sha256": "b1dac961217766efa8da1646056ec11b40b88f3b33d3190403cc0d733a92ce12"
+    }
+  ],
+  "payload_bytes": null
+}

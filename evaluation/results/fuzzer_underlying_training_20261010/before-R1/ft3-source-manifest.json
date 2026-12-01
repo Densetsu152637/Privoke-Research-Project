@@ -1,0 +1,82 @@
+{
+  "evaluation/prepare-underlying-training-model.py": {
+    "sha256": "40d8becad2dc3d6e9d81e7a195315ec0eec33e162ddd49cf51dbb05bdc4e3dc7",
+    "bytes": 2221
+  },
+  "extension/client-runtime/Dockerfile": {
+    "sha256": "818f2f75e3063dca90c6f9eb0664c2ec8e3b7c986d90c811417f74aba25c25b5",
+    "bytes": 2696
+  },
+  "extension/client-runtime/requirements-training-cpu.txt": {
+    "sha256": "89410a8cae11b5a34a8d112862434ad2c2d64a7a9aabd9d4fff5837fc62abadd",
+    "bytes": 117
+  },
+  "extension/client-runtime/src/LLM/privoke/streamed_model.py": {
+    "sha256": "4166adaeff7ef679676a738ba1cee7ccfd14db4b18b0fade473e3838f9827e0c",
+    "bytes": 13797
+  },
+  "extension/client-runtime/src/LLM/privoke/supervised_training.py": {
+    "sha256": "b156dca2af1b1876e9817d91ffa56b955d75cbba99ce701d5d324ed66e25d9d4",
+    "bytes": 7604
+  },
+  "extension/client-runtime/src/LLM/privoke/training.py": {
+    "sha256": "2a61e67cf3bf9c838c9b2efd2f4c8d8d710421027031df2faf755ce4dd663c42",
+    "bytes": 36367
+  },
+  "extension/client-runtime/src/hosting/grpc_server.py": {
+    "sha256": "5ce5e87b6302f1c47b2bda010ca9f8a0dcb4e131b04db30edd3a4929ad60d795",
+    "bytes": 20855
+  },
+  "extension/client-runtime/src/model.py": {
+    "sha256": "2b65de1592c77486fcef3537fc93a98ba52335507d3634d7a65a6e0fce55e819",
+    "bytes": 23970
+  },
+  "extension/client-runtime/test/test_full_encoder_training.py": {
+    "sha256": "04692c2950281628bf529311b5e6a0a2b432d73791b2ec352674953e4c7a8ac2",
+    "bytes": 12447
+  },
+  "extension/client-runtime/test/test_runtime_training_rpc.py": {
+    "sha256": "2813ea300d4d5adab28bee394fcc82e7ab6782b8023f3423d724652fca656144",
+    "bytes": 4271
+  },
+  "extension/client-runtime/test/test_training_safety.py": {
+    "sha256": "f9005af3dbfbb5b64a364543ec4b0be0971d2630926e5670279336afbaf41fbb",
+    "bytes": 7781
+  },
+  "services/model-streaming-service/cmd/server/contextual_training.go": {
+    "sha256": "738ffdb9d00839ed16de1ae50aa8bcd73385e034478fe5a0585c36758a85606c",
+    "bytes": 8178
+  },
+  "services/model-streaming-service/cmd/server/contextual_training_test.go": {
+    "sha256": "b77b8a9b6dde99ee721a0c09b638ac6439b24beb0d2d1e01480144b4916699e7",
+    "bytes": 13897
+  },
+  "services/param-update-service/app/server.py": {
+    "sha256": "78eae27aa855e71a7055a02d94d6c6e695f0c613dbe0c473320d5cfcc45b1871",
+    "bytes": 10520
+  },
+  "services/param-update-service/app/validation.py": {
+    "sha256": "4505542e3f0d038b104488dde48bea2c64e0465642c55d3665c2199083ec5254",
+    "bytes": 4833
+  },
+  "services/param-update-service/tests/test_security_validation.py": {
+    "sha256": "37ff2990d7054b185f173f8932ac197fef523c1e29da14ee18a0e7c700a605b1",
+    "bytes": 9644
+  },
+  "shared/proto/privoke/v1/parameters.proto": {
+    "sha256": "56d57e0514a5ac2a643db10b3cf8dbf9f2ed3ae2f7b7733ee0e3886987b12875",
+    "bytes": 3345
+  },
+  "shared/proto/privoke/v1/runtime.proto": {
+    "sha256": "f7399f9e2e23eb91d23a1938f2052d53819666aeb01f8f1e0afeaf367c9bdbf9",
+    "bytes": 6778
+  },
+  "shared/python/privoke_model/contextual_training.py": {
+    "sha256": "6d8b2c4490fa7b137379aead8dbd7c30898cff8d2523e6380318c6b28e61a7b8",
+    "bytes": 14776
+  },
+  "shared/python/tests/test_contextual_training.py": {
+    "sha256": "87917efef1d1a9587f376a4d13ec334e47b5e67c13f3ba64e306439c95c2446b",
+    "bytes": 14720
+  }
+}

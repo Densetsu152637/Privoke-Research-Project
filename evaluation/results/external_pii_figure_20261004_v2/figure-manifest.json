@@ -1,0 +1,122 @@
+{
+  "artifacts": {
+    "external-pii-validation.png": "e9924f0b5f044ac2d60072eb115e6663e46b2e80026d99cc1fa04e43bd148e41",
+    "external-pii-validation.svg": "52fb4c4af3eeb24a14f0cc3219ebc5007486ef65b3a818ef55535cb99178869a"
+  },
+  "bootstrap": {
+    "interval": "95%",
+    "iterations": 2000,
+    "method": "paired source-group bootstrap",
+    "seed": 10102026
+  },
+  "caption": "Validation-only results for the binary annotated-PII-presence task. Each profile was selected using this validation set, so comparisons are selection-conditioned and descriptive rather than independent confirmation. Specificity-difference intervals use a paired source-group bootstrap over 714 groups (2,000 replicates; seed 10102026). No final partition was scored.",
+  "data": {
+    "balanced": {
+      "baseline": {
+        "fn": 47,
+        "fp": 101,
+        "recall": 0.9010526315789473,
+        "specificity": 0.795131845841785,
+        "tn": 392,
+        "tp": 428
+      },
+      "expanded": {
+        "fn": 47,
+        "fp": 97,
+        "recall": 0.9010526315789473,
+        "specificity": 0.8032454361054767,
+        "tn": 396,
+        "tp": 428
+      },
+      "specificity_delta": 0.008113590263691739,
+      "specificity_delta_ci": [
+        -0.014584858786610828,
+        0.030770020533880903
+      ]
+    },
+    "efficient": {
+      "baseline": {
+        "fn": 46,
+        "fp": 115,
+        "recall": 0.9031578947368422,
+        "specificity": 0.7667342799188641,
+        "tn": 378,
+        "tp": 429
+      },
+      "expanded": {
+        "fn": 47,
+        "fp": 163,
+        "recall": 0.9010526315789473,
+        "specificity": 0.6693711967545639,
+        "tn": 330,
+        "tp": 428
+      },
+      "specificity_delta": -0.0973630831643002,
+      "specificity_delta_ci": [
+        -0.13426926166382352,
+        -0.06300772997887458
+      ]
+    },
+    "quality": {
+      "baseline": {
+        "fn": 47,
+        "fp": 99,
+        "recall": 0.9010526315789473,
+        "specificity": 0.7991886409736308,
+        "tn": 394,
+        "tp": 428
+      },
+      "expanded": {
+        "fn": 45,
+        "fp": 109,
+        "recall": 0.9052631578947369,
+        "specificity": 0.7789046653144016,
+        "tn": 384,
+        "tp": 430
+      },
+      "specificity_delta": -0.020283975659229236,
+      "specificity_delta_ci": [
+        -0.047114605088076335,
+        0.004340554393104553
+      ]
+    }
+  },
+  "figure_scope": "matched validation metrics only; no heldout partition scores plotted",
+  "fixed_validation": {
+    "group_count": 714,
+    "negative_rows": 493,
+    "partition_sha256": "d2d0c538e49f5bbc7a8f85887b9b8cfddb188a5ab9aae55c69ce26ae932be6d1",
+    "positive_rows": 475,
+    "rows": 968
+  },
+  "input_sha256": {
+    "study_manifest": "62b28e0f6c2e8006915e9bdc8498462d636e44d5bb397f8704a95d96d2ab8671",
+    "summary": "e5e138d42f0930390702fb56a745ae0b8e7f7772791d8ed473ab56d51b250c2d"
+  },
+  "reproduction": {
+    "backend": "Agg",
+    "command_argv": [
+      "C:\\Python313\\python.exe",
+      "paper/scripts/plot_external_pii_results.py",
+      "--summary",
+      "evaluation/results/external_pii_summary_20261004_v1.json",
+      "--study-manifest",
+      "evaluation/results/external_pii_rpc_20261004_v2/run-manifest.json",
+      "--output-dir",
+      "evaluation/results/external_pii_figure_20261004_v2"
+    ],
+    "matplotlib": "3.10.9",
+    "python": "3.13.2",
+    "script_sha256": "8f50a93ad08c4e718da4f9fd5abeab2abc5472894ab30b365ca04912bff3d6ef"
+  },
+  "schema_version": 1,
+  "source_provenance": {
+    "execution_source_revision": "083ee0c5fb38efdfb63ade634b185eba0c67432d",
+    "fit_source_revision": "85c7f475fb8ebd1529254e4135b774d98505ddb1",
+    "prepared_manifest_sha256": "2b8a63b168d72510ce4e61e03748bf5f7858bdc33b41d15f0095780164658e1c",
+    "protocol_sha256": "962198b384aaed7fd5fb98e10c778b295ac6403c0dd1ba5ea376c28ec786eafe",
+    "study_manifest_sha256": "62b28e0f6c2e8006915e9bdc8498462d636e44d5bb397f8704a95d96d2ab8671",
+    "validation_partition_sha256": "d2d0c538e49f5bbc7a8f85887b9b8cfddb188a5ab9aae55c69ce26ae932be6d1"
+  },
+  "status": "complete"
+}

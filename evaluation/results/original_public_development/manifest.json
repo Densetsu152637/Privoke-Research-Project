@@ -1,0 +1,27 @@
+{
+  "dataset_sha256": "65bf02af1f9f7167a5aa5eaaa8aeac54111c90d009585ed36570d3ce0a635095",
+  "model_file_sha256": "dcacb490bf19cf771fe4084e7f3484d83daee040609c496c1aef04f0da779b51",
+  "model_version": "v0.3.0",
+  "artifact_checksum": "8390b96871c6edd00916e3a6126da1b09c19f9fdbdda8214ebe667a893e5ee2c",
+  "layers": [
+    "regex",
+    "ner",
+    "semantic",
+    "regex-ner",
+    "pipeline"
+  ],
+  "completed": [
+    {
+      "layer": "regex",
+      "report": "local-jsonl_regex_original_public_development_results.json",
+      "report_sha256": "6aa6ee683026800ad47a0971835d7d0960853786c2448506ff3a776c963f40de",
+      "observed_model_versions": []
+    },
+    {
+      "layer": "ner",
+      "report": "local-jsonl_ner_original_public_development_results.json",
+      "report_sha256": "e9e7e4c0eaadb55fdbcd1e32e2d7e4d41eb36c828159ac5938937cc3c1634c9d",
+      "observed_model_versions": []
+    }
+  ]
+}
