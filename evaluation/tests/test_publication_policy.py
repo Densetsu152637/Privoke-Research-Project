@@ -125,10 +125,22 @@ class PolicyMatchesGitignoreTests(unittest.TestCase):
         self.assertEqual([p for p in tracked if not POLICY.is_published(p)], [])
 
     def test_gram_sources_are_not_shadowed_by_earlier_entries(self):
-        ledger = "evaluation/results/fresh_sets_20261024/f1_piimb/updates.jsonl"
-        self.assertEqual(POLICY.withheld_entry(ledger)["category"], "raw_state")
-        self.assertTrue(POLICY.is_gram_source(ledger))
+        data = json.loads((EVALUATION / "publication_policy.json").read_text(encoding="utf-8"))
+        data["withheld"] = [{"glob": "evaluation/results/**/*.jsonl", "category": "raw_state"},
+                            {"glob": "evaluation/results/fresh_sets_*/**/*.jsonl", "category": "third_party_text",
+                             "gram_source": True}] + data["withheld"]
+        policy = pp.Policy(data)
+        rows = "evaluation/results/fresh_sets_20261024/f1_piimb/rows.jsonl"
+        self.assertEqual(policy.withheld_entry(rows)["category"], "raw_state")
+        self.assertTrue(policy.is_gram_source(rows))
+        self.assertTrue(POLICY.is_gram_source(rows))
         self.assertFalse(POLICY.is_gram_source("evaluation/results/audience_v3_20261013/eval/rows.jsonl"))
+
+    def test_ledgers_are_never_gram_sources(self):
+        for name in ("updates.jsonl", "update-audit-final.jsonl", "effective-containers.jsonl", "images.jsonl"):
+            path = "evaluation/results/accelerated_all_surfaces_20261010/cells/c/update-state/" + name
+            self.assertIsNotNone(POLICY.withheld_entry(path))
+            self.assertFalse(POLICY.is_gram_source(path), name)
 
     def test_no_tracked_file_is_withheld(self):
         out = subprocess.run(["git", "-C", str(REPO_ROOT), "ls-files", "-z"], capture_output=True, check=True).stdout

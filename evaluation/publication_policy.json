@@ -3,6 +3,8 @@
   "decided": "2026-12-01, repository owner: the repository is public and research results are published by allowlist. The prompt sets under 'published' with 'overrides' were cleared by the PII scan of 2026-12-01.",
   "max_file_bytes": 52428800,
   "published_roots": ["evaluation/results/", "models/"],
+  "gram_exclude": ["**/updates.jsonl", "**/update-audit*.jsonl", "**/effective-containers.jsonl", "**/*images*.jsonl"],
+  "gram_exclude_rule": "Ledger and metadata files (model-update records, container and image lists) are never 8-gram sources, even inside a third-party directory: they hold labels, configuration and digests, not prompt text, and would match every summary that lists the same labels.",
   "published_roots_rule": "Every tracked file under a published root must match a published glob (the hygiene check's unlisted_path rule).",
   "glob_syntax": "Repository-relative paths with forward slashes. '**' matches any number of whole path segments (including none), '*' and '?' never cross '/'. The first matching withheld entry decides a path's category. A published entry with 'overrides' exempts the paths it matches from withheld entries of those categories only; every other withheld entry still applies. The .gitignore files implement these rules; evaluation/tests/test_publication_policy.py asserts that they agree.",
   "categories": {

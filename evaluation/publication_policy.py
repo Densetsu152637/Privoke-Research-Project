@@ -70,6 +70,7 @@ class Policy:
         if not isinstance(roots, list) or not roots or not all(isinstance(r, str) and r.endswith("/") for r in roots):
             raise UsageError("publication policy: published_roots must be a non-empty list of directory prefixes")
         self.published_roots = list(roots)
+        self.gram_exclude = [glob_regex(g) for g in data.get("gram_exclude", [])]
         self.categories = dict(data["categories"])
         self.withheld = [self._entry(e, "withheld") for e in data.get("withheld", [])]
         self.published = [self._entry(e, "published") for e in data.get("published", [])]
@@ -106,6 +107,8 @@ class Policy:
         """Whether any gram_source entry withholds ``path``. Checked independently of entry order, so an earlier
         raw_state or ledger entry never hides a third-party or red-team text from the 8-gram rule."""
         path = path.replace("\\", "/")
+        if any(rx.fullmatch(path) for rx in self.gram_exclude):
+            return False
         cleared = self.overridden(path)
         return any(e["category"] not in cleared and e["rx"].fullmatch(path) for e in self.gram_sources())
 
