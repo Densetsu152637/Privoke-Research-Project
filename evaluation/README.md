@@ -224,7 +224,8 @@ The repository is public, and study results are published by allowlist. The one 
 - **Withheld**, each glob with a reason category: third-party prompt text and anything seeded from
   it (WildChat, PIIMB, Dolly, OASST2, SPY, ai4privacy, Gretel, Nemotron-PII; metrics only),
   red-team attack prompts (summary only), prompt sets no scan has cleared, weights, secrets,
-  model vocabularies, and raw run state (cells, state, ledgers, databases, logs, build caches).
+  model vocabularies, raw run state (cells, state, ledgers, databases, logs, build caches), and
+  individual notes that name absolute user-home paths.
 - **Size limit**: no file of 50 MB or more. `publication_policy.py size-gate --repo . --range <a..b>`
   checks a range, and the publication gate workflow runs it on every push and pull request.
 - **Commit check**: `check_s13_commit_hygiene.py` fails a range that adds a withheld path, an

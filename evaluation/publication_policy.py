@@ -22,7 +22,8 @@ import sys
 from pathlib import Path
 
 POLICY_PATH = Path(__file__).resolve().with_name("publication_policy.json")
-CATEGORIES = frozenset({"third_party_text", "red_team", "pii_pending", "weights", "secrets", "model_vocab", "raw_state"})
+CATEGORIES = frozenset({"third_party_text", "red_team", "pii_pending", "weights", "secrets", "model_vocab", "raw_state",
+                        "local_paths"})
 # Categories whose withheld files hold text that must not reappear in a commit (the hygiene 8-gram rule).
 TEXT_CATEGORIES = frozenset({"third_party_text", "red_team", "pii_pending"})
 EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
