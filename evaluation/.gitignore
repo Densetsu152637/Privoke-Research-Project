@@ -37,6 +37,9 @@ results/**
 !results/iterative_fuzzer_20261011/**/safety.jsonl
 !results/iterative_fuzzer_20261011/**/*-wire.jsonl
 # Withheld even where a name matches the lists above (see the policy categories).
+# Third-party text found inside allowlisted names (policy category third_party_text).
+/results/contextual_cascade_20261004_discovery/critic.md
+/results/goal_audit_20261004/model-next-step-source-metadata/
 # Files naming absolute user-home paths (policy category local_paths).
 /results/audience_v3_20261013/planning/audience-design-01.md
 /results/audience_v3_20261013/planning/root-plan.md

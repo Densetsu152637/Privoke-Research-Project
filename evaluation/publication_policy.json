@@ -51,6 +51,8 @@
     {"glob": "**/.env.example", "sample": "services/example/.env.example", "overrides": ["secrets"], "note": "sanitised placeholder configuration"}
   ],
   "withheld": [
+    {"glob": "evaluation/results/contextual_cascade_20261004_discovery/critic.md", "category": "third_party_text", "sample": "evaluation/results/contextual_cascade_20261004_discovery/critic.md", "note": "quotes piimb, ai4privacy and Nemotron-PII prompts (found by the hygiene 8-gram scan of 2026-12-01)"},
+    {"glob": "evaluation/results/goal_audit_20261004/model-next-step-source-metadata/**", "category": "third_party_text", "sample": "evaluation/results/goal_audit_20261004/model-next-step-source-metadata/README.md", "note": "copied AdvPIIBench dataset card and metadata"},
     {"glob": "evaluation/results/audience_v3_20261013/planning/audience-design-01.md", "category": "local_paths", "sample": "evaluation/results/audience_v3_20261013/planning/audience-design-01.md"},
     {"glob": "evaluation/results/audience_v3_20261013/planning/root-plan.md", "category": "local_paths", "sample": "evaluation/results/audience_v3_20261013/planning/root-plan.md"},
     {"glob": "evaluation/results/audience_v3_20261013/planning/training-design-01.md", "category": "local_paths", "sample": "evaluation/results/audience_v3_20261013/planning/training-design-01.md"},
