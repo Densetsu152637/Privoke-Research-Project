@@ -4,7 +4,10 @@
 #   TREES_ROOT  directory holding the O, N and C exports (each with extension/client-runtime and shared/python)
 #   RESULTS     output directory (gitignored per-row outputs)
 set -u
-MAIN="D:/Git Repositories/Privoke-Research-Project"
+# Main checkout (holds the Git-ignored results and virtual environments): PRIVOKE_MAIN_CHECKOUT, else the main
+# worktree of the checkout holding this script (the parent of its common git directory), as in repo_paths.py.
+MAIN="${PRIVOKE_MAIN_CHECKOUT:-$(dirname "$(git -C "$(dirname "$0")" rev-parse --path-format=absolute --git-common-dir)")}"
+MAIN="$(cd "$MAIN" && pwd)" || { echo "main checkout not found: $MAIN" >&2; exit 2; }
 EV="$(cd "$(dirname "$0")" && pwd)"
 RESULTS="${RESULTS:-$MAIN/evaluation/results/w3_scoring_20261024}"
 TREES_ROOT="${TREES_ROOT:?set TREES_ROOT}"

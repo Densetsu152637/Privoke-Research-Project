@@ -26,6 +26,11 @@ class MainCheckoutTests(unittest.TestCase):
         self.assertEqual(s13_paths.main_checkout(self.dir, {s13_paths.MAIN_CHECKOUT_ENV: str(self.dir / "elsewhere")}),
                          self.dir / "elsewhere")
 
+    def test_a_relative_environment_value_becomes_absolute(self):
+        got = s13_paths.main_checkout(self.dir, {s13_paths.MAIN_CHECKOUT_ENV: "relative-main"})
+        self.assertTrue(got.is_absolute())
+        self.assertEqual(got, (Path.cwd() / "relative-main").resolve())
+
     def test_a_linked_worktree_resolves_to_the_main_worktree(self):
         main, linked = self.dir / "main", self.dir / "linked"
         main.mkdir()

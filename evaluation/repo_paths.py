@@ -35,7 +35,7 @@ def main_checkout(repo_root=REPO_ROOT, environ=None):
     """The main checkout: PRIVOKE_MAIN_CHECKOUT, else the main worktree of ``repo_root``, else ``repo_root``."""
     override = (os.environ if environ is None else environ).get(MAIN_CHECKOUT_ENV)
     if override:
-        return Path(override)
+        return Path(override).resolve()  # a relative value is taken from the current directory, once
     return _git_main_worktree(repo_root) or Path(repo_root)
 
 

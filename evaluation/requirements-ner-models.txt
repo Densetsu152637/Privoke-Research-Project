@@ -1,6 +1,6 @@
 # Host environment for the NER model-candidate study (evaluation/ner_model_study.py).
 # Create with Python 3.11:
-#   C:\Users\Nicholas\AppData\Local\Programs\Python\Python311\python.exe -m venv evaluation/.venv-ner-models
+#   py -3.11 -m venv evaluation/.venv-ner-models
 #   evaluation/.venv-ner-models/Scripts/python.exe -m pip install -r evaluation/requirements-ner-models.txt
 # Never install these into the product or pipeline venvs: the runtime pins are unchanged.
 spacy==3.7.5

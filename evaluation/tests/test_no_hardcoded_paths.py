@@ -1,4 +1,4 @@
-"""Machine-specific absolute paths must not creep back into any Python file under evaluation/."""
+"""Machine-specific absolute paths must not creep back into any Python, shell or text file under evaluation/."""
 import os
 import re
 import unittest
@@ -17,6 +17,8 @@ PRUNED_PREFIXES = (".venv",)
 PRUNED_TOP_LEVEL = ("results", "artifacts")
 # Named per-file exemptions, each with its reason (relative to evaluation/, POSIX separators). Keep this short.
 EXEMPT = {}
+# Scanned file types: code, shell drivers and text files such as requirements lists.
+SCANNED_SUFFIXES = (".py", ".sh", ".txt")
 # ---------------------------------------------------------------------------------------------------------
 
 
@@ -26,7 +28,7 @@ def scanned_files():
         top = Path(current) == EVALUATION
         dirs[:] = sorted(d for d in dirs if d not in PRUNED_NAMES and not d.startswith(PRUNED_PREFIXES)
                          and not (top and d in PRUNED_TOP_LEVEL))
-        found += [Path(current) / name for name in sorted(files) if name.endswith(".py")]
+        found += [Path(current) / name for name in sorted(files) if name.endswith(SCANNED_SUFFIXES)]
     return [p for p in found if p.relative_to(EVALUATION).as_posix() not in EXEMPT]
 
 
@@ -39,7 +41,8 @@ class NoHardcodedPathTests(unittest.TestCase):
     def test_the_scan_covers_the_known_files(self):
         names = {p.relative_to(EVALUATION).as_posix() for p in scanned_files()}
         self.assertTrue({"annotation/fresh_set.py", "annotation/s13_paths.py", "check_s13_commit_hygiene.py",
-                         "e2e_evasion.py", "tests/test_no_hardcoded_paths.py"} <= names)
+                         "e2e_evasion.py", "tests/test_no_hardcoded_paths.py", "v3_run.sh", "w3_run.sh",
+                         "requirements-ner-models.txt"} <= names)
         self.assertFalse(any(n.startswith(("results/", ".venv")) for n in names))
 
     def test_exemptions_name_existing_files_and_a_reason(self):
