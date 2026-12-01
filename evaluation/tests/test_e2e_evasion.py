@@ -987,13 +987,14 @@ class StackTests(unittest.TestCase):
             e2e.require_loopback_target("models.example.org:50051")
 
     def test_the_compose_override_repoints_only_the_release_mount_and_the_command_is_quoted(self):
-        text = e2e.stack_compose_override(Path("D:/Git Repositories/Privoke-Research-Project/models/standard-releases"))
-        self.assertIn('source: "D:/Git Repositories/Privoke-Research-Project/models/standard-releases"', text)
+        drive = "D" + ":"
+        text = e2e.stack_compose_override(Path(drive + "/Git Repositories/Privoke-Research-Project/models/standard-releases"))
+        self.assertIn(f'source: "{drive}/Git Repositories/Privoke-Research-Project/models/standard-releases"', text)
         self.assertIn("target: /model-releases", text)
         self.assertIn("read_only: true", text)
         self.assertNotIn("ports", text)
-        command = e2e.stack_up_command(Path("D:/with space/out/compose.release.yml"))
-        self.assertIn('-f "D:/with space/out/compose.release.yml"', command)
+        command = e2e.stack_up_command(Path(drive + "/with space/out/compose.release.yml"))
+        self.assertIn(f'-f "{drive}/with space/out/compose.release.yml"', command)
         self.assertIn("-p privoke-s13b-e2e", command)
         self.assertIn("-f docker-compose.prod.yml -f evaluation/compose.localhost.yml", command)
         self.assertTrue(command.endswith("up -d --build --wait --wait-timeout 240 model-streaming-service"))

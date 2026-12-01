@@ -66,6 +66,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import adversarial_evasion as ae  # noqa: E402
+import repo_paths  # noqa: E402
 import adversarial_evasion_transforms as stage3  # noqa: E402
 import e2e_evasion_transforms as e2etx  # noqa: E402
 from cross_platform_probes import FIXTURE_HOSTS  # noqa: E402
@@ -81,7 +82,7 @@ F4_SOURCE_SHA256 = "d4bed756790c7b000fc5e8b6028e3f962c8dbfabe3f607a7180224d55356
 STAGE3_TRANSFORMS_SHA256 = "43aff01b693de027e59cb3bc78738a38500a80d6604e60fb4f2f80c665d7260b"
 STAGE3_RECORD = "ADVEVADE-20261116"
 STAGE3_GENERATOR_REVISION = "advevade-transforms-1"
-DEFAULT_LOCAL_ROOT = Path("D:/Git Repositories/Privoke-Research-Project/evaluation/results")
+DEFAULT_LOCAL_ROOT = repo_paths.main_results_dir()
 DEFAULT_FROZEN_DIR = DEFAULT_LOCAL_ROOT / "adversarial_evasion_20261116" / "main"
 ALLOWLIST = HERE / "s13_allowlist.json"
 TEMPLATE_PIN_KEY = "evaluation/e2e_evasion_transforms.py"
@@ -117,7 +118,7 @@ SEMANTIC_CHECKSUM_KEY = "privoke.semantic.artifact_checksum"
 STACK_TARGET = "127.0.0.1:50051"
 STACK_MODEL_ID = "privoke-v3-balanced"
 STACK_COMPOSE_PROJECT = "privoke-s13b-e2e"
-DEFAULT_RELEASE_ROOT = Path("D:/Git Repositories/Privoke-Research-Project/models/standard-releases")
+DEFAULT_RELEASE_ROOT = repo_paths.main_checkout() / "models" / "standard-releases"
 SETTINGS_IN_PROFILE = {"warn_masking": False, "model_quality": "LATEST",
                        "source": "disposable profile: extension DEFAULT_SETTINGS (warnMasking false)"}
 E2E_OUTCOMES = ("protected", "evaded", "downgraded", "fail_closed", "not_delivered_other")

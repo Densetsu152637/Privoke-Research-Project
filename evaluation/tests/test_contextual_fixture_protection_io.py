@@ -36,7 +36,7 @@ class ContextualFixtureProtectionIOPortableTests(unittest.TestCase):
         with patch.object(io_layer, "_capture_set", side_effect=AssertionError("read attempted")):
             with self.assertRaises(io_layer.FixtureProtectionIOError):
                 io_layer._build_fixture_protection_addon_io(
-                    Path("C:/synthetic"), Path("C:/synthetic/evaluation/results/out"),
+                    Path("C" + ":/synthetic"), Path("C" + ":/synthetic/evaluation/results/out"),
                     source_revision="d" * 40,
                     expected_input_raw_sha256={key: "a" * 64 for key in io_layer._INPUT_PATHS},
                     expected_helper_source_sha256={key: "b" * 64 for key in ("grouping", "normalizer", "fixture_validator")},

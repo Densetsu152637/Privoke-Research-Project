@@ -41,8 +41,10 @@ from typing import Mapping, Sequence
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import repo_paths  # noqa: E402
+
 LAYERS = ["regex", "ner"]
-MAIN_CHECKOUT = Path("D:/Git Repositories/Privoke-Research-Project")
+MAIN_CHECKOUT = repo_paths.main_checkout()
 FRESH_DIR = "evaluation/results/fresh_sets_20261024"
 
 # registered files (sha256 of the on-disk bytes, from docs/research/fresh-sets-freeze-20261024.md)

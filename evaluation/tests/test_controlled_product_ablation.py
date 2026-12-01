@@ -4,7 +4,9 @@ import os
 from pathlib import Path
 import sys
 import unittest
-ROOT = Path(os.getenv("CONTROLLED_STUDY_SOURCE", r"D:\Git Repositories\Privoke-Research-Project"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import repo_paths  # noqa: E402
+ROOT = Path(os.getenv("CONTROLLED_STUDY_SOURCE") or repo_paths.main_checkout())
 spec = importlib.util.spec_from_file_location("ablation", Path(__file__).parents[1] / "run-controlled-product-ablation.py")
 a = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(a)

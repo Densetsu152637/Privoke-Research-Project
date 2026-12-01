@@ -1,10 +1,10 @@
 """Roots for prompt-bearing Stage 13a output, the main-checkout resolver, and the confinement rules.
 
-Main checkout (``main_checkout()``): the one place that locates the checkout holding the Git-ignored study data
-(``evaluation/results``, ``models``, the generated client runtime). Order: the environment variable
+Main checkout (``main_checkout()``, implemented once in evaluation/repo_paths.py and re-exported here): locates the
+checkout holding the Git-ignored study data (``evaluation/results``, ``models``, the generated client runtime). Order: the environment variable
 PRIVOKE_MAIN_CHECKOUT; else the main worktree derived from ``git rev-parse --git-common-dir`` of the checkout
 holding this file (so a linked worktree finds its main checkout); else the repository root of this file.
-No other module may hard-code a machine path; ``test_no_hardcoded_paths`` enforces that.
+No module under evaluation/ may hard-code a machine path; tests/test_no_hardcoded_paths.py enforces that.
 
 Prompt-bearing files may only be written under the Git-ignored ``evaluation/results/s13a`` directory of the main
 checkout. The root can be moved with S13A_RESULTS_ROOT (and its ``returned`` directory with S13A_RETURNED_ROOT)
@@ -15,11 +15,11 @@ from __future__ import annotations
 
 import os
 import subprocess
+import sys
 from pathlib import Path
 
-MAIN_CHECKOUT_ENV = "PRIVOKE_MAIN_CHECKOUT"
-REPO_ROOT = Path(__file__).resolve().parents[2]
-RESULTS_PARTS = ("evaluation", "results")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from repo_paths import MAIN_CHECKOUT_ENV, REPO_ROOT, RESULTS_PARTS, main_checkout, main_results_dir  # noqa: E402,F401
 
 
 TESTING = False  # tests patch this attribute; it is deliberately not read from the environment
@@ -40,33 +40,6 @@ def is_git_ignored(path):
     if top.returncode != 0:
         return False
     return subprocess.run(["git", "-C", top.stdout.strip(), "check-ignore", "-q", str(path)]).returncode == 0
-
-
-def _git_main_worktree(start):
-    """The main worktree of the repository containing ``start`` (the parent of its common git dir), else None."""
-    try:
-        run = subprocess.run(["git", "-C", str(start), "rev-parse", "--git-common-dir"], capture_output=True, text=True)
-    except OSError:
-        return None
-    out = run.stdout.strip()
-    if run.returncode != 0 or not out:
-        return None
-    common = Path(out)
-    common = (common if common.is_absolute() else Path(start) / common).resolve()
-    return common.parent if common.name == ".git" else None
-
-
-def main_checkout(repo_root=REPO_ROOT, environ=None):
-    """The main checkout: PRIVOKE_MAIN_CHECKOUT, else the main worktree of ``repo_root``, else ``repo_root``."""
-    override = (os.environ if environ is None else environ).get(MAIN_CHECKOUT_ENV)
-    if override:
-        return Path(override)
-    return _git_main_worktree(repo_root) or Path(repo_root)
-
-
-def main_results_dir():
-    """``evaluation/results`` of the main checkout (Git-ignored study data)."""
-    return main_checkout().joinpath(*RESULTS_PARTS)
 
 
 def default_results_root():

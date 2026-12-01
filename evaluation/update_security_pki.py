@@ -30,10 +30,17 @@ commonName=supplied
 """
 
 
+def git_bundled_openssl() -> str | None:
+    """The OpenSSL shipped with Git for Windows, located through the ProgramFiles environment variable."""
+    root = os.environ.get("ProgramFiles")
+    candidate = Path(root) / "Git" / "usr" / "bin" / "openssl.exe" if root else None
+    return str(candidate) if candidate and candidate.exists() else None
+
+
 def find_openssl() -> str:
     found = shutil.which("openssl")
     if not found and os.name == "nt":
-        found = r"C:\Program Files\Git\usr\bin\openssl.exe"
+        found = git_bundled_openssl()
     if not found or not Path(found).exists():
         raise RuntimeError("OpenSSL is required to generate disposable test certificates.")
     return found

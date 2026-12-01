@@ -47,16 +47,19 @@ BRIDGE_PORT, CONTROL_PORT, DETECTOR_PORT = 8080, 50056, 50057
 # second supervisor while the study's runtime is deliberately stopped.
 STUDY_CONTROL_PORT = 50066
 
+def program_files_paths(relative):
+    """``relative`` under each Program Files root the environment names (64-bit first), never a fixed drive."""
+    roots = (os.environ.get(name) for name in ("ProgramFiles", "ProgramFiles(x86)"))
+    return [str(Path(root) / relative) for root in roots if root]
+
+
 BROWSERS = {
     "chrome": {"label": "Google Chrome", "family": "chromium", "dist": "dist",
-               "exe": [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-                       r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"]},
+               "exe": program_files_paths("Google/Chrome/Application/chrome.exe")},
     "edge": {"label": "Microsoft Edge", "family": "chromium", "dist": "dist",
-             "exe": [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-                     r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"]},
+             "exe": program_files_paths("Microsoft/Edge/Application/msedge.exe")},
     "firefox": {"label": "Mozilla Firefox", "family": "firefox", "dist": "dist-firefox",
-                "exe": [r"C:\Program Files\Mozilla Firefox\firefox.exe",
-                        r"C:\Program Files (x86)\Mozilla Firefox\firefox.exe"]},
+                "exe": program_files_paths("Mozilla Firefox/firefox.exe")},
 }
 
 

@@ -59,10 +59,12 @@ PLACEHOLDER_URL = "https://anonymous.invalid/repository"
 PLACEHOLDER_EMAIL = "anonymous@example.invalid"
 URL_TAIL = r"""(?:/[^\s)\]>"'}\\,;]*)?"""
 PLACEHOLDER_USER = "<user>"
-# The account segment of a user-home path: C:\Users\NAME, its JSON-escaped form with
-# doubled backslashes, C:/Users/NAME and /Users/NAME. The class must start with a letter
-# or digit, so regular expressions such as "/Users/(?i)[a-z]+" in rule files stay intact
-# and the "<user>" placeholder never matches again.
+# The account segment of a user-home path: a Windows drive path (backslashes, JSON-escaped
+# doubled backslashes, or slashes) or a macOS root, followed by NAME. The class must start
+# with a letter or digit, so regular expressions in rule files that name the home folder
+# stay intact and the "<user>" placeholder never matches again.
+HOME_FOLDER = "Users"
+HOME_ROOT = "/" + HOME_FOLDER
 USER_SEGMENT = r"[A-Za-z0-9][A-Za-z0-9._-]*"
 # A drive letter that is not the tail of a word, so the "s:" of "https://" never starts a path.
 DRIVE_LETTER = r"(?<![A-Za-z0-9])[A-Za-z]:"
@@ -83,9 +85,9 @@ ANONYMOUS_PROJECT_NAME = "privoke-artifact"
 REWRITE_RULES = [
     (r"(" + DRIVE_LETTER + r"(?:\\|/)+Users(?:\\|/)+)" + USER_SEGMENT, r"\g<1>" + PLACEHOLDER_USER),
     # Git Bash and WSL forms of a Windows home: /c/Users/NAME and /mnt/c/Users/NAME.
-    (r"(?<![A-Za-z0-9_.\-])((?:/mnt)?/[A-Za-z](?-i:/Users/))" + USER_SEGMENT, r"\g<1>" + PLACEHOLDER_USER),
-    # Case-sensitive: a macOS home is "/Users/NAME"; web routes such as "/users/me" stay.
-    (r"(?<![A-Za-z0-9_.\-])((?-i:/Users/))" + USER_SEGMENT, r"\g<1>" + PLACEHOLDER_USER),
+    (r"(?<![A-Za-z0-9_.\-])((?:/mnt)?/[A-Za-z](?-i:" + HOME_ROOT + "/))" + USER_SEGMENT, r"\g<1>" + PLACEHOLDER_USER),
+    # Case-sensitive: a macOS home is the root folder plus NAME; web routes such as "/users/me" stay.
+    (r"(?<![A-Za-z0-9_.\-])((?-i:" + HOME_ROOT + "/))" + USER_SEGMENT, r"\g<1>" + PLACEHOLDER_USER),
     (r"\[git4san\]\(https?://github\.com/git4san\)", "the supervising professor"),
     (r"https?://github\.com/git4san" + URL_TAIL, "https://anonymous.invalid/supervisor"),
     (r"https?://(?:www\.)?github\.com/Densetsu152637" + URL_TAIL, PLACEHOLDER_URL),

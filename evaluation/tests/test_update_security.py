@@ -18,6 +18,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import update_security as harness  # noqa: E402
+import update_security_pki as pki_module  # noqa: E402
 import update_security_report as report  # noqa: E402
 
 ROOT = harness.ROOT
@@ -71,7 +72,7 @@ class StaticEvidenceTests(unittest.TestCase):
             self.assertTrue(set(gap["evidence"]) <= ids, gap)
 
 
-@unittest.skipUnless(shutil.which("openssl") or Path(r"C:\Program Files\Git\usr\bin\openssl.exe").exists(), "OpenSSL unavailable")
+@unittest.skipUnless(shutil.which("openssl") or (os.name == "nt" and pki_module.git_bundled_openssl()), "OpenSSL unavailable")
 class PkiTests(unittest.TestCase):
     def test_backdated_certificate_is_expired_and_current_one_verifies(self):
         import datetime as dt

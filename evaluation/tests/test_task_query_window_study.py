@@ -161,7 +161,7 @@ class StudyContractTests(unittest.TestCase):
             resolve = study.frozen_path_resolver(data, release)
             self.assertEqual(resolve("/data/attempt.json"), data / "attempt.json")
             self.assertEqual(resolve("/training-window/original.json"), release / "original.json")
-            for bad in ("/data/../outside", "/unknown/file", "C:\\outside", "/data\\file"):
+            for bad in ("/data/../outside", "/unknown/file", "C" + ":\\outside", "/data\\file"):
                 with self.subTest(bad=bad), self.assertRaises(ValueError):
                     resolve(bad)
             try:

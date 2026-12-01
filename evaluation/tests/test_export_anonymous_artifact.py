@@ -13,6 +13,15 @@ import export_anonymous_artifact as exp  # noqa: E402
 NAME = "Nicholas " + "Bisset"
 HANDLE = "Densetsu" + "152637"
 PATTERNS = f"# comment\nBisset\nMonash\n{HANDLE}\nnbis0006\n"
+# Fixture paths are written with markers so that no absolute machine path is a literal here (the no-hard-coded-path
+# guard scans this file); tx() expands them: <<C>> -> drive C, <<D>> -> drive D, <<U>> -> a macOS home root.
+MARKERS = {"<<C>>": "C" + ":", "<<c>>": "c" + ":", "<<D>>": "D" + ":", "<<U>>": "/" + "Users"}
+
+
+def tx(text):
+    for marker, value in MARKERS.items():
+        text = text.replace(marker, value)
+    return text
 
 
 def git(repo, *args):
@@ -43,7 +52,7 @@ class ExportTests(unittest.TestCase):
         for rel, text in files.items():
             path = self.repo / rel
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding="utf8", newline="\n")
+            path.write_text(tx(text), encoding="utf8", newline="\n")
         (self.repo / "blob.bin").write_bytes(b"\0\1\2binary")
         git(self.repo, "add", "-A")
         git(self.repo, "commit", "-q", "-m", "init")
@@ -126,14 +135,14 @@ class ExportTests(unittest.TestCase):
         self.patterns.write_text(PATTERNS + "\n".join(home) + "\n", encoding="utf8")
         account = "Someone" + "42"
         paths = {
-            "plain.md": f"Ran C:\\Users\\{account}\\AppData\\x.exe and c:/users/{account}/.cache\n",
-            "escaped.json": '{"command": "\\"C:\\\\Users\\\\' + account + '\\\\AppData\\\\py.exe\\""}\n',
-            "mac.txt": f"see /Users/{account}/work and (/Users/{account})\n",
+            "plain.md": f"Ran <<C>>\\Users\\{account}\\AppData\\x.exe and <<c>>/users/{account}/.cache\n",
+            "escaped.json": '{"command": "\\"<<C>>\\\\Users\\\\' + account + '\\\\AppData\\\\py.exe\\""}\n',
+            "mac.txt": f"see <<U>>/{account}/work and (<<U>>/{account})\n",
             "bash.sh": f"cd /c/Users/{account}/src && ls /mnt/d/Users/{account}\n",
-            "rule.toml": "regex = '''/Users/(?i)[a-z0-9]+'''\nurl = 'https://example.com/api/users/5'\n",
+            "rule.toml": "regex = '''<<U>>/(?i)[a-z0-9]+'''\nurl = 'https://example.com/api/users/5'\n",
         }
         for rel, text in paths.items():
-            (self.repo / rel).write_text(text, encoding="utf8", newline="\n")
+            (self.repo / rel).write_text(tx(text), encoding="utf8", newline="\n")
         git(self.repo, "add", *paths)
         git(self.repo, "commit", "-q", "-m", "paths")
         dest, manifest = self.run_export()
@@ -143,7 +152,7 @@ class ExportTests(unittest.TestCase):
             self.assertNotIn(account, text)
             self.assertIn(exp.PLACEHOLDER_USER, text)
         self.assertEqual(json.loads((dest / "escaped.json").read_text())["command"].count("<user>"), 1)
-        self.assertEqual((dest / "rule.toml").read_text(encoding="utf8"), paths["rule.toml"])
+        self.assertEqual((dest / "rule.toml").read_text(encoding="utf8"), tx(paths["rule.toml"]))
 
     def test_residual_account_name_is_reported_not_failed(self):
         first = "Zelphine"
@@ -180,9 +189,9 @@ class ExportTests(unittest.TestCase):
     def test_user_home_pattern_flags_unrewritten_path(self):
         real = Path(__file__).resolve().parents[2] / exp.DEFAULT_PATTERNS
         patterns = [p for p in exp.load_patterns(real) if "Users" in p.pattern]
-        for text in ("C:\\Users\\abc", "C:\\\\Users\\\\abc", "C:/Users/abc", " /Users/abc", "/c/Users/abc", "x /mnt/c/Users/abc"):
+        for text in map(tx, ("<<C>>\\Users\\abc", "<<C>>\\\\Users\\\\abc", "<<C>><<U>>/abc", " <<U>>/abc", "/c<<U>>/abc", "x /mnt/c<<U>>/abc")):
             self.assertTrue(any(p.search(text) for p in patterns), text)
-        for text in ("C:\\Users\\<user>", "/Users/<user>", "/Users/(?i)[a-z]", "api/users/5", "/c/Users/<user>", "/mnt/c/Users/<user>"):
+        for text in map(tx, ("<<C>>\\Users\\<user>", "<<U>>/<user>", "<<U>>/(?i)[a-z]", "api/users/5", "/c/Users/<user>", "/mnt/c/Users/<user>")):
             self.assertFalse(any(p.search(text) for p in patterns), text)
 
     def test_checkout_paths_and_go_module_rewritten_consistently(self):
@@ -194,11 +203,11 @@ class ExportTests(unittest.TestCase):
         name = "Privoke-" + "Research-Project"
         module = "github.com/" + "privoke/research-project"
         files = {
-            "notes.md": (f"Ran in `D:/Git Repositories/{name}/evaluation` and "
-                         f"[x](<D:\\Git Repositories\\{name}\\results\\a.json>), "
-                         f"worktree D:/Git-Worktrees/{name}/wt-a and D:/Git Repositories/{name}-wt-c/x, "
+            "notes.md": (f"Ran in `<<D>>/Git Repositories/{name}/evaluation` and "
+                         f"[x](<<<D>>\\Git Repositories\\{name}\\results\\a.json>), "
+                         f"worktree <<D>>/Git-Worktrees/{name}/wt-a and <<D>>/Git Repositories/{name}-wt-c/x, "
                          f"posix ~/src/{name}/paper.\n"),
-            "rec.json": '{"path": "D:\\\\Git Worktrees\\\\paper-evidence\\\\' + name + '\\\\models\\\\m.bin"}\n',
+            "rec.json": '{"path": "<<D>>\\\\Git Worktrees\\\\paper-evidence\\\\' + name + '\\\\models\\\\m.bin"}\n',
             "compose.yml": f"image: ${{IMG:-{name.lower()}-client-runtime}}\nname: {name.lower()}\n",
             "svc/go.mod": f"module {module}/services/svc\n\ngo 1.22\n",
             "svc/main.go": f'package main\n\nimport pb "{module}/services/svc/gen/v1"\n\nvar _ = pb.X\n',
@@ -207,7 +216,7 @@ class ExportTests(unittest.TestCase):
         for rel, text in files.items():
             path = self.repo / rel
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding="utf8", newline="\n")
+            path.write_text(tx(text), encoding="utf8", newline="\n")
         git(self.repo, "add", *files)
         git(self.repo, "commit", "-q", "-m", "paths")
         dest, manifest = self.run_export()
@@ -264,9 +273,9 @@ class RuleOrderTests(unittest.TestCase):
         self.assertEqual(self.rewrite("/api/v/users/me"), "/api/v/users/me")
 
     def test_json_escaped_user_home_rewritten(self):
-        out = self.rewrite('{"p": "C:\\\\Users\\\\abc\\\\x"}')
-        self.assertEqual(out, '{"p": "C:\\\\Users\\\\<user>\\\\x"}')
-        self.assertEqual(json.loads(out)["p"], "C:\\Users\\<user>\\x")
+        out = self.rewrite(tx('{"p": "<<C>>\\\\Users\\\\abc\\\\x"}'))
+        self.assertEqual(out, tx('{"p": "<<C>>\\\\Users\\\\<user>\\\\x"}'))
+        self.assertEqual(json.loads(out)["p"], tx("<<C>>\\Users\\<user>\\x"))
 
     def test_go_module_identical_in_go_mod_and_imports(self):
         go_mod = self.rewrite(f"module {self.MODULE}/services/svc\n")

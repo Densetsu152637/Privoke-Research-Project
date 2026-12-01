@@ -24,6 +24,7 @@ from types import MethodType
 
 HARNESS = Path(__file__).resolve().parent
 sys.path.insert(0, str(HARNESS))
+import repo_paths  # noqa: E402
 from study_scope import add_product_pipeline_argument, require_product_pipeline  # noqa: E402
 from privoke_eval import pipeline_v1_v3 as core  # noqa: E402
 
@@ -32,7 +33,7 @@ CONFIGS = {"regex": [2], "ner": [3], "semantic": [4], "nonsemantic": [2, 3],
            "no_regex": [3, 4], "no_ner": [2, 4], "product": [2, 3, 4]}
 ABLATION_ENTRY = "v3-balanced"
 FLAGS = ("PRIVOKE_CASE_PRESERVING_DETECTORS", "PRIVOKE_NER_POSTFILTER")
-DEFAULT_SOURCE = Path("D:/Git Repositories/Privoke-Research-Project")
+DEFAULT_SOURCE = repo_paths.main_checkout()
 
 
 # ---------------------------------------------------------------- scoring helpers
