@@ -4,6 +4,7 @@
 Usage (host Python):
   python fresh_set.py --input <raw file or directory> --dry-run --check-quotas
   python fresh_set.py --input <raw> --out <results/s13a/packet> --source-kind writers [--check-quotas]
+  python fresh_set.py --input <raw> --out <...> --source-index results=<index.json> [--source-index LABEL=PATH ...]
 
 Raw input (Git-ignored, delivered by the writers): JSONL or CSV rows with the columns
   text, category (one of the 10 categories or NONE), audience (P0-P4 or PU), sensitive (yes|no)
@@ -12,11 +13,21 @@ A directory is read file by file in sorted order (*.jsonl, *.csv). Only whitespa
 Steps: normalise whitespace; remove exact duplicates; assign opaque ids; remove every prompt that has an exact
 match, or an 8-gram Jaccard of at least 0.5, or a containment of at least 0.5 (shared n-grams over the prompt's
 own n-grams; a prompt shorter than 8 tokens uses n-grams down to its own length), against the prompt-bearing
-files of the contamination sources; remove every prompt that matches a dataset marker. The default sources are
-evaluation/datasets/ of this checkout, evaluation/results/ of the main checkout (the frozen Stage 3 set, the s13*
-directories excluded). The fuzzer outputs are covered only through that results/ tree; pass any other curriculum
-path with --source. --source adds to the defaults. A real freeze fails when a source is missing or holds no scanned file. The brief's quotas are then
-checked on what remains.
+files of the contamination sources; remove every prompt that matches a dataset marker. The matching rules and the
+scan live in contamination.py.
+
+Sources. The defaults are evaluation/datasets/ of this checkout and evaluation/results/ of the main checkout (the
+frozen Stage 3 set, the s13* directories excluded). The main checkout is resolved by s13_paths.main_checkout():
+the environment variable PRIVOKE_MAIN_CHECKOUT, else the main worktree of this checkout (git common dir), else
+this checkout. The fuzzer outputs are covered only through that results/ tree; pass any other curriculum path
+with --source LABEL=PATH, which adds to the defaults (a repeated label replaces its default).
+--source-index LABEL=PATH (repeatable) uses a text-free contamination index (built on the machine that holds the
+data with build_contamination_index.py) instead of scanning the raw tree for that label; the index must have been
+built for the same label and the current rules, and it makes that label's default source unnecessary. A real
+freeze fails when a source is missing or holds no scanned file; the message names the missing labels and the three
+fixes: set PRIVOKE_MAIN_CHECKOUT, pass --source, or pass --source-index. A dry run reports missing sources. The
+manifest's sources_checked lists each source with kind 'scan' or 'index' (an index entry carries the index file's
+sha256). The brief's quotas are then checked on what remains.
 
 Outputs (never in Git, because they hold text) go under evaluation/results/s13a/ of the main checkout:
   <out>/frozen_set.jsonl   {id, text, category, audience, sensitive, quota_cell}
@@ -29,36 +40,24 @@ import argparse
 import csv
 import hashlib
 import json
-import os
-import re
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import annotation_schema as schema  # noqa: E402
+import contamination  # noqa: E402
 import s13_paths  # noqa: E402
 import sample_annotation as sampler  # noqa: E402
 
 SCHEMA = "privoke-s13a-set-v1"
-MAIN_CHECKOUT = Path("D:/Git Repositories/Privoke-Research-Project")
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = s13_paths.REPO_ROOT
 SOURCE_KINDS = ["writers", "public_corpus", "agent_generated"]
-NGRAM = 8
-NEAR_JACCARD = 0.5
-MIN_NGRAM_TOKENS = 3  # a prompt of fewer tokens is only compared for exact equality
-TEXT_SUFFIXES = {".jsonl", ".json", ".csv", ".txt", ".md"}
+normalise_text = contamination.normalise_text
+tokens = contamination.tokens
 
 # The writer brief's quotas (docs/research/s13a-writer-brief-*.md). 390 = 360 main + 30 pilot items (D3).
 QUOTAS = {"min_total": 390, "min_sensitive_share": 0.45, "min_per_category": 20}
-
-
-def normalise_text(text):
-    return " ".join(str(text).split())
-
-
-def tokens(text):
-    return re.findall(r"\w+", text.lower())
 
 
 def opaque_id(text, salt):
@@ -132,64 +131,20 @@ def quota_violations(counts, quotas=QUOTAS):
     return problems
 
 
-def source_texts(path, max_bytes):
-    """Yield every string of at least three tokens from one prompt-bearing file."""
-    suffix = path.suffix.lower()
-
-    def walk(node):
-        if isinstance(node, str):
-            yield node
-        elif isinstance(node, dict):
-            for value in node.values():
-                yield from walk(value)
-        elif isinstance(node, list):
-            for value in node:
-                yield from walk(value)
-
-    try:
-        if path.stat().st_size > max_bytes:
-            return
-        if suffix == ".jsonl":
-            with path.open(encoding="utf8", errors="replace") as handle:
-                for line in handle:
-                    line = line.strip()
-                    if line:
-                        try:
-                            yield from walk(json.loads(line))
-                        except ValueError:
-                            yield line
-        elif suffix == ".json":
-            try:
-                yield from walk(json.loads(path.read_text(encoding="utf8", errors="replace")))
-            except ValueError:
-                return
-        elif suffix == ".csv":
-            with path.open(newline="", encoding="utf8", errors="replace") as handle:
-                for record in csv.reader(handle):
-                    yield from record
-        else:
-            for paragraph in re.split(r"\n\s*\n", path.read_text(encoding="utf8", errors="replace")):
-                yield paragraph
-    except OSError:
-        return
-
-
-def source_files(root, excluded):
-    root = Path(root)
-    if root.is_file():
-        yield root
-        return
-    for current, dirs, files in os.walk(root):
-        dirs[:] = sorted(d for d in dirs if not (Path(current) == root and d.lower().startswith("s13")))
-        for name in sorted(files):
-            file = Path(current) / name
-            if file.suffix.lower() in TEXT_SUFFIXES and file.resolve() not in excluded:
-                yield file
-
-
 def default_sources():
     return {"datasets": REPO_ROOT / "evaluation" / "datasets",
-            "results": MAIN_CHECKOUT / "evaluation" / "results"}
+            "results": s13_paths.main_results_dir()}
+
+
+def parse_labelled_paths(specs, option):
+    """``LABEL=PATH`` strings -> {label: Path}; a repeated label keeps the last path."""
+    parsed = {}
+    for spec in specs or []:
+        label, _, path = spec.partition("=")
+        if not label or not path:
+            raise SystemExit(f"{option} expects LABEL=PATH")
+        parsed[label] = Path(path)
+    return parsed
 
 
 def resolve_sources(extra, no_defaults=False):
@@ -197,57 +152,23 @@ def resolve_sources(extra, no_defaults=False):
     if no_defaults and not s13_paths.under_tests():
         raise SystemExit("--no-default-sources is only allowed under tests")
     sources = {} if no_defaults else default_sources()
-    for spec in extra or []:
-        label, _, path = spec.partition("=")
-        if not path:
-            raise SystemExit("--source expects LABEL=PATH")
-        sources[label] = Path(path)
+    sources.update(parse_labelled_paths(extra, "--source"))
     return sources
 
 
-def contamination_scan(rows, sources, excluded=frozenset(), max_bytes=256 * 1024 * 1024, threshold=NEAR_JACCARD):
-    """Return ({id: reason}, sources_checked). Reasons are 'exact' or 'near'; exact wins."""
-    by_text = {}
-    item_grams = {}
-    indices = defaultdict(lambda: defaultdict(set))  # n -> gram -> item ids
-    for row in rows:
-        toks = tokens(row["text"])
-        by_text.setdefault(" ".join(toks), []).append(row["id"])
-        n = min(NGRAM, len(toks))
-        if n < MIN_NGRAM_TOKENS:
-            item_grams[row["id"]] = 0  # too short for n-gram rules: exact matches only
-            continue
-        grams = {hash(tuple(toks[i:i + n])) for i in range(len(toks) - n + 1)}
-        item_grams[row["id"]] = len(grams)
-        for g in grams:
-            indices[n][g].add(row["id"])
-    flagged, checked = {}, []
-    for label, root in sources.items():
-        files = texts = skipped = 0
-        for file in source_files(root, excluded):
-            if file.stat().st_size > max_bytes:
-                skipped += 1
-                continue
-            files += 1
-            for text in source_texts(file, max_bytes):
-                toks = tokens(text)
-                if len(toks) < 3:
-                    continue
-                texts += 1
-                for item in by_text.get(" ".join(toks), ()):
-                    flagged[item] = "exact"
-                for n, index in indices.items():
-                    if len(toks) < n:
-                        continue
-                    grams = {hash(tuple(toks[i:i + n])) for i in range(len(toks) - n + 1)}
-                    hits = Counter(item for g in grams for item in index.get(g, ()))
-                    for item, shared in hits.items():
-                        contained = shared / item_grams[item] >= threshold
-                        jaccard = n == NGRAM and shared / (item_grams[item] + len(grams) - shared) >= threshold
-                        if contained or jaccard:
-                            flagged.setdefault(item, "near")
-        checked.append({"source": label, "path": str(root), "files": files, "texts": texts, "skipped_large_files": skipped})
-    return flagged, checked
+def resolve_indexes(specs):
+    """--source-index LABEL=PATH -> {label: Path}; every index file must exist."""
+    indexes = parse_labelled_paths(specs, "--source-index")
+    absent = sorted(label for label, path in indexes.items() if not path.is_file())
+    if absent:
+        raise SystemExit("contamination index file not found for: " + ",".join(absent))
+    return indexes
+
+
+def missing_sources_message(missing):
+    return ("contamination sources are missing: " + ",".join(missing) + ". Fix one of: set PRIVOKE_MAIN_CHECKOUT to the "
+            "checkout that holds evaluation/results; pass --source LABEL=PATH for a tree you have; pass "
+            "--source-index LABEL=PATH for a text-free index built with build_contamination_index.py")
 
 
 def freeze(args):
@@ -261,13 +182,15 @@ def freeze(args):
         row["quota_cell"] = f"{row['category']}/{row['audience']}/{row['sensitive']}"
     patterns = sampler.marker_patterns(args.marker_pattern)
     marker_ids = {r["id"] for r in rows if any(p.search(r["text"]) for p in patterns)}
-    sources = resolve_sources(args.source, getattr(args, "no_default_sources", False))
+    indexes = resolve_indexes(getattr(args, "source_index", None))
+    sources = {k: v for k, v in resolve_sources(args.source, getattr(args, "no_default_sources", False)).items()
+               if k not in indexes}
     missing = [k for k, v in sources.items() if not Path(v).exists()]
     if missing and not args.dry_run:
-        raise SystemExit("contamination sources are missing: " + ",".join(missing))
+        raise SystemExit(missing_sources_message(missing))
     present = {k: v for k, v in sources.items() if k not in missing}
     excluded = {f.resolve() for f in raw_files(args.input)}
-    flagged, checked = contamination_scan(rows, present, excluded)
+    flagged, checked = contamination.contamination_scan(rows, present, excluded, indexes=indexes)
     empty = [c["source"] for c in checked if c["files"] == 0]
     if empty and not args.dry_run:
         raise SystemExit("contamination sources hold no scanned file: " + ",".join(empty))
@@ -306,6 +229,8 @@ def main(argv=None):
     p.add_argument("--source-kind", choices=SOURCE_KINDS, default="writers")
     p.add_argument("--source", action="append", metavar="LABEL=PATH",
                    help="extra contamination source (repeatable); added to the defaults")
+    p.add_argument("--source-index", action="append", metavar="LABEL=PATH",
+                   help="text-free contamination index replacing the raw scan of that label (repeatable)")
     p.add_argument("--no-default-sources", action="store_true", help="tests only (refused in a real run)")
     p.add_argument("--marker-pattern", action="append", default=[], metavar="REGEX")
     p.add_argument("--id-salt", default="s13a-fresh-set")
