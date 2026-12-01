@@ -185,6 +185,13 @@ class PathKeyWeightTests(Fixture):
         rc, rep, _ = self.run_check()
         self.assertEqual((rc, rep["violations"]), (0, []))
 
+    def test_digests_named_after_seeds_or_private_files_pass(self):
+        h = "d4" * 32
+        self.commit("d", {"docs/m.json": json.dumps({"seed_file_sha256": h, "journal/seed-3042.sqlite3": h}, indent=1),
+                          "docs/r.md": f"| compose.fixture-private-v1.yml | {h} |\nBoth private catalogs stay at sha256 {h}.\n"})
+        rc, rep, _ = self.run_check()
+        self.assertEqual((rc, rep["violations"]), (0, []))
+
     def test_forced_prompt_set_is_withheld(self):
         self.write({"evaluation/results/s13a/raw/n.jsonl": json.dumps({"id": 1}) + "\n"})
         self.git("add", "-f", "evaluation/results/s13a/raw/n.jsonl")
@@ -202,6 +209,14 @@ class EightGramTests(Fixture):
         self.assertEqual(rc, 1)
         self.assertEqual(self.rules(rep), [("paper/research/rec.json", "withheld_8gram")])
         self.assertEqual(rep["withheld_sources"], 1)
+
+    def test_numbers_digests_and_repeats_shared_with_a_source_pass(self):
+        digest = "c3" * 32
+        shared = [" ".join(str(i) for i in range(20)), " ".join([digest, "sha256"] * 6), " ".join(["er"] * 12)]
+        d = self.local_dir(prompt="\n".join(shared))
+        self.commit("data", {"docs/table.md": "\n".join(shared) + "\n"})
+        rc, rep, _ = self.run_check("--local-inputs", d)
+        self.assertEqual((rc, rep["violations"]), (0, []))
 
     def test_python_source_is_exempt(self):
         d = self.local_dir()

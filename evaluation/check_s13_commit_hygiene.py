@@ -50,13 +50,19 @@ from publication_policy import (  # noqa: E402
 ALLOWLIST_PATH = "evaluation/s13_allowlist.json"
 RESULTS_PREFIX = "evaluation/results/"
 NGRAM = 8
+MIN_WORDLIKE = 7
+MIN_DISTINCT = 5
+HEXISH_RE = re.compile(r"[0-9a-f]+")
 SOURCE_SUFFIXES = (".py", ".rs", ".mjs")
 # Binary formats whose raw bytes carry no readable prompt text; the 8-gram rule skips them.
 BINARY_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf")
 WEIGHT_SUFFIXES = (".safetensors", ".onnx", ".bin", ".pt", ".pth")
 KEY_RE = re.compile(r"BEGIN (EC |RSA |OPENSSH |ENCRYPTED |)PRIVATE KEY")
-HEX64_RE = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])")
-KEY_CONTEXT_RE = re.compile(r"seed|secret|private", re.IGNORECASE)
+# A 64-hex value assigned to a standalone seed/secret/private word (``seed = <hex>``). Names such as seed_file_sha256,
+# seed-3042.sqlite3 or private-v1.yml, and a sha/digest/hash/checksum label in between, mark a content digest instead.
+KEY_ASSIGN_RE = re.compile(r"(?<![\w-])(?:seed|secret|private)(?![\w-])(.{0,24}?)(?<![0-9a-fA-F])[0-9a-fA-F]{64}"
+                           r"(?![0-9a-fA-F])", re.IGNORECASE)
+DIGEST_LABEL_RE = re.compile(r"sha|digest|hash|checksum", re.IGNORECASE)
 TOKEN_RE = re.compile(r"[^\W_]+")
 ESCAPE_RE = re.compile(r"\\[ntr]")
 UNICODE_ESCAPE_RE = re.compile(r"(?:\\u[0-9a-fA-F]{4})+")
@@ -119,9 +125,19 @@ def tokens_of(s: str, unescape_unicode: bool = False) -> list[str]:
     return TOKEN_RE.findall(normalise(s, unescape_unicode))
 
 
+def wordlike(token: str) -> bool:
+    """A token with a letter that is not a long hex digest: numbers and hashes alone do not make prose."""
+    return any(c.isalpha() for c in token) and not (len(token) >= 16 and HEXISH_RE.fullmatch(token))
+
+
 def grams_of(tokens: list[str]):
+    """8-grams that read as text: at least MIN_WORDLIKE word-like and MIN_DISTINCT distinct tokens, so runs of
+    numbers, digests or a repeated token shared by tables and data files are not counted."""
+    words = [wordlike(t) for t in tokens]
     for i in range(len(tokens) - NGRAM + 1):
-        yield i, hash(tuple(tokens[i:i + NGRAM]))
+        gram = tuple(tokens[i:i + NGRAM])
+        if sum(words[i:i + NGRAM]) >= MIN_WORDLIKE and len(set(gram)) >= MIN_DISTINCT:
+            yield i, hash(gram)
 
 
 # ---------------------------------------------------------- withheld sources
@@ -357,7 +373,7 @@ def scan_lines(path: str, lines: list[tuple[int, str]], grams: GramScan | None,
                json_like: bool, violations: list[dict]) -> None:
     """Key rules on every line; the 8-gram rule on the joined lines when grams is given."""
     for no, line in lines:
-        if KEY_RE.search(line) or (HEX64_RE.search(line) and KEY_CONTEXT_RE.search(line)):
+        if KEY_RE.search(line) or any(not DIGEST_LABEL_RE.search(m.group(1)) for m in KEY_ASSIGN_RE.finditer(line)):
             violations.append({"file": path, "rule": "key_pattern", "line": no})
     if grams is not None:
         grams.lines(path, lines, json_like, violations)
