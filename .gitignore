@@ -43,5 +43,18 @@ extension/dist-firefox/
 
 # Shared repository policy is versioned; personal agent files remain ignored.
 !/AGENTS.md
-/models/experiments/
-/models/standard-releases/
+# Model weights stay local; their provenance JSON and notes are published (evaluation/publication_policy.json).
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+/models/experiments/**
+!/models/experiments/*/
+!/models/experiments/*/*.json
+!/models/experiments/*/*.md
+/models/experiments/*/*-model.json
+/models/standard-releases/**
+!/models/standard-releases/*/
+!/models/standard-releases/*.json
+!/models/standard-releases/*/*.json
