@@ -65,6 +65,7 @@ Detector output is represented by `extension/client-runtime/src/classification`.
 - `services/telemetry-service`: Python gRPC metadata collector backed by SQLite.
 - `shared/proto`: Shared protobuf contracts used by the gRPC services and streamed semantic backend.
 - `paper`: Research figures and experiment artifacts.
+- `evaluation/results`, `models/experiments`, `models/standard-releases`: study results, published by allowlist under the [publication policy](../../evaluation/publication_policy.json) (see [What is published](../../evaluation/README.md#what-is-published)). Third-party prompt text, red-team prompts, weights, secrets and raw run state stay local.
 
 ## Server Compose Service Ports
 

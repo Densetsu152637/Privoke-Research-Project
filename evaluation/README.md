@@ -136,7 +136,8 @@ docstring gives its sub-commands and scope; each record carries its own limitati
 | `warn_intervention.py` | WARNINT-20261116 post-WARN intervention comparison (regex and NER, development data); see the [experiment note](../docs/experiments/warn-intervention-20261116.md) |
 | `cross_platform_study.py`, `cross_platform_probes.py`, `cross_platform_receiver.py` | XPLAT-20261117 installed-extension study on Windows with a synthetic loopback HTTPS receiver; see the [experiment note](../docs/experiments/cross-platform-20261117.md) |
 | `export_anonymous_artifact.py` | Anonymized code export for double-blind review; see [anonymous code artifact](../docs/deployment/anonymous-artifact.md) |
-| `check_s13_commit_hygiene.py`, `s13_allowlist.json` | Stage 13 commit-hygiene check: scans a Git range for prompt-bearing fields, local-input 8-grams, model weights, private keys and prompt-output paths; exit 0 clean, 1 violations, 2 usage error |
+| `check_s13_commit_hygiene.py`, `s13_allowlist.json` | Stage 13 commit-hygiene check, driven by the publication policy: fails a Git range that adds a withheld path, a file at or above the size limit, model weights, a private key, or text sharing an 8-gram with a withheld third-party or red-team source; exit 0 clean, 1 violations, 2 usage error |
+| `publication_policy.py`, `publication_policy.json` | The publication policy (see [What is published](#what-is-published)) and its `size-gate` command, run by the [publication gate workflow](../.github/workflows/publication-gate.yml) |
 
 For controlled TW01 runs, execute `evaluation/run-task-query-window-study.py`
 with host Python. The `teacher` phase requires `--target 127.0.0.1:PORT`,
@@ -209,6 +210,31 @@ Lock source/family-disjoint final data before tuning; never train on final holdo
 failures to reach the targets. Synthetic training guard metrics do not establish
 public-benchmark generalization. Missing evidence, errors and null results must
 remain visible in the paper.
+
+## What is published
+
+The repository is public, and study results are published by allowlist. The one policy is
+[`publication_policy.json`](publication_policy.json); the `.gitignore` files implement it and
+`tests/test_publication_policy.py` keeps the two in step.
+
+- **Published** from `evaluation/results/`: summaries, manifests, analysis JSON, Markdown, TeX,
+  BibTeX and figures, plus the prompt sets that the PII scan of 1 December 2026 cleared (listed
+  with `overrides` in the policy). From `models/experiments/` and `models/standard-releases/`:
+  the provenance JSON and notes, never the weights.
+- **Withheld**, each glob with a reason category: third-party prompt text and anything seeded from
+  it (WildChat, PIIMB, Dolly, OASST2, SPY, ai4privacy, Gretel, Nemotron-PII; metrics only),
+  red-team attack prompts (summary only), prompt sets no scan has cleared, weights, secrets,
+  model vocabularies, and raw run state (cells, state, ledgers, databases, logs, build caches).
+- **Size limit**: no file of 50 MB or more. `publication_policy.py size-gate --repo . --range <a..b>`
+  checks a range, and the publication gate workflow runs it on every push and pull request.
+- **Commit check**: `check_s13_commit_hygiene.py` fails a range that adds a withheld path, an
+  oversized file, weights, a private key, or text sharing an 8-gram with a withheld third-party
+  or red-team source in the main checkout.
+
+To publish a new result, give it an allowlisted name (for example `summary.json` or
+`analysis_*.json`). To publish a new prompt set, scan it for PII first, then add it to the
+policy's `published` list with `overrides` and the matching `.gitignore` negation. Set
+`PRIVOKE_PUBLICATION_REAL_DATA=1` to check every file of the main checkout against the rules.
 
 ## External annotated-PII training sources
 

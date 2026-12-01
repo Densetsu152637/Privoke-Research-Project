@@ -62,22 +62,22 @@ Each goal is boolean. Commands run from the repository root of the worktree that
   - The G1–G5, G12, G13 and G14 checks of the [ASIACCS plan](asiaccs-2027-revision.md#goals) hold.
   - Every new row of `tab:security_goals` and `tab:threat_defense` cites a Stage 13 record.
 - **S13-G8: no forbidden material is committed.** For every stage diff, on either branch, root runs `$PY evaluation/check_s13_commit_hygiene.py --repo <stage worktree> --range <stage-base>..<stage-head> --stage <stage id>` from the `feat/nick-branch` tree, and it exits 0. Root passes `--stage` on every stage diff. A run without `--stage`, which allows any pin change, is reserved for root's final integration check in 13-P. The script is built in [13-H](#stage-13-h-commit-hygiene-check-agent-first). Over `git -C <repo> diff --name-only <range>`, it checks all of the following:
-  - No committed JSON or CSV has a `text`, `prompt`, `body` or `notes` field or column.
-  - No line that the range **adds** to a file other than source code contains any 8-gram of a prompt from the local inputs.
+  - **Publication policy (revised 1 Dec 2026).** The repository is public and results are published by allowlist under [`evaluation/publication_policy.json`](../../evaluation/publication_policy.json). Prompt-bearing fields and published prompt sets are no longer violations. The range must not add a path the policy withholds (`withheld_path`: third-party text, red-team prompts, prompt sets no PII scan has cleared, weights, secrets, model vocabularies, raw state) or any file of 50 MB or more (`file_size`).
+  - No line that the range **adds** to a file other than source code contains any 8-gram of a withheld source (`withheld_8gram`): the third-party and red-team sets the policy marks `gram_source`.
     - For a modified file, the scanned lines are the added lines of `git -C <repo> diff -U0 <range>`.
     - For a newly added file, the whole content is scanned.
     - Unchanged old lines are not scanned.
-    - The name, key and weight rules are unchanged.
-    - **What is scanned:** every file except `*.py`, `*.rs` and `*.mjs`. That includes `*.json`, `*.jsonl`, `*.csv`, `*.txt`, and `*.md` and `*.tex` anywhere in the repository.
-    - **`*.py`, `*.rs` and `*.mjs`** are checked only by the name, key and weight rules, so harness code and templates do not cause false positives.
+    - The path, size, key and weight rules are unchanged.
+    - **What is scanned:** every file except `*.py`, `*.rs`, `*.mjs` and binary figures (`*.png`, `*.pdf` and other images). That includes `*.json`, `*.jsonl`, `*.csv`, `*.txt`, and `*.md` and `*.tex` anywhere in the repository.
+    - **`*.py`, `*.rs` and `*.mjs`** are checked only by the path, size, key and weight rules, so harness code and templates do not cause false positives.
     - **Allowlisted files** are exempt from the 8-gram rule only while their sha256 matches the pin in `evaluation/s13_allowlist.json`. A pinned file whose hash differs fails the check.
 
-    The local inputs are defined as follows. By default (`--local-inputs` omitted) these are every `D:/Git Repositories/Privoke-Research-Project/evaluation/results/s13*/` directory of the main checkout. The scan runs over those local files and reports counts only. If the default matches no directory, the script exits 0 and reports `local_inputs: 0` in its JSON. With `--require-local-inputs`, it exits 2 instead. Root passes that flag for the stage diffs that produce or consume prompt data (13a-3, 13a-5, 13b-2, 13b-3, 13e, 13f-1 and 13f-2), so the scan cannot be silently skipped there. `S13_LOCAL_INPUTS_ROOT` overrides the default scan root in normal runs as well as in tests.
-  - No `*.safetensors`, `*.onnx`, `*.bin`, `*.pt` or `*.pth` file is added.
+    The withheld sources are defined as follows. By default (`--local-inputs` omitted) these are the files under `D:/Git Repositories/Privoke-Research-Project/evaluation/results/` that a `gram_source` entry of the publication policy matches (since 1 Dec 2026: the third-party sets, the s13b rows seeded from third-party corpora and the red-team frozen set). The scan streams those local files and reports counts only. If no source file exists, the script exits 0 and reports `withheld_sources: 0` in its JSON. With `--require-local-inputs`, it exits 2 instead. Root passes that flag for the stage diffs that produce or consume prompt data (13a-3, 13a-5, 13b-2, 13b-3, 13e, 13f-1 and 13f-2), so the scan cannot be silently skipped there. `S13_LOCAL_INPUTS_ROOT` overrides the default scan root in normal runs as well as in tests.
+  - No `*.safetensors`, `*.onnx`, `*.bin`, `*.pt` or `*.pth` file is added (`weight_file`).
   - No line matches the key patterns:
     - `BEGIN (EC |RSA |OPENSSH |ENCRYPTED |)PRIVATE KEY`;
     - a 64-hex token on a line that names `seed`, `secret` or `private`. A 64-hex Ed25519 seed has the same format as a sha256 digest, so the line context decides.
-  - Every prompt-bearing output path passes `git check-ignore`.
+  - Every withheld sample path of the publication policy passes `git check-ignore` at the range tip.
 
 ## Scope and non-goals
 
@@ -211,7 +211,7 @@ The imported files are new and byte-identical on both branches, so PR #6 cannot 
   - The harness asserts the executed layers of every response with a generalised form of `assert_executed_layers` (`evaluation/adversarial_evasion.py`). The expected set comes from the configuration, and the regex-first skip rule applies only when regex was requested.
   - A response whose executed layers differ from the expected set aborts the run.
   - Each harness refuses an empty list before sending it, and a test covers that refusal.
-- **Prompt-bearing data.** Every prompt-bearing `s13*` output is written to the main checkout, at `D:/Git Repositories/Privoke-Research-Project/evaluation/results/s13<x>/`, whichever worktree runs the stage. That covers raw prompts, variants, sheets with text, the adjudication export, receiver bodies and per-item outputs. Each harness takes the directory as `--out <absolute path>`, so the G8 default scan root always sees it. `evaluation/.gitignore` (`results/`) ignores these directories. Commits carry only hashes, counts, opaque ids and labels.
+- **Prompt-bearing data.** Every prompt-bearing `s13*` output is written to the main checkout, at `D:/Git Repositories/Privoke-Research-Project/evaluation/results/s13<x>/`, whichever worktree runs the stage. That covers raw prompts, variants, sheets with text, the adjudication export, receiver bodies and per-item outputs. Each harness takes the directory as `--out <absolute path>`, so the G8 default scan root always sees it. `evaluation/.gitignore` publishes `evaluation/results/` by allowlist under the [publication policy](../../evaluation/publication_policy.json) (1 Dec 2026): summaries, manifests and analysis files are published; prompt-bearing JSONL, CSV and TXT stay ignored until a PII scan clears a set and the policy lists it as published. Prompts seeded from third-party corpora (s13b) and red-team prompts are never published.
 
   The plan defines these directories:
 
@@ -227,7 +227,7 @@ The imported files are new and byte-identical on both branches, so PR #6 cannot 
 - **Host Python, Docker only for hosting.** Python clients and scoring run on the host. Docker hosts the services and the Rust tests, never test drivers.
 - **Host-heavy runs share one lock.** 13a-5 (PriVoke scoring), 13b-2, 13b-3, 13c-2, 13d-1b and 13d-2, 13e, 13f-1 and 13f-2 each acquire `D:/Git Repositories/Privoke-Research-Project/evaluation/results/s13-host.lock` (Git-ignored in the main checkout, shared by every worktree). Each run writes its stage id and process id into the lock and removes it on exit. A run refuses to start while the lock is held.
 - **Process cleanup.** Every stage stops the services, browsers and containers it started, and lists them in its handoff.
-- **Hygiene evidence.** Each stage handoff records the JSON output of its G8 run: `range`, `files_checked`, `local_inputs` and `violations`. For a user stage with no diff, the handoff records "n/a, no stage diff" instead.
+- **Hygiene evidence.** Each stage handoff records the JSON output of its G8 run: `range`, `files_checked`, `withheld_sources` and `violations` (runs before 1 Dec 2026 recorded `local_inputs`). For a user stage with no diff, the handoff records "n/a, no stage diff" instead.
 
 ## Time plan (estimates)
 
@@ -278,9 +278,9 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
 ## Stage 13-H: Commit-hygiene check (agent, first)
 
 - **Objective:** build the S13-G8 check before any stage commits.
-- **Paper question:** none. This stage protects the constraints that cover every sub-stage: no study prompt text, no weights and no private keys in Git.
+- **Paper question:** none. This stage protects the constraints that cover every sub-stage: no withheld text (third-party, red-team or uncleared prompt sets under the [publication policy](../../evaluation/publication_policy.json)), no weights and no private keys in Git.
   - **T→D→E→M→E:**
-    - **Threat:** prompt text, weights or keys leak through a commit.
+    - **Threat:** withheld prompt text, weights or keys leak through a commit.
     - **Defense:** Git-ignored output paths and a diff scan.
     - **Experiment:** the scan, run on every stage diff.
     - **Metric:** the number of violations (required: 0).
@@ -288,7 +288,7 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
 - **Depends on:** none. Branch `feat/asiaccs-s13h` from `origin/feat/nick-branch`. Root merges it before any other stage.
 - **Work:**
   - Write `evaluation/check_s13_commit_hygiene.py --repo <path> --range <a..b> [--local-inputs <dir>...] [--stage <id>]`.
-  - **Default inputs.** `--local-inputs` defaults to every `D:/Git Repositories/Privoke-Research-Project/evaluation/results/s13*/` directory of the main checkout. The 8-gram prompt scan therefore always runs from the standard G8 command. The environment variable `S13_LOCAL_INPUTS_ROOT` overrides the default root, in normal runs and in tests.
+  - **Default inputs.** `--local-inputs` defaults to the `gram_source` files of the publication policy under `D:/Git Repositories/Privoke-Research-Project/evaluation/results/` (until 1 Dec 2026: every `s13*/` directory). The 8-gram scan therefore always runs from the standard G8 command. The environment variable `S13_LOCAL_INPUTS_ROOT` overrides the default root, in normal runs and in tests.
   - **No local data.** When nothing matches, the script exits 0 and reports `local_inputs: 0`. This is the normal case for 13-H, 13a-0, 13a-1, 13c and 13d. `--require-local-inputs` turns that case into exit 2, and root passes it for 13a-3, 13a-5, 13b-2, 13b-3, 13e, 13f-1 and 13f-2.
   - **Stages without the flag.**
     - 13a-2 and 13a-4 are user stages with no commit, so G8 is "n/a, no stage diff" there.
@@ -549,7 +549,7 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
 - **Owned paths:** none in Git. Completed sheets and the adjudication file go to `D:/Git Repositories/Privoke-Research-Project/evaluation/results/s13a/returned/`.
 - **Work:**
   - Follow steps 3–8 of the [runbook](../research/annotation-packet-status-20261116.md#3-runbook-for-two-human-annotators-and-a-coordinator), with the v2 fields.
-  - Agents run `compute_iaa.py` for the pilot and the main round when asked, and write `to_adjudicate.csv` locally. That file is never committed, because it holds text.
+  - Agents run `compute_iaa.py` for the pilot and the main round when asked, and write `to_adjudicate.csv` locally. That file holds prompt text, so it stays Git-ignored unless a PII scan clears it and the publication policy lists it as published.
   - A human adjudicator decides every item.
 - **Acceptance checks:**
   - **G8 hygiene:** n/a, no stage diff (a user stage with no commit).
@@ -647,7 +647,7 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
    scope_label: "product pipeline (installed extension, end to end)"}
   ```
 
-  Prompt text is stored only under `D:/Git Repositories/Privoke-Research-Project/evaluation/results/s13b/run/` (passed as `--out`).
+  Prompt text is stored only under `D:/Git Repositories/Privoke-Research-Project/evaluation/results/s13b/run/` (passed as `--out`). It is seeded from third-party corpora, so the publication policy withholds it (`third_party_text`); summaries and metrics are published.
 - **Acceptance checks:**
   - **G8 hygiene (root runs it):** `$PY evaluation/check_s13_commit_hygiene.py --repo <stage worktree> --range <stage-base>..HEAD --stage 13b-1` exits 0.
   - **The harness tests pass:** `$PY -m unittest discover -s evaluation/tests -p "test_e2e_evasion*.py"`. They cover:
