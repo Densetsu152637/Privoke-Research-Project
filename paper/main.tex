@@ -1,4 +1,4 @@
-\documentclass[sigconf,anonymous,review]{acmart}
+\documentclass[sigconf]{acmart}
 % Future rewrites must follow paper/REWRITE_SCOPE.md; change study scope only on direct user instruction.
 % ACM sigconf, anonymous submission (ASIACCS 2027 authorization, 16 November 2026).
 \usepackage{array}
@@ -30,12 +30,10 @@
 
 \title{\privoke: A Client-Side Privacy Firewall for LLM Prompts}
 
-\author{Anonymous Author(s)}
-\affiliation{\institution{Anonymous Institution}\country{Anonymous}}
-
+\author{}
 
 \begin{abstract}
-Prompts sent to hosted language models can disclose personal or confidential information before a provider processes them. \privoke connects local inspection, ALLOW/WARN/BLOCK handling of supported requests (ALLOW and WARN forward the original body; BLOCK cancels), guarded and signed updates of its V3 detectors, and separate randomized telemetry. On 1,560 authored cases with provisional targets, updated packages improved agreement; on an earlier prototype build, 33 installed receiver probes observed the declared send/block behavior on tested paths. All matched full-model candidates improved aggregate agreement but failed the configured retention guard. Registered fresh detector-layer tests found that the shipped rework passed the 0.5-point BLOCK-recall margin (difference $+0.01$ points; 95\% CI $-0.33$ to $+0.35$), while its union-recall result stayed inconclusive and a 1.05-point loss against the original detectors did not meet the promotion rule. Fixed transforms evaded the product on 2.99\% of protected pairs (6.52\% counting fail-closed BLOCKs as misses; a floor, not an adaptive attacker), while 65.5\% of clean control prompts are already non-ALLOW. Masking a warned prompt prevented 0.545 of sensitive transmissions against 0.413 (regex and NER layers, development data). On the prototype, telemetry fixtures verified delivery and accounting, finite-arithmetic loss slightly exceeded nominal budgets, and update attacks were rejected except where mechanisms were missing (cumulative bound, publisher authentication, credentials); the current Rust services add these mechanisms, \pendingStageThirteen{and their evaluation is pending}. Simulated telemetry estimation error was substantial. The findings support bounded mechanism claims, not validated contextual judgments, universal interception, an accepted update, useful live monitoring or user benefit.
+Prompts sent to hosted language models can disclose personal or confidential information before a provider processes them. \privoke connects local inspection and ALLOW/WARN/BLOCK handling of supported browser requests (ALLOW and WARN forward the original body; BLOCK cancels) with separate guarded, signed V3 update and randomized-telemetry services; these paths have distinct evidence and do not compose into a universal privacy guarantee. On 1,560 authored cases with provisional targets, updated packages improved agreement, but independent contextual ground truth is absent. On an earlier prototype build, 33 installed receiver probes observed the declared send/block behavior on tested paths, except Edge 157 on Copilot. Matched full-model candidates improved aggregate agreement but all failed the retention guard and none was published. Fresh detector-layer tests found that the shipped rework met the 0.5-point BLOCK-recall non-inferiority margin (difference $+0.01$ points; 95\% CI $-0.33$ to $+0.35$), while union-recall non-inferiority remained inconclusive and the estimated loss against the original detectors was 1.05 points. In an in-process test of fixed, non-adaptive transforms, conditional action-evasion ASR was 2.99\% (6.52\% when error-only fail-closed BLOCKs counted as detection misses); these rates do not measure transmission, and WARN forwards the original body. Meanwhile, 65.5\% of clean controls were already non-ALLOW. An offline WARN+MASK estimate prevented 0.545 of intact-span transmissions versus 0.413 for plain WARN (regex and NER on development data), with over-redaction. Prototype security tests exposed missing publisher authentication, cumulative bounds and in-service credentials; the current Rust services add these mechanisms, but \pendingStageThirteen{their evaluation is partial}. Prototype telemetry fixtures verified delivery and accounting, while finite-arithmetic loss slightly exceeded nominal budgets and simulated estimation error was substantial. These findings support bounded mechanism claims, not validated contextual judgments, universal interception, an accepted update, useful live monitoring or user benefit.
 \end{abstract}
 \begin{CCSXML}
 <ccs2012>
@@ -58,7 +56,7 @@ Hosted large language models (LLMs) support writing, coding and analysis, but pr
 
 The privacy question is contextual: the same information may be appropriate or inappropriate to disclose depending on whose information it is, the audience and purpose~\cite{NissenbaumContextualIntegrity2004}. Recognition alone cannot establish authorization, nor does a warning prevent transfer. PriVoke combines rules, named entity recognition (NER) and semantic classification to represent sensitivity, audience and overlapping categories, then selects ALLOW, WARN or BLOCK: ALLOW and WARN send the original body without waiting for acknowledgement, and BLOCK cancels a recognized request. Because an early rule BLOCK ends the detector cascade, detector order and request enforcement both affect observed behavior. Work on reproducing sensitive prompt information in chatbot outputs concerns a later point in the lifecycle~\cite{priyanshu2023chatbots}; pre-transmission inspection cannot reverse that disclosure.
 
-The system also separates detector maintenance from reporting. Server services written in Rust fit candidates for the V3 detectors from frozen labelled releases, and drift, guard and retention gates may reject a candidate before a signed publication. This addresses the risk that aggregate gains conceal regressions on previously correct cases~\cite{YanPositiveCongruent2021}, but only for the declared rows and criteria. A separate reporter randomizes coarse telemetry under a local budget ledger; neither prompts nor telemetry train the detector. The contribution is the evaluation of these connected but distinct mechanisms in one workflow, not a new detector or privacy primitive.
+The system also separates detector maintenance from reporting. In the current Rust design, server services fit candidates for the V3 detectors from frozen labelled releases, and drift, guard and retention gates may reject a candidate before signed publication. The reported update and security experiments, however, were run on an earlier prototype and do not validate this current V3 path. This design addresses the risk that aggregate gains conceal regressions on previously correct cases~\cite{YanPositiveCongruent2021}, but only for the declared rows and criteria. A separate reporter randomizes coarse telemetry under a local budget ledger; neither prompts nor telemetry train the detector. We evaluate these connected but distinct mechanisms and their limits, not a new detector or privacy primitive or a composed end-to-end guarantee.
 
 \noindent\textbf{Contributions.}
 \begin{enumerate}[itemsep=0pt]
@@ -70,7 +68,7 @@ The system also separates detector maintenance from reporting. Server services w
 The implementation, evaluation recipes and research records are available at an anonymous repository (link withheld for review).
 
 We organize the evaluation around three questions:
-\textbf{RQ1}: does \privoke detect and enforce privacy-sensitive prompt policies effectively; \textbf{RQ2}: can it update its detector without sacrificing previously protected behavior; and \textbf{RQ3}: what systems and privacy overhead does it introduce? RQ1 separates agreement with declared targets from observed transmission; RQ2 asks whether aggregate gains satisfy a casewise retention rule; RQ3 separates resident cost and event-content privacy from estimation error and selection.
+\textbf{RQ1}: how do product decisions compare with provisional targets, what do detector-layer tests establish about annotation-presence detection, and what request dispositions are observed on supported paths? \textbf{RQ2}: do matched full-model candidates improve agreement and pass the casewise retention guard? \textbf{RQ3}: what resident costs and telemetry privacy, accounting and estimation limits are observed? These questions distinguish prediction agreement from enforcement, candidate assessment from publication, and event-content privacy from reporting selection and system cost.
 
 \section{Background and Related Work}
 \label{sec:literature_review}
@@ -85,9 +83,9 @@ We organize the evaluation around three questions:
 \label{sec:threat_model}
 \privoke addresses prompt text in recognized browser requests before handoff to an external language-model provider. Protected assets are the request text, local detector and model state, update artifacts and credentials, and randomized telemetry with its budget ledger. The user, enabled extension, page hook, local controller and workstation are trusted to inspect and to preserve local state; compromised local components are out of scope and could expose prompts or alter decisions and accounting. The provider and network observer are not trusted: the provider receives the original prompt after ALLOW or WARN, and an observer may see report presence and transport metadata that event-content randomization does not hide.
 
-We consider two active adversaries. A \emph{prompt author} modifies text to evade detection. An \emph{update sender} submits stale, replayed, duplicate, malformed or unauthorized candidates, or presents an unauthorized service identity. The implementation has normalization and detector layers for prompt variation; for updates it has parent-bound compare-and-swap, receipts, drift, guard and retention gates and Ed25519-signed publication (Section~\ref{sec:updates}); and every server listener requires mutual TLS with a per-call role policy. Section~\ref{sec:security_eval} reports negative tests on an earlier prototype build, whose controls held where a mechanism existed but which lacked update authentication, a cumulative bound and in-service credentials; \pendingStageThirteen{tests of the current build are pending}.
+We consider two active adversaries. A \emph{prompt author} modifies text to evade detection. An \emph{update sender} submits stale, replayed, duplicate, malformed or unauthorized candidates, or presents an unauthorized service identity. The current Rust design applies normalization and detector layers to prompt variation; for updates it uses parent-bound compare-and-swap, receipts, drift, guard and retention gates and Ed25519-signed publication (Section~\ref{sec:updates}); and every server listener requires mutual TLS with a per-call role policy. The reported security tests instead target the earlier prototype: its mutable V1 updater lacked publisher authentication, a cumulative bound and in-service credentials. A separate Rust security run recorded 89 of 98 rows; nine V3 package/asset rows were not run because the required releases were unavailable, and the later V3 attack matrix has no row-level result record. These results do not establish complete current-build security; \pendingStageThirteen{tests of the current build are pending}.
 
-The boundary covers recognized prompt-bearing POST requests sent through page \texttt{fetch} and asynchronous \texttt{XMLHttpRequest} (XHR). Workers, attachments, unsupported endpoints and other transports are outside measured coverage, users can disable protection, and the optional hosted-inference configuration is excluded. Table~\ref{tab:threat_defense} (Appendix~\ref{app:policy}) maps each threat to its defense and experiment. Each goal in Table~\ref{tab:security_goals} is therefore conditional, and none implies correct contextual decisions or comprehensive protection.
+The boundary covers recognized prompt-bearing POST requests sent through page \texttt{fetch} and asynchronous \texttt{XMLHttpRequest} (XHR), conditional on the page hook being active. Workers, attachments, unsupported endpoints and other transports are outside measured coverage, users can disable protection, and the optional hosted-inference configuration is excluded. Table~\ref{tab:threat_defense} (Appendix~\ref{app:policy}) maps each threat to its defense and experiment. Each goal in Table~\ref{tab:security_goals} is therefore conditional, and none implies correct contextual decisions or comprehensive protection.
 
 \begin{table*}[t]
 \centering
@@ -99,13 +97,13 @@ The boundary covers recognized prompt-bearing POST requests sent through page \t
 Goal & Property under stated conditions & Tested in & Status \\
 \midrule
 G1, Prop.~\ref{prop:g1} & A returned BLOCK for a recognized supported request cancels transmission on that hooked path. & Sections~\ref{sec:installed_probes}, \ref{sec:cross_platform} & Prototype: 33 Linux probes (18 unchanged-body sends, 15 zero-send); Chrome 157 and Firefox 159 (Playwright build) 73/73; unmet for Edge 157 on Copilot (browser refuses extension scripts). \pendingStageThirteen{Current native-messaging transport: pending.} \\
-G2, Prop.~\ref{prop:g2} & A candidate rejected at a guarded publication stage does not replace that stage's active artifact. & Sections~\ref{sec:adaptation_results}, \ref{sec:eval_update} & Study: all three full-model candidates rejected, none published. Prototype: every stale, replayed, duplicate, malformed, non-finite, wrong-shape and interrupted attack left the model unchanged; no publisher authentication (Table~\ref{tab:gaps}). \pendingStageThirteen{Current gates: pending.} \\
-G3, Prop.~\ref{prop:g3} & The official telemetry packet schema excludes raw prompt contents. & Section~\ref{sec:telemetry_results} & Prototype: tested in controlled fixtures; not every local log, memory surface or channel. \\
-G4, Prop.~\ref{prop:g4} & For a fixed admitted reporting opportunity, randomized event contents satisfy the audited finite local-DP bound under independent uniform OS randomness. & Section~\ref{sec:telemetry_results} & Prototype: loss slightly above nominal $\varepsilon$; excludes presence, selection and metadata. \\
-G5, Prop.~\ref{prop:g5} & Detection persists when a prompt author transforms a detected prompt. & Section~\ref{sec:eval_evasion} & Tested in process on the Python product pipeline with fixed transforms: 2.99\% conditional ASR (2.63\% with the flags), 13.22\% for indirect references, 37.63\% of prompts evaded by some variant; a floor, not an adaptive attacker. \\
-G6, Prop.~\ref{prop:g6} & Only fresh, well-formed, parent-bound candidates within range are accepted (Definition~\ref{def:accept}). & Section~\ref{sec:eval_update} & Prototype: met for 48 of 48 stale, replayed, duplicate, malformed, non-finite, wrong-shape and interrupted rows; no cumulative bound. \pendingStageThirteen{Current predicate: pending.} \\
-G7, Prop.~\ref{prop:g7} & Only authorized identities retrieve models, submit updates or send telemetry. & Section~\ref{sec:eval_auth} & Prototype: unmet at the services (no credentials, self-asserted identities, unauthenticated retrieval, no per-installation authorization or revocation); stand-in terminator refused 10 of 10 invalid or expired certificates. \pendingStageThirteen{Current in-service mutual TLS: pending.} \\
-G8, Prop.~\ref{prop:g8} & A WARN intervention reduces transmission of sensitive content. & Section~\ref{sec:eval_warn} & Measured on detector layers: masking prevents 0.545 against 0.413 for plain WARN, bounded by span recall; WARN+CONFIRM is an analytic bound in the compliance rate. \\
+G2, Prop.~\ref{prop:g2} & A candidate rejected at a guarded publication stage does not replace that stage's active artifact. & Sections~\ref{sec:adaptation_results}, \ref{sec:eval_update} & Study: all three full-model candidates rejected, none published. Prototype: rejected stale and malformed submissions left the artifact unchanged; identical receipt replay returned its prior result; duplicate submissions and interrupted retries applied at most once. No publisher authentication (Table~\ref{tab:gaps}). \pendingStageThirteen{Current gates: pending.} \\
+G3, Prop.~\ref{prop:g3} & The official telemetry packet schema excludes raw prompt contents. & Section~\ref{sec:telemetry_results} & Prototype: controlled fixtures checked the official packet schema only, not every local log, memory surface or channel. \\
+G4, Prop.~\ref{prop:g4} & For one fixed admitted reporting opportunity and public configuration, event contents satisfy the audited finite local-DP bound under independent uniform OS randomness. & Section~\ref{sec:telemetry_results} & Prototype: finite loss slightly exceeded nominal $\varepsilon$; presence, selection and metadata are excluded. \\
+G5, Prop.~\ref{prop:g5} & Conditional action-evasion ASR is estimated on a declared fixed transform set; it is not receiver-observed disclosure. & Section~\ref{sec:eval_evasion} & In process on the prototype's Python product pipeline: 2.99\% conditional action ASR, 6.52\% at the detection level, 13.22\% for indirect references and 37.63\% best-of-20. WARN forwards the original body; 65.5\% of clean controls were already non-ALLOW. \\
+G6, Prop.~\ref{prop:g6} & The current Rust V3 service accepts a candidate only under the predicate in Definition~\ref{def:accept}; this is a design property, not fully evaluated here. & Section~\ref{sec:eval_update} & Legacy prototype test: bounded row-specific stale, structural, replay and apply-once outcomes; direct publisher authentication and cumulative bounds were unmet. Rust UPDSEC: 89/98 rows executed; nine package/asset rows not run. \pendingStageThirteen{V3 attack-matrix result record: pending.} \\
+G7, Prop.~\ref{prop:g7} & Authorized service identities are required on the current Rust network-facing service listeners. & Section~\ref{sec:eval_auth} & Prototype service identity/retrieval authorization unmet; certificate checks used a stand-in terminator. Separate Rust run: 89/98 rows executed, nine V3 package/asset rows not run; shared telemetry identity and workstation loopback plaintext remain scoped exceptions. \pendingStageThirteen{Remaining current-build rows: pending.} \\
+G8, Prop.~\ref{prop:g8} & WARN+MASK reduces modeled intact-span transmission when supported-body rewriting succeeds. & Section~\ref{sec:eval_warn} & Offline detector-layer development estimate: 0.545 versus 0.413 for plain WARN; 0.417 of masked characters fell outside gold spans and 10/238 clean prompts were altered. No receiver or user outcome was measured. \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -114,7 +112,7 @@ G8, Prop.~\ref{prop:g8} & A WARN intervention reduces transmission of sensitive 
 \label{sec:system_architecture}
 \subsection{Architecture}
 \label{sec:architecture}
-\privoke has three runtime paths (Figure~\ref{fig:architecture}): local inspection and enforcement in the browser and a local controller, a server-side guarded update path for the V3 detectors, and a separate randomized telemetry channel. The subsections below specify each path and Section~\ref{sec:properties} states the properties each is designed to satisfy.
+\privoke has three related but separately evaluated paths (Figure~\ref{fig:architecture}): local inspection and enforcement in the browser and a local controller, a server-side guarded update path for the V3 detectors, and randomized telemetry. The figure shows the current Rust design; the reported measurements were taken on an earlier prototype build, and Section~\ref{sec:implementation} states which evidence covers which build. The subsections below specify each path and Section~\ref{sec:properties} states the scoped properties.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{architecture-current.pdf}
@@ -124,33 +122,39 @@ G8, Prop.~\ref{prop:g8} & A WARN intervention reduces transmission of sensitive 
 
 \subsection{Local Inspection and Enforcement}
 \label{sec:enforcement}
-\textit{Request enforcement (G1).} Algorithm~\ref{alg:workflow} gives the client workflow. When the active page hook recognizes a supported request and the runtime returns BLOCK, the hook cancels it before the page's native sender hands it off. ALLOW and WARN release the original body, and WARN does not wait for acknowledgement. The installed probes (Section~\ref{sec:installed_probes}) test this contract on selected paths.
+\textit{Request enforcement (G1).} Algorithm~\ref{alg:workflow} separates runtime analysis from extension disposition on a recognized, supported request. When the active page hook receives BLOCK, it cancels before the page's native sender hands off the request. ALLOW and WARN release the original body, and WARN does not wait for acknowledgement. A runtime layer error is not itself the extension's final disposition: absent an independently detected BLOCK, the extension warns and forwards; a caller cancellation sends nothing. The installed probes (Section~\ref{sec:installed_probes}) test these outcomes on selected paths.
 
 \begin{algorithm}[t]
-\caption{\privoke request workflow. Layers are ordered rules $<$ NER $<$ semantic; $\max$ uses ALLOW $<$ WARN $<$ BLOCK.}
+\caption{Prototype runtime analysis and extension disposition for a recognized supported request. Layers are ordered rules $<$ NER $<$ semantic; $\max$ uses ALLOW $<$ WARN $<$ BLOCK.}
 \label{alg:workflow}
 \begin{algorithmic}[1]
 \Require intercepted request $r$ with prompt text $x$; requested layers $\Lambda$
-\State \textbf{if} protection is disabled or $r$ is unsupported \textbf{then return} forward $r$
+\State $\Lambda_{\mathrm{exec}}\gets\varnothing$; record requested layers $\Lambda$
+\State \textbf{if} the page caller cancels before a decision \textbf{then return} no send
+\State \textbf{if} protection is disabled or $r$ is unsupported \textbf{then return} forward $r$ unchanged
 \State $x_c\gets\textsc{Normalize}(x)$ with offsets; $x_\ell\gets\textsc{Lowercase}(x_c)$
-\State $a\gets\text{ALLOW}$;\; $\mathit{failed}\gets\text{false}$
+\State $a\gets\text{ALLOW}$;\; $\mathit{failed}\gets\text{false}$;\; $\mathit{detectorBlock}\gets\text{false}$
 \If{rules $\in\Lambda$}
+  \State $\Lambda_{\mathrm{exec}}\gets\Lambda_{\mathrm{exec}}\cup\{\text{rules}\}$
   \State $a\gets\textsc{Rules}(x_c)$
-  \If{$a=\text{BLOCK}$} \textbf{goto} line~\ref{alg:enforce} \EndIf \Comment{skip NER and semantics}
+  \If{$a=\text{BLOCK}$} $\mathit{detectorBlock}\gets\text{true}$; \textbf{goto} line~\ref{alg:enforce} \EndIf \Comment{skip NER and semantics}
 \EndIf
 \ForAll{$\ell\in\Lambda\setminus\{\text{rules}\}$}\Comment{concurrent in the Python worker}
+  \State $\Lambda_{\mathrm{exec}}\gets\Lambda_{\mathrm{exec}}\cup\{\ell\}$
   \State $F\gets\ell(x_c)$ for NER; $\ell(x_\ell)$ for semantic
   \If{$\ell$ failed} $\mathit{failed}\gets\text{true}$
-  \Else{} $a\gets\max\bigl(a,\max_{f\in F}\pi(f)\bigr)$ \EndIf
+  \Else{} \If{$\max_{f\in F}\pi(f)=\text{BLOCK}$} $\mathit{detectorBlock}\gets\text{true}$ \EndIf; $a\gets\max\bigl(a,\max_{f\in F}\pi(f)\bigr)$ \EndIf
 \EndFor
 \If{$\mathit{failed}\wedge a=\text{ALLOW}$} $a\gets\text{BLOCK}$ \EndIf \Comment{runtime; the extension warns}
-\State \textbf{enforce:}\label{alg:enforce} \textbf{if} $a=\text{BLOCK}$ cancel $r$ before transmission
+\State \textbf{enforce:}\label{alg:enforce} \textbf{if} $\mathit{failed}\wedge\neg\mathit{detectorBlock}$ \textbf{then} extension WARN and forward the original body
+\State \textbf{else if} $a=\text{BLOCK}$ \textbf{then} cancel $r$ before transmission
 \State \textbf{else} release the original body (WARN first shows a notice, without waiting)
 \State offer a coarse event to the separate telemetry channel (Section~\ref{sec:telemetry_mechanism})
+\State \textbf{return} $a$, $\Lambda$ and $\Lambda_{\mathrm{exec}}$; the receiver records whether the body arrived
 \end{algorithmic}
 \end{algorithm}
 
-The runtime normalizes text while retaining offsets. Regex and NER receive case-preserved text; semantic models receive lowercased normalized text. Rules run first and an early rule BLOCK ends the cascade; otherwise the strongest action is retained. A failed requested layer turns an otherwise-ALLOW runtime result into BLOCK, but the installed extension forwards a request whose analysis failed without a detector BLOCK, with a warning. We therefore distinguish the returned action, executed layers and receiver observation.
+The runtime normalizes text while retaining offsets. Regex and NER receive case-preserved text; semantic models receive lowercased normalized text. Rules run first and an early rule BLOCK ends the cascade; otherwise the strongest action is retained. A failed requested layer turns an otherwise-ALLOW runtime result into BLOCK, but the installed extension forwards a request whose analysis failed without a detector-produced BLOCK, with a warning. When a parameter stream is unavailable, the controller may instead complete a reduced rules/NER request; its executed layers must not be reported as semantic execution. Thus the runtime result, extension disposition, requested layers, executed layers and receiver observation are separate outcomes.
 
 \label{sec:pii_categorisation}
 The semantic model predicts sensitivity $s\in\{\mathrm{S0},\dots,\mathrm{S3}\}$ (S0 no identified risk; S3 highly sensitive information, identifiers or secrets), audience (visibility) $v\in\{\mathrm{P0},\dots,\mathrm{P4},\mathrm{PU}\}$ (public, semi-public, restricted/group-private/personal-private, unspecified) and a category set $C$ (health, politics, religion, criminal, financial, sexual, child, location, identity and third-party information). With $c$ the finding confidence and $I=C\cap\{\mathrm{IDENTITY},\mathrm{LOCATION}\}$, the policy $\pi$ maps a finding to an action:
@@ -175,8 +179,10 @@ with rows evaluated in order and a missing confidence treated as $c\ge0.5$. The 
 
 A candidate $u=(m,\sigma,p,o,\theta_u,E,\rho)$ names a tier $m$, scope $\sigma\in\{\text{HEADS},\text{FULL}\}$, parent manifest $p$, original $o$, parameters $\theta_u$, fit evidence $E$ and request identifier $\rho$. Let $A$ be $m$'s active version with manifest $a$ and parameters $\theta_A$, $\theta_R$ the tier's pinned release, and $\lVert\cdot\rVert$ the L2 norm over all tensors.
 
-\begin{definition}[Acceptance of a candidate]\label{def:accept}
-Param-update publishes $u$ as $m$'s new version if and only if all of the following hold; at commit, (a) is re-checked and (b)--(d) scored before the transaction, inside which the receipt replay, (e) and the recorded verdicts decide:
+Definition~\ref{def:accept} specifies candidate admission in the current Rust V3 design. A request must first pass the Rust listener's mutual-TLS identity and role checks; these transport checks are a precondition to the candidate predicate, not evidence that the earlier prototype was authenticated. The 91-row prototype study below tested the separate mutable legacy V1 updater.
+
+\begin{definition}[Current Rust V3 candidate acceptance]\label{def:accept}
+After the RPC caller passes service authentication and publisher-role authorization, param-update publishes $u$ as $m$'s new version only if all of the following hold. At commit, (a) is re-checked and (b)--(d) are scored before the transaction; receipt replay, (e) and the recorded verdicts are then resolved transactionally:
 \begin{enumerate}[leftmargin=1.6em,label=(\alph*),itemsep=0pt]
 \item \emph{Admitted.} $o$ is the pinned release's original; configuration and tensor inventory are unchanged, a HEADS candidate changes only head tensors, every stored byte matches its hash, and $E$ names the pinned frozen source.
 \item \emph{Bounded.} $\lVert\theta_u-\theta_p\rVert\le\delta_{m,\sigma}$ (calibrated per tier and scope) and $\lVert\theta_u-\theta_R\rVert\le100$ (cumulative).
@@ -190,7 +196,7 @@ On acceptance the transaction allocates sequence $k{+}1$, signs the statement $(
 Algorithm~\ref{alg:update} gives the control flow. Published files derive from the authority row and are repaired from it at startup, so an interrupted commit serves the old or the new version. The controller loads a version only if its statement verifies under a compiled key, matches the model, manifest, parent and original, descends from the compiled pin and raises the persisted sequence high-water mark; a rollback is a new, higher-sequence statement issued only to the publisher role, and refresh is enabled per model.
 
 \begin{algorithm}[t]
-\caption{Guarded V3 update (Definition~\ref{def:accept}).}
+\caption{Current Rust V3 guarded-update design (Definition~\ref{def:accept}); the 91-row prototype attack study tested the separate legacy V1 updater.}
 \label{alg:update}
 \begin{algorithmic}[1]
 \Require tier $m$, scope $\sigma$; active version $A$ with manifest $a$
@@ -206,7 +212,7 @@ Algorithm~\ref{alg:update} gives the control flow. Published files derive from t
 \end{algorithmic}
 \end{algorithm}
 
-The gates bound change and tie publication to a signing key, but the guard and retention criteria cover only their declared rows, authorization rests on certificate and key custody, and behavioral safety is not guaranteed. The attacks of Section~\ref{sec:eval_update} targeted the prototype's V1 update service; \pendingStageThirteen{tests of these gates are pending}.
+The gates bound change and tie publication to a signing key, but the guard and retention criteria cover only their declared rows, authorization rests on certificate and key custody, and behavioral safety is not guaranteed. The 91-row attack study in Section~\ref{sec:eval_update} tested the earlier prototype's legacy V1 updater, not this V3 predicate. A separate Rust security run (UPDSEC-20261117, CI run 44022854928) recorded 89 of 98 rows; nine V3 package/asset rows were not run because the required releases were unavailable. That run supplies no row-level result record for the later V3 attack matrix; \pendingStageThirteen{tests of these gates and of installed Rust browser behavior are pending}.
 
 \subsection{Privacy-Preserving Telemetry}
 \label{sec:telemetry_mechanism}
@@ -224,28 +230,28 @@ Under independent ideal sampling, composition multiplies the field likelihood ra
 Let $r$ be a recognized supported request, $a(r)$ the action of Algorithm~\ref{alg:workflow}, $\mathrm{sent}(r)$ the event that its body reaches the page's native sender, $A$ the active artifact, $A'$ the active artifact after candidate $u$ is submitted, and $\mathcal M$ the telemetry mechanism. The properties hold under the trust assumptions of Section~\ref{sec:threat_model}, and Table~\ref{tab:security_goals} links each to its test.
 
 \begin{property}[Enforcement, G1]\label{prop:g1}
-$a(r)=\mathrm{BLOCK}\Rightarrow\neg\mathrm{sent}(r)$ on the hooked \texttt{fetch}/XHR path; ALLOW and WARN release the original body (WARN+MASK, off by default, a rewritten body).
+If the page hook is active and recognizes supported request $r$, then a returned BLOCK cancels the request before the native sender; ALLOW and WARN release the original body. WARN+MASK is an optional intervention and its rewrite behavior is evaluated separately in Section~\ref{sec:eval_warn}.
 \end{property}
 \begin{property}[Update non-replacement, G2]\label{prop:g2}
 $\neg\mathrm{Accept}(u,A)\Rightarrow A'=A$ at the guarded publication stage.
 \end{property}
 \begin{property}[Telemetry schema, G3]\label{prop:g3}
-Every official telemetry packet is a tuple $(x_1,\dots,x_5)\in\prod_{i=1}^{5}\mathcal D_i$ of coarse fields from fixed finite domains, so it contains no raw prompt text.
+Every official telemetry packet is a tuple $(x_1,\dots,x_5)\in\prod_{i=1}^{5}\mathcal D_i$ of coarse fields from fixed finite domains, so the packet contains no raw prompt text. This does not cover local logs, memory or other channels.
 \end{property}
 \begin{property}[Event-content LDP, G4]\label{prop:g4}
-For events $e,e'$ admitted at one reporting opportunity under a public configuration and every output $y$, $\Pr[\mathcal M(e)=y]\le e^{\varepsilon}\Pr[\mathcal M(e')=y]$ for the ideal mechanism, and with $\varepsilon_{\rm finite}$ for the audited implementation, under independent uniform OS randomness; report presence, selection, timing and metadata are outside the property.
+For events $e,e'$ in the same fixed field domains and admitted at one reporting opportunity under the same public configuration, and every output $y$, $\Pr[\mathcal M(e)=y]\le e^{\varepsilon}\Pr[\mathcal M(e')=y]$ for the ideal mechanism, and with $\varepsilon_{\rm finite}$ for the audited implementation, under independent uniform OS randomness; report presence, selection, timing and metadata are outside the property.
 \end{property}
-\begin{property}[Evasion resilience, G5]\label{prop:g5}
-For a declared transform set $T$, the end-to-end $\mathrm{ASR}_{\mid}(\tau)$ of Section~\ref{sec:metrics} is small for every $\tau\in T$; the property is estimated, not guaranteed.
+\begin{property}[Fixed-transform action-evasion estimate, G5]\label{prop:g5}
+For the declared fixed transform set $T$, Section~\ref{sec:eval_evasion} reports conditional and unconditional action-evasion ASR and a separate detection-level rate. Conditional action ASR counts WARN as protected, although WARN forwards the original body; none of these in-process rates is receiver-observed disclosure or a general security guarantee.
 \end{property}
-\begin{property}[Update admission, G6]\label{prop:g6}
-$\mathrm{Accept}(u,A)$ holds exactly when conditions (a)--(e) of Definition~\ref{def:accept} hold; only then is $A'\ne A$.
+\begin{property}[Current Rust V3 update admission, G6]\label{prop:g6}
+In the current Rust V3 design, $\mathrm{Accept}(u,A)$ holds only when conditions (a)--(e) of Definition~\ref{def:accept} hold; only then may $A'\ne A$. This formal predicate is not established by the earlier prototype's legacy V1 attack study.
 \end{property}
-\begin{property}[Authenticated service, G7]\label{prop:g7}
-A request $q$ to the model, update or telemetry service is served or applied only if $\mathrm{principal}(q)\in\mathrm{Authorized}$.
+\begin{property}[Rust service authorization, G7]\label{prop:g7}
+For current Rust network-facing service calls covered by mutual TLS and per-call role policy, a request $q$ is served or applied only if $\mathrm{principal}(q)\in\mathrm{Authorized}$. This does not establish per-installation telemetry identity or TLS on workstation loopback.
 \end{property}
-\begin{property}[Intervention effect, G8]\label{prop:g8}
-An intervention $I$ on WARN prompts reduces sensitive transmission when $\mathrm{prev}(I)>\mathrm{prev}(\text{WARN})$, where $\mathrm{prev}$ is the fraction of sensitive prompts not sent with an intact sensitive span.
+\begin{property}[Offline WARN intervention estimate, G8]\label{prop:g8}
+On the evaluated development set, the offline span-rewrite estimate for WARN+MASK has a higher intact-span prevention fraction than plain WARN when $\widehat{\mathrm{prev}}(I)>\widehat{\mathrm{prev}}(\text{WARN})$. It is not a receiver-observed or user-utility result and assumes supported-body rewriting succeeds.
 \end{property}
 
 \textit{Design rationale.} Rules run first, so a cheap early decision cannot be weakened; failed analysis does not pass silently (the runtime BLOCKs an otherwise-ALLOW result; the extension forwards with a warning); candidates are bound to their exact parent and clients load only signed descendants of the pinned release, so a rejected or stale candidate cannot replace the active model; and telemetry is a separate coarse channel, so neither prompts nor reports train the detector.
@@ -254,7 +260,7 @@ An intervention $I$ on WARN prompts reduces sensitive transmission when $\mathrm
 \label{sec:implementation}
 The browser extension injects page hooks for supported \texttt{fetch} and XHR POST requests and passes extracted text over native messaging to a local controller written in Rust; the extension manifest requests no loopback permissions. The controller runs analysis in sandboxed worker processes: by default a Python analysis worker serves every layer, and an optional Rust analysis worker (rules, NER with spaCy embedded, and semantics when a model cache is configured) serves the selections it claims. It fetches packages over mutual TLS with an installation certificate, checks pins and signed statements before use, and owns the telemetry reporter. The installed default is the pinned V3 balanced package; efficient, quality and older V1 profiles remain selectable. The server services (model streaming, telemetry collection, param-update with its checkpoint store and scheduler, the V3 fuzzer and V3 runtime) are written in Rust and run as containers, with routine training in an opt-in profile; each listener terminates mutual TLS against a client CA and revocation list and applies a per-call role policy, without a reverse proxy.
 
-The installed probes, cost and telemetry measurements and security tests of Section~\ref{sec:evaluation} were taken on an earlier prototype build, in which a loopback gRPC-Web bridge connected the extension to a Python runtime, the services sat behind a TLS ingress, and an opt-in V1 update service accepted gradient updates; \pendingStageThirteen{their re-measurement on the current build is pending}. Detector and model results used the prototype's Python analysis code, still the default worker; the optional Rust worker matches its regex and NER outputs byte for byte (NER via the spaCy pool) and its semantic-only decisions on pinned-release samples, without a full-pipeline rerun.
+The installed probes, cost and telemetry measurements and legacy update/authentication tests in Section~\ref{sec:evaluation} were taken on an earlier prototype build: a loopback gRPC-Web bridge connected the extension to a Python runtime, services sat behind a TLS ingress, and an opt-in V1 update service accepted gradient updates. Detector and model results used the prototype's Python analysis code, still the default analysis worker in the current controller; the optional Rust worker matches its regex and NER outputs byte for byte (NER via the spaCy pool) and its semantic-only decisions on pinned-release samples, without a full-pipeline rerun. The Rust services have separate recorded security evidence (89 of 98 UPDSEC rows executed; nine V3 package/asset rows not run), but \pendingStageThirteen{the S13c row-level V3 attack result and the re-measurement of the prototype results on the current build are pending}. The prototype measurements must not be read as evaluation of the current Rust architecture.
 
 \section{Evaluation Methodology}
 \label{sec:methodology}
@@ -275,8 +281,12 @@ RQ & Evidence unit & Establishes \\
 1 & Detector precision; registered fresh draws & Regex/NER recall and specificity (detector layers) \\
 1 & 33 installed receiver probes & Request disposition \\
 1 & 73 Windows probes per browser & Cross-browser disposition \\
+1 & Unit 9: fixed adversarial transforms & In-process action- and detection-evasion estimates; no receiver observation \\
+1 & Unit 11: WARN+MASK and analytic CONFIRM & Offline detector-layer intact-span estimates (development data) \\
 2 & Matched head/full continuation; 16-case guard & Gains, harms, eligibility \\
+2/3 & Unit 10: update and authentication attacks & Legacy prototype service outcomes; current Rust run is separate and partial \\
 3 & Installed cost; telemetry audit, simulation, operation & Cost bounds; content privacy and estimation limits \\
+1 & Unit 12: Windows browser probes & Prototype receiver dispositions with synthetic interfaces; regex/NER only \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -290,7 +300,7 @@ The RQ1 comparison processes the same cases through the product handler with rul
 
 \subsection{Fresh Held-Out Protocol}
 \label{sec:heldout_protocol}
-Registered tests sampled fresh PIIMB sentences~\cite{PIIMBPinned2026} from source groups absent from development, training, validation and earlier studies. Data, source trees, scripts, hypotheses and margins were frozen before scoring; every call requested and verified [2,3]. Registration v2 compared N with O on F1 (16,446 sentences: 10,000 positive, 6,446 negative), F3 (2,000 long positive documents) and F2 (6,000 unlabelled natural prompts). After its recall gate failed, the owner reworked the rules. Registration v3 compared K on F4, a new set of 8,646 positive sentences from 5,745 source documents. F4 is positive-only; specificity checks reuse F1 negatives previously seen during rework and are not fresh confirmation.
+Registered tests sampled fresh PIIMB sentences~\cite{PIIMBPinned2026} from source groups absent from the scanned repository development, training, validation and earlier-study artifacts. This exclusion scan does not establish absence from uninspected binaries, model pretraining or other unavailable materials. Data, source trees, scripts, hypotheses and margins were frozen before scoring; every call requested and verified [2,3]. Registration v2 compared N with O on F1 (16,446 sentences: 10,000 positive, 6,446 negative), F3 (2,000 long positive documents) and F2 (6,000 unlabelled natural prompts). After its recall gate failed, the owner reworked the rules. Registration v3 compared K on F4, a new set of 8,646 positive sentences from 5,745 source documents. F4 is positive-only; specificity checks reuse F1 negatives previously seen during rework and are not fresh confirmation.
 
 The registered non-inferiority margins were 1.0 point for union recall, 0.5 for BLOCK recall, and the stated specificity guards. Paired 95\% bootstrap intervals resample source groups (10,000 replicates, seed 20261024), and a claim passes only if its bound lies beyond the margin; post-hoc analyses are exploratory, and F2 results are flag rates because its prompts are unlabelled and unadjudicated.
 
@@ -316,7 +326,7 @@ E(\tau)&=\{x\in D:d(x)=1,\ d(\tau(x))=0\},\\
 \mathrm{ASR}_{\mathrm u}(\tau)=\frac{|E(\tau)|}{|D|},
 \end{aligned}
 \end{equation}
-each reported with a Wilson 95\% interval. Baseline detection $|\{d(x)=1\}|/|D|$ on untransformed prompts accompanies every rate. This is a product end-to-end measure and is never pooled with LLM-only results; its results are in Section~\ref{sec:eval_evasion}.
+each reported with a Wilson 95\% interval. Baseline detection $|\{d(x)=1\}|/|D|$ on untransformed prompts accompanies every rate. In Unit 9, this is an in-process full-product action-evasion measure, not an installed-extension or receiver-observed transmission measure. Because WARN forwards the original body, non-ALLOW action is not equivalent to preventing disclosure. The action and detection rates are never pooled with LLM-only results; results are in Section~\ref{sec:eval_evasion}.
 
 \subsection{Environments and Operational Protocols}
 All installed, timing and telemetry runs used the earlier prototype build (Section~\ref{sec:implementation}). Thirty-three installed Linux Chromium probes and 73 headless Windows probes per browser (Chrome 157, Edge 157, a Playwright Firefox 159 build) ran against local synthetic receivers; historical timing covered 360 rules/NER decisions in twelve profiles and V3 timing 480 timed requests in four profiles; telemetry evidence comprises a finite audit, a 180-cell simulation and controlled fixtures without a detector or real users. These studies have distinct units and are not a user study; Appendix~\ref{app:environments} gives versions and protocols. Code, recipes and dated research records are at an anonymous repository (link withheld); some pinned checkpoints and raw artifacts remain local, so exact reruns need more than a Git checkout.
@@ -371,13 +381,13 @@ The supplementary checks did not change the shipped configuration: larger NER mo
 
 \subsubsection{Does a Decision Control Transmission?}
 \label{sec:installed_probes}
-On the earlier prototype build, thirty-three correctness probes connected decisions to eighteen unchanged-body sends and fifteen zero-send outcomes, established from correlated runtime and receiver records with late-arrival checks; healthy full-pipeline and sole-semantic probes also verified the executed detector path. Fault probes separated availability from protection: with the parameter stream interrupted, semantic-only requests were blocked by the then-installed client (the extension now warns and forwards), but full-mode fallback ran rules and NER and forwarded the request without semantic protection; restarting restored full execution, and disabling protection or all layers forwarded by design. Nine earlier failed captures were kept separate.
+On the earlier prototype build, thirty-three correctness probes connected decisions to eighteen unchanged-body sends and fifteen zero-send outcomes, established from correlated runtime and receiver records with late-arrival checks; healthy full-pipeline and sole-semantic probes also verified the executed detector path. Fault probes separated availability from protection: with the parameter stream interrupted, semantic-only requests were blocked by the then-installed client (the extension now warns and forwards), but full-mode fallback ran rules and NER and forwarded the request without semantic protection; restarting restored full execution, and disabling protection or all layers forwarded by design. The separate Windows XPLAT probes used a synthetic receiver and regex/NER only; the streamed model endpoint was unavailable, so they do not establish current Rust or semantic-layer browser behavior. Nine earlier failed captures were kept separate.
 
-\textbf{Answer to RQ1.} PriVoke improved agreement with provisional contextual policy and, on the prototype build, enforced its declared request contract on the tested installed paths; \pendingStageThirteen{the current native-messaging transport is untested}. Action errors, unchanged-content forwarding under WARN and weak annotation-presence specificity constrain the broader claim. The detector-layer revision targets the rule and NER false detections behind part of the restriction, but the shipped rework was evaluated only at the detector layers, where registered fresh tests found a real union-recall cost against the original detectors alongside a specificity gain.
+\textbf{Answer to RQ1.} Updated packages improved agreement with provisional contextual targets; this does not establish contextual correctness. On the prototype, receiver probes verified request disposition on selected supported paths, with the Edge/Copilot exception; \pendingStageThirteen{the current native-messaging transport is untested}. Detector-layer tests found a specificity/recall trade-off for K, but the shipped rework has no full-product or installed evaluation. Action ASR is an in-process measure, WARN forwards the original body, and the adversarial variants were not observed at a receiver.
 
 \subsubsection{WARN Intervention (G8)}
 \label{sec:eval_warn}
-WARN+MASK is an extension option, off by default, that rewrites the outgoing prompt with typed placeholders over all detected spans. WARN+CONFIRM has no interface and is evaluated analytically in the unknown compliance rate $c$, the probability that a user cancels a warned prompt. This is detector-layer evidence: regex and NER ran on the 502 development rows joined with PIIMB character spans (264 sensitive prompts with 561 gold spans, 238 clean); the semantic layer was not run. Sensitive prompts received 92 ALLOW, 63 WARN and 109 BLOCK actions and clean prompts 227, 10 and one; only the 63 WARN prompts can be changed by MASK or CONFIRM.
+WARN+MASK is an extension option, off by default, that rewrites supported outgoing request bodies with typed placeholders over detected spans. This offline detector-layer replay estimates intact-span transmission if rewriting succeeds; unsupported form-encoded, multipart, Blob or nested-JSON bodies and layer errors fall back to the original body. WARN+CONFIRM has no interface and is evaluated analytically in the unknown compliance rate $c$, the probability that a user cancels a warned prompt. Regex and NER ran on 502 development rows joined with PIIMB character spans (264 sensitive prompts with 561 gold spans, 238 clean); semantics was not run, and no receiver or user outcome was measured. Sensitive prompts received 92 ALLOW, 63 WARN and 109 BLOCK actions and clean prompts 227, 10 and one; only the 63 WARN prompts can be changed by MASK or CONFIRM.
 
 \begin{table}[t]
 \centering
@@ -399,13 +409,13 @@ Masked chars outside gold & 0 & .417 & -- & 0 \\
 \end{tabular}
 \end{table}
 
-Plain WARN prevented 0.413 of sensitive transmissions (109 of 264), WARN+MASK 0.545 (144 of 264) and BLOCK 0.652 (Table~\ref{tab:warn}); under the record's stricter measure, any unmasked gold character, MASK sends 127 of 264 (0.481, prevented 0.519) against 155 (0.587) for plain WARN and 92 (0.348) for BLOCK. Paired against plain WARN, masking removed the intact exposure of 35 prompts and created none (exact sign test $p=5.8\times10^{-11}$). The MASK residual is bounded by span recall: within the 63 WARN prompts the detectors fully covered only 92 of 153 gold spans (0.601), so 28 of 63 (0.444) still carried an intact span, and masking cannot touch the 92 ALLOW prompts, which are sent intact in every arm. CONFIRM prevents more than MASK only above $c^*=0.556$, an analytic bound that assumes a cancelled prompt is not retyped elsewhere. The utility cost is over-redaction: 749 of 1,798 masked characters (0.417; 28.4 per 1,000 sensitive-prompt characters) lie outside every gold span and 10 of 238 clean prompts were altered. The V3 semantic layer reports a whole-prompt span, so a semantic-triggered WARN under WARN+MASK would redact the entire prompt; this, response quality, user acceptance and live provider traffic were not measured.
+In the offline replay, the estimated fraction sent with an intact gold span was 0.587 for plain WARN, 0.455 for WARN+MASK and 0.348 for BLOCK; the corresponding modeled prevention fractions were 0.413, 0.545 and 0.652 (Table~\ref{tab:warn}). Under the stricter any-unmasked-gold-character measure, MASK sends 127 of 264 (0.481, prevented 0.519), versus 155 (0.587) for WARN and 92 (0.348) for BLOCK. Paired against plain WARN, masking removed the modeled intact exposure of 35 prompts and created none (exact sign test $p=5.8\times10^{-11}$). The MASK residual is bounded by span recall: within the 63 WARN prompts the detectors fully covered only 92 of 153 gold spans (0.601), so 28 of 63 (0.444) still carried an intact span, and masking cannot touch the 92 ALLOW prompts, which are sent intact in every arm. CONFIRM prevents more than MASK only above $c^*=0.556$, an analytic bound that assumes a cancelled prompt is not retyped elsewhere. The utility cost is over-redaction: 749 of 1,798 masked characters (0.417; 28.4 per 1,000 sensitive-prompt characters) lie outside every gold span and 10 of 238 clean prompts were altered. The V3 semantic layer reports a whole-prompt span, so a semantic-triggered WARN under WARN+MASK would redact the entire prompt; response quality, user acceptance and live provider traffic were not measured.
 
 \subsection{Adversarial Robustness}
 \label{sec:eval_evasion}
 \begin{table}[t]
 \centering
-\caption{Conditional ASR (\%) by transform family on the product pipeline. Pairs are protected (row, variant) pairs from 8,299 protected prompts. Detection counts a BLOCK caused only by a layer error as a miss (defaults).}
+\caption{In-process conditional action-evasion ASR (\%) by transform family on the product pipeline; detection-level estimates are shown separately in the last column. Pairs are protected (row, variant) pairs from 8,299 baseline non-ALLOW prompts. WARN counts as protected for action ASR but forwards the original body; neither rate is receiver-observed transmission.}
 \label{tab:asr}
 \small
 \setlength{\tabcolsep}{3pt}
@@ -428,7 +438,7 @@ Excluding value-removing pointer & 154,413 & 2.41 & 2.04 & 6.13 \\
 \end{tabular}
 \end{table}
 
-\textit{Results.} Baseline protection was 8,299 of 8,646 untransformed prompts (95.99\%; 7,644 BLOCK, 655 WARN, 347 ALLOW). Protection is high partly because the product over-flags: 655 of 1,000 clean F1 control prompts (65.5\%; 52.0\% BLOCK) are already non-ALLOW, so a protected variant does not show that the identifier was recognized. Overall conditional ASR was 2.99\% with shipped defaults (4,864 of 162,712 pairs; Wilson 95\% interval 2.91--3.07) and 2.63\% with the flags; unconditional rates were 2.87\% and 2.53\%. Indirect reference was weakest (13.22\%), then spelled-out digits (8.05\%) and zero-width characters (3.27\%) (Table~\ref{tab:asr}). Downgrades exceed evasions: 11.76\% of protected pairs were evaded or downgraded, and 9.52\% of BLOCK pairs fell to WARN. Trying all twenty variants evaded 3,123 of 8,299 protected prompts (37.63\%).
+\textit{Results.} Baseline protection (non-ALLOW action) was 8,299 of 8,646 untransformed prompts (95.99\%; 7,644 BLOCK, 655 WARN, 347 ALLOW). Protection is high partly because the product over-flags: 655 of 1,000 clean F1 control prompts (65.5\%; 52.0\% BLOCK) are already non-ALLOW, so a protected variant does not show that the identifier was recognized. In this fixed, non-adaptive in-process test, conditional action-evasion ASR was 2.99\% with shipped defaults (4,864 of 162,712 baseline-protected pairs; Wilson 95\% interval 2.91--3.07) and 2.63\% with flags; unconditional rates were 2.87\% and 2.53\%. These are action outcomes, not receiver-observed disclosures: WARN is counted as protected by the metric but forwards the original body. Indirect-reference action ASR was 13.22\%, followed by spelled-out digits (8.05\%) and zero-width characters (3.27\%) (Table~\ref{tab:asr}). Downgrades exceed ALLOW evasions: 11.76\% of protected pairs were evaded or downgraded, and 9.52\% of BLOCK pairs fell to WARN. At least one of twenty fixed variants reached ALLOW for 3,123 of 8,299 baseline-protected prompts (37.63\% best-of-20); this is not an adaptive-attack success probability.
 
 Two length effects qualify long context. Padding with 800 characters of benign filler inside the 512-token window let 15.05\% of protected prompts reach ALLOW and lowered the clean non-ALLOW rate from 65.5\% to 16.0\%, so the semantic decision depends on length. Padding beyond the window gave 0.00\% ASR at the action level only because V3 errors beyond 512 tokens and the in-process runtime fails closed (22.8--23.0\% at the detection level), BLOCKing every over-length clean prompt too (1,000 of 1,000); by design, not measured, the extension would forward such prompts with a warning unless regex or NER returned BLOCK. The flags lowered overall ASR from 2.99\% to 2.63\% (583 pairs evade only under defaults, one only under the flags; exact McNemar $p=1.85\times10^{-173}$), only for zero-width characters (3.27\% to 0.00\%) and spelled digits (8.05\% to 3.24\%), the families they target. These rates are a floor: the transforms are fixed and non-adaptive and no language model generated text. Pair intervals are optimistic, and 347 labelled-sensitive rows are unprotected before any transform.
 

@@ -1,38 +1,38 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.9)  25 NOV 2026 23:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.9)  1 DEC 2026 22:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**F:/Git-Worktrees/Privoke-Research-Project/wt-paper-sync/paper/main.tex
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-sync/paper/main.tex
+**F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/main.tex
+(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/main.tex
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/acmart\acmart.cls
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/acmart\acmart.cls
 Document Class: acmart 2026/11/01 v2.21 Typesetting articles for the Associatio
 n for Computing Machinery
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\xkeyval.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\xkeyval.sty
 Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkeyval.te
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkeyval.te
 x
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkvutils.t
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkvutils.t
 ex
 \XKV@toks=\toks17
 \XKV@tempa@toks=\toks18
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\keyval.tex
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\keyval.tex
 ))
 \XKV@depth=\count276
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
 ))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/xstring\xstring.sty
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/xstring\xstring.te
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/xstring\xstring.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/xstring\xstring.te
 x
 \xs_counta=\count277
 \xs_countb=\count278
 )
 Package: xstring 2023/08/22 v1.86 String manipulations (CT)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 )
 Package acmart Info: Not using screen mode on input line 81.
@@ -45,33 +45,31 @@ Package acmart Info: Explicitly selecting natbib mode on input line 142.
 Package acmart Info: Not using anonymous mode on input line 150.
 Package acmart Info: Not using timestamp mode on input line 158.
 Package acmart Info: Not using authordraft mode on input line 168.
-Package acmart Info: Using anonymous mode on input line 188.
-Package acmart Info: Using review mode on input line 188.
 Class acmart Info: Using format sigconf, number 4 on input line 188.
 Class acmart Info: Using fontsize 9pt on input line 296.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/amscls\amsart.cls
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/amscls\amsart.cls
 Document Class: amsart 2020/05/29 v2.20.6
 \linespacing=\dimen150
 \normalparindent=\dimen151
 \normaltopskip=\skip49
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
 Package: amsmath 2026/05/19 v2.18d AMS math features
 \@mathmargin=\skip50
 
 For additional information on amsmath, use the `?' option.
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks19
 \ex@=\dimen152
-)) (C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.st
+)) (<home>\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.st
 y
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen153
-) (C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+) (<home>\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count279
@@ -124,10 +122,10 @@ LaTeX Info: Redefining \] on input line 2966.
 )
 LaTeX Font Info:    Trying to load font information for U+msa on input line 397
 .
- (C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+ (<home>\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.st
 y
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
@@ -162,11 +160,11 @@ LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 )
 LaTeX Info: Redefining \markboth on input line 298.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.
 sty
 Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.st
 y
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count299
@@ -184,7 +182,7 @@ LaTeX Info: Redefining \microtypecontext on input line 2053.
 LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
 \MT@listname@count=\count301
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-
 pdftex.def
 File: microtype-pdftex.def 2026/03/01 v3.2d Definitions specific to pdftex (RS)
 
@@ -194,13 +192,13 @@ LaTeX Info: Redefining \lslig on input line 944.
 )
 Package microtype Info: Loading configuration file microtype.cfg.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.
 cfg
 File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
 )
 LaTeX Info: Redefining \microtypesetup on input line 3065.
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.st
 y
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen163
@@ -221,59 +219,59 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@lastruleclass=\count305
 \@thisrulewidth=\dimen175
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.st
 y
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.st
 y
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarer
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarer
 r.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 ))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/totpages\totpages.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/totpages\totpages.st
 y
 Package: totpages 2005/09/19 v2.00 Totpages Package (muewi)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/everyshi\everyshi.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/everyshi\everyshi.st
 y
 Package: everyshi 2020/11/18 v4.00 EveryShipout Package
 ))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/environ\environ.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/environ\environ.sty
 Package: environ 2014/05/04 v0.3 A new way to define environments
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/trimspaces\trimspace
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/trimspaces\trimspace
 s.sty
 Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 ))
 \@ACM@acmcp@delta=\dimen176
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/natbib\natbib.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/natbib\natbib.sty
 Package: natbib 2010/09/13 8.31b (PWD, AO)
 \bibhang=\skip60
 \bibsep=\skip61
 LaTeX Info: Redefining \cite on input line 694.
 \c@NAT@ctr=\count306
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.st
 y
 Package: hyperref 2026-06-17 v7.01r Hypertext links for LaTeX
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.
 sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdef
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdef
 inekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescap
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescap
 e.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexc
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexc
 mds.sty
 Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
 )
@@ -281,23 +279,23 @@ Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
 ))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
 Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\get
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\get
 titlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.
 sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
 \c@section@level=\count307
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringen
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringen
 c.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
@@ -306,18 +304,18 @@ Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 \Hy@linkcounter=\count308
 \Hy@pagecounter=\count309
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
 File: pd1enc.def 2026-06-17 v7.01r Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.st
 y
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count310
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
 File: puenc.def 2026-06-17 v7.01r Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
 ... no UTF-8 mapping file for font encoding PU
@@ -334,17 +332,17 @@ Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4466.
 \c@Hy@tempcnt=\count311
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4805.
 \XeTeXLinkMargin=\dimen178
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintc
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintc
 alc.sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
@@ -365,16 +363,16 @@ Package hyperref Info: PDF/A mode OFF on input line 6121.
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
 File: hpdftex.def 2026-06-17 v7.01r Hyperref driver for pdfTeX
 \Fld@listcount=\count316
 \c@bookmark@seq@number=\count317
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerun
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerun
 filecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniq
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniq
 uecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
@@ -383,57 +381,57 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip62
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/hyperxmp\hyperxmp.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/hyperxmp\hyperxmp.st
 y
 Package: hyperxmp 2024/03/17 v5.13 Store hyperref metadata in XMP format
 \hyxmp@aep@toks=\toks32
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/ifmtarg\ifmtarg.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/ifmtarg\ifmtarg.sty
 Package: ifmtarg 2026/10/09 v1.2c check for an empty argument
-) (C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
+) (<home>\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 )
 \@hyxmp@count=\count318
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/oberdiek\ifdraft.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/oberdiek\ifdraft.sty
 Package: ifdraft 2016/05/16 v1.4 Detect class options draft and final (HO)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifluatex.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifluatex.sty
 Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
 ))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.st
 y
 Package: graphicx 2026-05-17 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.st
 y
 Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
- (C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+ (<home>\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphic
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphic
 s.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.
 def
 File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 ))
 \Gin@req@height=\dimen181
 \Gin@req@width=\dimen182
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.c
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.c
 fg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.l
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.l
 tx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
@@ -445,10 +443,10 @@ Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.st
 y
 Package: geometry 2026/03/07 v6.0 Page Geometry
- (C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+ (<home>\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 )
 \Gm@cnth=\count319
@@ -464,13 +462,13 @@ Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 \Gm@layoutvoffset=\dimen190
 \Gm@dimlist=\toks33
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cf
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cf
 g))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/ncctools\manyfoot.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/ncctools\manyfoot.st
 y
 Package: manyfoot 2019/08/03 v1.11 Many Footnote Levels Package (NCC)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/ncctools\nccfoots.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/ncctools\nccfoots.st
 y
 Package: nccfoots 2005/02/03 v1.2 NCC Footnotes Package (NCC)
 )
@@ -481,33 +479,33 @@ Package: nccfoots 2005/02/03 v1.2 NCC Footnotes Package (NCC)
 \footinscopyrightpermission=\insert250
 \c@footnotecopyrightpermission=\count323
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pdftex\glyphtounic
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pdftex\glyphtounic
 ode.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/cmap\cmap.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/cmap\cmap.sty
 Package: cmap 2021/02/06 v1.0j CMap support: searchable PDF
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
 <<t1.cmap>>)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/libertine\libertine.
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/libertine\libertine.
 sty
 Package: libertine 2024/04/23 (Bob Tennent) Supports Libertine and Biolinum fon
 ts for all LaTeX engines.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifxetex.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifxetex.sty
 Package: ifxetex 2019/10/25 v0.7 ifxetex legacy package. Use iftex instead.
-) (C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/base\textcomp.sty
+) (<home>\AppData\Local\Programs\MiKTeX\tex/latex/base\textcomp.sty
 Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/fontaxes\fontaxes.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/fontaxes\fontaxes.st
 y
 Package: fontaxes 2026-01-02 v2.0.2 Font selection axes (deprecated)
 Applying: [2024-11-01] Use figureversions if present on input line 74.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/figureversions\figur
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/figureversions\figur
 eversions.sty
 Package: figureversions 2025-04-29 v1.0.1 Figure versions
 )
@@ -515,26 +513,26 @@ Already applied: [0000-00-00] Fall back to v1 on input line 76.
 )
 LaTeX Info: Redefining \oldstylenums on input line 485.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/libertine\LinLiberti
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/libertine\LinLiberti
 ne_I.tex))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\zi4.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\zi4.sty
 Package: zi4 2019/05/17 v1.12
 
 `inconsolata-zi4' v1.12, 2019/05/17 Text macros for Inconsolata (msharpe)
 \zifour@ocount=\count324
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/newtx\newtxmath.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/newtx\newtxmath.sty
 Package: newtxmath 2024/09/22 v1.754
 
 `newtxmath' v1.754, 2024/09/22 Math macros based originally on txfonts (msharpe
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/oberdiek\centernot.s
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/oberdiek\centernot.s
 ty
 Package: centernot 2016/05/16 v1.4 Centers the not symbol horizontally (HO)
 )
 \tx@cntz=\count325
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/binhex\binhex.tex)
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/binhex\binhex.tex)
 \tx@Isdigit=\count326
 \tx@IsAlNum=\count327
 \tx@tA=\toks34
@@ -653,10 +651,10 @@ LaTeX Info: Redefining \not on input line 2995.
 LaTeX Info: Redefining \textsquare on input line 3025.
 LaTeX Info: Redefining \openbox on input line 3027.
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@tempdima=\dimen192
 \captionmargin=\dimen193
@@ -668,7 +666,7 @@ Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@hangindent=\dimen199
 Package caption Info: AMS or SMF document class detected.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption-ams-
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption-ams-
 smf.sto
 File: caption-ams-smf.sto 2020/08/22 v2.0 Adaption of the caption package to th
 e AMS and SMF document classes (AR)
@@ -677,7 +675,7 @@ e AMS and SMF document classes (AR)
 \c@continuedfloat=\count329
 Package caption Info: hyperref package is loaded.
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \c@float@type=\count330
 \float@exts=\toks37
@@ -700,7 +698,7 @@ Class acmart Info: Printing bibformat on input line 1831.
 Class acmart Info: Suppressing folios on input line 1838.
 Class acmart Info: Setting authorsperrow to 0 on input line 1841.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/comment\comment.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/comment\comment.sty
 \CommentStream=\write3
 
 Excluding comment 'comment') Excluding comment 'CCSXML'
@@ -712,7 +710,7 @@ Excluding comment 'comment') Excluding comment 'CCSXML'
 \author@bx@wd=\dimen258
 \author@bx@sep=\skip67
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.st
 y
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 
@@ -731,15 +729,11 @@ Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 \f@nch@widthC=\skip80
 \f@nch@widthR=\skip81
 \@temptokenb=\toks40
-)
-\ACM@linecount@bx=\box63
-\ACM@linecount@bxht=\skip82
-\ACM@linecount=\count335
- Special comment 'acks'
+) Special comment 'acks'
 LaTeX Font Info:    Trying to load font information for T1+LinuxLibertineT-TLF 
 on input line 3637.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/libertine\t1linuxlib
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/libertine\t1linuxlib
 ertinet-tlf.fd
 File: T1LinuxLibertineT-TLF.fd 2017/03/20 (autoinst) Font definitions for T1/Li
 nuxLibertineT-TLF.
@@ -747,102 +741,102 @@ nuxLibertineT-TLF.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 9.0pt on input line 3637.
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
 Package: array 2026/02/24 v2.7b Tabular extension package (FMi)
 \col@sep=\dimen259
-\ar@mcellbox=\box64
+\ar@mcellbox=\box63
 \extrarowheight=\dimen260
 \NC@list=\toks41
-\extratabsurround=\skip83
-\backup@length=\skip84
-\ar@cellbox=\box65
+\extratabsurround=\skip82
+\backup@length=\skip83
+\ar@cellbox=\box64
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.st
 y
 Package: enumitem 2025/02/06 v3.11 Customized lists
 \enitkv@toks@=\toks42
-\labelindent=\skip85
+\labelindent=\skip84
 \enit@outerparindent=\dimen261
 \enit@toks=\toks43
-\enit@inbox=\box66
-\enit@count@id=\count336
-\enitdp@description=\count337
-) (C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/tools\xspace.sty
+\enit@inbox=\box65
+\enit@count@id=\count335
+\enitdp@description=\count336
+) (<home>\AppData\Local\Programs\MiKTeX\tex/latex/tools\xspace.sty
 Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\algorithm
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\algorithm
 .sty
 Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
 nment
 \@float@every@algorithm=\toks44
-\c@algorithm=\count338
+\c@algorithm=\count337
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algpseu
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algpseu
 docode.sty
 Package: algpseudocode 
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algorit
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algorit
 hmicx.sty
 Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
 
 Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
-\c@ALG@line=\count339
-\c@ALG@rem=\count340
-\c@ALG@nested=\count341
-\ALG@tlm=\skip86
-\ALG@thistlm=\skip87
-\c@ALG@Lnr=\count342
-\c@ALG@blocknr=\count343
-\c@ALG@storecount=\count344
-\c@ALG@tmpcounter=\count345
-\ALG@tmplength=\skip88
+\c@ALG@line=\count338
+\c@ALG@rem=\count339
+\c@ALG@nested=\count340
+\ALG@tlm=\skip85
+\ALG@thistlm=\skip86
+\c@ALG@Lnr=\count341
+\c@ALG@blocknr=\count342
+\c@ALG@storecount=\count343
+\c@ALG@tmpcounter=\count344
+\ALG@tmplength=\skip87
 )
 Document Style - pseudocode environments for use with the `algorithmicx' style
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/pgfplots\pgfplots.st
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/pgfplots\pgfplots.st
 y
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
 revision.tex)
 Package: pgfplots 2026/08/26 v1.18.3 Data Visualization (1.18.3)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\ti
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\ti
 kz.sty
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.s
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.s
 ty
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs
 .sty
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfu
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfu
 til-common.tex
 \pgfutil@everybye=\toks45
 \pgfutil@tempdima=\dimen262
 \pgfutil@tempdimb=\dimen263
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfu
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfu
 til-latex.def
-\pgfutil@abb=\box67
+\pgfutil@abb=\box66
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfr
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfr
 cs.code.tex
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.t
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.t
 ex)
 Package: pgfrcs 2026-08-01 v3.1.12 (3.1.12)
 ))
 Package: pgf 2026-08-01 v3.1.12 (3.1.12)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfco
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfco
 re.sty
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfs
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfs
 ys.sty
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
 fsys.code.tex
 Package: pgfsys 2026-08-01 v3.1.12 (3.1.12)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
 eys.code.tex
 \pgfkeys@pathtoks=\toks46
 \pgfkeys@temptoks=\toks47
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
 eyslibraryfiltered.code.tex
 \pgfkeys@tmptoks=\toks48
 ))
@@ -858,83 +852,83 @@ eyslibraryfiltered.code.tex
 \pgf@yd=\dimen273
 \w@pgf@writea=\write4
 \r@pgf@reada=\read3
-\c@pgf@counta=\count346
-\c@pgf@countb=\count347
-\c@pgf@countc=\count348
-\c@pgf@countd=\count349
+\c@pgf@counta=\count345
+\c@pgf@countb=\count346
+\c@pgf@countc=\count347
+\c@pgf@countd=\count348
 \t@pgf@toka=\toks49
 \t@pgf@tokb=\toks50
 \t@pgf@tokc=\toks51
-\pgf@sys@id@count=\count350
+\pgf@sys@id@count=\count349
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
 f.cfg
 File: pgf.cfg 2026-08-01 v3.1.12 (3.1.12)
 )
 Driver file for pgf: pgfsys-pdftex.def
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
 fsys-pdftex.def
 File: pgfsys-pdftex.def 2026-08-01 v3.1.12 (3.1.12)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
 fsys-common-pdf.def
 File: pgfsys-common-pdf.def 2026-08-01 v3.1.12 (3.1.12)
 )))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
 fsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgfsyssoftpath@smallbuffer@items=\count351
-\pgfsyssoftpath@bigbuffer@items=\count352
+\pgfsyssoftpath@smallbuffer@items=\count350
+\pgfsyssoftpath@bigbuffer@items=\count351
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
 fsysprotocol.code.tex
 File: pgfsysprotocol.code.tex 2026-08-01 v3.1.12 (3.1.12)
 ))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 core.code.tex
 Package: pgfcore 2026-08-01 v3.1.12 (3.1.12)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.c
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.c
 ode.tex
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathut
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathut
 il.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathpa
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathpa
 rser.code.tex
 \pgfmath@dimen=\dimen274
-\pgfmath@count=\count353
-\pgfmath@box=\box68
+\pgfmath@count=\count352
+\pgfmath@box=\box67
 \pgfmath@toks=\toks52
 \pgfmath@stack@operand=\toks53
 \pgfmath@stack@operation=\toks54
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
 nctions.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
 nctions.basic.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
 nctions.trigonometric.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
 nctions.random.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
 nctions.comparison.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
 nctions.base.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
 nctions.round.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
 nctions.misc.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
 nctions.integerarithmetics.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathca
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathca
 lc.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfl
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfl
 oat.code.tex
-\c@pgfmathroundto@lastzeros=\count354
+\c@pgfmathroundto@lastzeros=\count353
 ))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.co
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.co
 de.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 corepoints.code.tex
 File: pgfcorepoints.code.tex 2026-08-01 v3.1.12 (3.1.12)
 \pgf@picminx=\dimen275
@@ -952,117 +946,117 @@ File: pgfcorepoints.code.tex 2026-08-01 v3.1.12 (3.1.12)
 \pgf@zx=\dimen287
 \pgf@zy=\dimen288
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 corepathconstruct.code.tex
 File: pgfcorepathconstruct.code.tex 2026-08-01 v3.1.12 (3.1.12)
 \pgf@path@lastx=\dimen289
 \pgf@path@lasty=\dimen290
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 corepathusage.code.tex
 File: pgfcorepathusage.code.tex 2026-08-01 v3.1.12 (3.1.12)
 \pgf@shorten@end@additional=\dimen291
 \pgf@shorten@start@additional=\dimen292
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 corescopes.code.tex
 File: pgfcorescopes.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgfpic=\box69
-\pgf@hbox=\box70
-\pgf@layerbox@main=\box71
-\pgf@picture@serial@count=\count355
+\pgfpic=\box68
+\pgf@hbox=\box69
+\pgf@layerbox@main=\box70
+\pgf@picture@serial@count=\count354
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 coregraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2026-08-01 v3.1.12 (3.1.12)
 \pgflinewidth=\dimen293
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 coretransformations.code.tex
 File: pgfcoretransformations.code.tex 2026-08-01 v3.1.12 (3.1.12)
 \pgf@pt@x=\dimen294
 \pgf@pt@y=\dimen295
 \pgf@pt@temp=\dimen296
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 corequick.code.tex
 File: pgfcorequick.code.tex 2026-08-01 v3.1.12 (3.1.12)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 coreobjects.code.tex
 File: pgfcoreobjects.code.tex 2026-08-01 v3.1.12 (3.1.12)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 corepathprocessing.code.tex
 File: pgfcorepathprocessing.code.tex 2026-08-01 v3.1.12 (3.1.12)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 corearrows.code.tex
 File: pgfcorearrows.code.tex 2026-08-01 v3.1.12 (3.1.12)
 \pgfarrowsep=\dimen297
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 coreshade.code.tex
 File: pgfcoreshade.code.tex 2026-08-01 v3.1.12 (3.1.12)
 \pgf@max=\dimen298
-\pgf@sys@shading@range@num=\count356
-\pgf@shadingcount=\count357
+\pgf@sys@shading@range@num=\count355
+\pgf@shadingcount=\count356
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 coreimage.code.tex
 File: pgfcoreimage.code.tex 2026-08-01 v3.1.12 (3.1.12)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 coreexternal.code.tex
 File: pgfcoreexternal.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgfexternal@startupbox=\box72
+\pgfexternal@startupbox=\box71
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 corelayers.code.tex
 File: pgfcorelayers.code.tex 2026-08-01 v3.1.12 (3.1.12)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 coretransparency.code.tex
 File: pgfcoretransparency.code.tex 2026-08-01 v3.1.12 (3.1.12)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 corepatterns.code.tex
 File: pgfcorepatterns.code.tex 2026-08-01 v3.1.12 (3.1.12)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
 corerdf.code.tex
 File: pgfcorerdf.code.tex 2026-08-01 v3.1.12 (3.1.12)
 )))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
 uleshapes.code.tex
 File: pgfmoduleshapes.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgfnodeparttextbox=\box73
+\pgfnodeparttextbox=\box72
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
 uleplot.code.tex
 File: pgfmoduleplot.code.tex 2026-08-01 v3.1.12 (3.1.12)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pg
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pg
 fcomp-version-0-65.sty
 Package: pgfcomp-version-0-65 2026-08-01 v3.1.12 (3.1.12)
 \pgf@nodesepstart=\dimen299
 \pgf@nodesepend=\dimen300
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pg
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pg
 fcomp-version-1-18.sty
 Package: pgfcomp-version-1-18 2026-08-01 v3.1.12 (3.1.12)
 ))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor
 .sty
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkey
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkey
 s.sty
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
 eys.code.tex))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.c
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.c
 ode.tex))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgff
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgff
 or.code.tex
 Package: pgffor 2026-08-01 v3.1.12 (3.1.12)
 \pgffor@iter=\dimen301
@@ -1070,14 +1064,14 @@ Package: pgffor 2026-08-01 v3.1.12 (3.1.12)
 \pgffor@stack=\toks55
 \pgffor@toks=\toks56
 ))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
 tikz\tikz.code.tex
 Package: tikz 2026-08-01 v3.1.12 (3.1.12)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
 ibraryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgf@plot@mark@count=\count358
+\pgf@plot@mark@count=\count357
 \pgfplotmarksize=\dimen303
 )
 \tikz@lastx=\dimen304
@@ -1088,130 +1082,130 @@ File: pgflibraryplothandlers.code.tex 2026-08-01 v3.1.12 (3.1.12)
 \tikz@lastmovetoy=\dimen309
 \tikzleveldistance=\dimen310
 \tikzsiblingdistance=\dimen311
-\tikz@figbox=\box74
-\tikz@figbox@bg=\box75
-\tikz@tempbox=\box76
-\tikz@tempbox@bg=\box77
-\tikztreelevel=\count359
-\tikznumberofchildren=\count360
-\tikznumberofcurrentchild=\count361
-\tikz@fig@count=\count362
+\tikz@figbox=\box73
+\tikz@figbox@bg=\box74
+\tikz@tempbox=\box75
+\tikz@tempbox@bg=\box76
+\tikztreelevel=\count358
+\tikznumberofchildren=\count359
+\tikznumberofcurrentchild=\count360
+\tikz@fig@count=\count361
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
 ulematrix.code.tex
 File: pgfmodulematrix.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgfmatrixcurrentrow=\count363
-\pgfmatrixcurrentcolumn=\count364
-\pgf@matrix@numberofcolumns=\count365
+\pgfmatrixcurrentrow=\count362
+\pgfmatrixcurrentcolumn=\count363
+\pgf@matrix@numberofcolumns=\count364
 )
-\tikz@expandcount=\count366
+\tikz@expandcount=\count365
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
 tikz/libraries\tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2026-08-01 v3.1.12 (3.1.12)
 )))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
 code.tex
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsc
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsc
 ore.code.tex
 \t@pgfplots@toka=\toks57
 \t@pgfplots@tokb=\toks58
 \t@pgfplots@tokc=\toks59
 \pgfplots@tmpa=\dimen312
-\c@pgfplots@coordindex=\count367
-\c@pgfplots@scanlineindex=\count368
+\c@pgfplots@coordindex=\count366
+\c@pgfplots@scanlineindex=\count367
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfpl
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfpl
 otssysgeneric.code.tex))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfp
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfp
 lotslibrary.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcom
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcom
 patib\pgfplotsoldpgfsupp_loader.code.tex
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
 ibraryfpu.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcom
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcom
 patib\pgfplotsoldpgfsupp_pgfutil-common-lists.tex))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
 lotsutil.code.tex
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
 ture\pgfplotsliststructure.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
 ture\pgfplotsliststructureext.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
 ture\pgfplotsarray.code.tex
-\c@pgfplotsarray@tmp=\count369
+\c@pgfplotsarray@tmp=\count368
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
 ture\pgfplotsmatrix.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/numtable\
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/numtable\
 pgfplotstableshared.code.tex
-\c@pgfplotstable@counta=\count370
+\c@pgfplotstable@counta=\count369
 \t@pgfplotstable@a=\toks60
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
 ture\pgfplotsdeque.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
 lotsbinary.code.tex
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
 lotsbinary.data.code.tex))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
 lotsutil.verb.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfl
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfl
 ibrarypgfplots.surfshading.code.tex
-\c@pgfplotslibrarysurf@no=\count371
+\c@pgfplotslibrarysurf@no=\count370
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfli
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfli
 brarypgfplots.surfshading.pgfsys-pdftex.def)))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
 lotscolormap.code.tex
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
 lotscolor.code.tex))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotss
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotss
 tackedplots.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsp
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsp
 lothandlers.code.tex
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsm
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsm
 eshplothandler.code.tex
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsm
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsm
 eshplotimage.code.tex)))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
 scaling.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsc
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsc
 oordprocessing.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
 errorbars.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
 markers.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotst
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotst
 icks.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
 paths.code.tex)
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
 tikz/libraries\tikzlibrarydecorations.code.tex
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
 uledecorations.code.tex
 \pgfdecoratedcompleteddistance=\dimen313
 \pgfdecoratedremainingdistance=\dimen314
 \pgfdecoratedinputsegmentcompleteddistance=\dimen315
 \pgfdecoratedinputsegmentremainingdistance=\dimen316
 \pgf@decorate@distancetomove=\dimen317
-\pgf@decorate@repeatstate=\count372
+\pgf@decorate@repeatstate=\count371
 \pgfdecorationsegmentamplitude=\dimen318
 \pgfdecorationsegmentlength=\dimen319
 )
-\tikz@lib@dec@box=\box78
+\tikz@lib@dec@box=\box77
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
 tikz/libraries\tikzlibrarydecorations.pathmorphing.code.tex
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/deco
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/deco
 rations\pgflibrarydecorations.pathmorphing.code.tex))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
 tikz/libraries\tikzlibrarydecorations.pathreplacing.code.tex
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/deco
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/deco
 rations\pgflibrarydecorations.pathreplacing.code.tex))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikz
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikz
 librarypgfplots.contourlua.code.tex)
-\pgfplots@numplots=\count373
+\pgfplots@numplots=\count372
 \pgfplots@xmin@reg=\dimen320
 \pgfplots@xmax@reg=\dimen321
 \pgfplots@ymin@reg=\dimen322
@@ -1219,48 +1213,48 @@ librarypgfplots.contourlua.code.tex)
 \pgfplots@zmin@reg=\dimen324
 \pgfplots@zmax@reg=\dimen325
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
 tikz/libraries\tikzlibraryplotmarks.code.tex
 File: tikzlibraryplotmarks.code.tex 2026-08-01 v3.1.12 (3.1.12)
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
 ibraryplotmarks.code.tex
 File: pgflibraryplotmarks.code.tex 2026-08-01 v3.1.12 (3.1.12)
 )))
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikz
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikz
 librarypgfplots.groupplots.code.tex
-\pgfplots@group@current@plot=\count374
-\pgfplots@group@current@row=\count375
-\pgfplots@group@current@column=\count376
+\pgfplots@group@current@plot=\count373
+\pgfplots@group@current@row=\count374
+\pgfplots@group@current@column=\count375
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
 tikz/libraries\tikzlibrarycalc.code.tex
 File: tikzlibrarycalc.code.tex 2026-08-01 v3.1.12 (3.1.12)
 ))
-\c@property=\count377
+\c@property=\count376
 Class acmart Info: Suppressing bibformat on input line 20.
 Package hyperref Info: Option `pdfdisplaydoctitle' set `true' on input line 29.
 
-\c@theorem=\count378
+\c@theorem=\count377
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/preprint\balance.sty
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/preprint\balance.sty
 Package: balance 1999/02/23 4.3 (PWD)
 \oldvsize=\dimen326
 ) Excluding comment 'screenonly' Include comment 'printonly'
-Excluding comment 'anonsuppress' Excluding comment 'acks'
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\l3backend-p
+Include comment 'anonsuppress'
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\l3backend-p
 dftex.def
 File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count379
+\l__color_backend_stack_int=\count378
 )
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-sync/paper/main.aux)
+(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/nxlmi/m/it on input line 29.
 LaTeX Font Info:    Trying to load font information for OML+nxlmi on input line
  29.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/newtx\omlnxlmi.fd
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/newtx\omlnxlmi.fd
 File: omlnxlmi.fd 2013/11/19 Fontinst v1.933 font definitions for OML/nxlmi.
 )
 LaTeX Font Info:    ... okay on input line 29.
@@ -1278,7 +1272,7 @@ LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 29.
 LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 
 29.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/newtx\untxexa.fd
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/newtx\untxexa.fd
 File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
 )
 LaTeX Font Info:    ... okay on input line 29.
@@ -1290,7 +1284,7 @@ LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 29.
 LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line
  29.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/newtx\lmsntxsy.fd
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/newtx\lmsntxsy.fd
 File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
 )
 LaTeX Font Info:    ... okay on input line 29.
@@ -1298,7 +1292,7 @@ LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 29.
 LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input lin
 e 29.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/newtx\lmxntxexx.fd
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/newtx\lmxntxexx.fd
 File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
 )
 LaTeX Font Info:    ... okay on input line 29.
@@ -1307,7 +1301,7 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 LaTeX Font Info:    Trying to load font information for OT1+LinuxLibertineT-TLF
  on input line 29.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/libertine\ot1linuxli
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/libertine\ot1linuxli
 bertinet-tlf.fd
 File: OT1LinuxLibertineT-TLF.fd 2017/03/20 (autoinst) Font definitions for OT1/
 LinuxLibertineT-TLF.
@@ -1333,19 +1327,19 @@ LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
 LaTeX Font Info:    Trying to load font information for U+msa on input line 29.
 
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 29.
 
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 
 29.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/newtx\untxmia.fd
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/newtx\untxmia.fd
 File: untxmia.fd 2024/04/09 Fontinst v1.933 font definitions for U/ntxmia.
 )
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
@@ -1355,7 +1349,7 @@ LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
 LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 
 29.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/newtx\untxsym.fd
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/newtx\untxsym.fd
 File: untxsym.fd 2023/08/16 Fontinst v1.933 font definitions for U/ntxsym.
 )
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
@@ -1365,7 +1359,7 @@ LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
 LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 
 29.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/newtx\untxsyc.fd
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/newtx\untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 )
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
@@ -1401,34 +1395,34 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 Package hyperref Info: Link coloring OFF on input line 29.
 
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-sync/paper/main.out)
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-sync/paper/main.out)
+(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/main.out)
+(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/main.out)
 \@outlinefile=\write5
 \openout5 = `main.out'.
 
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf
+(<home>\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf
 .mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count380
+\scratchcounter=\count379
 \scratchdimen=\dimen327
-\scratchbox=\box79
-\nofMPsegments=\count381
-\nofMParguments=\count382
+\scratchbox=\box78
+\nofMPsegments=\count380
+\nofMParguments=\count381
 \everyMPshowfont=\toks61
-\MPscratchCnt=\count383
+\MPscratchCnt=\count382
 \MPscratchDim=\dimen328
-\MPnumerator=\count384
-\makeMPintoPDFobject=\count385
+\MPnumerator=\count383
+\makeMPintoPDFobject=\count384
 \everyMPtoPDFconversion=\toks62
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopd
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopd
 f-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 85.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sy
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sy
 s.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
@@ -1466,9 +1460,9 @@ File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-\c@mv@tabular=\count386
-\c@mv@boldtabular=\count387
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/upquote\upquote.sty
+\c@mv@tabular=\count385
+\c@mv@boldtabular=\count386
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/upquote\upquote.sty
 Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verba
 tim
 )
@@ -1480,214 +1474,194 @@ enefit from \pgfplotsset{compat=1.18} (current compat level: 1.16).
 
 Excluding 'CCSXML' comment.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 17.28pt on input line 52.
+(Font)              scaled to size 17.28pt on input line 50.
 LaTeX Font Info:    Trying to load font information for T1+LinuxBiolinumT-TLF o
-n input line 52.
+n input line 50.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/libertine\t1linuxbio
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/libertine\t1linuxbio
 linumt-tlf.fd
 File: T1LinuxBiolinumT-TLF.fd 2017/03/20 (autoinst) Font definitions for T1/Lin
 uxBiolinumT-TLF.
 )
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 17.28pt on input line 52.
+(Font)              scaled to size 17.28pt on input line 50.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxBiolinumT-TLF' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/b/n' will be
-(Font)              scaled to size 17.28pt on input line 52.
+(Font)              scaled to size 17.28pt on input line 50.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/b/sc' will be
-(Font)              scaled to size 17.28pt on input line 52.
+(Font)              scaled to size 17.28pt on input line 50.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 12.0pt on input line 52.
+(Font)              scaled to size 12.0pt on input line 50.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 10.0pt on input line 52.
+(Font)              scaled to size 10.0pt on input line 50.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 9.0pt on input line 52.
+(Font)              scaled to size 9.0pt on input line 50.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 10.95pt on input line 52.
+(Font)              scaled to size 10.95pt on input line 50.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/sc' will be
-(Font)              scaled to size 9.0pt on input line 52.
+(Font)              scaled to size 9.0pt on input line 50.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 52.
+(Font)              scaled to size 9.0pt on input line 50.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxLibertineT-TLF' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 6.6pt on input line 52.
+(Font)              scaled to size 6.6pt on input line 50.
 LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
-(Font)              scaled to size 9.0pt on input line 52.
+(Font)              scaled to size 9.0pt on input line 50.
 LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
-(Font)              scaled to size 6.6pt on input line 52.
+(Font)              scaled to size 6.6pt on input line 50.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 9.0pt on input line 52.
+(Font)              scaled to size 9.0pt on input line 50.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 6.6pt on input line 52.
+(Font)              scaled to size 6.6pt on input line 50.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 9.0pt on input line 52.
+(Font)              scaled to size 9.0pt on input line 50.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 6.6pt on input line 52.
+(Font)              scaled to size 6.6pt on input line 50.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 9.0pt on input line 52.
+(Font)              scaled to size 9.0pt on input line 50.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 6.6pt on input line 52.
+(Font)              scaled to size 6.6pt on input line 50.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 9.0pt on input line 52.
+(Font)              scaled to size 9.0pt on input line 50.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 6.6pt on input line 52.
+(Font)              scaled to size 6.6pt on input line 50.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 9.0pt on input line 52.
+(Font)              scaled to size 9.0pt on input line 50.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 6.6pt on input line 52.
+(Font)              scaled to size 6.6pt on input line 50.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 9.0pt on input line 52.
+(Font)              scaled to size 9.0pt on input line 50.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 6.6pt on input line 52.
+(Font)              scaled to size 6.6pt on input line 50.
 LaTeX Font Info:    Trying to load font information for TS1+LinuxLibertineT-TLF
- on input line 52.
+ on input line 50.
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/libertine\ts1linuxli
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/libertine\ts1linuxli
 bertinet-tlf.fd
 File: TS1LinuxLibertineT-TLF.fd 2017/03/20 (autoinst) Font definitions for TS1/
 LinuxLibertineT-TLF.
 )
 LaTeX Font Info:    Font shape `TS1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 52.
+(Font)              scaled to size 9.0pt on input line 50.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxLibertineT-TLF' (encoding: TS1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 9.0pt on input line 52.
+(Font)              scaled to size 9.0pt on input line 50.
 
-Overfull \hbox (2.09053pt too wide) in paragraph at lines 52--52
+Overfull \hbox (2.09053pt too wide) in paragraph at lines 50--50
 \TS1/LinuxLibertineT-TLF/m/n/9 (-20) ˆ \T1/LinuxLibertineT-TLF/b/n/9 (-20) Se-c
 u-rity and pri-vacy $\LMS/ntxsy/m/n/9 !$ \T1/LinuxLibertineT-TLF/b/n/9 (-20) Pr
 i-vacy pro-tec-tions\T1/LinuxLibertineT-TLF/m/n/9 (-20) ; \T1/LinuxLibertineT-T
 LF/m/it/9 (-20) Privacy-preserving
  []
 
+[1.1{<home>/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_jtta5h
+.enc}{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine
+/lbtn_25tcsq.enc}
 
-Overfull \hbox (2.45955pt too wide) in paragraph at lines 77--78
+{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn
+_nh77jq.enc}{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/li
+bertine/lbtn_76gpa5.enc}{<home>/AppData/Local/Programs/MiKTeX/fonts/
+enc/dvips/libertine/lbtn_ncsllp.enc}{<home>/AppData/Local/Programs/M
+iKTeX/fonts/enc/dvips/libertine/lbtn_oexx6f.enc}{<home>/AppData/Loca
+l/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_naooyc.enc}{<home>/
+AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_7grukw.enc}]
+Overfull \hbox (2.45955pt too wide) in paragraph at lines 75--76
 \T1/LinuxLibertineT-TLF/m/it/9 (-20) Local in-ter-ven-tion and con-tex-tual de-
 ci-sions. \T1/LinuxLibertineT-TLF/m/n/9 (-20) Casper com-bines browser-
  []
 
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 6.0pt on input line 78.
-[1.1{C:/Users/Nicholas/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Use
-rs/Nicholas/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_76gpa5
-.enc}{C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine
-/lbtn_jtta5h.enc}{C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/enc/dvi
-ps/libertine/lbtn_25tcsq.enc}
-
-{C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn
-_nh77jq.enc}{C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/li
-bertine/lbtn_ncsllp.enc}{C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/
-enc/dvips/libertine/lbtn_oexx6f.enc}{C:/Users/Nicholas/AppData/Local/Programs/M
-iKTeX/fonts/enc/dvips/libertine/lbtn_naooyc.enc}{C:/Users/Nicholas/AppData/Loca
-l/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_7grukw.enc}]
-LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 90
+LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 88
 .
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\t1zi4.fd
+(<home>\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\t1zi4.fd
 File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
 )
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 9.0pt on input line 90.
+(Font)              scaled to size 9.0pt on input line 88.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `zi4' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Overfull \hbox (2.62936pt too wide) in paragraph at lines 90--91
+Overfull \hbox (3.02536pt too wide) in paragraph at lines 88--89
 \T1/LinuxLibertineT-TLF/m/n/9 (-20) sent through page \T1/zi4/m/n/9 fetch \T1/L
 inuxLibertineT-TLF/m/n/9 (-20) and asyn-chro-nous \T1/zi4/m/n/9 XMLHttpRequest 
-\T1/LinuxLibertineT-TLF/m/n/9 (-20) (XHR).
+\T1/LinuxLibertineT-TLF/m/n/9 (-20) (XHR),
  []
 
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 96.
+(Font)              scaled to size 8.0pt on input line 94.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 97.
+(Font)              scaled to size 8.0pt on input line 95.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 6.0pt on input line 97.
+(Font)              scaled to size 6.0pt on input line 95.
 LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
-(Font)              scaled to size 8.0pt on input line 97.
+(Font)              scaled to size 8.0pt on input line 95.
 LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
-(Font)              scaled to size 6.0pt on input line 97.
+(Font)              scaled to size 6.0pt on input line 95.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 8.0pt on input line 97.
+(Font)              scaled to size 8.0pt on input line 95.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 6.0pt on input line 97.
+(Font)              scaled to size 6.0pt on input line 95.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 8.0pt on input line 97.
+(Font)              scaled to size 8.0pt on input line 95.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 6.0pt on input line 97.
+(Font)              scaled to size 6.0pt on input line 95.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 8.0pt on input line 97.
+(Font)              scaled to size 8.0pt on input line 95.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 6.0pt on input line 97.
+(Font)              scaled to size 6.0pt on input line 95.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 8.0pt on input line 97.
+(Font)              scaled to size 8.0pt on input line 95.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 6.0pt on input line 97.
+(Font)              scaled to size 6.0pt on input line 95.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 8.0pt on input line 97.
+(Font)              scaled to size 8.0pt on input line 95.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 6.0pt on input line 97.
+(Font)              scaled to size 6.0pt on input line 95.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 8.0pt on input line 97.
+(Font)              scaled to size 8.0pt on input line 95.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 6.0pt on input line 97.
+(Font)              scaled to size 6.0pt on input line 95.
 
-Underfull \hbox (badness 10000) in paragraph at lines 101--101
+Underfull \hbox (badness 10000) in paragraph at lines 99--99
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Sections []7.1.7[],
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 102--102
+Underfull \hbox (badness 10000) in paragraph at lines 100--100
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Sections []7.3[],
  []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 108--109
-[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Measured on de-tec-tor lay-ers: mask-ing
- pre-vents 0.545
- []
-
-
-Underfull \hbox (badness 2096) in paragraph at lines 108--109
-\T1/LinuxLibertineT-TLF/m/n/8 (+20) against 0.413 for plain WARN, bounded by sp
-an re-call;
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
 
 <figures/architecture-current.pdf, id=255, 869.16718pt x 422.53859pt>
 File: figures/architecture-current.pdf Graphic file (type pdf)
 <use figures/architecture-current.pdf>
 Package pdftex.def Info: figures/architecture-current.pdf  used on input line 1
-20.
+18.
 (pdftex.def)             Requested size: 506.295pt x 246.12993pt.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/sc' will be
-(Font)              scaled to size 9.0pt on input line 121.
+(Font)              scaled to size 9.0pt on input line 119.
 
-
-Class acmart Warning: A possible image without description on input line 123.
+Class acmart Warning: A possible image without description on input line 121.
 
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 130.
+put line 128.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 6.6pt on input line 135.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
@@ -1698,79 +1672,61 @@ LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 6.6pt on input line 136.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 5.5pt on input line 136.
-LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 157.
-LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 7.0pt on input line 157.
-[2.2{C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolat
-a/i4-t1-4.enc}{C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/
-libertine/lbtn_kijugd.enc}]
-Overfull \hbox (1.76465pt too wide) detected at line 166
+
+Overfull \hbox (1.76465pt too wide) detected at line 170
 [][][]\OML/nxlmi/m/it/9 ^^Y\LMS/ntxsy/m/n/9 ¹\OML/nxlmi/m/it/9 f\LMS/ntxsy/m/n/
 9 º \U/ntxmia/m/it/9 = []
  []
 
-
-Underfull \vbox (badness 1448) has occurred while \output is active []
-
-LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/sc' will be
-(Font)              scaled to size 7.0pt on input line 181.
- [3.3{C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine
-/lbtn_omcwp2.enc}]
+LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
+(Font)              scaled to size 9.0pt on input line 170.
+LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
+(Font)              scaled to size 7.0pt on input line 170.
+[2.2{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolat
+a/i4-t1-4.enc}]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-
-Underfull \vbox (badness 5908) has occurred while \output is active []
-
- [4.4{C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine
-/lbtn_tlukpt.enc} <F:/Git-Worktrees/Privoke-Research-Project/wt-paper-sync/pape
-r/figures/architecture-current.pdf>]
-Overfull \hbox (2.90251pt too wide) in paragraph at lines 245--246
-\T1/LinuxLibertineT-TLF/m/n/9 (-20) up-date or teleme-try ser-vice is served or
- ap-plied only if $[]\LMS/ntxsy/m/n/9 ¹\OML/nxlmi/m/it/9 q\LMS/ntxsy/m/n/9 º 2
- []
-
-
-Overfull \hbox (9.61386pt too wide) in paragraph at lines 248--249
-\T1/LinuxLibertineT-TLF/m/n/9 (-20) prompts re-duces sen-si-tive trans-mis-sion
- when $[]\LMS/ntxsy/m/n/9 ¹\OML/nxlmi/m/it/9 I\LMS/ntxsy/m/n/9 º \OML/nxlmi/m/i
-t/9 > []\LMS/ntxsy/m/n/9 ¹[]º$\T1/LinuxLibertineT-TLF/m/n/9 (-20) ,
- []
-
-[5.5]
+LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/sc' will be
+(Font)              scaled to size 7.0pt on input line 183.
+ [3.3{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine
+/lbtn_omcwp2.enc}] [4.4{<home>/AppData/Local/Programs/MiKTeX/fonts/e
+nc/dvips/libertine/lbtn_tlukpt.enc}{<home>/AppData/Local/Programs/Mi
+KTeX/fonts/enc/dvips/libertine/lbtn_kijugd.enc} <F:/Git-Worktrees/Privoke-Resea
+rch-Project/wt-asiaccs-s9/paper/figures/architecture-current.pdf>] [5.5]
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 8.0pt on input line 269.
+(Font)              scaled to size 8.0pt on input line 275.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 6.0pt on input line 269.
+(Font)              scaled to size 6.0pt on input line 275.
 
-Overfull \hbox (1.06345pt too wide) in paragraph at lines 269--282
+Overfull \hbox (1.06345pt too wide) in paragraph at lines 275--292
  [][] 
  []
 
-
-Overfull \hbox (5.83533pt too wide) in paragraph at lines 289--290
+[6.6]
+Overfull \hbox (5.83533pt too wide) in paragraph at lines 299--300
 \T1/LinuxLibertineT-TLF/m/n/9 (-20) note source an-no-ta-tion pres-ence, re-por
 ted sep-a-rately from contextual-
  []
 
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
-(Font)              scaled to size 9.0pt on input line 305.
+(Font)              scaled to size 9.0pt on input line 315.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
-(Font)              scaled to size 6.6pt on input line 305.
+(Font)              scaled to size 6.6pt on input line 315.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
-(Font)              scaled to size 5.5pt on input line 305.
-[6.6{C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/
-lbtn_fygcup.enc}]
-Overfull \hbox (4.37003pt too wide) in paragraph at lines 318--320
+(Font)              scaled to size 5.5pt on input line 315.
+
+Overfull \hbox (4.37003pt too wide) in paragraph at lines 328--330
 \T1/LinuxLibertineT-TLF/m/n/9 (-20) each re-ported with a Wil-son 95% in-ter-va
 l. Base-line de-tec-tion $\LMS/ntxsy/m/n/9 jf\OML/nxlmi/m/it/9 d\LMS/ntxsy/m/n/
 9 ¹\OML/nxlmi/m/it/9 x\LMS/ntxsy/m/n/9 º \U/ntxmia/m/it/9 =
  []
 
+[7.7{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/
+lbtn_fygcup.enc}]
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/it' will be
-(Font)              scaled to size 9.0pt on input line 334.
+(Font)              scaled to size 9.0pt on input line 344.
 
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-sync/paper/figures/plot-agr
+(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/figures/plot-agr
 eement.tex
 Package pgfplots info on input line 13: Using 'lua backend=false' for axis: x c
 oord trafo unsupported.
@@ -1790,41 +1746,50 @@ PGFPlots: reading {figures/data/presence.csv}
 PGFPlots: reading {figures/data/presence.csv}
 )
 LaTeX Font Info:    Font shape `T1/zi4/b/n' will be
-(Font)              scaled to size 9.0pt on input line 339.
+(Font)              scaled to size 9.0pt on input line 349.
 
 
-Class acmart Warning: A possible image without description on input line 341.
+Class acmart Warning: A possible image without description on input line 351.
 
-[7.7]
-Underfull \hbox (badness 1184) in paragraph at lines 384--384
+
+Underfull \vbox (badness 1803) has occurred while \output is active []
+
+ [8.8]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Overfull \hbox (11.4164pt too wide) in paragraph at lines 390--391
+\T1/LinuxLibertineT-TLF/m/n/9 (-20) bod-ies and layer er-rors fall back to the 
+orig-i-nal body. WARN+CONFIRM
+ []
+
+
+Underfull \hbox (badness 1184) in paragraph at lines 394--394
 \T1/LinuxLibertineT-TLF/b/n/9 (+20) 238 clean de-vel-op-ment prompts (regex and
  NER only).
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 397--397
+Underfull \hbox (badness 10000) in paragraph at lines 407--407
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Masked chars out-side
  []
 
-[8.8]
-Overfull \hbox (5.42838pt too wide) in paragraph at lines 412--429
+
+Underfull \vbox (badness 2556) has occurred while \output is active []
+
+ [9.9]
+Overfull \hbox (5.42838pt too wide) in paragraph at lines 422--439
  [][] 
  []
 
 
-Overfull \hbox (5.95581pt too wide) in paragraph at lines 431--432
-\T1/LinuxLibertineT-TLF/m/it/9 (-20) Results. \T1/LinuxLibertineT-TLF/m/n/9 (-2
-0) Base-line pro-tec-tion was 8,299 of 8,646 un-trans-formed prompts
- []
-
-
-Overfull \hbox (1.42484pt too wide) in paragraph at lines 442--443
+Overfull \hbox (1.42484pt too wide) in paragraph at lines 452--453
 []\T1/LinuxLibertineT-TLF/m/n/9 (-20) Full-model con-tin-u-a-tion im-proved joi
 nt and allowed-action agree-
  []
 
 
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-sync/paper/figures/plot-con
+(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/figures/plot-con
 tinuation.tex
 Package pgfplots info on input line 13: Using 'lua backend=false' for axis: x c
 oord trafo unsupported.
@@ -1834,27 +1799,24 @@ PGFPlots: reading {figures/data/continuation.csv}
 PGFPlots: reading {figures/data/continuation.csv}
 )
 
-Class acmart Warning: A possible image without description on input line 449.
+Class acmart Warning: A possible image without description on input line 459.
 
-
-Underfull \vbox (badness 3049) has occurred while \output is active []
-
- [9.9]
-[10.10] (F:/Git-Worktrees/Privoke-Research-Project/wt-paper-sync/paper/main.bbl
-[11.11]
+[10.10] [11.11]
+(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/main.bbl
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
 (Font)              scaled to size 7.3pt on input line 67.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 7.3pt on input line 67.
 LaTeX Info: Redefining \tempurl on input line 80.
+
+[12.12]
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 7.0pt on input line 96.
 LaTeX Info: Redefining \tempurl on input line 113.
 
-Underfull \hbox (badness 5147) in paragraph at lines 106--116
-\T1/LinuxLibertineT-TLF/m/n/7 (+20) back-ers, warns own staff about chat-bots. 
- \T1/LinuxLibertineT-TLF/m/it/7 (+20) Reuters (Tech-nol-ogy) \T1/LinuxLibertine
-T-TLF/m/n/7 (+20) (06
+Underfull \hbox (badness 5563) in paragraph at lines 106--116
+[]\T1/LinuxLibertineT-TLF/m/n/7 (+20) Jeffrey Dastin and Anna Tong. 2023.  Fo-c
+us: Google, one of AI's
  []
 
 LaTeX Info: Redefining \tempurl on input line 222.
@@ -1868,7 +1830,7 @@ GPT Among Em-ploy-
  []
 
 
-Underfull \hbox (badness 2922) in paragraph at lines 286--297
+Underfull \hbox (badness 3138) in paragraph at lines 286--297
 \T1/LinuxLibertineT-TLF/m/n/7 (+20) ees Af-ter Sen-si-tive Code Leak.  \T1/Linu
 xLibertineT-TLF/m/it/7 (+20) Forbes Busi-ness \T1/LinuxLibertineT-TLF/m/n/7 (+2
 0) (05 2023).   []$https :
@@ -1890,165 +1852,167 @@ Underfull \hbox (badness 10000) in paragraph at lines 353--365
 VPR2021 / html / Yan _ Positive -[] Congruent _
  []
 
-
+)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-)
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/sc' will be
-(Font)              scaled to size 8.0pt on input line 516.
+(Font)              scaled to size 8.0pt on input line 526.
 
-Underfull \hbox (badness 10000) in paragraph at lines 516--516
+Underfull \hbox (badness 10000) in paragraph at lines 526--526
 []|\T1/LinuxLibertineT-TLF/m/sc/8 (+20) PriVoke \T1/LinuxLibertineT-TLF/m/n/8 (
 +20) de-fense or
  []
 
 
-Underfull \hbox (badness 5563) in paragraph at lines 518--518
+Underfull \hbox (badness 5563) in paragraph at lines 528--528
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Local in-spec-tion can-
  []
 
 
-Underfull \hbox (badness 3168) in paragraph at lines 518--518
+Underfull \hbox (badness 3168) in paragraph at lines 528--528
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) cels BLOCK re-quests;
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 519--519
+Underfull \hbox (badness 10000) in paragraph at lines 529--529
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Prompt-evasion
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 519--519
+Underfull \hbox (badness 10000) in paragraph at lines 529--529
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Shared nor-mal-iza-tion
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 519--519
+Underfull \hbox (badness 10000) in paragraph at lines 529--529
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) feeds all de-tec-tors;
  []
 
 
-Underfull \hbox (badness 1496) in paragraph at lines 519--520
+Underfull \hbox (badness 1496) in paragraph at lines 529--530
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Section []7.2[]: 2.99% ASR
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 520--520
+Underfull \hbox (badness 10000) in paragraph at lines 530--530
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Stale, re-played
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 520--520
+Underfull \hbox (badness 10000) in paragraph at lines 530--530
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) or du-pli-cate
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 520--520
+Underfull \hbox (badness 10000) in paragraph at lines 530--530
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) and-swap; receipt-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 520--520
+Underfull \hbox (badness 10000) in paragraph at lines 530--530
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) keyed idem-po-tent
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 521--521
+Underfull \hbox (badness 10000) in paragraph at lines 531--531
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Malformed
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 521--521
+Underfull \hbox (badness 10000) in paragraph at lines 531--531
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) or ex-ces-sive
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 521--521
+Underfull \hbox (badness 10000) in paragraph at lines 531--531
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) and cu-mu-la-tive drift
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 521--521
+Underfull \hbox (badness 10000) in paragraph at lines 531--531
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) bounds, guard and
  []
 
 
-Underfull \hbox (badness 2689) in paragraph at lines 521--522
+Underfull \hbox (badness 2689) in paragraph at lines 531--532
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) re-jected 35 of 35 mal-
  []
 
 
-Underfull \hbox (badness 3930) in paragraph at lines 521--522
+Underfull \hbox (badness 3930) in paragraph at lines 531--532
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) formed, non-finite and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 522--522
+Underfull \hbox (badness 10000) in paragraph at lines 532--532
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Unauthorized
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 523--523
+Underfull \hbox (badness 10000) in paragraph at lines 533--533
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) User who ig-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 523--523
+Underfull \hbox (badness 10000) in paragraph at lines 533--533
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) WARN for-wards the
  []
 
 
-Underfull \hbox (badness 7256) in paragraph at lines 523--524
+Underfull \hbox (badness 7256) in paragraph at lines 533--534
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Section []7.1.8[]: mask-ing
  []
 
 
-Underfull \hbox (badness 7558) in paragraph at lines 523--524
+Underfull \hbox (badness 7558) in paragraph at lines 533--534
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) pre-vents 0.545 against
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 524--524
+Underfull \hbox (badness 10000) in paragraph at lines 534--534
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Compromised
  []
 
 
-Overfull \hbox (1.06346pt too wide) in paragraph at lines 514--527
+Overfull \hbox (1.06346pt too wide) in paragraph at lines 524--537
  [][] 
  []
 
-[12.12]
-Overfull \hbox (14.42734pt too wide) in paragraph at lines 546--547
+[13.13]
+Overfull \hbox (14.42734pt too wide) in paragraph at lines 556--557
 \T1/LinuxLibertineT-TLF/m/n/9 (-20) re-vi-sion \T1/zi4/m/n/9 4a13e9f \T1/LinuxL
 ibertineT-TLF/m/n/9 (-20) (236 annotation-positive, 262 annotation-negative) [[
 ]].
  []
 
-[13.13]
-Overfull \hbox (15.45134pt too wide) in paragraph at lines 607--608
+
+Underfull \vbox (badness 6396) has occurred while \output is active []
+
+ [14.14]
+Overfull \hbox (15.45134pt too wide) in paragraph at lines 617--618
 []\T1/LinuxLibertineT-TLF/m/n/9 (-20) The repos-i-tory lo-ca-tors for these re-
 tained units are $\T1/zi4/m/n/9 paper / research /
  []
 
 
-Overfull \hbox (26.64398pt too wide) in paragraph at lines 607--608
+Overfull \hbox (26.64398pt too wide) in paragraph at lines 617--618
 \T1/zi4/m/n/9 controlled -[] studies -[] 20261014 . md$\T1/LinuxLibertineT-TLF/
 m/n/9 (-20) , $\T1/zi4/m/n/9 pipeline -[] comparison -[] 20261014 .
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 618--619
+Underfull \hbox (badness 10000) in paragraph at lines 628--629
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Pinned BERT re-lease or
  []
 
-[14.14]
-Overfull \hbox (13.37218pt too wide) in paragraph at lines 655--656
+[15.15]
+Overfull \hbox (13.37218pt too wide) in paragraph at lines 665--666
 \T1/LinuxLibertineT-TLF/m/n/9 (-20) stalled ev-i-dence records are $\T1/zi4/m/n
 /9 installed -[] client -[] evidence -[] 20261014 .
  []
 
 
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-sync/paper/figures/plot-lat
+(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/figures/plot-lat
 ency.tex
 Package pgfplots info on input line 15: Using 'lua backend=false' for axis: ymo
 de=log unsupported (yet).
@@ -2059,79 +2023,79 @@ PGFPlots: reading {figures/data/latency.csv}
 PGFPlots: reading {figures/data/latency.csv}
 )
 
-Class acmart Warning: A possible image without description on input line 704.
+Class acmart Warning: A possible image without description on input line 714.
 
-[15.15]
-Overfull \hbox (11.8336pt too wide) in paragraph at lines 712--713
+
+Overfull \hbox (11.8336pt too wide) in paragraph at lines 722--723
 \T1/zi4/m/n/9 detector -[] precision -[] followup -[] 20261024 . md$\T1/LinuxLi
 bertineT-TLF/m/n/9 (-20) ). Some pinned check-
  []
 
-
-Overfull \hbox (6.627pt too wide) in paragraph at lines 754--755
+[16.16]
+Overfull \hbox (6.627pt too wide) in paragraph at lines 764--765
 \T1/LinuxLibertineT-TLF/m/n/9 (-20) This ap-pen-dix de-fines the con-trols eval
 -u-ated in Sec-tions []7.1.3[] and []7.1.5[].
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 758--758
+Underfull \hbox (badness 10000) in paragraph at lines 768--768
 []\T1/LinuxLibertineT-TLF/b/n/9 (+20) Table 14: |Detector-layer annotation-pres
 ence counts
  []
 
-[16.16]
+[17.17]
+Underfull \vbox (badness 1783) has occurred while \output is active []
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [17.17]
+ [18.18]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 860--860
+Underfull \hbox (badness 10000) in paragraph at lines 870--870
 []\T1/LinuxLibertineT-TLF/b/n/9 (+20) Table 16: |Development-only union ab-la-t
 ion (re-
  []
 
 
-Overfull \hbox (6.88353pt too wide) in paragraph at lines 876--877
+Overfull \hbox (6.88353pt too wide) in paragraph at lines 886--887
 []\T1/LinuxLibertineT-TLF/m/it/9 (-20) Reproduction. $\T1/zi4/m/n/9 evaluation 
 / evaluate _ installed _ detectors . py$
  []
 
 
-Overfull \hbox (19.5112pt too wide) in paragraph at lines 876--877
+Overfull \hbox (19.5112pt too wide) in paragraph at lines 886--887
 \T1/zi4/m/n/9 b7e716c3 \T1/LinuxLibertineT-TLF/m/n/9 (-20) with de-vel-op-ment 
 record \T1/zi4/m/n/9 c8ceaacc \T1/LinuxLibertineT-TLF/m/n/9 (-20) (pull re-ques
 t 5); $\T1/zi4/m/n/9 detector -[]
  []
 
 
-Overfull \hbox (2.04524pt too wide) in paragraph at lines 876--877
+Overfull \hbox (2.04524pt too wide) in paragraph at lines 886--887
 \T1/zi4/m/n/9 precision -[] heldout -[] 20261025 . md$ \T1/LinuxLibertineT-TLF/
 m/n/9 (-20) lists the branches, com-mits and
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [18.18]
+[19.19]
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 8.0pt on input line 895.
+(Font)              scaled to size 8.0pt on input line 905.
 
-Overfull \hbox (1.48619pt too wide) in paragraph at lines 927--928
+Overfull \hbox (1.48619pt too wide) in paragraph at lines 937--938
 \T1/LinuxLibertineT-TLF/m/n/9 (-20) the host Python en-vi-ron-ment with spaCy 3
 .7.5 and \T1/zi4/m/n/9 en_core_web_sm
  []
 
-[19.19]
+[20.20]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [20.20]
-[21.21]
-Overfull \hbox (16.97719pt too wide) in paragraph at lines 1049--1050
+ [21.21]
+Overfull \hbox (16.97719pt too wide) in paragraph at lines 1059--1060
 \T1/zi4/m/n/9 update -[] security -[] 20261116 . md$ \T1/LinuxLibertineT-TLF/m/
 n/9 (-20) and $\T1/zi4/m/n/9 warn -[] intervention -[] 20261116 .
  []
 
+[22.22]
 
 Class acmart Warning: Some images may lack descriptions.
 (acmart)              ACM is committed to complying with the upcoming US ADA ht
@@ -2154,15 +2118,15 @@ Class acmart Warning: ACM reference format is mandatory
 (acmart)              \settopmatter command..
 
 
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-pdfdo
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-pdfdo
 c.def
 File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
 )
-(C:\Users\Nicholas\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-utf8.
+(<home>\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-utf8.
 def
 File: se-utf8.def 2019/11/29 v1.12 stringenc: UTF-8
-) [22.22]
-(F:/Git-Worktrees/Privoke-Research-Project/wt-paper-sync/paper/main.aux)
+) [23.23]
+(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/main.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
@@ -2171,39 +2135,36 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: C67BB6CD8A469657CC00CC2BB8879EB1;8577.
  ) 
 Here is how much of TeX's memory you used:
- 44163 strings out of 467392
- 981439 string characters out of 5404181
- 1538158 words of memory out of 5000000
- 71629 multiletter control sequences out of 15000+600000
- 882923 words of font info for 645 fonts, out of 8000000 for 9000
+ 44133 strings out of 467392
+ 980588 string characters out of 5404181
+ 1528982 words of memory out of 5000000
+ 71628 multiletter control sequences out of 15000+600000
+ 875236 words of font info for 626 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
- 107i,19n,131p,1950b,2631s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsola
-ta/Inconsolata-zi4b.pfb><C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/
-type1/public/inconsolata/Inconsolata-zi4r.pfb><C:/Users/Nicholas/AppData/Local/
-Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathMI.pfb><C:/Users/Nicholas
-/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathMI5.pfb><C
-:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/Liberti
-neMathMI7.pfb><C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/type1/publ
-ic/newtx/LibertineMathRM.pfb><C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/f
-onts/type1/public/libertine/LinBiolinumT.pfb><C:/Users/Nicholas/AppData/Local/P
-rograms/MiKTeX/fonts/type1/public/libertine/LinBiolinumTB.pfb><C:/Users/Nichola
-s/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinBiolinumTI.pfb>
-<C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/L
-inLibertineT.pfb><C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/type1/p
-ublic/libertine/LinLibertineTB.pfb><C:/Users/Nicholas/AppData/Local/Programs/Mi
-KTeX/fonts/type1/public/libertine/LinLibertineTI.pfb><C:/Users/Nicholas/AppData
-/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinLibertineTZ.pfb><C:/User
-s/Nicholas/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/NewTXMI.pfb><
-C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/NewTXM
-I7.pfb><C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/type1/public/newt
-x/txexs.pfb><C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/type1/public
-/newtx/txmiaX.pfb><C:/Users/Nicholas/AppData/Local/Programs/MiKTeX/fonts/type1/
+ 107i,19n,131p,2243b,2631s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<<home>/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsola
+ta/Inconsolata-zi4b.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/
+type1/public/inconsolata/Inconsolata-zi4r.pfb><<home>/AppData/Local/
+Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathMI.pfb><<home>
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/LibertineMathMI5.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/Liberti
+neMathMI7.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/type1/publ
+ic/newtx/LibertineMathRM.pfb><<home>/AppData/Local/Programs/MiKTeX/f
+onts/type1/public/libertine/LinBiolinumT.pfb><<home>/AppData/Local/P
+rograms/MiKTeX/fonts/type1/public/libertine/LinBiolinumTB.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinBiolinumTI.pfb>
+<<home>/AppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/L
+inLibertineT.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/libertine/LinLibertineTB.pfb><<home>/AppData/Local/Programs/Mi
+KTeX/fonts/type1/public/libertine/LinLibertineTI.pfb><<home>/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinLibertineTZ.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/NewTXMI.pfb><
+<home>/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/NewTXM
+I7.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/type1/public/newt
+x/txexs.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/type1/public
+/newtx/txmiaX.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/type1/
 public/newtx/txsys.pfb>
-Output written on F:/Git-Worktrees\Privoke-Research-Project\wt-paper-sync\paper
-\main.pdf (22 pages, 884549 bytes).
+Output written on F:/Git-Worktrees\Privoke-Research-Project\wt-asiaccs-s9\paper
+\main.pdf (23 pages, 881392 bytes).
 PDF statistics:
- 731 PDF objects out of 1000 (max. 8388607)
- 158 named destinations out of 1000 (max. 500000)
- 144754 words of extra memory for PDF output out of 154059 (max. 10000000)
+ 736 PDF objects out of 1000 (max. 8388607)
+ 159 named destinations out of 1000 (max. 500000)
+ 138610 words of extra memory for PDF output out of 154059 (max. 10000000)
 

@@ -1,0 +1,47 @@
+{
+  "candidate": "evaluation/results/s13a/raw/final/",
+  "source_kind": "agent_generated",
+  "validation_date": "2026-12-01",
+  "official_fresh_set_dry_run": {
+    "exit_status": 0,
+    "quotas_met": true,
+    "rows": 450,
+    "sensitive": 220,
+    "sensitive_share": 0.4888888889,
+    "duplicates_removed": 0,
+    "exact_contamination_matches": 0,
+    "near_contamination_matches": 0,
+    "marker_matches": 0,
+    "quota_violations": [],
+    "sources_missing": ["results"],
+    "sources_checked": [
+      {
+        "source": "datasets",
+        "path": "evaluation/datasets",
+        "files": 12,
+        "texts": 10371,
+        "skipped_large_files": 0
+      }
+    ]
+  },
+  "local_checks": {
+    "jsonl_parse": "passed",
+    "exact_schema_keys": "passed: text, category, audience, sensitive only",
+    "allowed_category_audience_sensitive_values": "passed",
+    "category_counts": "passed: 45 each for all ten categories",
+    "audience_counts": {"P0": 80, "P1": 80, "P2": 80, "P3": 70, "P4": 70, "PU": 70},
+    "sensitive_metadata": {"yes": 220, "no": 230, "yes_share": 0.4888888889},
+    "all_category_audience_sensitive_strata_present": true,
+    "normalized_exact_duplicates": 0,
+    "internal_near_duplicate_pairs_at_0_5": 0,
+    "built_in_partition_marker_matches": 0,
+    "repeated_normalized_four_token_prefix_max": 2
+  },
+  "quality_gate": {
+    "status": "provisional; human review required",
+    "method": "Separate model-based text-only review of generated files, with no repository/reference-data comparison",
+    "findings": ["formulaic audience framing", "possible sensitivity metadata mismatches", "some identity category drift", "child/location/third-party privacy details need human review"],
+    "not_human_annotation": true
+  },
+  "overall_status": "Generated and locally validated raw candidate only. Not a complete contamination pass, not formally frozen, and not annotation-ready."
+}
