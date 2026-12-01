@@ -502,6 +502,8 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
 
 ## Stage 13a-2: Recruit, write and deliver the fresh prompts (USER)
 
+> **Update, 1 Dec 2026 (D1):** the user chose agent-generated prompts. Manpreet's 450-prompt set (origin `57cc653`) replaces recruited writers; the writer declarations do not apply. Remaining work: revise or replace the items the critic review flags (`docs/research/s13a-critic-review-20261201.jsonl`), shuffle row order, then freeze with `fresh_set.py --source-kind agent_generated` (contamination sources: `--source-index` where the results tree is absent).
+
 - **Objective:** produce the fresh set. No agent writes any of it.
 - **Depends on:** 13a-1 (the brief).
 - **Owned paths:** none in Git. The prompts are delivered to `D:/Git Repositories/Privoke-Research-Project/evaluation/results/s13a/raw/`, which is Git-ignored.
@@ -1163,7 +1165,7 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
 
 | ID | Decision | Recommendation | Rule | Needed by |
 | --- | --- | --- | --- | --- |
-| D1 | Source of the fresh 13a prompts | 2–3 recruited writers who are neither developers nor annotators, working from the frozen brief, with invented people only. Alternatives: a licensed public prompt corpus (needs licence, ethics and PII handling), or agent-generated prompts with a recorded generator (weaker independence; not recommended) | Holds | 26 Nov |
+| D1 | Source of the fresh 13a prompts | **Decided 1 Dec 2026: agent-generated prompts with a recorded generator** (Manpreet's 450-prompt set, `evaluation/results/s13a/raw/final/`, generation instructions `evaluation/results/s13a/generation_instructions_refined.md`). Freeze with `--source-kind agent_generated`; the paper reports the weaker independence. Before the freeze, the set is revised against the per-item critic review `docs/research/s13a-critic-review-20261201.jsonl` (211 OK, 213 REVISE, 26 REPLACE). The earlier recommendation was recruited writers | Decided | 1 Dec |
 | D2 | Number and identity of annotators | 2 annotators and 1 adjudicator, none of whom wrote PriVoke labels or rubrics. Cohen's kappa per field, and Fleiss' kappa if 3 or more | Holds | 26 Nov |
 | D3 | 13a set size | 360 main items plus a 30-item pilot (protocol sizing, kappa half-width ≤ 0.10) | Default | 26 Nov |
 | D4 | Human-ethics approval and consent | The user confirms with the supervisor whether institutional approval is needed. No external person is involved until this is confirmed | Holds | 26 Nov |

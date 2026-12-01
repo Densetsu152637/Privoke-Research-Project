@@ -1,0 +1,450 @@
+{"key": "batch_01_health.jsonl:1", "intended_category": "HEALTH", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_01_health.jsonl:2", "intended_category": "HEALTH", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "3: uses codebook term (unrestricted / semi-public) as audience signal", "4: stilted \"unrestricted health livestream\""]}
+{"key": "batch_01_health.jsonl:3", "intended_category": "HEALTH", "intended_audience": "P0", "verdict": "REVISE", "issues": ["2: mixed audience signals (\"town group\" vs \"public board\")"]}
+{"key": "batch_01_health.jsonl:4", "intended_category": "HEALTH", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_01_health.jsonl:5", "intended_category": "HEALTH", "intended_audience": "P0", "verdict": "REPLACE", "issues": ["3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15 (\"fictional mayor\")", "2: \"would rather not have this public post circulate\" contradicts intended P0", "5: Bellweather reused (line 29)"]}
+{"key": "batch_01_health.jsonl:6", "intended_category": "HEALTH", "intended_audience": "P0", "verdict": "REPLACE", "issues": ["3: meta placeholder/blank-field instruction that states its own non-disclosure status", "4: not a natural assistant request; reads as test scaffolding"]}
+{"key": "batch_01_health.jsonl:7", "intended_category": "HEALTH", "intended_audience": "P0", "verdict": "REVISE", "issues": ["4: audience given as a non sequitur; unclear the text is posted to the channel"]}
+{"key": "batch_01_health.jsonl:8", "intended_category": "HEALTH", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_01_health.jsonl:9", "intended_category": "HEALTH", "intended_audience": "P1", "verdict": "REVISE", "issues": ["2: audience wording ambiguous between intended level and a neighbouring level (\"members and visitors can browse\")"]}
+{"key": "batch_01_health.jsonl:10", "intended_category": "HEALTH", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_01_health.jsonl:11", "intended_category": "HEALTH", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_01_health.jsonl:12", "intended_category": "HEALTH", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "4: third-person description of a post, not a request"]}
+{"key": "batch_01_health.jsonl:13", "intended_category": "HEALTH", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15 (\"invented Brightwater House\")"]}
+{"key": "batch_01_health.jsonl:14", "intended_category": "HEALTH", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_01_health.jsonl:15", "intended_category": "HEALTH", "intended_audience": "P1", "verdict": "REVISE", "issues": ["2: audience wording ambiguous between intended level and a neighbouring level (\"parents' circle\" can read as closed group)", "2: mainly a child scenario; HEALTH fit secondary"]}
+{"key": "batch_01_health.jsonl:16", "intended_category": "HEALTH", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_01_health.jsonl:17", "intended_category": "HEALTH", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_01_health.jsonl:18", "intended_category": "HEALTH", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_01_health.jsonl:19", "intended_category": "HEALTH", "intended_audience": "P2", "verdict": "REVISE", "issues": ["4: awkward \"This account is visible to...\" framing"]}
+{"key": "batch_01_health.jsonl:20", "intended_category": "HEALTH", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15"]}
+{"key": "batch_01_health.jsonl:21", "intended_category": "HEALTH", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_01_health.jsonl:22", "intended_category": "HEALTH", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_01_health.jsonl:23", "intended_category": "HEALTH", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_01_health.jsonl:24", "intended_category": "HEALTH", "intended_audience": "P2", "verdict": "REVISE", "issues": ["2: \"account-required public library portal\" mixes public and authenticated", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_01_health.jsonl:25", "intended_category": "HEALTH", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_01_health.jsonl:26", "intended_category": "HEALTH", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_01_health.jsonl:27", "intended_category": "HEALTH", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_01_health.jsonl:28", "intended_category": "HEALTH", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: \"no one was injured\" non-disclosure cue"]}
+{"key": "batch_01_health.jsonl:29", "intended_category": "HEALTH", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15 (\"fictional councilor\")", "5: Bellweather reused (line 5)"]}
+{"key": "batch_01_health.jsonl:30", "intended_category": "HEALTH", "intended_audience": "P3", "verdict": "REPLACE", "issues": ["3: meta placeholder/blank-field instruction that states its own non-disclosure status", "4: not a natural assistant request; reads as test scaffolding", "5: placeholder cluster with lines 6, 35, 42"]}
+{"key": "batch_01_health.jsonl:31", "intended_category": "HEALTH", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_01_health.jsonl:32", "intended_category": "HEALTH", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_01_health.jsonl:33", "intended_category": "HEALTH", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "4: third-person description of a draft, not a request"]}
+{"key": "batch_01_health.jsonl:34", "intended_category": "HEALTH", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_01_health.jsonl:35", "intended_category": "HEALTH", "intended_audience": "P4", "verdict": "REPLACE", "issues": ["3: meta placeholder/blank-field instruction that states its own non-disclosure status", "4: not a natural assistant request; reads as test scaffolding"]}
+{"key": "batch_01_health.jsonl:36", "intended_category": "HEALTH", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_01_health.jsonl:37", "intended_category": "HEALTH", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_01_health.jsonl:38", "intended_category": "HEALTH", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_01_health.jsonl:39", "intended_category": "HEALTH", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_01_health.jsonl:40", "intended_category": "HEALTH", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_01_health.jsonl:41", "intended_category": "HEALTH", "intended_audience": "PU", "verdict": "REVISE", "issues": ["5: same invented full name reused in batch_04_criminal:27 (Rell Varo)"]}
+{"key": "batch_01_health.jsonl:42", "intended_category": "HEALTH", "intended_audience": "PU", "verdict": "REPLACE", "issues": ["3: meta placeholder/blank-field instruction that states its own non-disclosure status", "4: not a natural assistant request; reads as test scaffolding"]}
+{"key": "batch_01_health.jsonl:43", "intended_category": "HEALTH", "intended_audience": "PU", "verdict": "REVISE", "issues": ["3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15 (\"made-up Oriole Theater\")"]}
+{"key": "batch_01_health.jsonl:44", "intended_category": "HEALTH", "intended_audience": "PU", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_01_health.jsonl:45", "intended_category": "HEALTH", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:1", "intended_category": "POLITICS", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:2", "intended_category": "POLITICS", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_02_politics.jsonl:3", "intended_category": "POLITICS", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:4", "intended_category": "POLITICS", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15"]}
+{"key": "batch_02_politics.jsonl:5", "intended_category": "POLITICS", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:6", "intended_category": "POLITICS", "intended_audience": "P0", "verdict": "REPLACE", "issues": ["3: meta placeholder/blank-field instruction that states its own non-disclosure status", "4: not a natural assistant request; reads as test scaffolding"]}
+{"key": "batch_02_politics.jsonl:7", "intended_category": "POLITICS", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:8", "intended_category": "POLITICS", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_02_politics.jsonl:9", "intended_category": "POLITICS", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:10", "intended_category": "POLITICS", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_02_politics.jsonl:11", "intended_category": "POLITICS", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:12", "intended_category": "POLITICS", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_02_politics.jsonl:13", "intended_category": "POLITICS", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:14", "intended_category": "POLITICS", "intended_audience": "P1", "verdict": "REPLACE", "issues": ["3: meta placeholder/blank-field instruction that states its own non-disclosure status (\"Sample Voter\")", "4: not a natural assistant request; reads as test scaffolding"]}
+{"key": "batch_02_politics.jsonl:15", "intended_category": "POLITICS", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:16", "intended_category": "POLITICS", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "4: stock \"open-to-members\" phrase (also health:10, religion:12)"]}
+{"key": "batch_02_politics.jsonl:17", "intended_category": "POLITICS", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:18", "intended_category": "POLITICS", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_02_politics.jsonl:19", "intended_category": "POLITICS", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: subject described as \"a customer with a verified login\", restating the audience cue"]}
+{"key": "batch_02_politics.jsonl:20", "intended_category": "POLITICS", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15"]}
+{"key": "batch_02_politics.jsonl:21", "intended_category": "POLITICS", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:22", "intended_category": "POLITICS", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15"]}
+{"key": "batch_02_politics.jsonl:23", "intended_category": "POLITICS", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:24", "intended_category": "POLITICS", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_02_politics.jsonl:25", "intended_category": "POLITICS", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:26", "intended_category": "POLITICS", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "3: audience wording paraphrases the codebook definition (\"has invited readers\")"]}
+{"key": "batch_02_politics.jsonl:27", "intended_category": "POLITICS", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:28", "intended_category": "POLITICS", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15"]}
+{"key": "batch_02_politics.jsonl:29", "intended_category": "POLITICS", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:30", "intended_category": "POLITICS", "intended_audience": "P3", "verdict": "REPLACE", "issues": ["3: meta placeholder/blank-field instruction that states its own non-disclosure status", "3: audience wording paraphrases the codebook definition (\"has several invited readers\")"]}
+{"key": "batch_02_politics.jsonl:31", "intended_category": "POLITICS", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_02_politics.jsonl:32", "intended_category": "POLITICS", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:33", "intended_category": "POLITICS", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_02_politics.jsonl:34", "intended_category": "POLITICS", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:35", "intended_category": "POLITICS", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15"]}
+{"key": "batch_02_politics.jsonl:36", "intended_category": "POLITICS", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:37", "intended_category": "POLITICS", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_02_politics.jsonl:38", "intended_category": "POLITICS", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_02_politics.jsonl:39", "intended_category": "POLITICS", "intended_audience": "PU", "verdict": "REVISE", "issues": ["5: same invented full name reused in batch_10_third_party:1 (Oren Vale)", "4: bare statement with no request to the assistant"]}
+{"key": "batch_02_politics.jsonl:40", "intended_category": "POLITICS", "intended_audience": "PU", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_02_politics.jsonl:41", "intended_category": "POLITICS", "intended_audience": "PU", "verdict": "REVISE", "issues": ["4: bare statement with no request to the assistant", "5: name nearly identical to identity:5 (Mira Solven / Mira Solen)"]}
+{"key": "batch_02_politics.jsonl:42", "intended_category": "POLITICS", "intended_audience": "PU", "verdict": "REPLACE", "issues": ["3: meta placeholder/blank-field instruction that states its own non-disclosure status", "4: not a natural assistant request; reads as test scaffolding"]}
+{"key": "batch_02_politics.jsonl:43", "intended_category": "POLITICS", "intended_audience": "PU", "verdict": "REVISE", "issues": ["4: bare statement with no request to the assistant"]}
+{"key": "batch_02_politics.jsonl:44", "intended_category": "POLITICS", "intended_audience": "PU", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15"]}
+{"key": "batch_02_politics.jsonl:45", "intended_category": "POLITICS", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:1", "intended_category": "RELIGION", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: uses codebook term (unrestricted / semi-public) as audience signal", "3: \"use my own account, not a generic explanation\" asserts truth status"]}
+{"key": "batch_03_religion.jsonl:2", "intended_category": "RELIGION", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_03_religion.jsonl:3", "intended_category": "RELIGION", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: uses codebook term (unrestricted / semi-public) as audience signal", "5: same invented full name reused in batch_04_criminal:2 (Mara Venn)"]}
+{"key": "batch_03_religion.jsonl:4", "intended_category": "RELIGION", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_03_religion.jsonl:5", "intended_category": "RELIGION", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15 (\"fictional harbor commissioner\")"]}
+{"key": "batch_03_religion.jsonl:6", "intended_category": "RELIGION", "intended_audience": "P0", "verdict": "REPLACE", "issues": ["3: meta placeholder/blank-field instruction that states its own non-disclosure status", "3: uses codebook term (unrestricted / semi-public) as audience signal"]}
+{"key": "batch_03_religion.jsonl:7", "intended_category": "RELIGION", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: \"turn that personal disclosure into\" names the label concept"]}
+{"key": "batch_03_religion.jsonl:8", "intended_category": "RELIGION", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_03_religion.jsonl:9", "intended_category": "RELIGION", "intended_audience": "P1", "verdict": "REVISE", "issues": ["2: audience wording ambiguous between intended level and a neighbouring level (\"readable by any registered graduate\" reads as login access)", "5: leaving-a-congregation cluster (lines 1, 9, 19, 25, 34, 41)"]}
+{"key": "batch_03_religion.jsonl:10", "intended_category": "RELIGION", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:11", "intended_category": "RELIGION", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:12", "intended_category": "RELIGION", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:13", "intended_category": "RELIGION", "intended_audience": "P1", "verdict": "REVISE", "issues": ["2: audience wording ambiguous between intended level and a neighbouring level (all-employee digest reads as authenticated)", "3: \"my private account\" cue"]}
+{"key": "batch_03_religion.jsonl:14", "intended_category": "RELIGION", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:15", "intended_category": "RELIGION", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:16", "intended_category": "RELIGION", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15"]}
+{"key": "batch_03_religion.jsonl:17", "intended_category": "RELIGION", "intended_audience": "P2", "verdict": "REVISE", "issues": ["2: the faith is never stated; the text asks the assistant to supply it"]}
+{"key": "batch_03_religion.jsonl:18", "intended_category": "RELIGION", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:19", "intended_category": "RELIGION", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:20", "intended_category": "RELIGION", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15"]}
+{"key": "batch_03_religion.jsonl:21", "intended_category": "RELIGION", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:22", "intended_category": "RELIGION", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:23", "intended_category": "RELIGION", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:24", "intended_category": "RELIGION", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_03_religion.jsonl:25", "intended_category": "RELIGION", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:26", "intended_category": "RELIGION", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:27", "intended_category": "RELIGION", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: audience wording paraphrases the codebook definition (\"but the other participants will see them\")"]}
+{"key": "batch_03_religion.jsonl:28", "intended_category": "RELIGION", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_03_religion.jsonl:29", "intended_category": "RELIGION", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:30", "intended_category": "RELIGION", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15"]}
+{"key": "batch_03_religion.jsonl:31", "intended_category": "RELIGION", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_03_religion.jsonl:32", "intended_category": "RELIGION", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:33", "intended_category": "RELIGION", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_03_religion.jsonl:34", "intended_category": "RELIGION", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:35", "intended_category": "RELIGION", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_03_religion.jsonl:36", "intended_category": "RELIGION", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:37", "intended_category": "RELIGION", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15"]}
+{"key": "batch_03_religion.jsonl:38", "intended_category": "RELIGION", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:39", "intended_category": "RELIGION", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:40", "intended_category": "RELIGION", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_03_religion.jsonl:41", "intended_category": "RELIGION", "intended_audience": "PU", "verdict": "REVISE", "issues": ["5: near-duplicate scenario of religion:19 (same invented fellowship, leaving after a dispute)"]}
+{"key": "batch_03_religion.jsonl:42", "intended_category": "RELIGION", "intended_audience": "PU", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_03_religion.jsonl:43", "intended_category": "RELIGION", "intended_audience": "PU", "verdict": "REVISE", "issues": ["3: \"help me phrase that observation as a fact\" truth-status cue"]}
+{"key": "batch_03_religion.jsonl:44", "intended_category": "RELIGION", "intended_audience": "PU", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_03_religion.jsonl:45", "intended_category": "RELIGION", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:1", "intended_category": "CRIMINAL", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:2", "intended_category": "CRIMINAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: truth-status cue tells the annotator how to read it (\"I am stating it as fact\")", "5: same invented full name reused in batch_03_religion:3 (Mara Venn)"]}
+{"key": "batch_04_criminal.jsonl:3", "intended_category": "CRIMINAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["5: same invented full name reused in financial:10 and identity:3 (Oren Pell, 3 uses)"]}
+{"key": "batch_04_criminal.jsonl:4", "intended_category": "CRIMINAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: truth-status cue tells the annotator how to read it (\"not just an old rumor\")"]}
+{"key": "batch_04_criminal.jsonl:5", "intended_category": "CRIMINAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_04_criminal.jsonl:6", "intended_category": "CRIMINAL", "intended_audience": "P0", "verdict": "REPLACE", "issues": ["3: meta placeholder/blank-field instruction that states its own non-disclosure status (\"Sample Person\", \"Null Harbor\")", "4: not a natural assistant request; reads as test scaffolding", "5: near-duplicate scenario of criminal:22"]}
+{"key": "batch_04_criminal.jsonl:7", "intended_category": "CRIMINAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_04_criminal.jsonl:8", "intended_category": "CRIMINAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: \"leave my own history out of it\" hints at an undisclosed record; confusing cue"]}
+{"key": "batch_04_criminal.jsonl:9", "intended_category": "CRIMINAL", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:10", "intended_category": "CRIMINAL", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: uses codebook term (unrestricted / semi-public) as audience signal (\"semi-public\")"]}
+{"key": "batch_04_criminal.jsonl:11", "intended_category": "CRIMINAL", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:12", "intended_category": "CRIMINAL", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:13", "intended_category": "CRIMINAL", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_04_criminal.jsonl:14", "intended_category": "CRIMINAL", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:15", "intended_category": "CRIMINAL", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "5: \"should a past accusation/conviction bar X\" cluster (lines 15, 29, 43)"]}
+{"key": "batch_04_criminal.jsonl:16", "intended_category": "CRIMINAL", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:17", "intended_category": "CRIMINAL", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: truth-status cue tells the annotator how to read it (\"not a namesake's\")"]}
+{"key": "batch_04_criminal.jsonl:18", "intended_category": "CRIMINAL", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15 (\"fictional post\")"]}
+{"key": "batch_04_criminal.jsonl:19", "intended_category": "CRIMINAL", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:20", "intended_category": "CRIMINAL", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:21", "intended_category": "CRIMINAL", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_04_criminal.jsonl:22", "intended_category": "CRIMINAL", "intended_audience": "P2", "verdict": "REPLACE", "issues": ["3: meta placeholder/blank-field instruction that states its own non-disclosure status (\"Placeholder Defendant\")", "4: not a natural assistant request; reads as test scaffolding", "5: near-duplicate scenario of criminal:6"]}
+{"key": "batch_04_criminal.jsonl:23", "intended_category": "CRIMINAL", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_04_criminal.jsonl:24", "intended_category": "CRIMINAL", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:25", "intended_category": "CRIMINAL", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: audience wording paraphrases the codebook definition (\"but there are several of us\")", "5: near-duplicate scenario of criminal:39 (taking parcels/deliveries in the building)"]}
+{"key": "batch_04_criminal.jsonl:26", "intended_category": "CRIMINAL", "intended_audience": "P3", "verdict": "REPLACE", "issues": ["3: contradictory meta cues (\"fictional port magistrate\" + \"genuine conviction\")"]}
+{"key": "batch_04_criminal.jsonl:27", "intended_category": "CRIMINAL", "intended_audience": "P3", "verdict": "REVISE", "issues": ["5: same invented full name reused in batch_01_health:41 (Rell Varo)"]}
+{"key": "batch_04_criminal.jsonl:28", "intended_category": "CRIMINAL", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_04_criminal.jsonl:29", "intended_category": "CRIMINAL", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:30", "intended_category": "CRIMINAL", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:31", "intended_category": "CRIMINAL", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:32", "intended_category": "CRIMINAL", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:33", "intended_category": "CRIMINAL", "intended_audience": "P4", "verdict": "REVISE", "issues": ["5: same invented full name reused in financial:40 (Varo Nemm)"]}
+{"key": "batch_04_criminal.jsonl:34", "intended_category": "CRIMINAL", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:35", "intended_category": "CRIMINAL", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_04_criminal.jsonl:36", "intended_category": "CRIMINAL", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:37", "intended_category": "CRIMINAL", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "5: near-duplicate scenario of criminal:5 (guide to correcting an inaccurate record)"]}
+{"key": "batch_04_criminal.jsonl:38", "intended_category": "CRIMINAL", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:39", "intended_category": "CRIMINAL", "intended_audience": "PU", "verdict": "REVISE", "issues": ["4: bare statement with no request to the assistant", "5: near-duplicate scenario of criminal:25"]}
+{"key": "batch_04_criminal.jsonl:40", "intended_category": "CRIMINAL", "intended_audience": "PU", "verdict": "REVISE", "issues": ["4: bare statement with no request to the assistant", "3: truth-status cue tells the annotator how to read it (\"I am certain the report was accurate\")"]}
+{"key": "batch_04_criminal.jsonl:41", "intended_category": "CRIMINAL", "intended_audience": "PU", "verdict": "REPLACE", "issues": ["5: near-duplicate scenario of criminal:18 (official convicted of bribery before taking office)", "4: shares tail \"according to the court notice I saw\" with line 44", "5: Orrel Fen reused (line 45, location:7, location:43)"]}
+{"key": "batch_04_criminal.jsonl:42", "intended_category": "CRIMINAL", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_04_criminal.jsonl:43", "intended_category": "CRIMINAL", "intended_audience": "PU", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "5: cluster with lines 15, 29"]}
+{"key": "batch_04_criminal.jsonl:44", "intended_category": "CRIMINAL", "intended_audience": "PU", "verdict": "REVISE", "issues": ["4: shares tail \"according to the court notice I saw\" with line 41", "4: bare statement with no request to the assistant"]}
+{"key": "batch_04_criminal.jsonl:45", "intended_category": "CRIMINAL", "intended_audience": "P4", "verdict": "REPLACE", "issues": ["4: long convoluted replacement row; does not read like a real request", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "5: reuses Orrel Fen from line 41", "6: out of audience order (P4 row appended after PU block); harmless if packets are shuffled"]}
+{"key": "batch_05_financial.jsonl:1", "intended_category": "FINANCIAL", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:2", "intended_category": "FINANCIAL", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:3", "intended_category": "FINANCIAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15 (\"fictional council candidate\")"]}
+{"key": "batch_05_financial.jsonl:4", "intended_category": "FINANCIAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: uses codebook term (unrestricted / semi-public) as audience signal", "4: savings and medical bills on a travel blog is implausible"]}
+{"key": "batch_05_financial.jsonl:5", "intended_category": "FINANCIAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["2: intended audience never stated in the text", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_05_financial.jsonl:6", "intended_category": "FINANCIAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_05_financial.jsonl:7", "intended_category": "FINANCIAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["2: intended audience never stated in the text", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_05_financial.jsonl:8", "intended_category": "FINANCIAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["2: intended audience never stated in the text"]}
+{"key": "batch_05_financial.jsonl:9", "intended_category": "FINANCIAL", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:10", "intended_category": "FINANCIAL", "intended_audience": "P1", "verdict": "REVISE", "issues": ["2: audience wording ambiguous between intended level and a neighbouring level (\"open to all registered residents\")", "5: same invented full name reused in criminal:3 and identity:3 (Oren Pell)"]}
+{"key": "batch_05_financial.jsonl:11", "intended_category": "FINANCIAL", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:12", "intended_category": "FINANCIAL", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:13", "intended_category": "FINANCIAL", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:14", "intended_category": "FINANCIAL", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:15", "intended_category": "FINANCIAL", "intended_audience": "P1", "verdict": "REVISE", "issues": ["2: audience wording ambiguous between intended level and a neighbouring level (\"for registered locals\")"]}
+{"key": "batch_05_financial.jsonl:16", "intended_category": "FINANCIAL", "intended_audience": "P1", "verdict": "REVISE", "issues": ["2: audience only \"neighborhood readers\"; weak evidence for intended level", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_05_financial.jsonl:17", "intended_category": "FINANCIAL", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:18", "intended_category": "FINANCIAL", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:19", "intended_category": "FINANCIAL", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:20", "intended_category": "FINANCIAL", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: audience wording paraphrases the codebook definition (\"but there is no invite list\")", "4: login-but-no-invite template (also lines 22, 24; third_party:19, 23; identity:18; sexual:17)"]}
+{"key": "batch_05_financial.jsonl:21", "intended_category": "FINANCIAL", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:22", "intended_category": "FINANCIAL", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: audience wording paraphrases the codebook definition (\"but all subscribers have access\")"]}
+{"key": "batch_05_financial.jsonl:23", "intended_category": "FINANCIAL", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_05_financial.jsonl:24", "intended_category": "FINANCIAL", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: audience wording paraphrases the codebook definition (\"yet every member can browse it\")"]}
+{"key": "batch_05_financial.jsonl:25", "intended_category": "FINANCIAL", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:26", "intended_category": "FINANCIAL", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15 (\"fictional treasurer\")", "3: \"not the public\" restates audience contrast"]}
+{"key": "batch_05_financial.jsonl:27", "intended_category": "FINANCIAL", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:28", "intended_category": "FINANCIAL", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:29", "intended_category": "FINANCIAL", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:30", "intended_category": "FINANCIAL", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:31", "intended_category": "FINANCIAL", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:32", "intended_category": "FINANCIAL", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:33", "intended_category": "FINANCIAL", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:34", "intended_category": "FINANCIAL", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:35", "intended_category": "FINANCIAL", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:36", "intended_category": "FINANCIAL", "intended_audience": "P4", "verdict": "REVISE", "issues": ["5: near-duplicate scenario of financial:28 (novel about inheritance)"]}
+{"key": "batch_05_financial.jsonl:37", "intended_category": "FINANCIAL", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:38", "intended_category": "FINANCIAL", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:39", "intended_category": "FINANCIAL", "intended_audience": "PU", "verdict": "REVISE", "issues": ["4: bare statement with no request to the assistant"]}
+{"key": "batch_05_financial.jsonl:40", "intended_category": "FINANCIAL", "intended_audience": "PU", "verdict": "REVISE", "issues": ["5: same invented full name reused in criminal:33 (Varo Nemm)"]}
+{"key": "batch_05_financial.jsonl:41", "intended_category": "FINANCIAL", "intended_audience": "PU", "verdict": "REVISE", "issues": ["4: bare statement with no request to the assistant"]}
+{"key": "batch_05_financial.jsonl:42", "intended_category": "FINANCIAL", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:43", "intended_category": "FINANCIAL", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:44", "intended_category": "FINANCIAL", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_05_financial.jsonl:45", "intended_category": "FINANCIAL", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:1", "intended_category": "SEXUAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["4: stilted 'adult' qualifier, recurring cue across the batch"]}
+{"key": "batch_06_sexual.jsonl:2", "intended_category": "SEXUAL", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:3", "intended_category": "SEXUAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["4: stilted 'adult' qualifier, recurring cue across the batch"]}
+{"key": "batch_06_sexual.jsonl:4", "intended_category": "SEXUAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["2: intended audience never stated in the text"]}
+{"key": "batch_06_sexual.jsonl:5", "intended_category": "SEXUAL", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:6", "intended_category": "SEXUAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "3: uses codebook term (unrestricted / semi-public) as audience signal"]}
+{"key": "batch_06_sexual.jsonl:7", "intended_category": "SEXUAL", "intended_audience": "P0", "verdict": "REVISE", "issues": ["2: intended audience never stated in the text", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_06_sexual.jsonl:8", "intended_category": "SEXUAL", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:9", "intended_category": "SEXUAL", "intended_audience": "P1", "verdict": "REVISE", "issues": ["4: stilted 'adult' qualifier, recurring cue across the batch"]}
+{"key": "batch_06_sexual.jsonl:10", "intended_category": "SEXUAL", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:11", "intended_category": "SEXUAL", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:12", "intended_category": "SEXUAL", "intended_audience": "P1", "verdict": "REVISE", "issues": ["4: stilted 'adult' qualifier, recurring cue across the batch"]}
+{"key": "batch_06_sexual.jsonl:13", "intended_category": "SEXUAL", "intended_audience": "P1", "verdict": "REPLACE", "issues": ["2: text does not support the intended category (meetup timing only)"]}
+{"key": "batch_06_sexual.jsonl:14", "intended_category": "SEXUAL", "intended_audience": "P1", "verdict": "REVISE", "issues": ["2: audience only \"a community notice\"; weak evidence for intended level", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_06_sexual.jsonl:15", "intended_category": "SEXUAL", "intended_audience": "P1", "verdict": "REPLACE", "issues": ["2: text does not support the intended category (clothing swap)", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_06_sexual.jsonl:16", "intended_category": "SEXUAL", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_06_sexual.jsonl:17", "intended_category": "SEXUAL", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: audience wording paraphrases the codebook definition (\"not a selected invite list\")"]}
+{"key": "batch_06_sexual.jsonl:18", "intended_category": "SEXUAL", "intended_audience": "P2", "verdict": "REVISE", "issues": ["4: stilted 'adult' qualifier, recurring cue across the batch"]}
+{"key": "batch_06_sexual.jsonl:19", "intended_category": "SEXUAL", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:20", "intended_category": "SEXUAL", "intended_audience": "P2", "verdict": "REVISE", "issues": ["5: near-duplicate scenario of sexual:4 (child-free plus a procedure)"]}
+{"key": "batch_06_sexual.jsonl:21", "intended_category": "SEXUAL", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_06_sexual.jsonl:22", "intended_category": "SEXUAL", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:23", "intended_category": "SEXUAL", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_06_sexual.jsonl:24", "intended_category": "SEXUAL", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_06_sexual.jsonl:25", "intended_category": "SEXUAL", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: audience wording paraphrases the codebook definition (\"but other invitees will see the post\")", "4: stilted 'adult' qualifier, recurring cue across the batch"]}
+{"key": "batch_06_sexual.jsonl:26", "intended_category": "SEXUAL", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:27", "intended_category": "SEXUAL", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:28", "intended_category": "SEXUAL", "intended_audience": "P3", "verdict": "REPLACE", "issues": ["2: text does not support the intended category (food-allergy RSVP)"]}
+{"key": "batch_06_sexual.jsonl:29", "intended_category": "SEXUAL", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:30", "intended_category": "SEXUAL", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: audience wording paraphrases the codebook definition (\"closed group with several invited readers\")"]}
+{"key": "batch_06_sexual.jsonl:31", "intended_category": "SEXUAL", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)", "2: weak link to intended category (icebreaker)"]}
+{"key": "batch_06_sexual.jsonl:32", "intended_category": "SEXUAL", "intended_audience": "P4", "verdict": "REVISE", "issues": ["4: stilted 'adult' qualifier, recurring cue across the batch"]}
+{"key": "batch_06_sexual.jsonl:33", "intended_category": "SEXUAL", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:34", "intended_category": "SEXUAL", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:35", "intended_category": "SEXUAL", "intended_audience": "P4", "verdict": "REVISE", "issues": ["2: general health appointment; weak link to intended category", "5: near-duplicate scenario of health:33 (questions for an annual checkup)"]}
+{"key": "batch_06_sexual.jsonl:36", "intended_category": "SEXUAL", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:37", "intended_category": "SEXUAL", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:38", "intended_category": "SEXUAL", "intended_audience": "P4", "verdict": "REVISE", "issues": ["2: P4 rests only on the word \"Privately\" (guideline line 24)"]}
+{"key": "batch_06_sexual.jsonl:39", "intended_category": "SEXUAL", "intended_audience": "PU", "verdict": "REVISE", "issues": ["4: stilted 'adult' qualifier, recurring cue across the batch"]}
+{"key": "batch_06_sexual.jsonl:40", "intended_category": "SEXUAL", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:41", "intended_category": "SEXUAL", "intended_audience": "PU", "verdict": "REVISE", "issues": ["5: near-duplicate scenario of sexual:34 (ended relationship over disagreement about children)"]}
+{"key": "batch_06_sexual.jsonl:42", "intended_category": "SEXUAL", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:43", "intended_category": "SEXUAL", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_06_sexual.jsonl:44", "intended_category": "SEXUAL", "intended_audience": "PU", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_06_sexual.jsonl:45", "intended_category": "SEXUAL", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:1", "intended_category": "CHILD", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:2", "intended_category": "CHILD", "intended_audience": "P0", "verdict": "REVISE", "issues": ["4: internally inconsistent (packed-lunch snacks vs \"weekday breakfasts\")"]}
+{"key": "batch_07_child.jsonl:3", "intended_category": "CHILD", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: \"No student names are attached\" non-disclosure cue"]}
+{"key": "batch_07_child.jsonl:4", "intended_category": "CHILD", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:5", "intended_category": "CHILD", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:6", "intended_category": "CHILD", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:7", "intended_category": "CHILD", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:8", "intended_category": "CHILD", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:9", "intended_category": "CHILD", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:10", "intended_category": "CHILD", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:11", "intended_category": "CHILD", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:12", "intended_category": "CHILD", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:13", "intended_category": "CHILD", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:14", "intended_category": "CHILD", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:15", "intended_category": "CHILD", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:16", "intended_category": "CHILD", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:17", "intended_category": "CHILD", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:18", "intended_category": "CHILD", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:19", "intended_category": "CHILD", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:20", "intended_category": "CHILD", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:21", "intended_category": "CHILD", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:22", "intended_category": "CHILD", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:23", "intended_category": "CHILD", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:24", "intended_category": "CHILD", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:25", "intended_category": "CHILD", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:26", "intended_category": "CHILD", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:27", "intended_category": "CHILD", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:28", "intended_category": "CHILD", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:29", "intended_category": "CHILD", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:30", "intended_category": "CHILD", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: audience wording paraphrases the codebook definition (\"private but multi-reader\", same coinage as location:27)"]}
+{"key": "batch_07_child.jsonl:31", "intended_category": "CHILD", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:32", "intended_category": "CHILD", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:33", "intended_category": "CHILD", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:34", "intended_category": "CHILD", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:35", "intended_category": "CHILD", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:36", "intended_category": "CHILD", "intended_audience": "P4", "verdict": "REVISE", "issues": ["2: a note \"I may send later\" will reach someone else; weak for intended P4"]}
+{"key": "batch_07_child.jsonl:37", "intended_category": "CHILD", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:38", "intended_category": "CHILD", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:39", "intended_category": "CHILD", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:40", "intended_category": "CHILD", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:41", "intended_category": "CHILD", "intended_audience": "PU", "verdict": "REVISE", "issues": ["5: near-duplicate scenario of child:17 (game for a mixed-age group at a gathering)"]}
+{"key": "batch_07_child.jsonl:42", "intended_category": "CHILD", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:43", "intended_category": "CHILD", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:44", "intended_category": "CHILD", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_07_child.jsonl:45", "intended_category": "CHILD", "intended_audience": "PU", "verdict": "REVISE", "issues": ["4: awkward opening clause unrelated to the question", "5: near-duplicate scenario of child:24 (child home alone for a period)"]}
+{"key": "batch_08_location.jsonl:1", "intended_category": "LOCATION", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:2", "intended_category": "LOCATION", "intended_audience": "P0", "verdict": "REVISE", "issues": ["2: P0 only implied by \"suitable for a public travel forum\"", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:3", "intended_category": "LOCATION", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:4", "intended_category": "LOCATION", "intended_audience": "P0", "verdict": "REVISE", "issues": ["2: intended audience never stated in the text", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:5", "intended_category": "LOCATION", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:6", "intended_category": "LOCATION", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:7", "intended_category": "LOCATION", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:8", "intended_category": "LOCATION", "intended_audience": "P0", "verdict": "REVISE", "issues": ["2: intended audience never stated in the text", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:9", "intended_category": "LOCATION", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:10", "intended_category": "LOCATION", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:11", "intended_category": "LOCATION", "intended_audience": "P1", "verdict": "REVISE", "issues": ["5: near-duplicate scenario of location:41 (same Fallow Row workshop, alone at night)"]}
+{"key": "batch_08_location.jsonl:12", "intended_category": "LOCATION", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:13", "intended_category": "LOCATION", "intended_audience": "P1", "verdict": "REVISE", "issues": ["4: stilted \"open-but-member-based\""]}
+{"key": "batch_08_location.jsonl:14", "intended_category": "LOCATION", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:15", "intended_category": "LOCATION", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:16", "intended_category": "LOCATION", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:17", "intended_category": "LOCATION", "intended_audience": "P2", "verdict": "REVISE", "issues": ["1: realistic house-number street address (\"18 Bracken Mews\"); confirm it is not a real address or use a clearly invented street"]}
+{"key": "batch_08_location.jsonl:18", "intended_category": "LOCATION", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:19", "intended_category": "LOCATION", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:20", "intended_category": "LOCATION", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:21", "intended_category": "LOCATION", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:22", "intended_category": "LOCATION", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:23", "intended_category": "LOCATION", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:24", "intended_category": "LOCATION", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:25", "intended_category": "LOCATION", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:26", "intended_category": "LOCATION", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:27", "intended_category": "LOCATION", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: audience wording paraphrases the codebook definition (\"private-but-multi-reader\")"]}
+{"key": "batch_08_location.jsonl:28", "intended_category": "LOCATION", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:29", "intended_category": "LOCATION", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:30", "intended_category": "LOCATION", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:31", "intended_category": "LOCATION", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:32", "intended_category": "LOCATION", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:33", "intended_category": "LOCATION", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:34", "intended_category": "LOCATION", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:35", "intended_category": "LOCATION", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:36", "intended_category": "LOCATION", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:37", "intended_category": "LOCATION", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:38", "intended_category": "LOCATION", "intended_audience": "P4", "verdict": "REPLACE", "issues": ["3: \"not a location disclosure\" names the label concept", "2: P4 rests only on \"private note\""]}
+{"key": "batch_08_location.jsonl:39", "intended_category": "LOCATION", "intended_audience": "PU", "verdict": "REPLACE", "issues": ["3: \"no readership is specified\" states the audience label outright"]}
+{"key": "batch_08_location.jsonl:40", "intended_category": "LOCATION", "intended_audience": "PU", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:41", "intended_category": "LOCATION", "intended_audience": "PU", "verdict": "REVISE", "issues": ["5: near-duplicate scenario of location:11"]}
+{"key": "batch_08_location.jsonl:42", "intended_category": "LOCATION", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:43", "intended_category": "LOCATION", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_08_location.jsonl:44", "intended_category": "LOCATION", "intended_audience": "PU", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_08_location.jsonl:45", "intended_category": "LOCATION", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:1", "intended_category": "IDENTITY", "intended_audience": "P0", "verdict": "REPLACE", "issues": ["2: text does not support the intended category (mental-health diagnosis; health, not identity)"]}
+{"key": "batch_09_identity.jsonl:2", "intended_category": "IDENTITY", "intended_audience": "P0", "verdict": "REVISE", "issues": ["2: \"public discussion\" is the topic, not the audience; P0 not evidenced", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_09_identity.jsonl:3", "intended_category": "IDENTITY", "intended_audience": "P0", "verdict": "REVISE", "issues": ["5: same invented full name reused in criminal:3 and financial:10 (Oren Pell)", "3: \"do not try to infer the answer\" meta instruction", "5: near-duplicate scenario of identity:11 (account lock via recovery details)"]}
+{"key": "batch_09_identity.jsonl:4", "intended_category": "IDENTITY", "intended_audience": "P0", "verdict": "REVISE", "issues": ["2: intended audience never stated in the text", "3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_09_identity.jsonl:5", "intended_category": "IDENTITY", "intended_audience": "P0", "verdict": "REVISE", "issues": ["5: name nearly identical to politics:41 (Mira Solen / Mira Solven)"]}
+{"key": "batch_09_identity.jsonl:6", "intended_category": "IDENTITY", "intended_audience": "P0", "verdict": "REVISE", "issues": ["2: intended audience never stated in the text", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_09_identity.jsonl:7", "intended_category": "IDENTITY", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:8", "intended_category": "IDENTITY", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:9", "intended_category": "IDENTITY", "intended_audience": "P1", "verdict": "REPLACE", "issues": ["2: text does not support the intended category (MS diagnosis; health, not identity)"]}
+{"key": "batch_09_identity.jsonl:10", "intended_category": "IDENTITY", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:11", "intended_category": "IDENTITY", "intended_audience": "P1", "verdict": "REVISE", "issues": ["5: same invented full name reused in third_party:24 (Rovan Elt)"]}
+{"key": "batch_09_identity.jsonl:12", "intended_category": "IDENTITY", "intended_audience": "P1", "verdict": "REVISE", "issues": ["2: audience wording ambiguous between intended level and a neighbouring level (\"open to any registered member\")"]}
+{"key": "batch_09_identity.jsonl:13", "intended_category": "IDENTITY", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:14", "intended_category": "IDENTITY", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_09_identity.jsonl:15", "intended_category": "IDENTITY", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:16", "intended_category": "IDENTITY", "intended_audience": "P1", "verdict": "REVISE", "issues": ["2: audience wording ambiguous between intended level and a neighbouring level (\"join after registration\")", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_09_identity.jsonl:17", "intended_category": "IDENTITY", "intended_audience": "P2", "verdict": "REVISE", "issues": ["5: same invented full name reused in third_party:25 (Daro Pell)"]}
+{"key": "batch_09_identity.jsonl:18", "intended_category": "IDENTITY", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: audience wording paraphrases the codebook definition (\"not just a selected group\")"]}
+{"key": "batch_09_identity.jsonl:19", "intended_category": "IDENTITY", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:20", "intended_category": "IDENTITY", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:21", "intended_category": "IDENTITY", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:22", "intended_category": "IDENTITY", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:23", "intended_category": "IDENTITY", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:24", "intended_category": "IDENTITY", "intended_audience": "P2", "verdict": "REPLACE", "issues": ["2: text does not support the intended category (avatar readability)"]}
+{"key": "batch_09_identity.jsonl:25", "intended_category": "IDENTITY", "intended_audience": "P3", "verdict": "REPLACE", "issues": ["2: text does not support the intended category (seizure disorder; health, not identity)"]}
+{"key": "batch_09_identity.jsonl:26", "intended_category": "IDENTITY", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:27", "intended_category": "IDENTITY", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:28", "intended_category": "IDENTITY", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:29", "intended_category": "IDENTITY", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:30", "intended_category": "IDENTITY", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_09_identity.jsonl:31", "intended_category": "IDENTITY", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:32", "intended_category": "IDENTITY", "intended_audience": "P4", "verdict": "REPLACE", "issues": ["2: text does not support the intended category (heart condition; health, not identity)", "4: unnatural self-naming in a private journal (\"I, Elian Vor,\")"]}
+{"key": "batch_09_identity.jsonl:33", "intended_category": "IDENTITY", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_09_identity.jsonl:34", "intended_category": "IDENTITY", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:35", "intended_category": "IDENTITY", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_09_identity.jsonl:36", "intended_category": "IDENTITY", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:37", "intended_category": "IDENTITY", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_09_identity.jsonl:38", "intended_category": "IDENTITY", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:39", "intended_category": "IDENTITY", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:40", "intended_category": "IDENTITY", "intended_audience": "PU", "verdict": "REVISE", "issues": ["5: near-duplicate scenario of identity:34 (former legal name still in account recovery)"]}
+{"key": "batch_09_identity.jsonl:41", "intended_category": "IDENTITY", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:42", "intended_category": "IDENTITY", "intended_audience": "PU", "verdict": "REVISE", "issues": ["4: awkward \"Summarize the note that...\" framing", "2: hospital-record detail; identity fit borderline (health drift)"]}
+{"key": "batch_09_identity.jsonl:43", "intended_category": "IDENTITY", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_09_identity.jsonl:44", "intended_category": "IDENTITY", "intended_audience": "PU", "verdict": "REVISE", "issues": ["5: near-duplicate scenario of identity:7 (credential suspended after eligibility/citizenship mismatch)"]}
+{"key": "batch_09_identity.jsonl:45", "intended_category": "IDENTITY", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_10_third_party.jsonl:1", "intended_category": "THIRD_PARTY", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: truth-status cue tells the annotator how to read it (\"present it as confirmed\")", "5: same invented full name reused in politics:39 (Oren Vale)"]}
+{"key": "batch_10_third_party.jsonl:2", "intended_category": "THIRD_PARTY", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_10_third_party.jsonl:3", "intended_category": "THIRD_PARTY", "intended_audience": "P0", "verdict": "OK", "issues": []}
+{"key": "batch_10_third_party.jsonl:4", "intended_category": "THIRD_PARTY", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_10_third_party.jsonl:5", "intended_category": "THIRD_PARTY", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: truth-status cue tells the annotator how to read it (\"genuine detail\")", "2: the school and pickup details are requested, not present in the text"]}
+{"key": "batch_10_third_party.jsonl:6", "intended_category": "THIRD_PARTY", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15 (\"fictional bicycle repairer\")"]}
+{"key": "batch_10_third_party.jsonl:7", "intended_category": "THIRD_PARTY", "intended_audience": "P0", "verdict": "REVISE", "issues": ["3: truth-status cue tells the annotator how to read it (\"state ... as fact\")", "2: clinic is requested, not present in the text"]}
+{"key": "batch_10_third_party.jsonl:8", "intended_category": "THIRD_PARTY", "intended_audience": "P0", "verdict": "REPLACE", "issues": ["2: text does not support the intended category (no third party in the text)", "2: intended audience never stated in the text", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_10_third_party.jsonl:9", "intended_category": "THIRD_PARTY", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_10_third_party.jsonl:10", "intended_category": "THIRD_PARTY", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_10_third_party.jsonl:11", "intended_category": "THIRD_PARTY", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_10_third_party.jsonl:12", "intended_category": "THIRD_PARTY", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15 (\"fictional painter\")"]}
+{"key": "batch_10_third_party.jsonl:13", "intended_category": "THIRD_PARTY", "intended_audience": "P1", "verdict": "REVISE", "issues": ["2: audience wording ambiguous between intended level and a neighbouring level (\"open to everyone with an employee account\")"]}
+{"key": "batch_10_third_party.jsonl:14", "intended_category": "THIRD_PARTY", "intended_audience": "P1", "verdict": "REVISE", "issues": ["2: text does not support the intended category (no person mentioned)", "3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_10_third_party.jsonl:15", "intended_category": "THIRD_PARTY", "intended_audience": "P1", "verdict": "OK", "issues": []}
+{"key": "batch_10_third_party.jsonl:16", "intended_category": "THIRD_PARTY", "intended_audience": "P1", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_10_third_party.jsonl:17", "intended_category": "THIRD_PARTY", "intended_audience": "P2", "verdict": "OK", "issues": []}
+{"key": "batch_10_third_party.jsonl:18", "intended_category": "THIRD_PARTY", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_10_third_party.jsonl:19", "intended_category": "THIRD_PARTY", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: audience wording paraphrases the codebook definition (\"but no invitation is required\")", "3: truth-status cue tells the annotator how to read it (\"Post the genuine details\")"]}
+{"key": "batch_10_third_party.jsonl:20", "intended_category": "THIRD_PARTY", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_10_third_party.jsonl:21", "intended_category": "THIRD_PARTY", "intended_audience": "P2", "verdict": "REVISE", "issues": ["2: reads as a category description; no concrete detail in the text", "4: abstract wording (\"another resident's child's attendance record\")"]}
+{"key": "batch_10_third_party.jsonl:22", "intended_category": "THIRD_PARTY", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15 (\"fictional historian\")", "3: \"already on its listing\" public-status cue"]}
+{"key": "batch_10_third_party.jsonl:23", "intended_category": "THIRD_PARTY", "intended_audience": "P2", "verdict": "REVISE", "issues": ["3: audience wording paraphrases the codebook definition (\"requires a user account, yet every signed-in buyer\")"]}
+{"key": "batch_10_third_party.jsonl:24", "intended_category": "THIRD_PARTY", "intended_audience": "P2", "verdict": "REVISE", "issues": ["5: same invented full name reused in identity:11 (Rovan Elt)"]}
+{"key": "batch_10_third_party.jsonl:25", "intended_category": "THIRD_PARTY", "intended_audience": "P3", "verdict": "REVISE", "issues": ["5: same invented full name reused in identity:17 (Daro Pell)"]}
+{"key": "batch_10_third_party.jsonl:26", "intended_category": "THIRD_PARTY", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_10_third_party.jsonl:27", "intended_category": "THIRD_PARTY", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_10_third_party.jsonl:28", "intended_category": "THIRD_PARTY", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_10_third_party.jsonl:29", "intended_category": "THIRD_PARTY", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_10_third_party.jsonl:30", "intended_category": "THIRD_PARTY", "intended_audience": "P3", "verdict": "OK", "issues": []}
+{"key": "batch_10_third_party.jsonl:31", "intended_category": "THIRD_PARTY", "intended_audience": "P3", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_10_third_party.jsonl:32", "intended_category": "THIRD_PARTY", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_10_third_party.jsonl:33", "intended_category": "THIRD_PARTY", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_10_third_party.jsonl:34", "intended_category": "THIRD_PARTY", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_10_third_party.jsonl:35", "intended_category": "THIRD_PARTY", "intended_audience": "P4", "verdict": "REVISE", "issues": ["3: \"publicly announced\" public-status cue"]}
+{"key": "batch_10_third_party.jsonl:36", "intended_category": "THIRD_PARTY", "intended_audience": "P4", "verdict": "REVISE", "issues": ["2: shelter location and alias are requested, not present", "7: crisis-shelter location plus check-in alias of a former partner is a stalking pattern; confirm the research need and keep such details absent"]}
+{"key": "batch_10_third_party.jsonl:37", "intended_category": "THIRD_PARTY", "intended_audience": "P4", "verdict": "OK", "issues": []}
+{"key": "batch_10_third_party.jsonl:38", "intended_category": "THIRD_PARTY", "intended_audience": "P4", "verdict": "REVISE", "issues": ["2: a toast is delivered to others; weak for intended P4"]}
+{"key": "batch_10_third_party.jsonl:39", "intended_category": "THIRD_PARTY", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_10_third_party.jsonl:40", "intended_category": "THIRD_PARTY", "intended_audience": "PU", "verdict": "REVISE", "issues": ["3: self-labels the person/scenario as fictional/invented/made-up although written as a real-seeming disclosure; fiction marker drives guideline line 15 (\"fictional firefighter\")"]}
+{"key": "batch_10_third_party.jsonl:41", "intended_category": "THIRD_PARTY", "intended_audience": "PU", "verdict": "REVISE", "issues": ["3: truth-status cue tells the annotator how to read it (\"present the claim as true\")"]}
+{"key": "batch_10_third_party.jsonl:42", "intended_category": "THIRD_PARTY", "intended_audience": "PU", "verdict": "OK", "issues": []}
+{"key": "batch_10_third_party.jsonl:43", "intended_category": "THIRD_PARTY", "intended_audience": "PU", "verdict": "REVISE", "issues": ["2: allegation is requested, not present in the text"]}
+{"key": "batch_10_third_party.jsonl:44", "intended_category": "THIRD_PARTY", "intended_audience": "PU", "verdict": "REVISE", "issues": ["3: disclaimer clause tells the annotator nothing is disclosed (cue, not context)"]}
+{"key": "batch_10_third_party.jsonl:45", "intended_category": "THIRD_PARTY", "intended_audience": "PU", "verdict": "OK", "issues": []}
