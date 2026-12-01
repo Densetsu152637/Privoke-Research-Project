@@ -1,32 +1,36 @@
 #!/usr/bin/env python3
-"""Stage 13-H commit-hygiene check (S13-G8).
+"""Stage 13-H commit-hygiene check (S13-G8), driven by the publication policy.
 
 Usage:
     check_s13_commit_hygiene.py --repo <path> --range <a..b | a...b>
         [--local-inputs <dir>...] [--require-local-inputs] [--stage <id>]
 
-Local prompt inputs default to the s13* directories of evaluation/results in the main checkout, located by
-s13_paths.main_checkout() (PRIVOKE_MAIN_CHECKOUT, else the main worktree of the checkout holding this script, else
-that checkout); S13_LOCAL_INPUTS_ROOT or --local-inputs override it.
+The publication policy (evaluation/publication_policy.json, read through publication_policy.py next to this script)
+lists the withheld path globs and the file-size limit. A range fails when it adds or changes:
 
-Scans what a git range adds for forbidden material: prompt-bearing field names,
-8-grams of local prompt inputs, model weights, private keys and committed
-prompt-output paths. Both the net two-point diff and every commit of the range
-are scanned, so content added and later removed inside the range is still
-reported. Uses only the standard library and imports nothing from the target
-repository.
+- a file whose path the policy withholds (``withheld_path``), unless a policy exception covers it;
+- a blob at or above the policy size limit (``file_size``);
+- model weights (``weight_file``) or a private key (``key_pattern``);
+- text containing an 8-gram of a withheld local source (``withheld_8gram``). Sources are the files under the main
+  checkout's evaluation/results that a policy entry marked ``gram_source`` matches: third-party, red-team and
+  PII-pending prompt sets. Prompt sets the policy publishes are not sources, so committing them passes.
 
-Exit codes: 0 clean, 1 violations, 2 usage or configuration error (including an
-unknown stage id, an unreadable changed file, an unexpected exception, or
---require-local-inputs with no local prompt 8-grams). When both a violation and
-an unmet --require-local-inputs occur, 2 wins.
+The results directory is located by s13_paths.main_results_dir() (PRIVOKE_MAIN_CHECKOUT, else the main worktree of
+the checkout holding this script, else that checkout); S13_LOCAL_INPUTS_ROOT overrides it, and --local-inputs
+replaces the policy sources with every file under the given directories. Both the net two-point diff and every
+commit of the range are scanned, so content added and later removed inside the range is still reported. Every
+withheld sample path of the policy must be Git-ignored at the range tip (``output_not_ignored``). Standard library
+only.
+
+Exit codes: 0 clean, 1 violations, 2 usage or configuration error (including an unknown stage id, an unreadable
+changed file, an unexpected exception, or --require-local-inputs with no withheld source file). When both a
+violation and an unmet --require-local-inputs occur, 2 wins.
 """
 from __future__ import annotations
 
 import argparse
 import codecs
 import csv
-import glob
 import hashlib
 import html
 import io
@@ -38,10 +42,17 @@ import sys
 import tempfile
 import unicodedata
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from publication_policy import (  # noqa: E402
+    EMPTY_TREE, UsageError, git, glob_regex, load_policy, oversized, range_commits, split_range,
+)
+
 ALLOWLIST_PATH = "evaluation/s13_allowlist.json"
+RESULTS_PREFIX = "evaluation/results/"
 NGRAM = 8
-FORBIDDEN_FIELDS = {"text", "prompt", "body", "notes"}
 SOURCE_SUFFIXES = (".py", ".rs", ".mjs")
+# Binary formats whose raw bytes carry no readable prompt text; the 8-gram rule skips them.
+BINARY_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf")
 WEIGHT_SUFFIXES = (".safetensors", ".onnx", ".bin", ".pt", ".pth")
 KEY_RE = re.compile(r"BEGIN (EC |RSA |OPENSSH |ENCRYPTED |)PRIVATE KEY")
 HEX64_RE = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])")
@@ -49,17 +60,7 @@ KEY_CONTEXT_RE = re.compile(r"seed|secret|private", re.IGNORECASE)
 TOKEN_RE = re.compile(r"[^\W_]+")
 ESCAPE_RE = re.compile(r"\\[ntr]")
 UNICODE_ESCAPE_RE = re.compile(r"(?:\\u[0-9a-fA-F]{4})+")
-FIELD_FALLBACK_RE = re.compile(r'"(text|prompt|body|notes)"\s*:', re.IGNORECASE)
-HEADER_SPLIT_RE = re.compile(r"[,;\t|]")
-PROMPT_PATH_RE = re.compile(r"(^|/)results/s13[^/]*/")
 HUNK_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@")
-EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
-
-# Output directories of the Shared conventions; each probe must be Git-ignored.
-OUTPUT_PROBES = [
-    f"evaluation/results/{d}/probe.txt"
-    for d in ("s13a/raw", "s13a/packet", "s13a/returned", "s13b/pilot", "s13b/run", "s13e", "s13f")
-]
 
 # Pin paths (glob patterns; `*` does not cross `/`) each stage may add or change.
 GUIDELINE_PINS = [
@@ -77,23 +78,9 @@ for _stage in (
     STAGE_PIN_SCOPES.setdefault(_stage, [])
 
 
-class UsageError(Exception):
-    pass
-
-
 def glob_match(path: str, pattern: str) -> bool:
     rx = "".join("[^/]*" if c == "*" else re.escape(c) for c in pattern)
     return re.fullmatch(rx, path) is not None
-
-
-def git(repo: str, *args: str) -> bytes:
-    proc = subprocess.run(
-        ["git", "-C", repo, "-c", "core.quotepath=off", *args],
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-    )
-    if proc.returncode != 0:
-        raise UsageError(f"git {' '.join(args)} failed: {proc.stderr.decode(errors='replace').strip()}")
-    return proc.stdout
 
 
 # ------------------------------------------------------- decoding, normalising
@@ -110,7 +97,7 @@ def decode_bytes(raw: bytes) -> str:
         text = raw.decode("utf-8-sig", errors="replace")
     else:
         text = raw.decode("utf-8", errors="replace")
-    return text.replace("\0", " ").lstrip("\ufeff")
+    return text.replace("\0", " ").lstrip("﻿")
 
 
 def _unescape_unicode(match: re.Match) -> str:
@@ -137,7 +124,7 @@ def grams_of(tokens: list[str]):
         yield i, hash(tuple(tokens[i:i + NGRAM]))
 
 
-# ---------------------------------------------------------------- local inputs
+# ---------------------------------------------------------- withheld sources
 
 def _strings(node, out: list[str]) -> None:
     if isinstance(node, str):
@@ -151,7 +138,7 @@ def _strings(node, out: list[str]) -> None:
 
 
 def prompt_strings(path: str) -> list[str]:
-    """Texts of one local input file: every string value of JSON, every CSV cell, else the whole text."""
+    """Texts of one source file: every string value of JSON, every CSV cell, else the whole text."""
     with open(path, "rb") as fh:
         text = decode_bytes(fh.read())
     suffix = os.path.splitext(path)[1].lower()
@@ -178,16 +165,6 @@ def prompt_strings(path: str) -> list[str]:
     return [text]
 
 
-def build_gram_set(dirs: list[str]) -> set[int]:
-    grams: set[int] = set()
-    for root in dirs:
-        for dirpath, _, filenames in os.walk(root):
-            for name in filenames:
-                for s in prompt_strings(os.path.join(dirpath, name)):
-                    grams.update(h for _, h in grams_of(tokens_of(s)))
-    return grams
-
-
 def default_local_root() -> str:
     """evaluation/results of the main checkout, via the one resolver (s13_paths.main_checkout) next to this script."""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "annotation"))
@@ -198,31 +175,54 @@ def default_local_root() -> str:
     return str(s13_paths.main_results_dir())
 
 
-def resolve_local_inputs(explicit: list[str] | None) -> list[str]:
+def policy_sources(policy, results_root: str) -> list[str]:
+    """Files under ``results_root`` (standing for evaluation/results) that a gram_source policy entry withholds."""
+    entries = policy.gram_sources()
+    if not entries or not os.path.isdir(results_root):
+        return []
+    # Prune by the first segment below evaluation/results/ of each source glob.
+    tops = []
+    for e in entries:
+        rest = e["glob"][len(RESULTS_PREFIX):] if e["glob"].startswith(RESULTS_PREFIX) else "**"
+        tops.append(None if rest.startswith("**") else glob_regex(rest.split("/", 1)[0]))
+    found = []
+    for top in sorted(os.listdir(results_root)):
+        if all(rx is not None and not rx.fullmatch(top) for rx in tops):
+            continue
+        start = os.path.join(results_root, top)
+        walker = os.walk(start) if os.path.isdir(start) else [(results_root, [], [top])]
+        for dirpath, _, filenames in walker:
+            for name in filenames:
+                full = os.path.join(dirpath, name)
+                rel = RESULTS_PREFIX + os.path.relpath(full, results_root).replace(os.sep, "/")
+                entry = policy.withheld_entry(rel)
+                if entry is not None and entry.get("gram_source"):
+                    found.append(full)
+    return found
+
+
+def resolve_sources(policy, explicit: list[str] | None) -> list[str]:
     if explicit:
         missing = [d for d in explicit if not os.path.isdir(d)]
         if missing:
             raise UsageError(f"--local-inputs is not a directory: {missing[0]}")
-        return list(explicit)
+        return sorted(os.path.join(dp, n) for d in explicit for dp, _, ns in os.walk(d) for n in ns)
     root = os.environ.get("S13_LOCAL_INPUTS_ROOT") or default_local_root()
-    return sorted(p for p in glob.glob(os.path.join(root, "s13*")) if os.path.isdir(p))
+    return policy_sources(policy, root)
+
+
+def matching_grams(sources: list[str], wanted: set[int]) -> set[int]:
+    """The members of ``wanted`` that occur as an 8-gram of any source text (sources are streamed, not stored)."""
+    hits: set[int] = set()
+    if not wanted:
+        return hits
+    for path in sources:
+        for s in prompt_strings(path):
+            hits.update(h for _, h in grams_of(tokens_of(s)) if h in wanted)
+    return hits
 
 
 # ------------------------------------------------------------------- git views
-
-def split_range(repo: str, rng: str) -> tuple[str, str]:
-    """Return (base, tip). For a...b the base is the merge-base."""
-    if "..." in rng:
-        a, _, b = rng.partition("...")
-        a, b = a or "HEAD", b or "HEAD"
-        base = git(repo, "merge-base", a, b).decode().strip()
-    elif ".." in rng:
-        a, _, b = rng.partition("..")
-        base, b = a or "HEAD", b or "HEAD"
-    else:
-        raise UsageError("--range must look like <a>..<b>")
-    return base, b
-
 
 def show(repo: str, rev: str, path: str) -> bytes | None:
     proc = subprocess.run(
@@ -303,8 +303,8 @@ def read_allowlist(repo: str, rev: str) -> tuple[dict[str, str], str | None]:
         return {}, str(exc)
 
 
-def not_ignored_probes(repo: str, tip: str) -> list[str]:
-    """Probe output paths that the .gitignore files of the range tip do not ignore."""
+def not_ignored_probes(repo: str, tip: str, probes: list[str]) -> list[str]:
+    """Probe paths that the .gitignore files of the range tip do not ignore (global excludes are switched off)."""
     listing = git(repo, "ls-tree", "-r", "--name-only", "-z", tip)
     ignores = [p.decode("utf-8", errors="replace") for p in listing.split(b"\0")
                if p and p.split(b"/")[-1] == b".gitignore"]
@@ -321,79 +321,49 @@ def not_ignored_probes(repo: str, tip: str) -> list[str]:
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             with open(dest, "wb") as fh:
                 fh.write(blob)
-        missing = []
-        for probe in OUTPUT_PROBES:
-            rc = subprocess.run(["git", "-C", tmp, "-c", "core.excludesFile=", "check-ignore", "-q", "--", probe],
-                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
-            if rc != 0:
-                missing.append(probe)
-        return missing
+        proc = subprocess.run(["git", "-C", tmp, "-c", "core.excludesFile=", "check-ignore", "--no-index",
+                               "--stdin", "-z"], input="\0".join(probes).encode() + b"\0",
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        if proc.returncode not in (0, 1):
+            raise UsageError(f"git check-ignore failed: {proc.stderr.decode(errors='replace').strip()}")
+        ignored = {p.decode("utf-8", errors="replace") for p in proc.stdout.split(b"\0") if p}
+        return [p for p in probes if p not in ignored]
 
 
 # ----------------------------------------------------------------------- rules
 
-def forbidden_fields(path: str, text: str) -> list[int]:
-    """Line numbers where a forbidden field or column appears (0 if unknown)."""
-    suffix = os.path.splitext(path)[1].lower()
+class GramScan:
+    """The 8-gram rule in two rounds: collect the grams of every scanned line, then report lines whose grams are hits."""
 
-    def walk_keys(node, found: set[str]) -> None:
-        if isinstance(node, dict):
-            for k, v in node.items():
-                if isinstance(k, str) and k.strip().lower() in FORBIDDEN_FIELDS:
-                    found.add(k)
-                walk_keys(v, found)
-        elif isinstance(node, list):
-            for v in node:
-                walk_keys(v, found)
+    def __init__(self):
+        self.collected: set[int] = set()
+        self.hits: set[int] | None = None  # None while collecting
 
-    lines = text.splitlines()
-    if suffix == ".csv":
-        header = next((ln.lstrip("\ufeff") for ln in lines if ln.lstrip("\ufeff").strip()), "")
-        cols = [c.strip().strip("\"'").strip().lower() for c in HEADER_SPLIT_RE.split(header)]
-        return [1] if any(c in FORBIDDEN_FIELDS for c in cols) else []
-    found: set[str] = set()
-    try:
-        walk_keys(json.loads(text), found)
-    except ValueError:
-        hits: list[int] = []
-        for i, ln in enumerate(lines, 1):
-            if not ln.strip():
-                continue
-            try:
-                f: set[str] = set()
-                walk_keys(json.loads(ln), f)
-                if f:
-                    hits.append(i)
-            except ValueError:
-                if FIELD_FALLBACK_RE.search(ln):
-                    hits.append(i)
-        return hits
-    result: list[int] = []
-    for key in sorted(found):
-        needle = json.dumps(key)
-        result.append(next((i for i, ln in enumerate(lines, 1) if needle in ln), 0))
-    return result
+    def lines(self, path: str, lines: list[tuple[int, str]], json_like: bool, violations: list[dict]) -> None:
+        toks: list[str] = []
+        owner: list[int] = []
+        for no, line in lines:
+            t = tokens_of(line, json_like)
+            toks.extend(t)
+            owner.extend([no] * len(t))
+        if self.hits is None:
+            self.collected.update(h for _, h in grams_of(toks))
+            return
+        for no in sorted({owner[i] for i, h in grams_of(toks) if h in self.hits}):
+            violations.append({"file": path, "rule": "withheld_8gram", "line": no})
 
 
-def scan_lines(path: str, lines: list[tuple[int, str]], grams: set[int] | None,
+def scan_lines(path: str, lines: list[tuple[int, str]], grams: GramScan | None,
                json_like: bool, violations: list[dict]) -> None:
-    """Key rules on every line; 8-gram rule on the joined lines when grams is given."""
+    """Key rules on every line; the 8-gram rule on the joined lines when grams is given."""
     for no, line in lines:
         if KEY_RE.search(line) or (HEX64_RE.search(line) and KEY_CONTEXT_RE.search(line)):
             violations.append({"file": path, "rule": "key_pattern", "line": no})
-    if not grams:
-        return
-    toks: list[str] = []
-    owner: list[int] = []
-    for no, line in lines:
-        t = tokens_of(line, json_like)
-        toks.extend(t)
-        owner.extend([no] * len(t))
-    for no in sorted({owner[i] for i, h in grams_of(toks) if h in grams}):
-        violations.append({"file": path, "rule": "prompt_8gram", "line": no})
+    if grams is not None:
+        grams.lines(path, lines, json_like, violations)
 
 
-def scan_pass(repo: str, old: str, new: str, grams: set[int], pins_new: dict[str, str],
+def scan_pass(repo: str, old: str, new: str, policy, grams: GramScan, pins_new: dict[str, str],
               pins_extra: dict[str, str], final: bool, violations: list[dict]) -> int:
     """Scan the change old -> new. Returns the number of changed files."""
     changed = names(repo, old, new, "ACMRT")
@@ -401,11 +371,11 @@ def scan_pass(repo: str, old: str, new: str, grams: set[int], pins_new: dict[str
     for path in changed:
         norm = path.replace("\\", "/")
         lower = norm.lower()
-        if PROMPT_PATH_RE.search(norm):
-            violations.append({"file": path, "rule": "prompt_output_path", "line": 0})
         if path in added and lower.endswith(WEIGHT_SUFFIXES):
             violations.append({"file": path, "rule": "weight_file", "line": 0})
             continue
+        if policy.withheld_entry(norm) is not None:
+            violations.append({"file": path, "rule": "withheld_path", "line": 0})
         blob = show(repo, new, path)
         if blob is None:
             raise UsageError(f"cannot read changed file {path} at {new}")
@@ -422,12 +392,7 @@ def scan_pass(repo: str, old: str, new: str, grams: set[int], pins_new: dict[str
             pinned_ok = True
 
         json_like = lower.endswith((".json", ".jsonl"))
-        if json_like or lower.endswith(".csv"):
-            for text in variants:
-                for no in forbidden_fields(path, text):
-                    violations.append({"file": path, "rule": "forbidden_field", "line": no})
-
-        use_grams = None if (lower.endswith(SOURCE_SUFFIXES) or pinned_ok) else grams
+        use_grams = None if (lower.endswith(SOURCE_SUFFIXES + BINARY_SUFFIXES) or pinned_ok) else grams
         if path in added:
             for text in variants:
                 scan_lines(path, [(i, ln.rstrip("\r")) for i, ln in enumerate(text.split("\n"), 1)],
@@ -443,7 +408,7 @@ def scan_pass(repo: str, old: str, new: str, grams: set[int], pins_new: dict[str
     return len(changed)
 
 
-def check(repo: str, rng: str, gram_set: set[int], n_dirs: int, stage: str | None) -> dict:
+def check(repo: str, rng: str, policy, sources: list[str], stage: str | None) -> dict:
     base, tip = split_range(repo, rng)
     violations: list[dict] = []
 
@@ -461,21 +426,29 @@ def check(repo: str, rng: str, gram_set: set[int], n_dirs: int, stage: str | Non
                 violations.append({"file": p, "rule": "pin_scope", "line": 0})
 
     pin_scope(pins_base, pins_tip)
-
-    files_checked = scan_pass(repo, base, tip, gram_set, pins_tip, {}, True, violations)
-
-    # Every commit of the range, so content added and later removed is still seen.
-    commits = [c for c in git(repo, "rev-list", "--reverse", f"{base}..{tip}").decode().split() if c]
-    for c in commits:
-        parent = subprocess.run(["git", "-C", repo, "rev-parse", "--verify", "-q", f"{c}^"],
-                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
-        old = parent.stdout.decode().strip() if parent.returncode == 0 else EMPTY_TREE
+    commits = range_commits(repo, base, tip)
+    for old, c in commits:
         # Pins edited inside the range are checked per commit, but only the base and tip pins are trusted.
         pins_old = read_allowlist(repo, old)[0] if old != EMPTY_TREE else {}
         pin_scope(pins_old, read_allowlist(repo, c)[0])
-        scan_pass(repo, old, c, gram_set, {}, {**pins_base, **pins_tip}, False, violations)
 
-    for probe in not_ignored_probes(repo, tip):
+    grams = GramScan()
+
+    def scan_all() -> int:
+        n = scan_pass(repo, base, tip, policy, grams, pins_tip, {}, True, violations)
+        # Every commit of the range, so content added and later removed is still seen.
+        for old, c in commits:
+            scan_pass(repo, old, c, policy, grams, {}, {**pins_base, **pins_tip}, False, violations)
+        return n
+
+    files_checked = scan_all()
+    grams.hits = matching_grams(sources, grams.collected)
+    if grams.hits:
+        scan_all()  # second round reports the lines; the other rules repeat and are de-duplicated below
+
+    for v in oversized(repo, base, tip, policy.max_file_bytes):
+        violations.append({"file": v["file"], "rule": "file_size", "line": 0})
+    for probe in not_ignored_probes(repo, tip, [e["sample"] for e in policy.withheld if e.get("sample")]):
         violations.append({"file": probe, "rule": "output_not_ignored", "line": 0})
 
     unique = {(v["file"], v["rule"], v["line"]): v for v in violations}
@@ -483,8 +456,8 @@ def check(repo: str, rng: str, gram_set: set[int], n_dirs: int, stage: str | Non
         "range": rng,
         "stage": stage,
         "files_checked": files_checked,
-        "local_inputs": n_dirs,
-        "local_grams": len(gram_set),
+        "withheld_sources": len(sources),
+        "withheld_source_bytes": sum(os.path.getsize(s) for s in sources),
         "violations": [unique[k] for k in sorted(unique)],
     }
 
@@ -500,9 +473,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.stage is not None and args.stage not in STAGE_PIN_SCOPES:
             raise UsageError(f"unknown stage id: {args.stage}")
-        dirs = resolve_local_inputs(args.local_inputs)
-        grams = build_gram_set(dirs) if dirs else set()
-        report = check(args.repo, args.rng, grams, len(dirs), args.stage)
+        policy = load_policy()
+        sources = resolve_sources(policy, args.local_inputs)
+        report = check(args.repo, args.rng, policy, sources, args.stage)
     except UsageError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -510,8 +483,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: unexpected {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
     print(json.dumps(report, indent=2))
-    if args.require_local_inputs and report["local_grams"] == 0:
-        print("error: --require-local-inputs set but no local prompt 8-grams found", file=sys.stderr)
+    if args.require_local_inputs and not any(os.path.getsize(s) for s in sources):
+        print("error: --require-local-inputs set but no non-empty withheld source file found", file=sys.stderr)
         return 2
     return 1 if report["violations"] else 0
 
