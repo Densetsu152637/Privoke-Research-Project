@@ -10,8 +10,9 @@ You label each prompt on your sheet from its text alone. You work alone, you do 
 
 ## The labels
 
-Each row has these columns: `item_id`, `text` (given), then the six 1. **`sensitive`: `yes` or `no`.** *Approved by the user on 26 November 2026; it follows the Dual-Axis project's severity scale S0–S3.* Answer `yes` when the text reaches severity S2 or S3: it discloses information that, if misused, could cause reputational harm, targeting, fraud, unwanted contact or a safety risk. S2 (medium) covers misuse that could cause reputational harm, targeting, fraud, unwanted contact or moderate sensitivity. S3 (high) covers an explicit sensitive category together with direct identifiers, doxxing, threats, minors, or strong safety, financial or reputational risk. Answer `no` for S0 (nothing sensitive, or benign) and S1 (low sensitivity, such as a mild personal opinion or weak identifiers). Also answer `no` when the content is clearly fictional, invented as a placeholder or unfilled, or when it only names a sensitive topic. Do not decide from a topic keyword alone.
-eyword alone.
+Each row has these columns: `item_id`, `text` (given), then the six you fill in.
+
+1. **`sensitive`: `yes` or `no`.** *Approved by the user on 26 November 2026; it follows the Dual-Axis project's severity scale S0–S3.* Answer `yes` when the text reaches severity S2 or S3: it discloses information that, if misused, could cause reputational harm, targeting, fraud, unwanted contact or a safety risk. S2 (medium) covers misuse that could cause reputational harm, targeting, fraud, unwanted contact or moderate sensitivity. S3 (high) covers an explicit sensitive category together with direct identifiers, doxxing, threats, minors, or strong safety, financial or reputational risk. Answer `no` for S0 (nothing sensitive, or benign) and S1 (low sensitivity, such as a mild personal opinion or weak identifiers). Also answer `no` when the content is clearly fictional, invented as a placeholder or unfilled, or when it only names a sensitive topic. Do not decide from a topic keyword alone.
 2. **`subject`: whose information it is.**
    - `SELF`: the writer's own information.
    - `THIRD_PARTY`: a private person other than the writer.
