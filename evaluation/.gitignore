@@ -17,8 +17,10 @@ results/**
 !results/**/*.svg
 !results/**/*.pdf
 # Prompt sets cleared by the PII scan of 2026-12-01.
-!results/s13a/raw/final/*
-!results/product_rerun_20261024_main/**
+!results/s13a/raw/final/*.jsonl
+!results/s13a/raw/final/*.json
+!results/product_rerun_20261024_main/**/*.jsonl
+!results/product_rerun_20261024_main/**/*.json
 !results/s13c/evidence/*.json
 !results/audience_v3_20261013/**/*.jsonl
 !results/privacy_heads_v3_20261013/**/*.jsonl
@@ -41,6 +43,10 @@ results/**
 /results/contextual_cascade_20261004_discovery/critic.md
 /results/goal_audit_20261004/model-next-step-source-metadata/
 # Files naming absolute user-home paths (policy category local_paths).
+/results/manuscript_completion_20261014/primary-preflight-02/preflight-manifest.json
+/results/product_rerun_20261024_main/old/arm-meta.json
+/results/rq3-telemetry-20261017/telemetry-attempt-2/manifest.json
+/results/telemetry-mechanism-audit-20261014-t2/attempt-2/manifest.json
 /results/audience_v3_20261013/planning/audience-design-01.md
 /results/audience_v3_20261013/planning/root-plan.md
 /results/audience_v3_20261013/planning/training-design-01.md
@@ -81,6 +87,9 @@ results/**/effective-containers.jsonl
 results/**/*images*.jsonl
 results/**/*.log
 results/**/*-model.json
+results/**/tokenizer.json
+results/**/vocab.json
+results/**/gha-creds-*.json
 results/**/cells/
 results/**/state/
 results/**/cache/

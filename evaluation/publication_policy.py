@@ -66,6 +66,10 @@ class Policy:
         if set(data.get("categories", {})) != CATEGORIES:
             raise UsageError(f"publication policy: categories must be exactly {sorted(CATEGORIES)}")
         self.max_file_bytes = limit
+        roots = data.get("published_roots")
+        if not isinstance(roots, list) or not roots or not all(isinstance(r, str) and r.endswith("/") for r in roots):
+            raise UsageError("publication policy: published_roots must be a non-empty list of directory prefixes")
+        self.published_roots = list(roots)
         self.categories = dict(data["categories"])
         self.withheld = [self._entry(e, "withheld") for e in data.get("withheld", [])]
         self.published = [self._entry(e, "published") for e in data.get("published", [])]
@@ -97,6 +101,21 @@ class Policy:
 
     def gram_sources(self) -> list[dict]:
         return [e for e in self.withheld if e.get("gram_source")]
+
+    def is_gram_source(self, path: str) -> bool:
+        """Whether any gram_source entry withholds ``path``. Checked independently of entry order, so an earlier
+        raw_state or ledger entry never hides a third-party or red-team text from the 8-gram rule."""
+        path = path.replace("\\", "/")
+        cleared = self.overridden(path)
+        return any(e["category"] not in cleared and e["rx"].fullmatch(path) for e in self.gram_sources())
+
+    def in_published_roots(self, path: str) -> bool:
+        return path.replace("\\", "/").startswith(tuple(self.published_roots))
+
+    def is_published(self, path: str) -> bool:
+        """Whether ``path`` matches a published glob and no withheld entry applies."""
+        path = path.replace("\\", "/")
+        return self.withheld_entry(path) is None and any(e["rx"].fullmatch(path) for e in self.published)
 
 
 def load_policy(path: Path | str = POLICY_PATH) -> Policy:

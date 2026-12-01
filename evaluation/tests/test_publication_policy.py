@@ -26,6 +26,14 @@ from repo_paths import main_checkout  # noqa: E402
 POLICY = pp.load_policy()
 REAL_DATA_TOPS = ("evaluation/results", "models/experiments", "models/standard-releases")
 REAL_DATA_ENV = "PRIVOKE_PUBLICATION_REAL_DATA"
+# Withheld extensions and file names that no published directory may un-ignore.
+WITHHELD_NAMES = [
+    "x.safetensors", "x.onnx", "x.pt", "x.pth", "x.ckpt", "x.bin", "x.sqlite3", "x.sqlite3-journal", "x.sqlite",
+    "x.npz", "x.pb", "x.parquet", "x.key", "x.pem", "x.p12", ".env", ".env.local", "x.tar", "x.tar.gz", "x.exe",
+    "x.aux", "x.log", "x.body", "x.base64", "x.b64", "x-model.json", "tokenizer.json", "vocab.json",
+    "gha-creds-x.json", "updates.jsonl", "update-audit-final.jsonl", "effective-containers.jsonl",
+    "container-images.jsonl", "cells/c/summary.json", "state/manifest.json",
+]
 
 
 def ignored(paths: list[str]) -> set[str]:
@@ -90,6 +98,37 @@ class PolicyMatchesGitignoreTests(unittest.TestCase):
                 self.assertRegex(e["sample"], e["rx"])
                 self.assertIsNone(POLICY.withheld_entry(e["sample"]))
         self.assertEqual(sorted(set(samples) & ignored(samples)), [])
+
+    def test_override_directories_cannot_publish_withheld_files(self):
+        # Every directory a published entry opens, crossed with every withheld extension and file name.
+        dirs = set()
+        for e in POLICY.published:
+            head = []
+            for part in e["glob"].split("/"):
+                if any(c in part for c in "*?"):
+                    break
+                head.append(part)
+            if head and head[0] in ("evaluation", "models") and len(head) > 2:
+                dirs.add("/".join(head))
+        self.assertIn("evaluation/results/product_rerun_20261024_main", dirs)
+        self.assertIn("evaluation/results/s13a/raw/final", dirs)
+        paths = [f"{d}/{sub}{name}" for d in sorted(dirs) for sub in ("", "a/b/") for name in WITHHELD_NAMES]
+        not_ignored = sorted(set(paths) - ignored(paths))
+        self.assertEqual(not_ignored, [])
+        self.assertEqual([p for p in paths if POLICY.withheld_entry(p) is None], [])
+
+    def test_tracked_files_under_published_roots_are_published(self):
+        out = subprocess.run(["git", "-C", str(REPO_ROOT), "ls-files", "-z", "--", *POLICY.published_roots],
+                             capture_output=True, check=True).stdout
+        tracked = [p.decode() for p in out.split(b"\0") if p]
+        self.assertTrue(tracked)
+        self.assertEqual([p for p in tracked if not POLICY.is_published(p)], [])
+
+    def test_gram_sources_are_not_shadowed_by_earlier_entries(self):
+        ledger = "evaluation/results/fresh_sets_20261024/f1_piimb/updates.jsonl"
+        self.assertEqual(POLICY.withheld_entry(ledger)["category"], "raw_state")
+        self.assertTrue(POLICY.is_gram_source(ledger))
+        self.assertFalse(POLICY.is_gram_source("evaluation/results/audience_v3_20261013/eval/rows.jsonl"))
 
     def test_no_tracked_file_is_withheld(self):
         out = subprocess.run(["git", "-C", str(REPO_ROOT), "ls-files", "-z"], capture_output=True, check=True).stdout

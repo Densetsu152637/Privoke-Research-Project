@@ -58,3 +58,7 @@ extension/dist-firefox/
 !/models/standard-releases/*/
 !/models/standard-releases/*.json
 !/models/standard-releases/*/*.json
+# Withheld even where the model allowlist above matches (vocabularies, credentials).
+/models/**/tokenizer.json
+/models/**/vocab.json
+/models/**/gha-creds-*.json
