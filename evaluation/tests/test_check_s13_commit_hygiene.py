@@ -130,7 +130,7 @@ class PathKeyWeightTests(Fixture):
                           if not s.lower().endswith(check_weight_suffixes()))
         self.assertEqual(self.rules(rep), expected)
 
-    def test_policy_exception_is_not_withheld(self):
+    def test_published_override_is_not_withheld(self):
         self.commit("final", {"evaluation/results/s13a/raw/final/batch_11.jsonl": json.dumps({"id": 1}) + "\n",
                               "services/example/.env.example": "TOKEN=\n"})
         rc, rep, _ = self.run_check()
@@ -191,6 +191,32 @@ class PathKeyWeightTests(Fixture):
                           "docs/r.md": f"| compose.fixture-private-v1.yml | {h} |\nBoth private catalogs stay at sha256 {h}.\n"})
         rc, rep, _ = self.run_check()
         self.assertEqual((rc, rep["violations"]), (0, []))
+
+    def test_user_home_paths_fail_in_every_form(self):
+        drive = "C" + ":"
+        home = "Us" + "ers"
+        forms = {"docs/raw.md": drive + "\\" + home + "\\abc\\x\n",
+                 "docs/escaped.json": '{"p": "' + drive + "\\\\" + home + "\\\\abc\\\\x" + '"}\n',
+                 "docs/slash.txt": drive + "/" + home + "/abc/x\n",
+                 "docs/mac.md": "see /" + home + "/abc/x\n"}
+        self.commit("home", forms)
+        rc, rep, _ = self.run_check()
+        self.assertEqual(rc, 1)
+        self.assertEqual(self.rules(rep), sorted((f, "user_home_path") for f in forms))
+
+    def test_redacted_home_and_web_routes_pass(self):
+        home = "Us" + "ers"
+        self.commit("ok", {"docs/ok.md": "C" + ":/" + home + "/<user>/x and <home>/x and /api/users/me\n"})
+        rc, rep, _ = self.run_check()
+        self.assertEqual((rc, rep["violations"]), (0, []))
+
+    def test_unlisted_file_under_a_published_root_fails(self):
+        files = {"evaluation/results/x_20261201/raw-output.dat": "1\n", "models/notes.txt": "n\n"}
+        self.write(files)
+        self.git("add", "-f", "--", *files)
+        self.git("commit", "-q", "-m", "unlisted")
+        rc, rep, _ = self.run_check()
+        self.assertEqual((rc, self.rules(rep)), (1, sorted((f, "unlisted_path") for f in files)))
 
     def test_forced_prompt_set_is_withheld(self):
         self.write({"evaluation/results/s13a/raw/n.jsonl": json.dumps({"id": 1}) + "\n"})

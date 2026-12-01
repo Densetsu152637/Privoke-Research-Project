@@ -29,6 +29,9 @@ import tempfile
 from pathlib import Path, PurePosixPath
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+# User-home patterns are shared with the commit-hygiene check (evaluation/user_paths.py).
+from user_paths import DRIVE_LETTER, HOME_PATTERNS, PLACEHOLDER_USER  # noqa: E402
 DEFAULT_PATTERNS = "paper/scripts/anonymity-patterns.txt"
 MANIFEST_NAME = "ARTIFACT-MANIFEST.json"
 MANIFEST_VERSION = 1
@@ -58,16 +61,6 @@ DEFAULT_EXCLUDES = [
 PLACEHOLDER_URL = "https://anonymous.invalid/repository"
 PLACEHOLDER_EMAIL = "anonymous@example.invalid"
 URL_TAIL = r"""(?:/[^\s)\]>"'}\\,;]*)?"""
-PLACEHOLDER_USER = "<user>"
-# The account segment of a user-home path: a Windows drive path (backslashes, JSON-escaped
-# doubled backslashes, or slashes) or a macOS root, followed by NAME. The class must start
-# with a letter or digit, so regular expressions in rule files that name the home folder
-# stay intact and the "<user>" placeholder never matches again.
-HOME_FOLDER = "Users"
-HOME_ROOT = "/" + HOME_FOLDER
-USER_SEGMENT = r"[A-Za-z0-9][A-Za-z0-9._-]*"
-# A drive letter that is not the tail of a word, so the "s:" of "https://" never starts a path.
-DRIVE_LETTER = r"(?<![A-Za-z0-9])[A-Za-z]:"
 # Local checkout paths up to and including the repository folder (and worktree folders
 # named after it, e.g. "...-wt-a-stats") become "<repo>"; the rest of the path is kept.
 # Drive-letter paths may contain spaces ("Git Repositories") and use \, \\ (JSON-escaped)
@@ -83,11 +76,7 @@ ANONYMOUS_PROJECT_NAME = "privoke-artifact"
 
 # Ordered rewrite rules (pattern, replacement). Longer, more specific forms come first.
 REWRITE_RULES = [
-    (r"(" + DRIVE_LETTER + r"(?:\\|/)+Users(?:\\|/)+)" + USER_SEGMENT, r"\g<1>" + PLACEHOLDER_USER),
-    # Git Bash and WSL forms of a Windows home: /c/Users/NAME and /mnt/c/Users/NAME.
-    (r"(?<![A-Za-z0-9_.\-])((?:/mnt)?/[A-Za-z](?-i:" + HOME_ROOT + "/))" + USER_SEGMENT, r"\g<1>" + PLACEHOLDER_USER),
-    # Case-sensitive: a macOS home is the root folder plus NAME; web routes such as "/users/me" stay.
-    (r"(?<![A-Za-z0-9_.\-])((?-i:" + HOME_ROOT + "/))" + USER_SEGMENT, r"\g<1>" + PLACEHOLDER_USER),
+    *[(pattern, r"\g<1>" + PLACEHOLDER_USER) for pattern in HOME_PATTERNS],
     (r"\[git4san\]\(https?://github\.com/git4san\)", "the supervising professor"),
     (r"https?://github\.com/git4san" + URL_TAIL, "https://anonymous.invalid/supervisor"),
     (r"https?://(?:www\.)?github\.com/Densetsu152637" + URL_TAIL, PLACEHOLDER_URL),

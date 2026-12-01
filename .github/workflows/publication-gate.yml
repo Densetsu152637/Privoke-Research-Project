@@ -32,7 +32,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - name: Size gate on the new commits
+      - name: Find the new commits
         shell: bash
         env:
           EVENT: ${{ github.event_name }}
@@ -48,7 +48,15 @@ jobs:
           else
             base=$(git merge-base "origin/$DEFAULT_BRANCH" "$head")
           fi
-          python evaluation/publication_policy.py size-gate --repo . --range "$base..$head"
+          echo "GATE_RANGE=$base..$head" >> "$GITHUB_ENV"
+      - name: Size gate on the new commits
+        run: python evaluation/publication_policy.py size-gate --repo . --range "$GATE_RANGE"
+      - name: Commit-hygiene check on the new commits
+        # No main checkout here, so the 8-gram sources are absent; path, size, weight, key, user-home and
+        # unlisted-path rules still run. Root runs the full check locally with --require-local-inputs.
+        env:
+          S13_LOCAL_INPUTS_ROOT: ${{ runner.temp }}/no-withheld-sources
+        run: python evaluation/check_s13_commit_hygiene.py --repo . --range "$GATE_RANGE"
       - name: Policy, .gitignore and hygiene-check tests
         run: |
           python -m unittest discover -s evaluation/tests -p test_publication_policy.py -v

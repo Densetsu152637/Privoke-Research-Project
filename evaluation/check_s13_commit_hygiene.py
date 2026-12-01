@@ -8,7 +8,9 @@ Usage:
 The publication policy (evaluation/publication_policy.json, read through publication_policy.py next to this script)
 lists the withheld path globs and the file-size limit. A range fails when it adds or changes:
 
-- a file whose path the policy withholds (``withheld_path``), unless a policy exception covers it;
+- a file whose path the policy withholds (``withheld_path``), unless a published override clears it;
+- a file under a published root (evaluation/results/, models/) that matches no published glob (``unlisted_path``);
+- a line naming a user-home path (``user_home_path``; patterns shared with the anonymous exporter in user_paths.py);
 - a blob at or above the policy size limit (``file_size``);
 - model weights (``weight_file``) or a private key (``key_pattern``);
 - text containing an 8-gram of a withheld local source (``withheld_8gram``). Sources are the files under the main
@@ -46,6 +48,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from publication_policy import (  # noqa: E402
     EMPTY_TREE, UsageError, git, glob_regex, load_policy, oversized, range_commits, split_range,
 )
+from user_paths import HOME_RE  # noqa: E402
 
 ALLOWLIST_PATH = "evaluation/s13_allowlist.json"
 RESULTS_PREFIX = "evaluation/results/"
@@ -211,8 +214,7 @@ def policy_sources(policy, results_root: str) -> list[str]:
             for name in filenames:
                 full = os.path.join(dirpath, name)
                 rel = RESULTS_PREFIX + os.path.relpath(full, results_root).replace(os.sep, "/")
-                entry = policy.withheld_entry(rel)
-                if entry is not None and entry.get("gram_source"):
+                if policy.is_gram_source(rel):
                     found.append(full)
     return found
 
@@ -375,6 +377,8 @@ def scan_lines(path: str, lines: list[tuple[int, str]], grams: GramScan | None,
     for no, line in lines:
         if KEY_RE.search(line) or any(not DIGEST_LABEL_RE.search(m.group(1)) for m in KEY_ASSIGN_RE.finditer(line)):
             violations.append({"file": path, "rule": "key_pattern", "line": no})
+        if HOME_RE.search(line):
+            violations.append({"file": path, "rule": "user_home_path", "line": no})
     if grams is not None:
         grams.lines(path, lines, json_like, violations)
 
@@ -392,6 +396,8 @@ def scan_pass(repo: str, old: str, new: str, policy, grams: GramScan, pins_new: 
             continue
         if policy.withheld_entry(norm) is not None:
             violations.append({"file": path, "rule": "withheld_path", "line": 0})
+        elif policy.in_published_roots(norm) and not policy.is_published(norm):
+            violations.append({"file": path, "rule": "unlisted_path", "line": 0})
         blob = show(repo, new, path)
         if blob is None:
             raise UsageError(f"cannot read changed file {path} at {new}")
