@@ -503,6 +503,7 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
 ## Stage 13a-2: Recruit, write and deliver the fresh prompts (USER)
 
 > **Update, 1 Dec 2026 (D1):** the user chose agent-generated prompts. Manpreet's 450-prompt set (origin `57cc653`) replaces recruited writers; the writer declarations do not apply. Remaining work: revise or replace the items the critic review flags (`docs/research/s13a-critic-review-20261201.jsonl`), shuffle row order, then freeze with `fresh_set.py --source-kind agent_generated` (contamination sources: `--source-index` where the results tree is absent).
+> **Contamination evidence, 2 Dec 2026 (pre-revision set, 450 rows, dry run, `--source-kind agent_generated`):** against `evaluation/datasets/` and the main checkout's full `evaluation/results/` (250,846 files, 21.2 M texts; top-level `s13*` excluded), 0 exact, 0 near and 0 marker matches; quotas met (sensitive share 0.489). The text-free index `results.index.json` (1.86 GB, sha256 `8620518d2802aa7eb5bce2375be016a4ec77eedd08fd8a10387ec31faaca0283`, Git-ignored) gave identical decisions in 46 s against 32 min for the raw scan. Rerun after the critic-driven revisions, before the real freeze.
 
 - **Objective:** produce the fresh set. No agent writes any of it.
 - **Depends on:** 13a-1 (the brief).
