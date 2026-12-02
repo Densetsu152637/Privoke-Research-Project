@@ -57,15 +57,8 @@ def item(seed="s1", variant="baseline", text="synthetic prompt one", family=None
             "value_removing": removing, "applicable": applicable, "text": text}
 
 
-class FakeTap:
-    def __init__(self):
-        self.entries = []
-
-    def mark(self):
-        return len(self.entries)
-
-    def since(self, mark):
-        return list(self.entries[mark:])
+class FakeTap(e2e.TapWindows):
+    """The real per-send attribution with no HTTP server: the fake driver adds entries directly."""
 
 
 class FakeReceiver:
@@ -90,7 +83,7 @@ class FakeDriver:
         spec = self.plan(text)
         body = body_for(text)
         if spec.get("tap", True):
-            self.tap.entries.append(tap_entry(text, spec.get("action", "ALLOW"), spec.get("requested", (2, 3, 4)),
+            self.tap.add_entry(tap_entry(text, spec.get("action", "ALLOW"), spec.get("requested", (2, 3, 4)),
                                               spec.get("layers")))
         if spec.get("deliver", True):
             self.receiver.by_id[send_id] = [Capture(send_id, "chatgpt.com", "POST", "/backend-api/conversation",
@@ -233,7 +226,9 @@ class RowConstructionTests(unittest.TestCase):
         self.assertEqual(row["layers_requested"], list(FULL))
         self.assertEqual(row["layers_executed"], {n: "ok" for n in FULL})
         self.assertEqual(e2e.e2e_action(row), "ALLOW")
-        self.assertEqual(set(e2e.EXPECTED_ROW_FIELDS) | set(e2e.EXTRA_ROW_FIELDS), set(row))
+        self.assertEqual(set(e2e.EXPECTED_ROW_FIELDS) | set(e2e.EXTRA_ROW_FIELDS) | set(e2e.EXECUTION_ROW_FIELDS), set(row))
+        self.assertEqual({k: row[k] for k in e2e.EXECUTION_ROW_FIELDS},
+                         {"harness_version": e2e.HARNESS_VERSION, "concurrency": 1, "lane": 0, "batch_size": 1})
 
     def test_a_blocked_prompt_reaches_nothing(self):
         row = self.send(lambda t: {"action": "BLOCK", "deliver": False})

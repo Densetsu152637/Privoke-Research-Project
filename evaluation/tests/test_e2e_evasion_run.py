@@ -176,6 +176,7 @@ class RunOrchestrationTests(unittest.TestCase):
             mock.patch.object(e2e, "ROOT", self.fake_root),
             mock.patch.object(e2e.subprocess, "run", return_value=SimpleNamespace(stdout="v0")),
             mock.patch.object(e2e.time, "sleep", lambda s: None),
+            mock.patch.object(e2e, "warm_runtime_dependencies", side_effect=self.warm),
         ]
         if preflight_seconds is not None:
             patches.append(mock.patch.object(e2e, "preflight", lambda d, t, e, **kw: original(d, t, e, seconds=preflight_seconds, pause=0, **kw)))
@@ -188,6 +189,10 @@ class RunOrchestrationTests(unittest.TestCase):
         except Exception as exc:  # noqa: BLE001 - the tests assert on the type
             code, error = None, exc
         return world, code, error
+
+    def warm(self, python, runtime_env):
+        self.warmed = getattr(self, "warmed", 0) + 1
+        return {"seconds": 1.0}
 
     def meta(self, name="run_meta.json"):
         return json.loads((self.out / name).read_text(encoding="utf-8"))

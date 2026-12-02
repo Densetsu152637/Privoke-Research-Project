@@ -30,6 +30,7 @@ import json
 import subprocess
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -102,6 +103,20 @@ def observed_settings(rows: list[dict]) -> dict:
             "source": "derived from the request dispositions of the rows; the disposable profile uses DEFAULT_SETTINGS"}
 
 
+ELAPSED_NOTE = ("elapsed_ms is the page-side time of one send; rows sent with more than one lane include queueing at "
+                "the shared runtime, so their elapsed_ms is not comparable to serial latency")
+
+
+def execution_summary(rows: list[dict], detector_meta: dict | None = None) -> dict:
+    """How the rows were sent: rows per browser, harness version and lane count (rows without the fields are harness 1, serial)."""
+    groups = Counter((r["browser"], r.get("harness_version") or e2e.SERIAL_HARNESS_VERSION, r.get("concurrency") or 1)
+                     for r in rows)
+    return {"rows_by_execution": [{"browser": b, "harness_version": h, "concurrency": c, "rows": n}
+                                  for (b, h, c), n in sorted(groups.items())],
+            "batch_size": e2e.PROMPTS_PER_REQUEST, "detector_workers": (detector_meta or {}).get("workers", 1),
+            "elapsed_ms_note": ELAPSED_NOTE}
+
+
 def build_record(rows: list[dict], detector: dict[str, dict], plan: dict, meta: dict, date: str,
                  build: dict | None = None, detector_meta: dict | None = None) -> dict:
     """Assemble the record from rows, detector records, the run plan and the run meta."""
@@ -141,6 +156,7 @@ def build_record(rows: list[dict], detector: dict[str, dict], plan: dict, meta: 
         "extension_build": meta.get("extension_build"),
         "browsers": browsers, "host_guard": meta["host_guard"],
         "leftover_ports_after_cleanup": meta.get("leftover_ports_after_cleanup", []),
+        "execution": execution_summary(rows, detector_meta),
         "rows": rows, "results": compute_results(rows, seed_groups),
     }
 
@@ -163,6 +179,15 @@ TABLE_HEAD = ("| Group | Applicable | Protected | Evaded | Conditional ASR | Unc
               "| --- | --- | --- | --- | --- | --- | --- | --- |")
 
 
+def execution_lines(execution: dict | None) -> list[str]:
+    if not execution:
+        return []
+    parts = ", ".join(f"{g['browser']} {g['rows']} rows with {g['concurrency']} lane(s) ({g['harness_version']})"
+                      for g in execution["rows_by_execution"])
+    return [f"- Execution: {parts}; {execution['batch_size']} prompt per request; detector arm "
+            f"{execution['detector_workers']} worker(s). {execution['elapsed_ms_note']}."]
+
+
 def render_markdown(record: dict) -> str:
     """The Markdown of the record; every number is read from the JSON."""
     lines = [f"# {record['study_id']}: end-to-end evasion through the installed extension", "",
@@ -175,6 +200,7 @@ def render_markdown(record: dict) -> str:
              f"{record['semantic_model']['e2e_artifact_checksum']} (detector arm "
              f"{record['semantic_model']['detector_artifact_checksum']}), served by the local Docker model-streaming stack",
              f"- WARN masking in the disposable profile: {'on' if record['settings']['warn_masking'] else 'off'}",
+             *execution_lines(record.get("execution")),
              f"- Threat: {record['chain']['threat']}", f"- Defense: {record['chain']['defense']}",
              f"- Experiment: {record['chain']['experiment']}", f"- Metric: {record['chain']['metric']}",
              "", "## Inputs", ""]

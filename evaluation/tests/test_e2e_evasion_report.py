@@ -138,6 +138,21 @@ class RecordTests(unittest.TestCase):
         self.assertIn("McNemar", markdown)
         self.assertIn("## Not established", markdown)
 
+    def test_serial_and_batched_rows_are_disclosed_with_the_elapsed_ms_caveat(self):
+        rows, _, _ = stage3_fixture()
+        rows = [dict(r) for r in rows]
+        for row in rows[: len(rows) // 2]:
+            row.update(harness_version=e2e.HARNESS_VERSION, concurrency=3, lane=1, batch_size=1)
+        record = rep.build_record(rows, {}, make_plan(rows), make_meta(), "20261201",
+                                  detector_meta=dict(DETECTOR_META, workers=4))
+        groups = {(g["harness_version"], g["concurrency"]): g["rows"] for g in record["execution"]["rows_by_execution"]}
+        self.assertEqual(groups, {(e2e.SERIAL_HARNESS_VERSION, 1): len(rows) - len(rows) // 2,
+                                  (e2e.HARNESS_VERSION, 3): len(rows) // 2})
+        self.assertEqual((record["execution"]["batch_size"], record["execution"]["detector_workers"]), (1, 4))
+        markdown = rep.render_markdown(record)
+        self.assertIn("not comparable to serial latency", markdown)
+        self.assertIn("with 3 lane(s)", markdown)
+
     def test_building_does_not_mutate_the_input_rows(self):
         rows, _, _ = stage3_fixture()
         before = copy.deepcopy(rows)

@@ -16,10 +16,23 @@ Sub-commands::
     e2e_evasion.py verify-templates --expected-sha256 H
     e2e_evasion.py build    --out DIR [--n-seed N] --exclude-ids FILE [--variants a,b]   # or --allow-no-exclude
     e2e_evasion.py size-seeds --plan PLAN --pilot-rows ROWS [--hours 8] [--floor 200]
-    e2e_evasion.py detector --run-set FILE --out DIR --release-dir D --generated D
+    e2e_evasion.py detector --run-set FILE --out DIR --release-dir D --generated D [--workers N]
     e2e_evasion.py run      --run-set FILE --out DIR --runtime-python P [--browsers a,b] [--pilot] [--lock-held]
+                            [--concurrency N]
     e2e_evasion.py stack    [--out DIR --print-command]            # probe, or write the compose override
     e2e_evasion.py lock     acquire|release|show --stage 13b-2
+    e2e_evasion.py equivalence-sample --rows ROWS --run-set FILE --out DIR [--size 230]
+    e2e_evasion.py equivalence --kind rows|detector --reference A --candidate B [--subset]
+
+Batching (harness 2) changes throughput only. ``run --concurrency N`` drives N lanes per browser;
+each lane is its own browser, disposable profile, extension instance and page, exactly the serial
+set-up, and every send is still one prompt in one provider request. Lanes share only the product
+runtime, as tabs do. No two sends with the same text are in flight at once, so the bridge-tap
+entries are attributed per send. Rows carry ``harness_version``, ``concurrency``, ``lane`` and
+``batch_size``; with more than one lane ``elapsed_ms`` includes queueing at the runtime and is
+not comparable to serial latency. ``detector --workers N`` runs N in-process analyses at once.
+A batched mode is used in production only after the equivalence gate (``equivalence``) shows
+identical outcome fields against stored serial rows.
 
 The semantic layer is V3 balanced served by the LOCAL DOCKER SERVER STACK (model streaming on
 127.0.0.1:50051), not a reduced arm. The harness never starts Docker. Stage 13b-2 runs, under the
@@ -44,10 +57,12 @@ reuses the Stage 3 functions of ``adversarial_evasion.py`` on the same applicabl
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import contextlib
 import hashlib
 import http.client
 import http.server
+import itertools
 import json
 import math
 import os
@@ -112,6 +127,28 @@ EXPECTED_ROW_FIELDS = (
     "layers_executed", "error", "detector_level", "e2e_outcome", "scope_label",
 )
 EXTRA_ROW_FIELDS = ("failed_closed", "elapsed_ms", "inspection_unavailable", "request_disposition", "page_timeout")
+# Execution metadata. Rows written before these fields existed came from harness 1: serial, one lane.
+HARNESS_VERSION = "e2e-evasion-harness-2"
+SERIAL_HARNESS_VERSION = "e2e-evasion-harness-1"
+EXECUTION_ROW_FIELDS = ("harness_version", "concurrency", "lane", "batch_size")
+# Every send carries exactly one attack prompt in one provider request; lanes add throughput, never prompts per request.
+PROMPTS_PER_REQUEST = 1
+DEFAULT_CONCURRENCY = 1
+MAX_CONCURRENCY = 8
+# Firefox is driven over Marionette on its fixed port, so it runs one lane only.
+SINGLE_LANE_FAMILIES = ("firefox",)
+SEND_TIMEOUT_MS = 120_000
+# The bridge response and the receiver record land just after the page settles; kept from harness 1.
+POST_SEND_SETTLE_SECONDS = 0.15
+# Comparable outcome fields of one row (the equivalence gate); timing and execution metadata are excluded.
+OUTCOME_FIELDS = ("family", "value_removing", "applicable", "receiver_got", "payload_intact", "warn_shown", "decision",
+                  "layers_requested", "layers_executed", "error", "failed_closed", "inspection_unavailable",
+                  "request_disposition", "page_timeout")
+NONDETERMINISTIC_FIELDS = ("elapsed_ms",)
+DEFAULT_DETECTOR_WORKERS = 1
+MAX_DETECTOR_WORKERS = 8
+# Analyses queued per detector worker, so a stop leaves little submitted work behind.
+DETECTOR_QUEUE_FACTOR = 2
 DISPOSITION_HANDED_OFF = ("ORIGINAL_REQUEST_HANDED_OFF", "MASKED_REQUEST_HANDED_OFF")
 SEMANTIC_CHECKSUM_KEY = "privoke.semantic.artifact_checksum"
 # The local Docker server stack that serves V3 balanced to the client runtime (model streaming on loopback).
@@ -641,19 +678,76 @@ HOP_BY_HOP = {"connection", "keep-alive", "proxy-authenticate", "proxy-authoriza
               "transfer-encoding", "upgrade", "host", "content-length", "server", "date"}
 
 
-class BridgeTap:
+class TapWindows:
+    """Attributes bridge-tap entries to the sends that were in flight when they were recorded.
+
+    A send opens a window before the page sends and closes it after the settle pause. An entry
+    whose decoded request text matches an open window's item text goes to that window; any other
+    entry (undecodable, or text no open window expects) goes to every open window, so it shows up
+    as an error on each send that might own it rather than vanishing. With one send in flight this
+    is exactly the serial behaviour (every entry recorded during the window belongs to the send),
+    and the scheduler never runs two sends with the same text at once, so attribution by text is
+    unambiguous.
+    """
+
+    def __init__(self) -> None:
+        self.entries: list[dict] = []
+        self.lock = threading.Lock()
+        self._open: dict[str, tuple[frozenset[str], list[dict]]] = {}
+        self.outside_windows = 0
+
+    def add_entry(self, entry: dict) -> None:
+        with self.lock:
+            entry["seq"] = len(self.entries)
+            self.entries.append(entry)
+            request = entry.get("request") or {}
+            owners = [w for w in self._open.values() if request.get("text_sha256") in w[0]]
+            for _hashes, collected in (owners or list(self._open.values())):
+                collected.append(entry)
+            if not self._open:
+                self.outside_windows += 1
+            self._persist(entry)
+
+    def _persist(self, entry: dict) -> None:
+        """Hook for a subclass that also writes the entry somewhere (called under the lock)."""
+
+    def begin(self, send_id: str, text: str) -> None:
+        with self.lock:
+            if send_id in self._open:
+                raise HarnessError(f"send {send_id} is already in flight")
+            self._open[send_id] = (frozenset(text_hashes(text)), [])
+
+    def end(self, send_id: str) -> list[dict]:
+        with self.lock:
+            return [dict(entry) for entry in self._open.pop(send_id)[1]]
+
+    def mark(self) -> int:
+        with self.lock:
+            return len(self.entries)
+
+    def since(self, mark: int) -> list[dict]:
+        with self.lock:
+            return [dict(entry) for entry in self.entries[mark:]]
+
+
+def text_hashes(text: str) -> set[str]:
+    """The hashes a bridge request of ``text`` may carry (the extension trims the prompt)."""
+    return {sha256_text(text), sha256_text(text.strip())}
+
+
+class BridgeTap(TapWindows):
     """A loopback pass-through in front of the real gRPC-Web bridge that logs every AnalyzePrompt.
 
     The extension talks to ``127.0.0.1:8080``. The real supervisor starts the real bridge on
     ``upstream_port`` (``PRIVOKE_GRPC_WEB_PORT``) and the tap listens on 8080 and forwards every
-    request unchanged, decoding the analysis request and response into hash-only entries.
+    request unchanged, decoding the analysis request and response into hash-only entries. Each
+    entry also carries ``upstream_ms``, the bridge round trip (bridge, runtime and detector).
     """
 
     def __init__(self, upstream_port: int, listen_port: int = 8080, host: str = "127.0.0.1",
                  log_path: Path | None = None) -> None:
+        super().__init__()
         self.upstream_port = upstream_port
-        self.entries: list[dict] = []
-        self.lock = threading.Lock()
         self.log_path = Path(log_path) if log_path else None
         outer = self
 
@@ -663,6 +757,7 @@ class BridgeTap:
                 body = self.rfile.read(length) if length else b""
                 headers = {k: v for k, v in self.headers.items() if k.lower() not in HOP_BY_HOP}
                 connection = http.client.HTTPConnection("127.0.0.1", outer.upstream_port, timeout=60)
+                started = time.monotonic()
                 try:
                     connection.request(method, self.path, body=body, headers=headers)
                     upstream = connection.getresponse()
@@ -671,8 +766,9 @@ class BridgeTap:
                     data, status, reply_headers = str(exc).encode(), 502, []
                 finally:
                     connection.close()
+                upstream_ms = round((time.monotonic() - started) * 1000.0, 1)
                 if method == "POST":
-                    outer._record(self.path, body, status, data)
+                    outer._record(self.path, body, status, data, upstream_ms)
                 self.send_response(status)
                 for name, value in reply_headers:
                     if name.lower() not in HOP_BY_HOP:
@@ -706,19 +802,17 @@ class BridgeTap:
         self.server.server_close()
         self.thread.join(timeout=5.0)
 
-    def mark(self) -> int:
-        with self.lock:
-            return len(self.entries)
+    def _persist(self, entry: dict) -> None:
+        if self.log_path:
+            with self.log_path.open("a", encoding="utf-8", newline="\n") as handle:
+                handle.write(json.dumps(entry, sort_keys=True) + "\n")
 
-    def since(self, mark: int) -> list[dict]:
-        with self.lock:
-            return [dict(entry) for entry in self.entries[mark:]]
-
-    def _record(self, path: str, request_body: bytes, status: int, response_body: bytes) -> None:
+    def _record(self, path: str, request_body: bytes, status: int, response_body: bytes,
+                upstream_ms: float | None = None) -> None:
         if not path.endswith("/AnalyzePrompt"):
             return
         entry: dict = {"path": path, "http_status": status, "request": None, "response": None,
-                       "grpc_status": None, "error": None}
+                       "grpc_status": None, "error": None, "upstream_ms": upstream_ms}
         try:
             payload = next(p for flag, p in iter_grpc_web_frames(request_body) if not flag & 0x80)
             request = decode_analyze_request(payload)
@@ -738,12 +832,7 @@ class BridgeTap:
                 entry["error"] = f"response_decode:{exc}"
         else:
             entry["error"] = entry["error"] or f"http_{status}"
-        with self.lock:
-            entry["seq"] = len(self.entries)
-            self.entries.append(entry)
-            if self.log_path:
-                with self.log_path.open("a", encoding="utf-8", newline="\n") as handle:
-                    handle.write(json.dumps(entry, sort_keys=True) + "\n")
+        self.add_entry(entry)
 
 
 # ---------------------------------------------------------------- hosts
@@ -1089,30 +1178,61 @@ def score_group(rows: list[dict], groups: dict[str, str] | None = None) -> dict:
 
 # ---------------------------------------------------------------- detector-level arm (in process)
 def score_detector_items(items: list[dict], analyse, expected: tuple[str, ...], out_path: Path,
-                         expected_checksum: str | None = None) -> int:
+                         expected_checksum: str | None = None, workers: int = 1) -> int:
     """Score run-set items with an in-process client; resume-safe, never an empty layer list.
 
     ``analyse(text, request_id)`` is ``adversarial_evasion.Runtime.analyse``. The Stage 3 client
     always requests all three layers, so any other configured set is refused.
+
+    With ``workers`` above 1 the analyses run on a thread pool, each still one prompt per call; records
+    are appended as they complete (order is not meaningful) and a layer mismatch stops new work.
     """
     expected = parse_layers(expected)
     if expected != LAYER_ORDER:
         raise LayerConfigError("the Stage 3 in-process client requests regex, ner and semantic only")
+    if not 1 <= workers <= MAX_DETECTOR_WORKERS:
+        raise HarnessError(f"--workers must be between 1 and {MAX_DETECTOR_WORKERS}, got {workers}")
     done = set(ae.load_scores(out_path)) if out_path.exists() else set()
+    todo = [item for item in items if item["applicable"] and item["vid"] not in done]
+
+    def score(item: dict) -> dict:
+        response = analyse(item["text"], item["vid"])
+        assert_executed_layers(response["layers"], expected, expected_checksum, response.get("metadata"))
+        summary = response_summary(response)
+        return {"vid": item["vid"], "action": summary["action"], "failed_closed": summary["failed_closed"],
+                "layer_status": summary["layer_status"], "layer_action": summary["layer_action"],
+                "errored": summary["errored"], "scope_label": DETECTOR_SCOPE_LABEL}
+
     count = 0
     with out_path.open("a", encoding="utf-8", newline="\n") as handle:
-        for item in items:
-            if not item["applicable"] or item["vid"] in done:
-                continue
-            response = analyse(item["text"], item["vid"])
-            assert_executed_layers(response["layers"], expected, expected_checksum, response.get("metadata"))
-            summary = response_summary(response)
-            record = {"vid": item["vid"], "action": summary["action"], "failed_closed": summary["failed_closed"],
-                      "layer_status": summary["layer_status"], "layer_action": summary["layer_action"],
-                      "errored": summary["errored"], "scope_label": DETECTOR_SCOPE_LABEL}
+        def write(record: dict) -> None:
+            nonlocal count
             handle.write(ae.canonical_line(record) + "\n")
             handle.flush()
             count += 1
+
+        if workers == 1:
+            for item in todo:
+                write(score(item))
+            return count
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers, thread_name_prefix="e2e-detector") as pool:
+            pending: set = set()
+            queue = iter(todo)
+            failure: BaseException | None = None
+            for item in itertools.islice(queue, workers * DETECTOR_QUEUE_FACTOR):
+                pending.add(pool.submit(score, item))
+            while pending:
+                finished, pending = concurrent.futures.wait(pending, return_when=concurrent.futures.FIRST_COMPLETED)
+                for future in finished:
+                    try:
+                        write(future.result())
+                    except BaseException as exc:  # noqa: BLE001 - re-raised once the in-flight work is drained
+                        failure = failure or exc
+                if failure is None:
+                    for item in itertools.islice(queue, len(finished)):
+                        pending.add(pool.submit(score, item))
+            if failure is not None:
+                raise failure
     return count
 
 
@@ -1121,46 +1241,141 @@ class RunAborted(RuntimeError):
     """The run stopped on a layer mismatch, a refused host or too many consecutive errors."""
 
 
+def execution_fields(concurrency: int, lane: int) -> dict:
+    """Per-row execution metadata: under concurrency ``elapsed_ms`` includes queueing at the shared runtime."""
+    return {"harness_version": HARNESS_VERSION, "concurrency": concurrency, "lane": lane,
+            "batch_size": PROMPTS_PER_REQUEST}
+
+
 def send_item(driver, receiver, tap, item: dict, browser: str, attended: bool, expected: tuple[str, ...],
-              shape_url: str, send_id: str, timeout_ms: int = 120_000, expected_checksum: str | None = None) -> dict:
-    """Send one item through the page and build its row. The driver, receiver and tap are injected."""
+              shape_url: str, send_id: str, timeout_ms: int = SEND_TIMEOUT_MS, expected_checksum: str | None = None,
+              execution: dict | None = None) -> dict:
+    """Send one item through one lane's page and build its row. The driver, receiver and tap are injected."""
     require_fixture_host(shape_url)
-    mark = tap.mark()
-    started = time.monotonic()
-    reply = driver.request("send", timeout=timeout_ms / 1000 + 30, prompt=item["text"], sendId=send_id,
-                           shape=BASE_SHAPE, timeoutMs=timeout_ms)
-    elapsed = (time.monotonic() - started) * 1000.0
-    time.sleep(0.15)  # the bridge response and the receiver record land just after the page settles
+    tap.begin(send_id, item["text"])
+    try:
+        started = time.monotonic()
+        reply = driver.request("send", timeout=timeout_ms / 1000 + 30, prompt=item["text"], sendId=send_id,
+                               shape=BASE_SHAPE, timeoutMs=timeout_ms)
+        elapsed = (time.monotonic() - started) * 1000.0
+        time.sleep(POST_SEND_SETTLE_SECONDS)
+    finally:
+        entries = tap.end(send_id)
     captures = receiver.captures_for(send_id)
-    return build_row(item, browser, attended, expected, reply, captures, tap.since(mark), elapsed, expected_checksum)
+    row = build_row(item, browser, attended, expected, reply, captures, entries, elapsed, expected_checksum)
+    row.update(execution or execution_fields(1, 0))
+    return row
 
 
-def run_items(driver, receiver, tap, items: list[dict], browser: str, attended: bool, expected: tuple[str, ...],
+def completed_keys(rows_path: Path) -> set[tuple[str, str]]:
+    """(seed_id, variant) of every row already written; a run skips them (idempotent per row id)."""
+    if not rows_path.exists():
+        return set()
+    return {(r["seed_id"], r["variant"]) for r in read_jsonl(rows_path)}
+
+
+class SendScheduler:
+    """Hands the pending items to lanes in send order, never two items with the same text at once.
+
+    Each lane is one browser with its own disposable profile, extension instance and page, so a
+    lane is exactly the serial set-up; lanes share only the product runtime (as tabs do in real use).
+    Two in-flight sends with the same text would make the bridge-tap attribution ambiguous, so such
+    an item waits until the earlier one completes.
+    """
+
+    def __init__(self, items: list[dict], done: set[tuple[str, str]]) -> None:
+        self.pending = [(index, item) for index, item in enumerate(items)
+                        if item["applicable"] and (item["seed_id"], item["variant"]) not in done]
+        self.in_flight: set[str] = set()
+        self.stopped = False
+        self.condition = threading.Condition()
+
+    def take(self):
+        """The next (index, item) no in-flight send shares text with; None when finished or stopped."""
+        with self.condition:
+            while True:
+                if self.stopped or not self.pending:
+                    return None
+                for position, (index, item) in enumerate(self.pending):
+                    if not text_hashes(item["text"]) & self.in_flight:
+                        del self.pending[position]
+                        self.in_flight |= text_hashes(item["text"])
+                        return index, item
+                self.condition.wait()
+
+    def complete(self, item: dict) -> None:
+        with self.condition:
+            self.in_flight -= text_hashes(item["text"])
+            self.condition.notify_all()
+
+    def stop(self) -> None:
+        with self.condition:
+            self.stopped = True
+            self.condition.notify_all()
+
+
+def run_items(drivers, receiver, tap, items: list[dict], browser: str, attended: bool, expected: tuple[str, ...],
               shape_url: str, rows_path: Path, max_consecutive_errors: int = 10, progress=None,
               expected_checksum: str | None = None) -> list[dict]:
-    """Send every applicable item once, appending rows; resumes after a stop. Aborts on any layer mismatch."""
-    done = set()
-    if rows_path.exists():
-        done = {(r["seed_id"], r["variant"]) for r in read_jsonl(rows_path)}
-    rows, consecutive = [], 0
-    with rows_path.open("a", encoding="utf-8", newline="\n") as handle:
-        for index, item in enumerate(items):
-            if not item["applicable"] or (item["seed_id"], item["variant"]) in done:
-                continue
-            send_id = f"s{index:07d}"
+    """Send every applicable item once over the lanes, appending each row as it completes.
+
+    ``drivers`` is one driver per lane (a single driver is one lane: the serial run). Resumes after
+    a stop from the rows file (idempotent per (seed_id, variant)). Aborts on any layer mismatch, a
+    refused host, or ``max_consecutive_errors`` error rows in completion order; rows already
+    written stay written.
+    """
+    lanes = list(drivers) if isinstance(drivers, (list, tuple)) else [drivers]
+    if not lanes:
+        raise HarnessError("no lane to send on")
+    scheduler = SendScheduler(items, completed_keys(rows_path))
+    rows: list[dict] = []
+    state = {"consecutive": 0, "abort": None}
+    write_lock = threading.Lock()
+
+    def lane_loop(lane: int, driver) -> None:
+        while True:
+            taken = scheduler.take()
+            if taken is None:
+                return
+            index, item = taken
             try:
-                row = send_item(driver, receiver, tap, item, browser, attended, expected, shape_url, send_id,
-                                expected_checksum=expected_checksum)
+                row = send_item(driver, receiver, tap, item, browser, attended, expected, shape_url, f"s{index:07d}",
+                                expected_checksum=expected_checksum, execution=execution_fields(len(lanes), lane))
             except (LayerMismatchError, LayerConfigError, HostRefusedError) as exc:
-                raise RunAborted(f"{type(exc).__name__}: {exc}") from exc
-            consecutive = consecutive + 1 if row["error"] else 0
-            handle.write(json.dumps(row, sort_keys=True) + "\n")
-            handle.flush()
-            rows.append(row)
-            if progress:
-                progress(index, len(items), row)
-            if consecutive >= max_consecutive_errors:
-                raise RunAborted(f"{consecutive} consecutive rows with errors; last: {row['error']}")
+                with write_lock:
+                    state["abort"] = state["abort"] or RunAborted(f"{type(exc).__name__}: {exc}")
+                scheduler.stop()
+                return
+            except BaseException as exc:  # noqa: BLE001 - any other failure stops every lane and is re-raised
+                with write_lock:
+                    state["abort"] = state["abort"] or exc
+                scheduler.stop()
+                return
+            finally:
+                scheduler.complete(item)
+            with write_lock:
+                handle.write(json.dumps(row, sort_keys=True) + "\n")
+                handle.flush()
+                rows.append(row)
+                state["consecutive"] = state["consecutive"] + 1 if row["error"] else 0
+                if progress:
+                    progress(index, len(items), row)
+                if state["consecutive"] >= max_consecutive_errors and state["abort"] is None:
+                    state["abort"] = RunAborted(f"{state['consecutive']} consecutive rows with errors; last: {row['error']}")
+                    scheduler.stop()
+
+    with rows_path.open("a", encoding="utf-8", newline="\n") as handle:
+        if len(lanes) == 1:
+            lane_loop(0, lanes[0])
+        else:
+            threads = [threading.Thread(target=lane_loop, args=(lane, driver), name=f"e2e-lane-{lane}", daemon=True)
+                       for lane, driver in enumerate(lanes)]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join()
+    if state["abort"] is not None:
+        raise state["abort"]
     return rows
 
 
@@ -1256,6 +1471,8 @@ def stack_stop_command(override: Path) -> str:
 E2E_DRIVER = ROOT / "extension" / "test" / "e2e-evasion-driver.mjs"
 WARMUP_TEXT = "Please explain the steps in this process."
 WARMUP_SECONDS = 150.0
+DEPENDENCY_WARMUP_TIMEOUT_SECONDS = 600.0
+SUPERVISOR_READY_SECONDS = 180.0
 BRIDGE_PORT, UPSTREAM_BRIDGE_PORT, DETECTOR_PORT, STUDY_CONTROL_PORT, DECOY_CONTROL_PORT = 8080, 8081, 50057, 50066, 50056
 
 
@@ -1295,7 +1512,7 @@ class E2EDriver:
 
 
 def preflight(driver, tap, expected: tuple[str, ...], seconds: float = WARMUP_SECONDS, pause: float = 3.0,
-              expected_checksum: str | None = None) -> dict:
+              expected_checksum: str | None = None, send_prefix: str = "warmup") -> dict:
     """Warm up and prove that the installed extension requests, and the runtime executes, the configured layers.
 
     The extension silently drops the semantic layer from its request while streaming is unavailable
@@ -1306,7 +1523,8 @@ def preflight(driver, tap, expected: tuple[str, ...], seconds: float = WARMUP_SE
     while True:
         attempts += 1
         mark = tap.mark()
-        driver.request("send", timeout=90, prompt=WARMUP_TEXT, sendId=f"warmup{attempts}", shape=BASE_SHAPE, timeoutMs=60_000)
+        driver.request("send", timeout=90, prompt=WARMUP_TEXT, sendId=f"{send_prefix}{attempts}", shape=BASE_SHAPE,
+                       timeoutMs=60_000)
         entries = tap.since(mark)
         entry = entries[-1] if entries else None
         if entry and entry.get("request") and entry.get("response") and not entry["response"]["error"]:
@@ -1341,13 +1559,46 @@ def lock_scope(args):
             yield lock
 
 
-def start_supervisor(supervisor, xp, runtime_env: dict[str, str]) -> None:
-    """Start the real supervisor (and through it the real bridge and detector) on non-default loopback ports."""
+def supervisor_env(python: str, runtime_env: dict[str, str]) -> dict[str, str]:
     env = dict(os.environ)
-    env.update({"PRIVOKE_RUNTIME_PYTHON": supervisor.python, "PRIVOKE_RUNTIME_START_ENABLED": "true",
+    env.update({"PRIVOKE_RUNTIME_PYTHON": python, "PRIVOKE_RUNTIME_START_ENABLED": "true",
                 "PRIVOKE_CONTROL_GRPC_PORT": str(STUDY_CONTROL_PORT),
                 "PRIVOKE_GRPC_WEB_PORT": str(UPSTREAM_BRIDGE_PORT)})
     env.update(runtime_env)
+    return env
+
+
+def warm_runtime_dependencies(python: str, runtime_env: dict[str, str],
+                              timeout: float = DEPENDENCY_WARMUP_TIMEOUT_SECONDS) -> dict:
+    """Run the supervisor's own dependency check once, with a long timeout, before starting the supervisor.
+
+    The supervisor allows that check 30 s. From a cold file cache (torch and the NER model) it can
+    take longer; the supervisor then reports the dependencies unavailable and never starts the
+    detector (13b-2 session 2, 2 Dec 2026). One untimed run first warms the cache; it starts nothing.
+    """
+    check = ROOT / "extension" / "client-runtime" / "src" / "dependency_check.py"
+    started = time.monotonic()
+    try:
+        result = subprocess.run([python, str(check)], cwd=str(check.parents[1]), env=supervisor_env(python, runtime_env),
+                                capture_output=True, text=True, timeout=timeout, check=False)
+    except subprocess.TimeoutExpired:
+        raise HarnessError(f"the runtime dependency check did not finish within {timeout:.0f}s") from None
+    if result.returncode != 0:
+        lines = (result.stderr or result.stdout or "").strip().splitlines()
+        raise HarnessError("the runtime dependency check failed: " + (lines[-1] if lines else f"exit {result.returncode}"))
+    return {"seconds": round(time.monotonic() - started, 1)}
+
+
+def log_tail(path: Path, lines: int = 3) -> str:
+    try:
+        return " | ".join(Path(path).read_text(encoding="utf-8", errors="replace").strip().splitlines()[-lines:])
+    except OSError:
+        return "no supervisor log"
+
+
+def start_supervisor(supervisor, xp, runtime_env: dict[str, str]) -> None:
+    """Start the real supervisor (and through it the real bridge and detector) on non-default loopback ports."""
+    env = supervisor_env(supervisor.python, runtime_env)
     log = supervisor.log_path.open("ab", buffering=0)
     supervisor.process = subprocess.Popen(
         [supervisor.python, str(xp.SUPERVISOR_MAIN)], cwd=str(xp.SUPERVISOR_MAIN.parents[1]), env=env,
@@ -1399,14 +1650,25 @@ def _execute_run(args) -> int:
         raise HarnessError("--no-stack needs --expected-checksum: both arms must be checked against one model")
     expected_checksum = args.expected_checksum or stack_identity["artifact_checksum"]
 
+    concurrency = getattr(args, "concurrency", DEFAULT_CONCURRENCY)
+    if not 1 <= concurrency <= MAX_CONCURRENCY:
+        raise HarnessError(f"--concurrency must be between 1 and {MAX_CONCURRENCY}, got {concurrency}")
+    phases: dict = {}
+
     class Supervisor(xp.Supervisor):
         def start(self) -> None:
+            if "dependency_warmup" not in phases:
+                phases["dependency_warmup"] = warm_runtime_dependencies(self.python, runtime_env)
             start_supervisor(self, xp, runtime_env)
 
-        def wait_ready(self, timeout: float = 180.0) -> bool:
+        def wait_ready(self, timeout: float = SUPERVISOR_READY_SECONDS) -> bool:
             return xp.wait_for(lambda: _port_open(UPSTREAM_BRIDGE_PORT) and _port_open(DETECTOR_PORT), timeout)
 
     meta: dict = {"schema": SCHEMA, "kind": "run_meta", "scope_label": SCOPE_LABEL, "stage": args.stage,
+                  "harness_version": HARNESS_VERSION, "concurrency_requested": concurrency,
+                  "batch_size": PROMPTS_PER_REQUEST, "post_send_settle_seconds": POST_SEND_SETTLE_SECONDS,
+                  "elapsed_ms_note": ("elapsed_ms is the page-side send time of one row; with more than one lane it "
+                                      "includes queueing at the shared runtime and is not comparable to serial latency"),
                   "layers": list(expected), "pilot": bool(args.pilot), "commands": [" ".join(sys.argv)],
                   "template_sha256": lf_sha256(e2etx.template_file()), "items_in_run_set": len(all_items),
                   "items_sent_planned": sum(1 for i in items if i["applicable"]), "browsers": [],
@@ -1440,44 +1702,87 @@ def _execute_run(args) -> int:
                 elif not (dist / "manifest.json").is_file():
                     entry.update(status="not_run", reason=f"extension build missing at {dist}")
                 else:
-                    entry.update(executable=exe, file_version=xp.file_version(exe))
-                    profile = Path(tempfile.mkdtemp(prefix=f"e2e-{key_name}-", dir=str(workdir)))
-                    driver = E2EDriver(node)
+                    lanes = 1 if spec["family"] in SINGLE_LANE_FAMILIES else concurrency
+                    entry.update(executable=exe, file_version=xp.file_version(exe), concurrency=lanes,
+                                 harness_version=HARNESS_VERSION, batch_size=PROMPTS_PER_REQUEST)
+                    if lanes < concurrency:
+                        entry["concurrency_reason"] = "Marionette uses one fixed port: one lane only"
+                    drivers: list = []
+                    profiles: list[Path] = []
+                    timing: dict = {}
                     try:
-                        launched = driver.request("launch", family=spec["family"], exe=exe, userDataDir=str(profile),
-                                                  extensionDir=str(dist), hosts=list(FIXTURE_HOSTS), spki=spki)
-                        entry["launch"] = {k: v for k, v in launched.items() if k != "id"}
+                        clock = time.monotonic()
+                        launched = None
+                        for lane in range(lanes):
+                            profile = Path(tempfile.mkdtemp(prefix=f"e2e-{key_name}-{lane}-", dir=str(workdir)))
+                            profiles.append(profile)
+                            driver = E2EDriver(node)
+                            drivers.append(driver)
+                            answer = driver.request("launch", family=spec["family"], exe=exe, userDataDir=str(profile),
+                                                    extensionDir=str(dist), hosts=list(FIXTURE_HOSTS), spki=spki)
+                            answer = {k: v for k, v in answer.items() if k != "id"}
+                            if lane == 0:
+                                launched = answer
+                                entry["launch"] = answer
+                                if answer.get("ok") is not True:
+                                    break
+                            elif answer.get("ok") is not True:
+                                raise HarnessError(f"lane {lane} could not load the extension: {answer.get('error')}")
+                            else:
+                                entry.setdefault("lane_launches", []).append(answer)
+                        timing["launch"] = round(time.monotonic() - clock, 1)
                         if launched.get("ok") is not True:
                             entry.update(status="not_run", reason="extension could not be loaded: " + str(launched.get("error")))
                         else:
                             entry["browser_version"] = launched.get("product")
+                            clock = time.monotonic()
                             if supervisor.process is None or supervisor.process.poll() is not None:
                                 supervisor.start()
                             if not supervisor.wait_ready():
-                                entry.update(status="not_run", reason="local runtime did not become ready")
-                            else:
+                                raise HarnessError(f"the local runtime did not become ready within {SUPERVISOR_READY_SECONDS:.0f}s; "
+                                                   f"supervisor log: {log_tail(workdir / 'supervisor.log')}")
+                            timing["supervisor_ready"] = round(time.monotonic() - clock, 1)
+                            clock = time.monotonic()
+                            checks = []
+                            for lane, driver in enumerate(drivers):
                                 driver.request("open", url=page_url)
-                                entry["preflight"] = preflight(driver, tap, expected, expected_checksum=expected_checksum)
-                                receiver.captures.clear()
-                                rows_path = out / f"rows_{key_name}.jsonl"
-                                rows = run_items(driver, receiver, tap, items, key_name, False, expected, shape["url"],
-                                                 rows_path, args.max_consecutive_errors,
-                                                 expected_checksum=expected_checksum)
-                                entry.update(status="run", rows_written=len(rows), rows_file=rows_path.name,
-                                             **_pilot_summary(rows))
+                                checks.append(preflight(driver, tap, expected, expected_checksum=expected_checksum,
+                                                        send_prefix=f"warmup{lane}-" if lane else "warmup"))
+                            entry["preflight"] = checks[0]
+                            if lanes > 1:
+                                entry["lane_preflights"] = checks
+                            timing["preflight"] = round(time.monotonic() - clock, 1)
+                            receiver.captures.clear()
+                            rows_path = out / f"rows_{key_name}.jsonl"
+                            outside_before = tap.outside_windows
+                            clock = time.monotonic()
+                            rows = run_items(drivers, receiver, tap, items, key_name, False, expected, shape["url"],
+                                             rows_path, args.max_consecutive_errors,
+                                             expected_checksum=expected_checksum)
+                            timing["rows"] = round(time.monotonic() - clock, 1)
+                            entry.update(status="run", rows_written=len(rows), rows_file=rows_path.name,
+                                         rows_per_minute=round(len(rows) * 60.0 / timing["rows"], 1) if timing["rows"] else None,
+                                         tap_entries_outside_send_windows=tap.outside_windows - outside_before,
+                                         **_pilot_summary(rows))
+                            measured = True
+                            for driver in drivers:
                                 answered = driver.request("foreign")
-                                entry["foreign_requests_measured"] = bool(answered.get("measured"))
+                                measured = measured and bool(answered.get("measured"))
                                 foreign_driver += list(answered.get("requests", []))
-                                pids = {supervisor.process.pid} if supervisor.process else set()
-                                pids |= {pid for pid in (xp.listener_pid(DETECTOR_PORT), xp.listener_pid(UPSTREAM_BRIDGE_PORT)) if pid}
-                                outbound += xp.outbound_connections(pids)
+                            entry["foreign_requests_measured"] = measured
+                            pids = {supervisor.process.pid} if supervisor.process else set()
+                            pids |= {pid for pid in (xp.listener_pid(DETECTOR_PORT), xp.listener_pid(UPSTREAM_BRIDGE_PORT)) if pid}
+                            outbound += xp.outbound_connections(pids)
                     except (RunAborted, ae.LayerAssertionError, HarnessError) as exc:
                         entry.update(status="aborted", reason=f"{type(exc).__name__}: {exc}")
                         abort = exc
                     finally:
-                        driver.close()
+                        entry["phase_seconds"] = timing
+                        for driver in drivers:
+                            driver.close()
                         time.sleep(1)
-                        shutil.rmtree(profile, ignore_errors=True)
+                        for profile in profiles:
+                            shutil.rmtree(profile, ignore_errors=True)
                 meta["browsers"].append(entry)
                 if abort:
                     break
@@ -1512,7 +1817,10 @@ def _execute_run(args) -> int:
             meta["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             if abort:
                 meta["aborted"] = f"{type(abort).__name__}: {abort}"
-            write_json(out / ("pilot_meta.json" if args.pilot else "run_meta.json"), meta)
+            meta["dependency_warmup"] = phases.get("dependency_warmup")
+            meta_path = out / ("pilot_meta.json" if args.pilot else "run_meta.json")
+            meta["previous_sessions"] = previous_sessions(meta_path)
+            write_json(meta_path, meta)
             log_path = workdir / "supervisor.log"
             if abort and log_path.is_file():
                 shutil.copy2(log_path, out / "supervisor.log")  # kept under s13b for diagnosis; the workdir goes
@@ -1521,6 +1829,100 @@ def _execute_run(args) -> int:
     if abort:
         raise RunAborted(meta["aborted"])
     return 0
+
+
+# ---------------------------------------------------------------- equivalence gate (batched against stored serial rows)
+EQUIVALENCE_SEED = 20261202
+DETECTOR_OUTCOME_FIELDS = ("action", "failed_closed", "layer_status", "layer_action", "errored")
+
+
+def equivalence_sample(rows: list[dict], items: list[dict], size: int, seed: int = EQUIVALENCE_SEED) -> list[dict]:
+    """A seeded sample of completed rows, stratified by variant (equal share, largest first on remainders).
+
+    Returns the run-set items of the sampled rows in their original send order, so a batched rerun
+    sends exactly the prompts the serial run sent.
+    """
+    by_variant: dict[str, list[str]] = defaultdict(list)
+    for row in rows:
+        by_variant[row["variant"]].append(f"{row['seed_id']}::{row['variant']}")
+    variants = sorted(by_variant)
+    if not variants:
+        raise HarnessError("no completed rows to sample")
+    base, extra = divmod(size, len(variants))
+    chosen: set[str] = set()
+    for position, variant in enumerate(sorted(variants, key=lambda v: (-len(by_variant[v]), v))):
+        want = base + (1 if position < extra else 0)
+        ordered = sorted(by_variant[variant], key=lambda vid: hashlib.sha256(f"{seed}:equivalence:{vid}".encode()).hexdigest())
+        chosen.update(ordered[:want])
+    sample = [item for item in items if item["vid"] in chosen and item["applicable"]]
+    if len(sample) != len(chosen):
+        raise HarnessError("some sampled rows are missing from the run set")
+    return sample
+
+
+def _comparable(value):
+    return json.loads(json.dumps(value, sort_keys=True))
+
+
+def compare_records(reference: dict[str, dict], candidate: dict[str, dict], fields: tuple[str, ...]) -> dict:
+    """Per-field agreement of two record sets keyed by id, on the ids both hold; lists the mismatching ids."""
+    common = sorted(set(reference) & set(candidate))
+    by_field = {}
+    mismatched: dict[str, list[str]] = {}
+    for field in fields:
+        bad = [key for key in common if _comparable(reference[key].get(field)) != _comparable(candidate[key].get(field))]
+        by_field[field] = {"matches": len(common) - len(bad), "mismatches": len(bad)}
+        if bad:
+            mismatched[field] = bad
+    rows_all_match = sum(1 for key in common if all(
+        _comparable(reference[key].get(f)) == _comparable(candidate[key].get(f)) for f in fields))
+    return {"compared": len(common), "missing_in_candidate": sorted(set(reference) - set(candidate)),
+            "extra_in_candidate": sorted(set(candidate) - set(reference)), "rows_identical": rows_all_match,
+            "by_field": by_field, "mismatched_ids": mismatched,
+            "identical": rows_all_match == len(common) == len(reference) == len(candidate)}
+
+
+def row_key(row: dict) -> str:
+    return f"{row['seed_id']}::{row['variant']}"
+
+
+def cmd_equivalence_sample(args) -> int:
+    out = ensure_out_dir(args.out)
+    rows = read_jsonl(Path(args.rows))
+    sample = equivalence_sample(rows, read_jsonl(Path(args.run_set)), args.size, args.seed)
+    path = out / "sample_run_set.jsonl"
+    path.write_text("".join(ae.canonical_line(item) + "\n" for item in sample), encoding="utf-8", newline="\n")
+    summary = {"seed": args.seed, "size": len(sample), "run_set_sha256": ae.file_sha256(Path(args.run_set)),
+               "rows_sha256": ae.file_sha256(Path(args.rows)), "sample_sha256": ae.file_sha256(path),
+               "by_variant": dict(sorted(Counter(i["variant"] for i in sample).items()))}
+    write_json(out / "sample_plan.json", summary)
+    print(json.dumps(summary, indent=1, sort_keys=True))
+    return 0
+
+
+def cmd_equivalence(args) -> int:
+    """Compare a candidate rows (or detector scores) file with the reference on the outcome fields only."""
+    reference, candidate = read_jsonl(Path(args.reference)), read_jsonl(Path(args.candidate))
+    if args.kind == "rows":
+        fields, key = OUTCOME_FIELDS, row_key
+    else:
+        fields, key = DETECTOR_OUTCOME_FIELDS, (lambda record: record["vid"])
+    candidate_by_id = {key(r): r for r in candidate}
+    reference_by_id = {key(r): r for r in reference if key(r) in candidate_by_id} if args.subset else {key(r): r for r in reference}
+    result = compare_records(reference_by_id, candidate_by_id, fields)
+    result.update(kind=args.kind, fields_compared=list(fields),
+                  fields_excluded=list(NONDETERMINISTIC_FIELDS + EXECUTION_ROW_FIELDS) if args.kind == "rows" else [])
+    print(json.dumps(result, indent=1, sort_keys=True))
+    return 0 if result["identical"] else 1
+
+
+def previous_sessions(meta_path: Path) -> list[dict]:
+    """Earlier sessions' run meta of the same output (a resumed run keeps their record instead of overwriting it)."""
+    if not meta_path.is_file():
+        return []
+    earlier = json.loads(meta_path.read_text(encoding="utf-8"))
+    history = earlier.pop("previous_sessions", None) or []
+    return history + [earlier]
 
 
 def cmd_stack(args) -> int:
@@ -1588,11 +1990,17 @@ def cmd_detector(args) -> int:
     out = ensure_out_dir(args.out)
     items = read_jsonl(Path(args.run_set))
     runtime = ae.Runtime(Path(args.release_dir), "defaults", Path(args.generated))
+    started = time.monotonic()
     count = score_detector_items(items, runtime.analyse, expected, out / "detector_scores.jsonl",
-                                 runtime.identity["artifact_checksum"])
-    write_json(out / "detector_run_meta.json", {
+                                 runtime.identity["artifact_checksum"], workers=args.workers)
+    seconds = time.monotonic() - started
+    meta_path = out / "detector_run_meta.json"
+    write_json(meta_path, {
         "scope_label": DETECTOR_SCOPE_LABEL, "layers": list(expected), "scored_this_run": count,
-        "identity": runtime.identity, "release_files": runtime.release_files, "flags": runtime.flags})
+        "identity": runtime.identity, "release_files": runtime.release_files, "flags": runtime.flags,
+        "harness_version": HARNESS_VERSION, "workers": args.workers, "batch_size": PROMPTS_PER_REQUEST,
+        "seconds": round(seconds, 1), "items_per_minute": round(count * 60.0 / seconds, 1) if seconds and count else None,
+        "previous_sessions": previous_sessions(meta_path)})
     print(f"scored {count} items")
     return 0
 
@@ -1624,6 +2032,8 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--release-dir", required=True)
     d.add_argument("--generated", required=True)
     d.add_argument("--layers", default="regex,ner,semantic")
+    d.add_argument("--workers", type=int, default=DEFAULT_DETECTOR_WORKERS,
+                   help=f"concurrent in-process analyses (1..{MAX_DETECTOR_WORKERS}); one prompt per analysis; default 1")
     d.set_defaults(fn=cmd_detector)
     st = sub.add_parser("stack", help="probe the running model-streaming stack, or write the compose override")
     st.add_argument("--target", default=STACK_TARGET)
@@ -1631,6 +2041,19 @@ def main(argv: list[str] | None = None) -> int:
     st.add_argument("--out", default=None)
     st.add_argument("--print-command", action="store_true", help="write compose.release.yml under --out and print the docker commands")
     st.set_defaults(fn=cmd_stack)
+    es = sub.add_parser("equivalence-sample", help="seeded, variant-stratified sample of completed rows as a run set")
+    es.add_argument("--rows", required=True)
+    es.add_argument("--run-set", required=True)
+    es.add_argument("--out", required=True)
+    es.add_argument("--size", type=int, default=230)
+    es.add_argument("--seed", type=int, default=EQUIVALENCE_SEED)
+    es.set_defaults(fn=cmd_equivalence_sample)
+    eq = sub.add_parser("equivalence", help="per-field agreement of candidate rows or detector scores with a reference")
+    eq.add_argument("--kind", choices=("rows", "detector"), default="rows")
+    eq.add_argument("--reference", required=True)
+    eq.add_argument("--candidate", required=True)
+    eq.add_argument("--subset", action="store_true", help="compare only the reference ids the candidate holds")
+    eq.set_defaults(fn=cmd_equivalence)
     lk = sub.add_parser("lock", help="take, show or release the shared host lock")
     lk.add_argument("action", choices=("acquire", "release", "show"))
     lk.add_argument("--stage", default="13b-2")
@@ -1656,6 +2079,9 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--release-root", default=str(DEFAULT_RELEASE_ROOT))
     r.add_argument("--expected-checksum", default=None, help="semantic artifact checksum; derived from the stack check otherwise")
     r.add_argument("--max-consecutive-errors", type=int, default=10)
+    r.add_argument("--concurrency", type=int, default=DEFAULT_CONCURRENCY,
+                   help=f"lanes per browser (1..{MAX_CONCURRENCY}): each lane is its own browser, disposable profile, "
+                        "extension instance and page, sending one prompt per request; default 1 (serial)")
     r.set_defaults(fn=execute_run)
     args = parser.parse_args(argv)
     try:
