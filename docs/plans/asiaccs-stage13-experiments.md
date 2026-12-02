@@ -34,8 +34,8 @@ Each goal is boolean. Commands run from the repository root of the worktree that
     - The record states how many people annotated, and that no agent produced a label.
   - **(b) "13a not run":** `paper/main.tex` contains the 13a limitation paragraph, and the packet is listed in the artifact. See [13-P](#stage-13-p-paper-integration-and-stage-9-repeat).
 - **S13-G2 (13b): end-to-end evasion is recorded.**
-  - `paper/research/e2e-evasion-<date>.json` exists.
-  - `$PY evaluation/e2e_evasion_report.py --check <json>` exits 0. The script re-derives the conditional and unconditional end-to-end ASR and the detector-level ASR on the same applicable pairs.
+  - `paper/research/e2e-evasion-<date>.json.gz` exists (gzip-compressed JSON: the rows alone exceed the 50 MB publication limit).
+  - `$PY evaluation/e2e_evasion_report.py --check <json.gz>` exits 0. The script re-derives the conditional and unconditional end-to-end ASR and the detector-level ASR on the same applicable pairs.
   - Every browser is either run or listed with a reason.
   - `live_provider_runs` is empty, or names the user's approval.
 - **S13-G3 (13c): every listed update attack has an observed outcome on the real V3 path.**
@@ -183,7 +183,7 @@ The imported files are new and byte-identical on both branches, so PR #6 cannot 
   | Sub-stage | ID | Files |
   | --- | --- | --- |
   | 13a | `HUMANEVAL-<date>` | `paper/research/human-annotated-eval-<date>.{md,json}` |
-  | 13b | `E2EEVADE-<date>` | `paper/research/e2e-evasion-<date>.{md,json}` |
+  | 13b | `E2EEVADE-<date>` | `paper/research/e2e-evasion-<date>.{md,json.gz}` |
   | 13c | `V3UPDATK-<date>` | `paper/research/v3-update-attacks-<date>.{md,json}` |
   | 13d | `AUTHZ-<date>` | `paper/research/authn-authz-<date>.{md,json}` |
   | 13e | `LAYERABL-<date>` | `paper/research/layer-ablation-<date>.{md,json}` |
@@ -670,14 +670,21 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
 - **Objective:** the main end-to-end run in Chrome, Edge and Firefox on Windows, headless and in disposable profiles. This is the agent-run method of Stage 11.
 - **Depends on:** 13b-1, and the host lock (order: after 13d-2).
 - **Owned paths:**
-  - `paper/research/e2e-evasion-<date>.{md,json}`;
+  - `paper/research/e2e-evasion-<date>.{md,json.gz}`;
   - `docs/experiments/e2e-evasion-<date>.md`.
 - **Acceptance checks:**
   - **G8 hygiene (root runs it):** `$PY evaluation/check_s13_commit_hygiene.py --repo <stage worktree> --range <stage-base>..HEAD --stage 13b-2 --require-local-inputs` exits 0.
-  - **S13-G2 holds:** `$PY evaluation/e2e_evasion_report.py --check <json>` exits 0. The check fails if a browser is neither run nor listed with a reason.
+  - **S13-G2 holds:** `$PY evaluation/e2e_evasion_report.py --check <json.gz>` exits 0. The check fails if a browser is neither run nor listed with a reason.
   - **No outside host was contacted:** the record's `host_guard.outside_lookups` is 0, which `--check` verifies.
 - **User dependency:** none.
-- **Status:** paused at the user's request (26 Nov 2026: "We will run them later"). The pilot is done: Chrome and Edge ran, Firefox is not_run. The full run set is built (N_seed 1500, 33,334 sends per browser). Chrome has 1,860 rows. Edge and the detector arm have not started. The lock is released and the stack is stopped. Resume steps are in `models/experiments/s13b2-20261126/RESUME.md` (main checkout, Git-ignored), along with the record finaliser. The worktree `wt-s13b2` (branch feat/asiaccs-s13b2) is kept. Remaining: about 2.6 h for Chrome, about 2.8 h for Edge, and 1–2 h for the detector arm.
+- **Completed, 2 Dec 2026.** Record `E2EEVADE-20261202`: `paper/research/e2e-evasion-20261202.{md,json.gz}` and `docs/experiments/e2e-evasion-20261202.md`. `--check` passes (66,668 rows, 2 groups).
+  - Runs: Chrome 33,334 rows (1,860 serial harness-1 rows from session 1, 31,474 from session 3 with 4 lanes), Edge 33,334 rows (session 3, 4 lanes), Firefox not_run (installed 134.0.2, minimum 142.0). Detector arm: 33,334 items, 1 worker. Host guard: 0 outside lookups. 0 page timeouts in batched rows.
+  - Headline (action level, conditional on a protected baseline): end-to-end ASR 892/30535 = 2.9% for Chrome and 892/30531 = 2.9% for Edge (all families); 693/29098 and 693/29094 = 2.4% without value-removing families. Detector level: 887 and 688 on the same denominators. Exact McNemar p = 0.0625 in both browsers (end to end only 5, detector only 0). Highest family: indirect_reference, 373/2874 = 13.0%.
+  - Finding: the V3 semantic layer neither truncates nor chunks. Every semantic error (4,572 rows end to end, 2,286 detector items) is an input above 512 WordPiece tokens, and every such input where the semantic layer ran errored. The extension then answers with a fail-open WARN (inspection unavailable, 6.6–7.1% per lane), while in-process the error fails closed.
+  - Anomalies disclosed in the record: 6 `no_bridge_request` rows (batched lanes, different items per browser), and 5 hex items per browser delivered without an analysis request (the same items in both browsers; scored as evaded).
+  - Disclosures in the record (rendered in its Markdown): sessions 1–3, the equivalence gate, possible user load during session 3 with the resource figures from the session log, inspection unavailable, over-length handling with code references.
+  - Tooling, `1ac1145`: `--check` accepts rows delivered without analysis; records are gzip JSON read by magic bytes; the Markdown renders deviations, findings and disclosures; the hygiene check scans gzip decompressed; the policy publishes `paper/research/e2e-evasion-*.json.gz`.
+- **Earlier status:** paused at the user's request (26 Nov 2026: "We will run them later"). The pilot is done: Chrome and Edge ran, Firefox is not_run. The full run set is built (N_seed 1500, 33,334 sends per browser). Chrome has 1,860 rows. Edge and the detector arm have not started. The lock is released and the stack is stopped. Resume steps are in `models/experiments/s13b2-20261126/RESUME.md` (main checkout, Git-ignored), along with the record finaliser. The worktree `wt-s13b2` (branch feat/asiaccs-s13b2) is kept. Remaining: about 2.6 h for Chrome, about 2.8 h for Edge, and 1–2 h for the detector arm.
 - **Batching, 2 Dec 2026 (user: "pause and optimise the adversary tests by adding batching mechanisms"):**
   - Session 2 (2 Dec, 15:00–15:04 local) wrote no rows. The supervisor's 30 s runtime dependency check timed out from a cold cache, so the detector never started and the harness waited on the runtime until root stopped it.
   - Profile of the serial harness (serial rerun of 230 rows): about 302 ms of wall time per row. Of that, about 55 ms is the bridge round trip (bridge, runtime and detector), about 16 ms is the rest of the page send (extension relay and receiver), 80 ms is the in-page settle and 150 ms is the harness settle pause; about 76% is fixed waiting.
