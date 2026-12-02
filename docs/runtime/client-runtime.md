@@ -204,11 +204,41 @@ The research runtime below remains a separate route.
 The [v3 study runtime](../pretrained-v3-study.md) is an isolated Python server
 using existing `AnalyzePrompt` messages with explicit `privoke-v3-{efficient,balanced,quality}`
 IDs and exactly `layers=[4]`. Consumers verify actual successful semantic execution
-and checkpoint/backbone/tokenizer identities, including clean responses. Native
-uncased WordPiece inputs have a 512-token total bound; overlength inputs fail
-without truncation. The adapter reuses production classification/action and masking
-helpers. This experimental route does not establish browser/native streaming
-integration or alter the ordinary backend configuration below.
+and checkpoint/backbone/tokenizer identities, including clean responses. The adapter
+reuses production classification/action and masking helpers. This experimental route
+does not establish browser/native streaming integration or alter the ordinary backend
+configuration below.
+
+### V3 inputs longer than one window
+
+Every V3 inference path (the product semantic layer, this study runtime, guard
+assessment) calls `PretrainedV3.predictions` in `src/v3/model.py`. The encoder has
+512 positions, `[CLS]` and `[SEP]` included, so one window holds 510 content
+WordPieces of the normalized, uncased text.
+
+- An input of at most 512 tokens takes the single-window path unchanged: its
+  outputs are bit-identical to the model before windowing.
+- Up to the cap below, a longer input is neither truncated nor refused. It is read as
+  windows of 510 content tokens, one every 382 tokens (`WINDOW_OVERLAP_TOKENS` =
+  128 shared tokens), with the last window ending at the end of the input. Any run
+  of up to 129 tokens therefore lies whole inside one window.
+- Window predictions are merged toward protection: strongest sensitivity, most
+  private visibility, union of categories (`merge_classifications`), and the
+  largest window confidence. The merged action is never weaker than the most
+  protective single window, so benign padding cannot dilute a sensitive span that
+  one window sees.
+- Cost bound: at most `MAX_WINDOWS` = 64 windows (24,576 content tokens). A longer
+  input is refused with a logged error; the semantic layer then reports status
+  `error`. In process the runtime turns an otherwise-ALLOW answer with a failed
+  layer into BLOCK; the installed extension forwards it with the "privacy check
+  unavailable" WARN ([browser extension](browser-extension.md), the documented
+  fail-open policy). At the default `PRIVOKE_MAX_PROMPT_CHARS` of 20,000 the cap is
+  reached only if normalization expands the text beyond one token per character.
+- `forward`/`tokenize` (training and fitting) remain single-window and still refuse
+  inputs above 512 tokens.
+
+The method and before/after measurement are in
+[long-input-fix-20261202](../experiments/long-input-fix-20261202.md).
 
 ## Live Semantic Backend Config
 

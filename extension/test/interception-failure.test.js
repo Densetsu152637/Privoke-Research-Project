@@ -45,6 +45,24 @@ test("missing, invalid, and detector-error-only responses permit website handoff
   }
 });
 
+test("semantic-layer error on an otherwise-ALLOW answer is the documented fail-open WARN", () => {
+  // docs/runtime/browser-extension.md: the runtime fails closed (BLOCK), the extension forwards with a notice.
+  const response = { action: "BLOCK", error: "semantic: V3 input needs 65 windows, above the cap of 64.", layers: [
+    { layer: "DETECTION_LAYER_REGEX", status: "ok", results: [] },
+    { layer: "DETECTION_LAYER_NER", status: "ok", results: [{ action: "ALLOW" }] },
+    { layer: "DETECTION_LAYER_SEMANTIC", status: "error", error: "V3 input needs 65 windows, above the cap of 64.", results: [] },
+  ] };
+  const answer = interceptionResponse(response);
+  assert.equal(answer.action, "WARN");
+  assert.equal(answer.inspectionUnavailable, true);
+  assert.equal(answer.reason.includes("65 windows"), false);
+  const warned = { ...response, action: "WARN", layers: [
+    { ...response.layers[0], results: [{ action: "WARN" }] }, response.layers[1], response.layers[2],
+  ] };
+  assert.equal(interceptionResponse(warned).action, "WARN");
+  assert.equal(interceptionResponse(warned).inspectionUnavailable, true);
+});
+
 test("genuine detector BLOCK survives independent layer failure and aggregate evidence", () => {
   for (const response of [
     { action: "BLOCK" },
