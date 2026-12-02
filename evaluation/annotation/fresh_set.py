@@ -27,7 +27,16 @@ built for the same label and the current rules, and it makes that label's defaul
 freeze fails when a source is missing or holds no scanned file; the message names the missing labels and the three
 fixes: set PRIVOKE_MAIN_CHECKOUT, pass --source, or pass --source-index. A dry run reports missing sources. The
 manifest's sources_checked lists each source with kind 'scan' or 'index' (an index entry carries the index file's
-sha256). The brief's quotas are then checked on what remains.
+sha256 and coverage). The brief's quotas are then checked on what remains.
+
+Collaborator without the Git-ignored data: run the default raw scan of the tracked evaluation/results of your
+checkout (label results; the published files, so the default missing-source error does not fire) and add the data
+owner's withheld-only index, built with build_contamination_index.py --label results_withheld (gzip is read
+transparently):
+  python fresh_set.py --input <raw> --dry-run --check-quotas --source-index results_withheld=<results_withheld.index.json.gz>
+Only an index with the same label as a default source (results, datasets) replaces that source's raw scan; a
+withheld-only index must keep its own label, so the scan of the published files still runs next to it. The two
+together decide exactly like a raw scan of the data owner's whole tree.
 
 Outputs (never in Git, because they hold text) go under evaluation/results/s13a/ of the main checkout:
   <out>/frozen_set.jsonl   {id, text, category, audience, sensitive, quota_cell}

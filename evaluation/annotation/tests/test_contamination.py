@@ -1,4 +1,5 @@
 """The text-free contamination index decides exactly like the raw scan; invented placeholder text only."""
+import gzip
 import json
 import os
 import subprocess
@@ -10,6 +11,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_contamination_index  # noqa: E402
+import publication_policy  # noqa: E402
 import contamination  # noqa: E402
 import fresh_set  # noqa: E402
 import s13_paths  # noqa: E402
@@ -168,6 +170,154 @@ class BuilderCliTests(unittest.TestCase):
             with self.assertRaises(SystemExit) as ctx:
                 build_contamination_index.main(["--label", "results", "--out", str(self.dir / "i.json")])
         self.assertIn("PRIVOKE_MAIN_CHECKOUT", str(ctx.exception))
+
+
+FIXTURE_POLICY = {
+    "version": 1, "max_file_bytes": 1000, "published_roots": ["evaluation/results/"],
+    "categories": {c: c for c in sorted(publication_policy.CATEGORIES)},
+    "withheld": [{"glob": "evaluation/results/**/*.jsonl", "category": "pii_pending"}],
+    "published": [{"glob": "evaluation/results/pub/**/*.jsonl", "overrides": ["pii_pending"]},
+                  {"glob": "evaluation/results/**/*.md"}],
+}
+
+
+class WithheldOnlyIndexTests(unittest.TestCase):
+    """Raw scan of the published files plus the index of the withheld ones equals the raw scan of everything."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+        self.addCleanup(setattr, s13_paths, "TESTING", False)
+        s13_paths.TESTING = True
+        self.policy_file = self.dir / "policy.json"
+        self.policy_file.write_text(json.dumps(FIXTURE_POLICY), encoding="utf8")
+        self.policy = publication_policy.load_policy(self.policy_file)
+        self.results = self.dir / "main" / "evaluation" / "results"
+        padding = " ".join(f"pad{n}" for n in range(60))
+        files = {
+            "pub/a.jsonl": json.dumps({"text": "ZZONE zztwo zzthree zzfour"}) + "\n"  # published exact
+                           + json.dumps({"text": f"{padding} {SHORT} {padding}"}) + "\n",  # published short-in-long
+            "pub/notes.md": "zzmd paragraph words\n\n" + LONG.replace("zzalpha", "zzsierra") + " zzextra words\n",  # published near
+            "priv/b.jsonl": json.dumps({"x": [{"t": LONG + " zzmore zzwords"}]}) + "\n"  # withheld jaccard/containment
+                            + json.dumps({"text": "zzwithheld zzexact zzsentence here"}) + "\n"
+                            + json.dumps({"text": f"{padding} {SHORT.replace('zzoscar', 'zztango')} {padding}"}) + "\n",
+            "priv/c.csv": "id,text\n1,zzcsv unlisted file words stay in the index\n",  # neither withheld nor published
+            "priv/d.md": "zzprivmd published markdown elsewhere\n",  # published by the md glob
+            "s13own/own.jsonl": json.dumps({"text": LONG}) + "\n",  # top-level s13 directory: never scanned
+        }
+        for name, text in files.items():
+            file = self.results / name
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text(text, encoding="utf8")
+        self.collab = self.dir / "collab" / "evaluation" / "results"
+        for file in contamination.source_files(self.results):
+            rel = file.relative_to(self.results).as_posix()
+            if self.policy.is_published("evaluation/results/" + rel):
+                (self.collab / rel).parent.mkdir(parents=True, exist_ok=True)
+                (self.collab / rel).write_bytes(file.read_bytes())
+        self.out = self.dir / "w.index.json.gz"
+
+    def probe_rows(self):
+        return rows() + [
+            {"id": "withheld-exact", "text": "zzwithheld  zzexact zzsentence here"},
+            {"id": "csv-exact", "text": "zzcsv unlisted file words stay in the index"},
+            {"id": "pub-exact-md", "text": "zzmd paragraph words"},
+            {"id": "short-tango", "text": SHORT.replace("zzoscar", "zztango")},
+        ]
+
+    def build(self, out=None, **kwargs):
+        return build_contamination_index.build("results_withheld", self.results, out or self.out,
+                                               policy_path=self.policy_file, **kwargs)
+
+    def test_published_scan_plus_withheld_index_equals_the_full_raw_scan(self):
+        summary = self.build()
+        full, _ = contamination.contamination_scan(self.probe_rows(), {"results": self.results})
+        split, checked = contamination.contamination_scan(self.probe_rows(), {"results": self.collab},
+                                                          indexes={"results_withheld": self.out})
+        self.assertEqual(split, full)
+        self.assertEqual(set(full.values()), {"exact", "near"})
+        for item in ("exact", "jaccard", "containment", "short", "short-miss", "withheld-exact", "csv-exact", "pub-exact-md"):
+            self.assertIn(item, full, item)
+        self.assertNotIn("clean", full)
+        withheld_only, _ = contamination.contamination_scan(self.probe_rows(), {}, indexes={"results_withheld": self.out})
+        self.assertNotIn("pub-exact-md", withheld_only)  # published text is not in the index
+        self.assertEqual(summary["skipped_published"], 3)  # a.jsonl, notes.md, d.md
+        self.assertEqual(summary["files"], 2)  # b.jsonl, c.csv
+        by_label = {c["source"]: c for c in checked}
+        self.assertEqual(by_label["results"]["files"] + by_label["results_withheld"]["files"], 5)
+
+    def test_the_index_records_the_mode_and_the_policy_digest(self):
+        self.build()
+        coverage = contamination.load_index(self.out, "results_withheld")["coverage"]
+        self.assertEqual(coverage, {"mode": "withheld_only", "repo_prefix": "evaluation/results/",
+                                    "policy_sha256": contamination.file_sha256(self.policy_file)})
+        _, checked = contamination.contamination_scan([], {}, indexes={"results_withheld": self.out})
+        self.assertEqual(checked[0]["coverage"], coverage)
+
+    def test_no_skip_published_covers_the_whole_tree(self):
+        summary = self.build(skip_published=False)
+        self.assertEqual((summary["files"], summary["skipped_published"], summary["coverage"]), (5, 0, {"mode": "all"}))
+        full, _ = contamination.contamination_scan(self.probe_rows(), {"results": self.results})
+        whole, _ = contamination.contamination_scan(self.probe_rows(), {}, indexes={"results_withheld": self.out})
+        self.assertEqual(whole, full)
+
+    def test_a_label_without_a_prefix_needs_one_to_skip_published(self):
+        with self.assertRaises(SystemExit):
+            build_contamination_index.build("custom", self.results, self.out, skip_published=True, policy_path=self.policy_file)
+        summary = build_contamination_index.build("custom", self.results, self.out, skip_published=True,
+                                                  policy_path=self.policy_file, repo_prefix="evaluation/results")
+        self.assertEqual(summary["skipped_published"], 3)
+        self.assertEqual(build_contamination_index.build("custom", self.results, self.out,
+                                                         policy_path=self.policy_file)["skipped_published"], 0)
+
+    def test_gzip_and_plain_indexes_load_identically_and_gzip_is_found_by_magic_bytes(self):
+        plain = self.dir / "w.index.json"
+        self.build(self.out)
+        self.build(plain)
+        self.assertEqual(self.out.read_bytes()[:2], b"\x1f\x8b")
+        self.assertNotEqual(plain.read_bytes()[:2], b"\x1f\x8b")
+        expected = contamination.load_index(plain, "results_withheld")
+        self.assertEqual(contamination.load_index(self.out, "results_withheld"), expected)
+        disguised = self.dir / "disguised.index.json"  # gzip content under a plain suffix, plain content under .gz
+        disguised.write_bytes(self.out.read_bytes())
+        lying = self.dir / "lying.index.json.gz"
+        lying.write_bytes(plain.read_bytes())
+        for path in (disguised, lying):
+            self.assertEqual(contamination.load_index(path, "results_withheld"), expected)
+        self.assertEqual(gzip.decompress(self.out.read_bytes()), plain.read_bytes())
+
+    def test_a_v1_index_still_loads_and_an_unknown_schema_says_rebuild(self):
+        index = contamination.build_index("src", self.results)
+        legacy = {**{k: v for k, v in index.items() if k not in ("coverage", "skipped_published")},
+                  "schema": contamination.LEGACY_INDEX_SCHEMA, "exact": contamination.unpack_digests(index["exact"])}
+        path = self.dir / "v1.json"
+        path.write_text(json.dumps(legacy), encoding="utf8")
+        loaded = contamination.load_index(path, "src")
+        self.assertEqual((loaded["exact"], loaded["coverage"]["mode"]), (index["exact"], "all"))
+        for schema in ("privoke-contamination-index-v0", None):
+            path.write_text(json.dumps({**legacy, "schema": schema}), encoding="utf8")
+            with self.assertRaises(SystemExit) as ctx:
+                contamination.load_index(path, "src")
+            self.assertIn("rebuild", str(ctx.exception))
+
+    def test_a_withheld_label_never_replaces_the_default_results_scan(self):
+        self.build()
+        probe = self.dir / "raw"
+        probe.mkdir()
+        (probe / "w.jsonl").write_text(json.dumps({"text": "zzmd paragraph words", "category": "NONE", "audience": "P1",
+                                                   "sensitive": "no"}) + "\n", encoding="utf8")
+        args = type("A", (), {"input": str(probe), "source": [], "source_index": [f"results_withheld={self.out}"],
+                              "dry_run": True, "check_quotas": False, "source_kind": "writers", "marker_pattern": [],
+                              "id_salt": "t", "out": None, "no_default_sources": False})()
+        with mock.patch.dict(os.environ, {s13_paths.MAIN_CHECKOUT_ENV: str(self.collab.parents[1])}), \
+                mock.patch.object(fresh_set, "REPO_ROOT", self.dir / "repo"):
+            manifest = fresh_set.freeze(args)["contamination"]
+        kinds = {c["source"]: c["kind"] for c in manifest["sources_checked"]}
+        self.assertEqual(kinds["results"], "scan")
+        self.assertEqual(kinds["results_withheld"], "index")
+        self.assertNotIn("results", manifest["sources_missing"])  # the collaborator's tracked results dir exists
+        self.assertEqual(manifest["exact"], 1)  # found through the raw scan of the published markdown
 
 
 class FreshSetIndexTests(unittest.TestCase):

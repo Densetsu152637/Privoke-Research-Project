@@ -11,18 +11,28 @@ the prompt's own n-grams (containment) reach NEAR_JACCARD, or (8-grams only) the
 NGRAM-grams, or n-grams of its own length when it has fewer than NGRAM but at least MIN_NGRAM_TOKENS tokens; a
 shorter prompt is only compared for equality.
 
-Index content (schema INDEX_SCHEMA, JSON, no source text): label, counts, the set of exact-text hashes, one
+Index content (schema INDEX_SCHEMA, JSON, optionally gzip-compressed, no source text): label, counts, coverage (see
+below), the set of exact-text hashes (raw 16-byte digests, sorted, concatenated and base64-encoded once), one
 8-gram hash set per distinct source text (Jaccard and per-text containment need per-text sets), and, for each n
 from MIN_NGRAM_TOKENS up to NGRAM - 1, one n-gram hash set for the whole source (a prompt shorter than NGRAM has a
 single n-gram, so one union set decides it exactly like the per-text rule). Hashes are blake2b (stable across
-processes, unlike ``hash()``): 16 bytes as hex for texts, 8 bytes for n-grams, the latter packed big-endian,
-sorted and base64-encoded. Hashes are not encryption: guessable texts could be confirmed against them, so the
+processes, unlike ``hash()``): 16 bytes for texts, 8 bytes for n-grams, the latter packed big-endian,
+sorted and base64-encoded. ``load_index`` detects gzip by its magic bytes, not by file suffix, and still reads
+schema v1 indexes (exact hashes as a hex list); any other schema fails with a rebuild message.
+
+Coverage. ``coverage.mode`` is "all" (every prompt-bearing file of the tree) or "withheld_only" (files that the
+publication policy publishes were left out because every checkout of the repository already has them; the index then
+records the policy file's sha256 and the repository prefix used to map files to policy paths). A withheld-only index
+is only complete together with a raw scan of the published files: give it a label of its own (for example
+``results_withheld``) next to the default ``results`` raw scan; only an index with the same label as a default
+source replaces that source's raw scan. Hashes are not encryption: guessable texts could be confirmed against them, so the
 index belongs in Git-ignored storage like the data it summarises (the builder enforces that).
 """
 from __future__ import annotations
 
 import base64
 import csv
+import gzip
 import hashlib
 import json
 import os
@@ -38,7 +48,11 @@ MIN_SOURCE_TOKENS = 3  # a source text of fewer tokens is ignored
 DEFAULT_MAX_BYTES = 256 * 1024 * 1024
 TEXT_SUFFIXES = {".jsonl", ".json", ".csv", ".txt", ".md"}
 EXCLUDED_DIR_PREFIX = "s13"  # top-level directories of a source root that hold this study's own output
-INDEX_SCHEMA = "privoke-contamination-index-v1"
+INDEX_SCHEMA = "privoke-contamination-index-v2"
+LEGACY_INDEX_SCHEMA = "privoke-contamination-index-v1"  # exact hashes as a hex list, no coverage block
+COVERAGE_ALL = "all"
+COVERAGE_WITHHELD_ONLY = "withheld_only"
+GZIP_MAGIC = b"\x1f\x8b"
 HASH_ALGORITHM = "blake2b"
 TEXT_DIGEST_BYTES = 16
 GRAM_DIGEST_BYTES = 8
@@ -85,6 +99,19 @@ def pack_grams(grams):
 def unpack_grams(blob):
     raw = base64.b64decode(blob)
     return set(struct.unpack(f">{len(raw) // 8}Q", raw))
+
+
+def pack_digests(hex_digests):
+    """Sorted hex text digests -> one base64 string of their raw bytes."""
+    return base64.b64encode(b"".join(bytes.fromhex(d) for d in sorted(hex_digests))).decode("ascii")
+
+
+def unpack_digests(blob):
+    raw = base64.b64decode(blob)
+    size = TEXT_DIGEST_BYTES
+    if len(raw) % size:
+        raise SystemExit("contamination index has a malformed exact-hash block; rebuild it")
+    return [raw[i:i + size].hex() for i in range(0, len(raw), size)]
 
 
 # ------------------------------------------------------------------ reading source trees
@@ -144,11 +171,15 @@ def source_files(root, excluded=frozenset()):
                 yield file
 
 
-def scan_source(root, excluded=frozenset(), max_bytes=DEFAULT_MAX_BYTES, stats=None):
-    """Yield the token list of every scanned source text; fill ``stats`` with files, texts and skipped_large_files."""
+def scan_source(root, excluded=frozenset(), max_bytes=DEFAULT_MAX_BYTES, stats=None, skip=None):
+    """Yield the token list of every scanned source text; fill ``stats`` with files, texts, skipped_large_files and
+    skipped_published. ``skip`` (a predicate on a file path) leaves out the files it accepts (counted, not read)."""
     stats = stats if stats is not None else {}
-    stats.update(files=0, texts=0, skipped_large_files=0)
+    stats.update(files=0, texts=0, skipped_large_files=0, skipped_published=0)
     for file in source_files(root, excluded):
+        if skip is not None and skip(file):
+            stats["skipped_published"] += 1
+            continue
         if file.stat().st_size > max_bytes:
             stats["skipped_large_files"] += 1
             continue
@@ -213,7 +244,7 @@ class ItemMatcher:
 
     def feed_index(self, index):
         """Index scan: every fingerprint the index holds for one source."""
-        for digest in index["exact"]:
+        for digest in unpack_digests(index["exact"]):
             self.match_exact(digest)
         for blob in index["text_grams"]:
             self.match_grams(NGRAM, unpack_grams(blob))
@@ -234,7 +265,8 @@ def scan_index_source(matcher, label, path, max_bytes=DEFAULT_MAX_BYTES):
     index = load_index(path, label, max_bytes)
     matcher.feed_index(index)
     return {"source": label, "kind": "index", "path": str(path), "sha256": file_sha256(path),
-            "files": index["files"], "texts": index["texts"], "skipped_large_files": index["skipped_large_files"]}
+            "files": index["files"], "texts": index["texts"], "skipped_large_files": index["skipped_large_files"],
+            "coverage": index["coverage"]}
 
 
 def contamination_scan(rows, sources, excluded=frozenset(), max_bytes=DEFAULT_MAX_BYTES, threshold=NEAR_JACCARD,
@@ -251,12 +283,15 @@ def file_sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def build_index(label, root, excluded=frozenset(), max_bytes=DEFAULT_MAX_BYTES):
-    """Fingerprint a source tree with the raw scan's rules; the result holds no source text."""
+def build_index(label, root, excluded=frozenset(), max_bytes=DEFAULT_MAX_BYTES, skip=None, coverage=None):
+    """Fingerprint a source tree with the raw scan's rules; the result holds no source text.
+
+    ``skip`` leaves out files (the builder passes the publication policy's published files); ``coverage`` is the
+    block that records why, and defaults to the whole tree."""
     stats = {}
     exact, text_sets = set(), set()
     short = {n: set() for n in range(MIN_NGRAM_TOKENS, NGRAM)}
-    for toks in scan_source(root, excluded, max_bytes, stats):
+    for toks in scan_source(root, excluded, max_bytes, stats, skip):
         exact.add(text_hash(toks))
         if len(toks) >= NGRAM:
             text_sets.add(pack_grams(gram_set(toks, NGRAM)))
@@ -264,33 +299,55 @@ def build_index(label, root, excluded=frozenset(), max_bytes=DEFAULT_MAX_BYTES):
             union.update(gram_set(toks, n))
     return {"schema": INDEX_SCHEMA, "label": label, "ngram": NGRAM, "min_ngram_tokens": MIN_NGRAM_TOKENS,
             "min_source_tokens": MIN_SOURCE_TOKENS, "hash": HASH_ALGORITHM, "max_bytes": max_bytes, **stats,
-            "exact": sorted(exact), "text_grams": sorted(text_sets),
+            "coverage": coverage or {"mode": COVERAGE_ALL},
+            "exact": pack_digests(exact), "text_grams": sorted(text_sets),
             "short_grams": {str(n): pack_grams(union) for n, union in short.items()}}
 
 
 def write_index(index, path):
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps(index, sort_keys=True) + "\n", encoding="utf8")
+    """Write the index as JSON; gzip-compressed (deterministically) when ``path`` ends in .gz."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = (json.dumps(index, sort_keys=True, separators=(",", ":")) + "\n").encode("utf8")
+    if path.suffix.lower() == ".gz":
+        data = gzip.compress(data, compresslevel=6, mtime=0)
+    path.write_bytes(data)
+
+
+def read_index_bytes(path):
+    """The index file's JSON text; gzip is detected by magic bytes, whatever the suffix."""
+    raw = Path(path).read_bytes()
+    return (gzip.decompress(raw) if raw[:2] == GZIP_MAGIC else raw).decode("utf8")
 
 
 def check_index(index, label, max_bytes=DEFAULT_MAX_BYTES):
     """Exit unless the index matches this module's rules, the scan's size limit and the label it is used for.
 
     The size limit decides which files the build skipped, so an index built with another --max-bytes would not reach
-    the raw scan's decisions."""
-    expected = {"schema": INDEX_SCHEMA, "ngram": NGRAM, "min_ngram_tokens": MIN_NGRAM_TOKENS,
+    the raw scan's decisions. A v1 index is upgraded in memory (hex exact list, whole-tree coverage)."""
+    schema = index.get("schema")
+    if schema == LEGACY_INDEX_SCHEMA:
+        index = {**index, "schema": INDEX_SCHEMA, "coverage": {"mode": COVERAGE_ALL}, "skipped_published": 0,
+                 "exact": pack_digests(index["exact"])}
+    elif schema != INDEX_SCHEMA:
+        raise SystemExit(f"contamination index for '{label}' has schema={schema!r}, expected {INDEX_SCHEMA!r}; rebuild it "
+                         "with build_contamination_index.py")
+    expected = {"ngram": NGRAM, "min_ngram_tokens": MIN_NGRAM_TOKENS,
                 "min_source_tokens": MIN_SOURCE_TOKENS, "hash": HASH_ALGORITHM, "max_bytes": max_bytes}
     for key, value in expected.items():
         if index.get(key) != value:
             raise SystemExit(f"contamination index for '{label}' has {key}={index.get(key)!r}, expected {value!r}; rebuild it")
     if index.get("label") != label:
         raise SystemExit(f"contamination index was built for source '{index.get('label')}', not '{label}'")
+    coverage = index.get("coverage")
+    if not isinstance(coverage, dict) or coverage.get("mode") not in (COVERAGE_ALL, COVERAGE_WITHHELD_ONLY):
+        raise SystemExit(f"contamination index for '{label}' has no valid coverage block; rebuild it")
     return index
 
 
 def load_index(path, label, max_bytes=DEFAULT_MAX_BYTES):
     try:
-        index = json.loads(Path(path).read_text(encoding="utf8"))
-    except (OSError, ValueError) as exc:
+        index = json.loads(read_index_bytes(path))
+    except (OSError, ValueError, EOFError) as exc:
         raise SystemExit(f"cannot read contamination index {path}: {type(exc).__name__}")
     return check_index(index, label, max_bytes)
