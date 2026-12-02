@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import codecs
 import csv
+import gzip
 import hashlib
 import html
 import io
@@ -43,6 +44,7 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
+import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from publication_policy import (  # noqa: E402
@@ -60,6 +62,8 @@ SOURCE_SUFFIXES = (".py", ".rs", ".mjs")
 # Binary formats whose raw bytes carry no readable prompt text; the 8-gram rule skips them.
 BINARY_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf")
 WEIGHT_SUFFIXES = (".safetensors", ".onnx", ".bin", ".pt", ".pth")
+# gzip is detected by its magic bytes, whatever the suffix; the decompressed text is scanned in full.
+GZIP_MAGIC = bytes((0x1F, 0x8B))
 KEY_RE = re.compile(r"BEGIN (EC |RSA |OPENSSH |ENCRYPTED |)PRIVATE KEY")
 # A 64-hex value assigned to a standalone seed/secret/private word (``seed = <hex>``). Names such as seed_file_sha256,
 # seed-3042.sqlite3 or private-v1.yml, and a sha/digest/hash/checksum label in between, mark a content digest instead.
@@ -286,6 +290,16 @@ def text_variants(raw: bytes) -> list[str]:
     return out
 
 
+def gunzip_blob(raw: bytes) -> bytes | None:
+    """The decompressed bytes of a gzip blob, None when ``raw`` is not gzip; raises ValueError when unreadable."""
+    if raw[:2] != GZIP_MAGIC:
+        return None
+    try:
+        return gzip.decompress(raw)
+    except (OSError, EOFError, zlib.error) as exc:
+        raise ValueError(str(exc)) from exc
+
+
 def added_lines_by_set(old_blob: bytes | None, new_text: str) -> list[list[tuple[int, str]]]:
     """Fallback for NUL-heavy files, whose diff output is not line-readable: lines absent from the old text."""
     old: set[str] = set()
@@ -401,7 +415,12 @@ def scan_pass(repo: str, old: str, new: str, policy, grams: GramScan, pins_new: 
         blob = show(repo, new, path)
         if blob is None:
             raise UsageError(f"cannot read changed file {path} at {new}")
-        variants = text_variants(blob)
+        try:
+            plain = gunzip_blob(blob)
+        except ValueError:
+            violations.append({"file": path, "rule": "unreadable_gzip", "line": 0})
+            continue
+        variants = text_variants(blob if plain is None else plain)
 
         pinned_ok = False
         digest = hashlib.sha256(blob).hexdigest()
@@ -413,9 +432,9 @@ def scan_pass(repo: str, old: str, new: str, policy, grams: GramScan, pins_new: 
         if not pinned_ok and pins_extra.get(norm) == digest:
             pinned_ok = True
 
-        json_like = lower.endswith((".json", ".jsonl"))
+        json_like = lower.endswith((".json", ".jsonl", ".json.gz", ".jsonl.gz"))
         use_grams = None if (lower.endswith(SOURCE_SUFFIXES + BINARY_SUFFIXES) or pinned_ok) else grams
-        if path in added:
+        if path in added or plain is not None:  # a compressed diff is not line-readable: scan all of it
             for text in variants:
                 scan_lines(path, [(i, ln.rstrip("\r")) for i, ln in enumerate(text.split("\n"), 1)],
                            use_grams, json_like, violations)

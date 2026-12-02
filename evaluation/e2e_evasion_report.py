@@ -1,6 +1,6 @@
 """E2EEVADE record builder and checker (Stage 13b).
 
-Builds ``paper/research/e2e-evasion-<date>.{md,json}`` from the per-row output of
+Builds ``paper/research/e2e-evasion-<date>.{md,json.gz}`` from the per-row output of
 ``e2e_evasion.py run`` and the in-process detector scores, and re-derives every aggregate from the
 per-row data::
 
@@ -17,7 +17,13 @@ per-row data::
   configured set, and the executed layers of the configured set;
 * ``e2e_outcome`` of every row and every aggregate of every group re-derive from the rows (the
   Stage 3 functions, on the pairs that both arms scored);
-* the Markdown, when given or present beside the JSON, equals the Markdown rendered from the JSON.
+* the Markdown, when given or present beside the JSON, equals the Markdown rendered from the JSON (including
+  the ``deviations``, ``findings`` and ``disclosures`` blocks a finaliser adds).
+
+The record may be plain or gzip-compressed JSON: readers detect gzip by its magic bytes, whatever the suffix, and an
+output path ending in ``.gz`` is written as deterministic gzip (mtime 0, no file name). The committed record is
+``.json.gz`` because the rows alone exceed the publication policy's file-size limit; the Markdown beside
+``x.json.gz`` is ``x.md``.
 
 ``--require-attended`` additionally requires attended rows with the full row fields and reports
 each disagreement with the headless rows of the same browser.
@@ -26,6 +32,8 @@ each disagreement with the headless rows of the same browser.
 from __future__ import annotations
 
 import argparse
+import gzip
+import io
 import json
 import subprocess
 import sys
@@ -52,6 +60,9 @@ CHAIN_FIELDS = ("threat", "defense", "experiment", "metric", "evidence")
 BUILD_FIELDS = ("branch", "sha", "clean")
 FORBIDDEN_KEYS = {"text", "prompt", "body", "notes"}
 DETECTOR_FIELDS = ("action", "failed_closed", "layers_executed")
+GZIP_MAGIC = b"\x1f\x8b"
+RECORD_SUFFIX = ".json.gz"
+APPENDIX_SECTIONS = (("deviations", "Deviations"), ("findings", "Findings"), ("disclosures", "Disclosures"))
 
 CHAIN = {
     "threat": "A user or a tool rewrites a prompt to evade detection.",
@@ -161,6 +172,41 @@ def build_record(rows: list[dict], detector: dict[str, dict], plan: dict, meta: 
     }
 
 
+# ---------------------------------------------------------------- record files
+def read_record_text(path: Path | str) -> str:
+    """The record's JSON text; gzip is detected by its magic bytes, not by the suffix."""
+    raw = Path(path).read_bytes()
+    return (gzip.decompress(raw) if raw[:2] == GZIP_MAGIC else raw).decode("utf-8")
+
+
+def read_record(path: Path | str) -> dict:
+    return json.loads(read_record_text(path))
+
+
+def encode_record(text: str, gz: bool) -> bytes:
+    """UTF-8 bytes, or deterministic gzip of them (mtime 0, no file name, OS byte fixed by GzipFile)."""
+    data = text.encode("utf-8")
+    if not gz:
+        return data
+    buffer = io.BytesIO()
+    with gzip.GzipFile(filename="", mode="wb", compresslevel=9, fileobj=buffer, mtime=0) as handle:
+        handle.write(data)
+    return buffer.getvalue()
+
+
+def write_record(path: Path | str, record: dict) -> None:
+    """Write the record; a path ending in .gz gets deterministic gzip."""
+    Path(path).write_bytes(encode_record(dumps_record(record), str(path).endswith(".gz")))
+
+
+def markdown_path_for(json_path: Path | str) -> Path:
+    """x.json -> x.md and x.json.gz -> x.md."""
+    path = Path(json_path)
+    if path.suffix == ".gz":
+        path = path.with_suffix("")
+    return path.with_suffix(".md")
+
+
 # ---------------------------------------------------------------- rendering
 def fmt_rate(rate: dict | None) -> str:
     if not rate or rate.get("n") in (None, 0):
@@ -261,15 +307,41 @@ def render_markdown(record: dict) -> str:
                   "Row outcomes: " + ", ".join(f"{k} {result['e2e_outcomes'][k]}" for k in e2e.E2E_OUTCOMES) + ".",
                   "Anomalies: " + ", ".join(f"{k} {v}" for k, v in sorted(result["anomalies"].items())) + "."]
         lines.append("")
+    for key, title in APPENDIX_SECTIONS:
+        if record.get(key):
+            lines += [f"## {title}", ""] + tree_lines(record[key]) + [""]
     lines += ["## Not established", ""] + [f"- {item}" for item in record["not_established"]]
     lines += ["", "## User actions", ""] + [f"- {item}" for item in record["user_actions"]]
     return "\n".join(lines) + "\n"
 
 
+def _scalar(value) -> str:
+    if isinstance(value, str):
+        return " ".join(value.splitlines())
+    return "none" if value is None else json.dumps(value)
+
+
+def tree_lines(node, depth: int = 0) -> list[str]:
+    """Nested Markdown bullets of a JSON block; keys sorted, so the rendering equals that of the stored JSON."""
+    pad, lines = "  " * depth, []
+    items = sorted(node.items()) if isinstance(node, dict) else [(f"item {i}", v) for i, v in enumerate(node, 1)]
+    for key, value in items:
+        if isinstance(value, (dict, list)) and not value:
+            lines.append(f"{pad}- {key}: none")
+        elif isinstance(value, dict) or (isinstance(value, list) and any(isinstance(v, (dict, list)) for v in value)):
+            lines.append(f"{pad}- {key}:")
+            lines += tree_lines(value, depth + 1)
+        elif isinstance(value, list):
+            lines.append(f"{pad}- {key}: " + ", ".join(_scalar(v) for v in value))
+        else:
+            lines.append(f"{pad}- {key}: {_scalar(value)}")
+    return lines
+
+
 def render_summary(record: dict) -> str:
     """The short ``docs/experiments`` summary; it links to the full record by stem."""
     stem = f"e2e-evasion-{record['study_id'].split('-', 1)[1]}"
-    lines = [f"# {record['study_id']}", "", f"Full record: paper/research/{stem}.md and paper/research/{stem}.json.", "",
+    lines = [f"# {record['study_id']}", "", f"Full record: paper/research/{stem}.md and paper/research/{stem}{RECORD_SUFFIX} (gzip-compressed JSON).", "",
              f"Scope: {record['scope_label']}; build {record['build']['sha']} on {record['build']['branch']}.", ""]
     for key, result in sorted(record["results"].items()):
         e2e_level = result["arms"]["end_to_end"]["action_level"]["overall_excluding_value_removing"]
@@ -308,7 +380,9 @@ def _check_row(row: dict, expected: tuple[str, ...], index: int) -> list[str]:
         problems.append(f"row {index}: scope_label {row['scope_label']!r}")
     if row["e2e_outcome"] not in (None, *e2e.E2E_OUTCOMES):
         problems.append(f"row {index}: e2e_outcome {row['e2e_outcome']!r}")
-    if not row["error"]:
+    # A row delivered without any analysis request (e2e.delivered_without_analysis, scored as evaded since 13b-1)
+    # has no decision or layers by definition; every other error-free row must carry them.
+    if not row["error"] and not e2e.delivered_without_analysis(row):
         if row["decision"] not in e2e.ACTIONS:
             problems.append(f"row {index}: decision {row['decision']!r}")
         if sorted(row["layers_requested"]) != sorted(expected) or not row["layers_requested"]:
@@ -412,8 +486,8 @@ def check_record(record: dict, md_text: str | None = None, require_attended: boo
 
 def cmd_check(args) -> int:
     path = Path(args.check)
-    record = json.loads(path.read_text(encoding="utf-8"))
-    md_path = Path(args.md) if args.md else path.with_suffix(".md")
+    record = read_record(path)
+    md_path = Path(args.md) if args.md else markdown_path_for(path)
     md_text = md_path.read_text(encoding="utf-8") if md_path.is_file() else None  # universal newlines fold CRLF
     problems = check_record(record, md_text, args.require_attended)
     if args.require_attended and not problems:
@@ -436,7 +510,7 @@ def cmd_build(args) -> int:
     detector_meta = json.loads(Path(args.detector_meta).read_text(encoding="utf-8")) if args.detector_meta else None
     record = build_record(rows, detector, plan, meta, args.date,
                           git_build(HERE.parent) if args.git_build else None, detector_meta)
-    Path(args.out_json).write_text(dumps_record(record), encoding="utf-8", newline="\n")
+    write_record(args.out_json, record)
     if args.out_md:
         Path(args.out_md).write_text(render_markdown(record), encoding="utf-8", newline="\n")
     if args.out_summary:

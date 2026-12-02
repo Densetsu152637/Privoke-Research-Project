@@ -54,6 +54,7 @@
     {"glob": "models/experiments/*/*.md", "sample": "models/experiments/v3p_timing_20261123/PROVENANCE.md"},
     {"glob": "models/standard-releases/*.json", "sample": "models/standard-releases/preparation.json"},
     {"glob": "models/standard-releases/*/*.json", "sample": "models/standard-releases/privoke-v3-balanced/manifest.json"},
+    {"glob": "paper/research/e2e-evasion-*.json.gz", "sample": "paper/research/e2e-evasion-20261202.json.gz", "note": "E2EEVADE records: gzip-compressed JSON (ids and aggregates, no prompt text), because the rows alone exceed max_file_bytes; the hygiene check scans them decompressed"},
     {"glob": "models/generate_baseline.py", "sample": "models/generate_baseline.py", "note": "tracked before the publication policy: model tooling and the small v1 profile catalogues"},
     {"glob": "models/prepare_standard_releases.py", "sample": "models/prepare_standard_releases.py", "note": "tracked before the publication policy: model tooling and the small v1 profile catalogues"},
     {"glob": "models/privoke-balanced.json", "sample": "models/privoke-balanced.json", "note": "tracked before the publication policy: model tooling and the small v1 profile catalogues"},

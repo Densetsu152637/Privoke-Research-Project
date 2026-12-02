@@ -8,6 +8,7 @@ applied to a fixture results directory passed as S13_LOCAL_INPUTS_ROOT.
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import os
@@ -437,6 +438,27 @@ class HardeningTests(Fixture):
         marker = "-----BEGIN " + "OPENSSH PRIVATE KEY-----"
         self.commit("k", {"k/a.txt": marker.encode() + bytes([0, 1]) + b"\n"})
         self.expect(1, [("k/a.txt", "key_pattern")])
+
+    def test_gzip_record_is_scanned_decompressed(self):
+        d = self.local_dir()
+        record = json.dumps({"id": 1, "label": PROMPT}).encode()
+        self.commit("gz", {"paper/research/rec.json.gz": gzip.compress(record, mtime=0)})
+        self.expect(1, [("paper/research/rec.json.gz", "withheld_8gram")], "--local-inputs", d)
+
+    def test_modified_gzip_record_and_gzip_under_any_suffix_are_scanned(self):
+        d = self.local_dir()
+        self.commit("gz", {"paper/research/rec.json.gz": gzip.compress(b'{"id": 1}', mtime=0)})
+        base = self.git("rev-parse", "HEAD")
+        self.commit("gz2", {"paper/research/rec.json.gz": gzip.compress(json.dumps({"label": PROMPT}).encode(), mtime=0),
+                            "docs/hidden.md": gzip.compress((PROMPT + "\n").encode(), mtime=0)})
+        self.expect(1, [("docs/hidden.md", "withheld_8gram"), ("paper/research/rec.json.gz", "withheld_8gram")],
+                    "--local-inputs", d, base=base)
+
+    def test_clean_gzip_record_passes_and_a_corrupt_one_fails(self):
+        d = self.local_dir()
+        self.commit("gz", {"paper/research/ok.json.gz": gzip.compress(b'{"rate": 0.5}', mtime=0),
+                           "paper/research/bad.json.gz": bytes((0x1F, 0x8B)) + b"not gzip"})
+        self.expect(1, [("paper/research/bad.json.gz", "unreadable_gzip")], "--local-inputs", d)
 
     def test_diff_attribute_cannot_hide_hunks(self):
         d = self.local_dir()

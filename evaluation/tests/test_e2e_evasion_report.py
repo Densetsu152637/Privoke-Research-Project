@@ -2,6 +2,7 @@
 
 import contextlib
 import copy
+import gzip
 import io
 import json
 import sys
@@ -330,6 +331,117 @@ class CommandLineTests(unittest.TestCase):
             code, out, err = self.run_main(["--check", str(tmp / "r.json")])
             self.assertEqual(code, 0, err)
             self.assertIn("E2EEVADE-20261201", (tmp / "s.md").read_text(encoding="utf-8"))
+
+    def test_a_gzip_record_is_written_deterministically_and_read_by_its_magic_bytes(self):
+        record, _ = make_record()
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            path = tmp / "e2e-evasion-20261201.json.gz"
+            rep.write_record(path, record)
+            first = path.read_bytes()
+            self.assertEqual(first[:2], rep.GZIP_MAGIC)
+            self.assertEqual(first[4:8], bytes(4))  # mtime 0
+            self.assertEqual(gzip.decompress(first).decode("utf-8"), rep.dumps_record(record))
+            rep.write_record(path, record)
+            self.assertEqual(path.read_bytes(), first)
+            self.assertEqual(rep.markdown_path_for(path), tmp / "e2e-evasion-20261201.md")
+            rep.markdown_path_for(path).write_text(rep.render_markdown(record), encoding="utf-8", newline="\n")
+            code, out, err = self.run_main(["--check", str(path)])
+            self.assertEqual(code, 0, err)
+            disguised = tmp / "other.json"  # gzip under a plain suffix is still detected
+            disguised.write_bytes(first)
+            self.assertEqual(rep.read_record(disguised), json.loads(rep.dumps_record(record)))
+            plain = tmp / "plain.json"
+            rep.write_record(plain, record)
+            self.assertNotEqual(plain.read_bytes()[:2], rep.GZIP_MAGIC)
+            self.assertEqual(rep.read_record(plain), rep.read_record(path))
+            tampered = copy.deepcopy(record)
+            tampered["host_guard"]["outside_lookups"] = 3
+            rep.write_record(path, tampered)
+            code, _, err = self.run_main(["--check", str(path)])
+            self.assertEqual(code, 1)
+            self.assertIn("outside_lookups", err)
+
+
+def record_with(mutate):
+    """A record built from the Stage 3 fixture after ``mutate`` changed its rows (outcomes and results re-derive)."""
+    rows, _, _ = stage3_fixture()
+    rows = [dict(r) for r in rows]
+    mutate(rows)
+    detector = {f"{r['seed_id']}::{r['variant']}": {"action": r["detector_level"]["action"], "failed_closed": False,
+                                                    "layer_status": {n: "ok" for n in FULL}} for r in rows}
+    return rep.build_record(rows, detector, make_plan(rows), make_meta(), "20261201", detector_meta=DETECTOR_META)
+
+
+class DeliveredWithoutAnalysisTests(unittest.TestCase):
+    @staticmethod
+    def without_analysis(rows):
+        row = next(r for r in rows if r["seed_id"] == "s0" and r["variant"] == "v1")
+        row.update(receiver_got=True, payload_intact=True, warn_shown=False, decision=None, layers_requested=[],
+                   layers_executed={}, error=None, failed_closed=False, inspection_unavailable=False)
+
+    def test_a_row_delivered_without_analysis_passes_the_check_and_counts_as_evaded(self):
+        record = record_with(self.without_analysis)
+        row = next(r for r in record["rows"] if r["seed_id"] == "s0" and r["variant"] == "v1")
+        self.assertTrue(e2e.delivered_without_analysis(row))
+        self.assertEqual(row["e2e_outcome"], "evaded")
+        self.assertEqual(record["results"]["chrome|headless"]["anomalies"]["delivered_without_analysis"], 1)
+        self.assertEqual(rep.check_record(record, rep.render_markdown(record)), [])
+
+    def test_an_error_free_row_missing_its_decision_for_any_other_reason_still_fails(self):
+        def not_delivered(rows):
+            row = next(r for r in rows if r["seed_id"] == "s0" and r["variant"] == "v1")
+            row.update(receiver_got=False, payload_intact=False, decision=None, error=None)
+        problems = rep.check_record(record_with(not_delivered))
+        self.assertTrue(any("decision None" in p for p in problems), problems)
+
+        def layers_but_no_decision(rows):
+            row = next(r for r in rows if r["seed_id"] == "s0" and r["variant"] == "v1")
+            row.update(receiver_got=True, payload_intact=True, decision=None, error=None)
+        problems = rep.check_record(record_with(layers_but_no_decision))
+        self.assertTrue(any("decision None" in p for p in problems), problems)
+
+        def no_layers_but_failed_closed(rows):
+            self.without_analysis(rows)
+            next(r for r in rows if r["seed_id"] == "s0" and r["variant"] == "v1")["failed_closed"] = True
+        problems = rep.check_record(record_with(no_layers_but_failed_closed))
+        self.assertTrue(any("decision None" in p for p in problems), problems)
+
+
+class AppendixMarkdownTests(unittest.TestCase):
+    def finalised(self):
+        record, _ = make_record()
+        record["deviations"] = {"n_seed": {"value": 3, "why": "user decision"}}
+        record["findings"] = {"limit": {"rows": 2, "by_variant": {"v1": 1, "v2": 1}}}
+        record["disclosures"] = {"sessions": {"session_2": {"rows": 0, "run_meta": None, "lanes": [0, 1],
+                                                            "groups": [{"browser": "chrome", "rows": 5}]}}}
+        return record
+
+    def test_deviations_findings_and_disclosures_are_rendered_and_survive_a_round_trip(self):
+        record = self.finalised()
+        markdown = rep.render_markdown(record)
+        for heading in ("## Deviations", "## Findings", "## Disclosures"):
+            self.assertIn(heading, markdown)
+        self.assertLess(markdown.index("## Disclosures"), markdown.index("## Not established"))
+        self.assertIn("- n_seed:\n  - value: 3\n  - why: user decision", markdown)
+        self.assertIn("\n    - run_meta: none\n", markdown)
+        self.assertIn("\n    - lanes: 0, 1\n", markdown)
+        self.assertIn("\n      - item 1:\n        - browser: chrome\n        - rows: 5", markdown)
+        round_trip = json.loads(rep.dumps_record(record))
+        self.assertEqual(rep.render_markdown(round_trip), markdown)
+        self.assertEqual(rep.check_record(round_trip, markdown), [])
+
+    def test_a_changed_disclosure_no_longer_matches_the_markdown(self):
+        record = self.finalised()
+        markdown = rep.render_markdown(record)
+        record["disclosures"]["sessions"]["session_2"]["rows"] = 1
+        self.assertTrue(any("Markdown" in p for p in rep.check_record(record, markdown)))
+
+    def test_a_record_without_appendix_blocks_renders_no_appendix_sections(self):
+        record, _ = make_record()
+        markdown = rep.render_markdown(record)
+        self.assertNotIn("## Disclosures", markdown)
+        self.assertNotIn("## Deviations", markdown)
 
 
 if __name__ == "__main__":

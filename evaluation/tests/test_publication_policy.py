@@ -99,6 +99,21 @@ class PolicyMatchesGitignoreTests(unittest.TestCase):
                 self.assertIsNone(POLICY.withheld_entry(e["sample"]))
         self.assertEqual(sorted(set(samples) & ignored(samples)), [])
 
+    def test_e2e_evasion_records_are_published_as_gzip_json_only(self):
+        record = "paper/research/e2e-evasion-20261202.json.gz"
+        self.assertTrue(POLICY.is_published(record))
+        self.assertIsNone(POLICY.withheld_entry(record))
+        self.assertEqual(ignored([record, "paper/research/e2e-evasion-20261202.md"]), set())
+        gz_globs = [e["glob"] for e in POLICY.published if e["glob"].startswith("paper/")]
+        self.assertEqual(gz_globs, ["paper/research/e2e-evasion-*.json.gz"])
+        for other in ("paper/research/e2e-evasion-20261202.json", "paper/research/other-20261202.json.gz",
+                      "paper/research/sub/e2e-evasion-20261202.json.gz"):
+            self.assertFalse(any(e["rx"].fullmatch(other) for e in POLICY.published), other)
+        path = REPO_ROOT / record
+        if path.is_file():
+            self.assertEqual(path.read_bytes()[:2], b"\x1f\x8b")
+            self.assertLess(path.stat().st_size, POLICY.max_file_bytes)
+
     def test_override_directories_cannot_publish_withheld_files(self):
         # Every directory a published entry opens, crossed with every withheld extension and file name.
         dirs = set()
