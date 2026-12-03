@@ -105,3 +105,9 @@ results/representation_20261004_v*/
 results/external_native_identifiers_20261014/
 artifacts/
 *.log
+
+# Stage 13a working folders stay local (coordinator key, sheets, returned labels);
+# their committed manifests live under docs/research/s13a/.
+results/s13a/frozen/**
+results/s13a/packet/**
+results/s13a/returned/**
