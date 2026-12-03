@@ -1,0 +1,29 @@
+{
+  "files": {
+    "key/sampling_key.jsonl": "55fe16dfb052a119e1a878541d3fedb22c997d16cc451e5e1a0c5bfb4e967633",
+    "sheets/main_A.csv": "873d0bf522e312191c7c654d4b9d8813108bbda9bc20469bf0d79ef734edf8c5",
+    "sheets/main_B.csv": "6a2fa45045d1b138cf9a7afbd869927118af739d4ae22dd07ad8c582f7659bea",
+    "sheets/pilot_A.csv": "b692d8a3fe01712e85d1656d658a4c5e72fbc00d9c7bd9815e773210fb2ae808",
+    "sheets/pilot_B.csv": "fb2f2d8b6ca87141f9c75f290060591a31f4d5589edb9622396d64c44dcf3ed4"
+  },
+  "input_sha256": "0deba50440088e923e42284dd20528599daf02785df49855713e3112c75bffe0",
+  "parameters": {
+    "annotators": [
+      "A",
+      "B"
+    ],
+    "format": "csv",
+    "id_salt_commitment": "02db113b27bfc6195ad2e9fb06d3e773fbfe170025f8788100a1163e60ae94d2",
+    "main_size": 360,
+    "marker_patterns": [
+      "fresh_eval|release-\\d+|AU3|folio-\\d+"
+    ],
+    "min_per_cell": 1,
+    "normalise_marker": null,
+    "pilot_seed": null,
+    "pilot_size": 30,
+    "seed": 20261024,
+    "stratify_by": "quota_cell"
+  },
+  "schema": "privoke-s13a-packet-v1"
+}
