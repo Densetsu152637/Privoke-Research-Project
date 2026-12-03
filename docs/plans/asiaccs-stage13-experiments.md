@@ -543,7 +543,7 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
   - **The blinding audit is clean:** `$PY -c "import json,sys; m=json.load(open(sys.argv[1])); sys.exit(m['blinding_audit']['items_with_marker'])" "D:/Git Repositories/Privoke-Research-Project/evaluation/results/s13a/packet/key/manifest.json"` exits 0.
   - **The sheets are deterministic:** a second sampler run into a scratch directory gives the same hashes as `packet_manifest.json` (`$PY evaluation/annotation/sample_annotation.py ... --verify-against docs/research/s13a/packet_manifest.json` exits 0).
 - **User dependency:** USER sends each annotator only their own `sheets/*_<annotator>.csv`. The coordinator keeps the key.
-- **Status:** pending.
+- **Status:** done, 3 Dec 2026. Set frozen from `raw/revised/` (450 rows, `sha256_jsonl` `0deba504…`; full raw scan of the main checkout: 0 exact, 0 near, 0 marker; quotas met); pre-registration `s13a-preregistration-20261203.md`; packet seed 20261024, 360 main + 30 pilot, annotators A and B, CSV; blinding audit 0; `--verify-against` match; set manifest committed before the packet manifest; G8 0 violations. Guideline v2.1 (no examples, D12) re-pinned. Next: 13a-4 (user: Manpreet sends `sheets/pilot_A.csv` and `pilot_B.csv`, never `key/`).
 - **Handoff notes:** agents never open a completed sheet. They read the sheets only through `compute_iaa.py` and the adjudication export.
 
 ## Stage 13a-4: Annotate, calibrate and adjudicate (USER)
