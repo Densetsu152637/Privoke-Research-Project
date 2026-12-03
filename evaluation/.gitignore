@@ -17,7 +17,7 @@ results/**
 !results/**/*.svg
 !results/**/*.pdf
 # Prompt sets cleared by the PII scan of 2026-12-01.
-!results/s13a/raw/final/*.jsonl
+!results/s13a/raw/revised/*.jsonl
 !results/s13a/raw/final/*.json
 !results/product_rerun_20261024_main/**/*.jsonl
 !results/product_rerun_20261024_main/**/*.json

@@ -29,7 +29,7 @@
     {"glob": "evaluation/results/**/*.png", "sample": "evaluation/results/figure_build_20261017/contact-sheet.png"},
     {"glob": "evaluation/results/**/*.svg", "sample": "evaluation/results/example_20261201/figure.svg"},
     {"glob": "evaluation/results/**/*.pdf", "sample": "evaluation/results/figure_build_20261017/main.pdf"},
-    {"glob": "evaluation/results/s13a/raw/final/*.jsonl", "sample": "evaluation/results/s13a/raw/final/batch_01_health.jsonl", "overrides": ["pii_pending"], "note": "synthetic Stage 13a prompts, already tracked"},
+    {"glob": "evaluation/results/s13a/raw/revised/*.jsonl", "sample": "evaluation/results/s13a/raw/revised/batch_01_health.jsonl", "overrides": ["pii_pending"], "note": "synthetic Stage 13a prompts, critic-revised (PII scan 2026-12-03)"},
     {"glob": "evaluation/results/s13a/raw/final/*.json", "sample": "evaluation/results/s13a/raw/final/dataset_manifest.json", "overrides": ["pii_pending"], "note": "synthetic Stage 13a prompts, already tracked"},
     {"glob": "evaluation/results/product_rerun_20261024_main/**/*.jsonl", "sample": "evaluation/results/product_rerun_20261024_main/new/rows.jsonl", "overrides": ["pii_pending"], "note": "published prompt text (PII scan 2026-12-01)"},
     {"glob": "evaluation/results/product_rerun_20261024_main/**/*.json", "sample": "evaluation/results/product_rerun_20261024_main/new/arm-meta.json", "note": "published prompt text (PII scan 2026-12-01)"},
