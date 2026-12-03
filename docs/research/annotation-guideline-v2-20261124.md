@@ -1,6 +1,6 @@
 # Annotation guideline v2 (draft, 24 November 2026)
 
-Status: **draft, provisional, no worked examples. The definition of `sensitive` below follows the Dual-Axis project's severity scale (S2 and S3 count as sensitive) and was approved by the user on 26 November 2026.** Decision D12 is unanswered: the user, or a human they choose, writes the matched-contrast worked examples and their labels, or approves unlabelled drafts and writes the labels. Until then this guideline ships without examples. No agent wrote any example, label or labelled prompt here. Each dated revision after the pilot lists the clarification and the disagreement that caused it. When a revision lands, root updates the pin of this file in `evaluation/s13_allowlist.json` in the same commit.
+Status: **v2.1 (3 December 2026), no worked examples by decision.** The definition of `sensitive` below follows the Dual-Axis project's severity scale (S2 and S3 count as sensitive) and was approved by the user on 26 November 2026. The user chose to ship this guideline without worked examples (decision D12, 3 December 2026). No agent wrote any example, label or labelled prompt here. Each dated revision after the pilot lists the clarification and the disagreement that caused it. When a revision lands, root updates the pin of this file in `evaluation/s13_allowlist.json` in the same commit.
 
 It supersedes the label definitions of section 2 of the [24 October protocol](annotation-protocol-20261024.md) for Stage 13a. The sampling, blinding, pilot and adjudication rules of the protocol carry over, except where the [marker decision](annotation-marker-decision-20261124.md) and the Stage 13 plan state otherwise.
 
@@ -36,7 +36,7 @@ Each row has these columns: `item_id`, `text` (given), then the six you fill in.
 
 ## Worked examples
 
-**[EXAMPLES PENDING, decision D12. No worked example has been written. The matched-contrast examples (public biography against private disclosure, fictional against real-person context, general advice against private history, explanation of a credential against a fake value, and the `subject` contrasts), with their labels, are written or approved by the user. The pilot does not start until this section is filled or the user states "no examples".]**
+This guideline has no worked examples. Apply the definitions above to each prompt on its own; when a definition does not settle a case, choose the label you find closest and add a short note in the `notes` column.
 
 ## Annotator declaration (template, one per annotator)
 
@@ -57,3 +57,4 @@ Annotator (private list, not in Git): ____________________  Date: ____________
 | --- | --- | --- |
 | 2026-11-24 | Draft v2.0, no examples; `sensitive` definition is an agent draft pending user approval | none |
 | 2026-11-26 | `sensitive` defined from the Dual-Axis severity scale (S2 and S3 are `yes`, S0 and S1 are `no`); approved by the user | none (before the pilot) |
+| 2026-12-03 | v2.1: no worked examples (user decision D12); the placeholder is replaced by an instruction for unclear cases | none (before the pilot) |

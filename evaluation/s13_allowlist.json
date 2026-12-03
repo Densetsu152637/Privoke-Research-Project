@@ -1,5 +1,5 @@
 {
-  "docs/research/annotation-guideline-v2-20261124.md": "ef35dc3558432622ad2fd75a02b73ba3d4d6a4b7e25c36b125dcb9083b073353",
+  "docs/research/annotation-guideline-v2-20261124.md": "488dcf6eaef3a21b4d4ed3b231bbe31a3cd8681fd3a7a90ee9d937c2e24a9205",
   "docs/research/s13a-writer-brief-20261124.md": "c6191e375c08fe238c2e21ca5281314efa58cc18e4ffdfc279079ffe4363cf07",
   "evaluation/e2e_evasion_transforms.py": "73a6589f90e05ebb0447ffe02bf65e3ab36c6fe07048c7c25b9dcbd0b0812ba9",
   "evaluation/results/continual_fuzzer_20261009/curriculum/heldout.jsonl": "515fc5b5d4135835e002a4a85f4e71ae6a4217ccad97cb1dca36e5d6ea77f51b",
