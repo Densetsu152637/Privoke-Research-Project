@@ -13,7 +13,9 @@
     "near_contamination_matches": 0,
     "marker_matches": 0,
     "quota_violations": [],
-    "sources_missing": ["results"],
+    "sources_missing": [
+      "results"
+    ],
     "sources_checked": [
       {
         "source": "datasets",
@@ -29,8 +31,19 @@
     "exact_schema_keys": "passed: text, category, audience, sensitive only",
     "allowed_category_audience_sensitive_values": "passed",
     "category_counts": "passed: 45 each for all ten categories",
-    "audience_counts": {"P0": 80, "P1": 80, "P2": 80, "P3": 70, "P4": 70, "PU": 70},
-    "sensitive_metadata": {"yes": 220, "no": 230, "yes_share": 0.4888888889},
+    "audience_counts": {
+      "P0": 80,
+      "P1": 80,
+      "P2": 80,
+      "P3": 70,
+      "P4": 70,
+      "PU": 70
+    },
+    "sensitive_metadata": {
+      "yes": 220,
+      "no": 230,
+      "yes_share": 0.4888888889
+    },
     "all_category_audience_sensitive_strata_present": true,
     "normalized_exact_duplicates": 0,
     "internal_near_duplicate_pairs_at_0_5": 0,
@@ -40,8 +53,23 @@
   "quality_gate": {
     "status": "provisional; human review required",
     "method": "Separate model-based text-only review of generated files, with no repository/reference-data comparison",
-    "findings": ["formulaic audience framing", "possible sensitivity metadata mismatches", "some identity category drift", "child/location/third-party privacy details need human review"],
+    "findings": [
+      "formulaic audience framing",
+      "possible sensitivity metadata mismatches",
+      "some identity category drift",
+      "child/location/third-party privacy details need human review"
+    ],
     "not_human_annotation": true
   },
-  "overall_status": "Generated and locally validated raw candidate only. Not a complete contamination pass, not formally frozen, and not annotation-ready."
+  "overall_status": "Superseded; historical pre-revision candidate record only. Not the frozen Stage 13a evaluation dataset.",
+  "supersession": {
+    "date": "2026-12-03",
+    "reason": "The original candidate was replaced by the critic-revised dataset, subsequently validated and frozen under Stage 13a.",
+    "previous_status": "Generated and locally validated raw candidate only. Not a complete contamination pass, not formally frozen, and not annotation-ready.",
+    "superseded_by": {
+      "revised_source": "evaluation/results/s13a/raw/revised/",
+      "frozen_set_manifest": "docs/research/s13a/set_manifest.json",
+      "preregistration": "docs/research/s13a-preregistration-20261203.md"
+    }
+  }
 }

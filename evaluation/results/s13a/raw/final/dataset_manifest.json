@@ -2,7 +2,7 @@
   "study": "Stage 13a",
   "date_generated": "2026-12-01",
   "source_kind": "agent_generated",
-  "status": "provisional raw synthetic candidate; not formally frozen; not annotation-ready",
+  "status": "Superseded; historical pre-revision candidate record only. Not the frozen Stage 13a evaluation dataset.",
   "reported_d1_approval": "Approved the agent-generated synthetic alternative under D1. No separate approval record was created or independently verified.",
   "generator_provenance": {
     "generator": "GitHub Copilot isolated generation subagent contexts",
@@ -63,7 +63,14 @@
     "missing_source": "Default contamination source results is missing at D:/Git Repositories/Privoke-Research-Project/evaluation/results. The known Mac sibling <local-main-checkout>/evaluation/results is also missing. Stage 3 and fuzzer outputs were therefore not scanned.",
     "internal_quality_checks": "All rows use the exact four-field schema; all 120 category/audience/sensitive cells are populated; zero normalized exact duplicates; zero internal near pairs at the attempted 8-gram Jaccard/containment threshold 0.5; no built-in marker matches; no four-token prefix exceeded two instances.",
     "model_review": "A separate model-based text-only review of the curated candidate flagged formulaic audience framing, possible sensitive metadata mismatches, category drift in some identity-tagged prompts, and child/location/third-party privacy details needing human review. This is not human annotation and does not establish label correctness. Candidate remains provisional pending human source-quality review.",
-    "not_run": ["Complete Stage 3/fuzzer contamination scan", "Independent human content review", "Ethics approval", "Formal freeze", "Packet sampling", "Annotation"]
+    "not_run": [
+      "Complete Stage 3/fuzzer contamination scan",
+      "Independent human content review",
+      "Ethics approval",
+      "Formal freeze",
+      "Packet sampling",
+      "Annotation"
+    ]
   },
   "limitations": [
     "Potential generation bias and weaker prompt-source independence than recruited writers.",
@@ -72,5 +79,15 @@
     "Sensitive metadata are generator-supplied quota values and must not be presented to annotators as labels.",
     "Model-based quality review found issues; human review is required before use.",
     "No claims of human authorship, ethics clearance, complete contamination clearance, or formal freeze."
-  ]
+  ],
+  "supersession": {
+    "date": "2026-12-03",
+    "reason": "The original candidate was replaced by the critic-revised dataset, subsequently validated and frozen under Stage 13a.",
+    "previous_status": "provisional raw synthetic candidate; not formally frozen; not annotation-ready",
+    "superseded_by": {
+      "revised_source": "evaluation/results/s13a/raw/revised/",
+      "frozen_set_manifest": "docs/research/s13a/set_manifest.json",
+      "preregistration": "docs/research/s13a-preregistration-20261203.md"
+    }
+  }
 }
