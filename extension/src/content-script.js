@@ -132,7 +132,9 @@ function showNotice(action, text, response) {
   const heading = document.createElement("div");
   heading.className = "heading";
   const title = document.createElement("strong");
-  title.textContent = response.inspectionUnavailable ? "Privacy check unavailable"
+  // A finding keeps the normal warning title; the length note below says the check was incomplete.
+  const hasFinding = Boolean(response.evidence);
+  title.textContent = response.inspectionUnavailable && !hasFinding ? "Privacy check unavailable"
     : action === "BLOCK" ? "Prompt blocked" : "Sensitive prompt warning";
   const close = document.createElement("button");
   close.type = "button";
@@ -147,6 +149,11 @@ function showNotice(action, text, response) {
   excerpt.className = "excerpt";
   appendHighlightedText(excerpt, text, response.evidence);
   notice.append(heading, reason, excerpt);
+  if (response.inspectionUnavailable && hasFinding) {
+    const note = document.createElement("p");
+    note.textContent = "The privacy check could not read all of this prompt, so other sensitive content may not be flagged.";
+    notice.append(note);
+  }
   shadow.append(style, notice);
   (document.documentElement || document).append(host);
 }

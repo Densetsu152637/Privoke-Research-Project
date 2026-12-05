@@ -48,7 +48,7 @@ def preflight(device):
     if not torch.equal(probe.grad, torch.full_like(probe, 2)): raise ValueError("Device autograd readiness failed.")
     return versions
 
-def over_length_response(request, identity, message, elapsed_ms):
+def over_length_response(request, identity, message, elapsed_ms, clean):
     """WARN "inspection unavailable" for an input above 512 native WordPiece tokens (user decision, 6 Dec 2026).
 
     Allowed, no masked text, empty top-level error, layer status "unavailable" with the layer error text, reason and
@@ -56,7 +56,7 @@ def over_length_response(request, identity, message, elapsed_ms):
     """
     detail = "semantic: " + message
     return runtime_pb2.AnalyzePromptResponse(request_id=request.request_id, action="WARN", allowed=True, masked_text="",
-        classification=classification(classification_for_response(Visibility[request.visibility_hint] if request.visibility_hint else None)),
+        classification=classification(clean),
         reason=INSPECTION_UNAVAILABLE + ": " + detail,
         metadata={**{"privoke.semantic." + k: v for k, v in identity.items()}, "inspection_unavailable": detail},
         layers=[runtime_pb2.RuntimeLayerExecution(layer=4, status="unavailable", error=message)], elapsed_ms=elapsed_ms)
@@ -91,6 +91,9 @@ class RuntimeServer(rpc.TrainingServiceServicer, runtime_pb2_grpc.PrivokeRuntime
             context.abort(grpc.StatusCode.INVALID_ARGUMENT, "V3 inference requires explicit sole semantic layer/model and no presence gate.")
         start, identity = time.monotonic(), {}
         try:
+            # Validated before inference, as in the Rust runtime: an invalid hint is the same in-band error whatever
+            # the input length (never an exception out of AnalyzePrompt).
+            clean = classification_for_response(Visibility[request.visibility_hint] if request.visibility_hint else None)
             with self.lock:
                 sha = request.metadata.get("v3_checkpoint") or self.stub.ResolveCurrent(pb.Model(model_id=request.semantic_model_id), timeout=10).sha256
                 if sha not in self.cache:
@@ -103,7 +106,6 @@ class RuntimeServer(rpc.TrainingServiceServicer, runtime_pb2_grpc.PrivokeRuntime
                 findings = model.findings(request.text, identity)
             result = findings[0] if findings else None
             action = result.action() if result else PriVokeAction.ALLOW
-            clean = classification_for_response(Visibility[request.visibility_hint] if request.visibility_hint else None)
             return runtime_pb2.AnalyzePromptResponse(request_id=request.request_id, action=action.name, allowed=action != PriVokeAction.BLOCK,
                 masked_text=_masked_text(request.text, result, action) or "", classification=classification(result.classification if result else clean),
                 reason=result.reasoning if result else "No privacy risk detected.", evidence=detection(result) if result else None,
@@ -111,7 +113,7 @@ class RuntimeServer(rpc.TrainingServiceServicer, runtime_pb2_grpc.PrivokeRuntime
                 layers=[runtime_pb2.RuntimeLayerExecution(layer=4, status="ok", results=[detection(r) for r in findings])],
                 elapsed_ms=(time.monotonic() - start) * 1000)
         except InputTooLongError as error:
-            return over_length_response(request, identity, str(error), (time.monotonic() - start) * 1000)
+            return over_length_response(request, identity, str(error), (time.monotonic() - start) * 1000, clean)
         except Exception as error:
             return runtime_pb2.AnalyzePromptResponse(request_id=request.request_id, action="BLOCK", allowed=False,
                 classification=classification(classification_for_response(None)), error=type(error).__name__ + ": " + str(error),

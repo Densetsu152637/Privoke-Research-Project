@@ -118,6 +118,38 @@ class OverLengthUnavailableTests(unittest.TestCase):
         self.assertEqual([layer.status for layer in analysis.layers], ["unavailable"])
         self.assertEqual(analysis.action, PriVokeAction.WARN)
 
+    def test_multi_layer_reason_and_metadata_join_every_entry(self) -> None:
+        # Two layers report unavailable: the reason and the metadata value list every entry, in layer order.
+        text = "V3 input exceeds 512 native WordPiece tokens including special tokens."
+        execution = PipelineAnalysis((
+            LayerExecution("regex", "ok"),
+            LayerExecution("ner", "unavailable", error="second"),
+            LayerExecution("semantic", "unavailable", error=OVER_LENGTH_MESSAGE),
+        ))
+        response = PromptAnalysis(PromptInspectionRequest(text="t"), execution, None, execution.action, 0.0).response()
+        joined = f"ner: second; semantic: {OVER_LENGTH_MESSAGE}"
+        self.assertEqual(response["action"], "WARN")
+        self.assertEqual(response["reason"], "Inspection unavailable: " + joined)
+        self.assertEqual(response["metadata"]["inspection_unavailable"], joined)
+        self.assertEqual(response["unavailable"], ["ner: second", f"semantic: {OVER_LENGTH_MESSAGE}"])
+        self.assertEqual(OVER_LENGTH_MESSAGE, text)
+
+    def test_visibility_hint_with_over_length_input_keeps_the_clean_hinted_classification(self) -> None:
+        from src.hosting.analyzer import analyse_prompt
+        from src.v3.limits import InputTooLongError
+
+        def detector(text):
+            raise InputTooLongError(900)
+        request = PromptInspectionRequest(text="padding " * 10, visibility_hint=Visibility.P2)
+        with mock.patch.object(pipeline, "_detector_for", return_value=detector):
+            analysis = analyse_prompt(request, layers=["semantic"])
+        self.assertEqual(analysis.execution.layers[0].status, "unavailable")
+        self.assertIsNone(analysis.result)
+        # No finding to carry the hint: the response is the clean classification of the hinted visibility, as in Rust.
+        response = analysis.response()
+        self.assertEqual(response["action"], "WARN")
+        self.assertEqual(response["classification"]["visibility"], "P2")
+
     def test_grpc_response_carries_the_same_contract(self) -> None:
         try:
             from src.hosting.grpc_server import _analysis_response
