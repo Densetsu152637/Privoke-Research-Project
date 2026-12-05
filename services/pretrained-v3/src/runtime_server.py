@@ -91,9 +91,7 @@ class RuntimeServer(rpc.TrainingServiceServicer, runtime_pb2_grpc.PrivokeRuntime
             context.abort(grpc.StatusCode.INVALID_ARGUMENT, "V3 inference requires explicit sole semantic layer/model and no presence gate.")
         start, identity = time.monotonic(), {}
         try:
-            # Validated before inference, as in the Rust runtime: an invalid hint is the same in-band error whatever
-            # the input length (never an exception out of AnalyzePrompt).
-            clean = classification_for_response(Visibility[request.visibility_hint] if request.visibility_hint else None)
+            unavailable = None
             with self.lock:
                 sha = request.metadata.get("v3_checkpoint") or self.stub.ResolveCurrent(pb.Model(model_id=request.semantic_model_id), timeout=10).sha256
                 if sha not in self.cache:
@@ -103,7 +101,16 @@ class RuntimeServer(rpc.TrainingServiceServicer, runtime_pb2_grpc.PrivokeRuntime
                 identity = {"model_id": manifest["model_id"], "model_version": sha, "artifact_checksum": sha,
                     "parameter_fingerprint": manifest["blob"], "parameter_count": str(manifest["parameter_count"]),
                     "backbone_sha256": manifest["source"]["weights_sha256"], "tokenizer_sha256": manifest["vocab"], "architecture": manifest["architecture"]}
-                findings = model.findings(request.text, identity)
+                try:
+                    findings = model.findings(request.text, identity)
+                except InputTooLongError as error:
+                    findings, unavailable = [], str(error)
+            # The hint is validated after inference with the identity already set, as in the Rust runtime: a model
+            # failure wins over a bad hint, and a bad hint (KeyError) is the in-band BLOCK with identity metadata, for
+            # an over-length input as for any other.
+            clean = classification_for_response(Visibility[request.visibility_hint] if request.visibility_hint else None)
+            if unavailable is not None:
+                return over_length_response(request, identity, unavailable, (time.monotonic() - start) * 1000, clean)
             result = findings[0] if findings else None
             action = result.action() if result else PriVokeAction.ALLOW
             return runtime_pb2.AnalyzePromptResponse(request_id=request.request_id, action=action.name, allowed=action != PriVokeAction.BLOCK,
@@ -112,8 +119,6 @@ class RuntimeServer(rpc.TrainingServiceServicer, runtime_pb2_grpc.PrivokeRuntime
                 metadata={"privoke.semantic." + k: v for k, v in identity.items()},
                 layers=[runtime_pb2.RuntimeLayerExecution(layer=4, status="ok", results=[detection(r) for r in findings])],
                 elapsed_ms=(time.monotonic() - start) * 1000)
-        except InputTooLongError as error:
-            return over_length_response(request, identity, str(error), (time.monotonic() - start) * 1000, clean)
         except Exception as error:
             return runtime_pb2.AnalyzePromptResponse(request_id=request.request_id, action="BLOCK", allowed=False,
                 classification=classification(classification_for_response(None)), error=type(error).__name__ + ": " + str(error),

@@ -26,10 +26,10 @@ class Model:
         raise self.error
 
 
-def serve(error, hint=""):
+def serve(error, hint="", model=None):
     server = object.__new__(runtime_server.RuntimeServer)
     server.lock = threading.Lock()
-    server.cache = {"sha": (MANIFEST, Model(error))}
+    server.cache = {"sha": (MANIFEST, model or Model(error))}
     request = runtime_server.runtime_pb2.AnalyzePromptRequest(
         text="x", layers=[4], semantic_model_id="privoke-v3-balanced", metadata={"v3_checkpoint": "sha"}, visibility_hint=hint)
     return server.AnalyzePrompt(request, None)
@@ -48,12 +48,30 @@ class OverLengthServiceTests(unittest.TestCase):
         self.assertEqual(serve(InputTooLongError(900), "P2").classification.visibility, "P2")
         self.assertEqual(serve(InputTooLongError(900)).classification.visibility, "PU")
 
-    def test_invalid_hint_is_an_in_band_error_not_an_exception(self):
-        for error in (InputTooLongError(900), ValueError("boom")):
-            response = serve(error, "p2")
+    IDENTITY_KEYS = {"architecture", "artifact_checksum", "backbone_sha256", "model_id", "model_version",
+                     "parameter_count", "parameter_fingerprint", "tokenizer_sha256"}  # golden row hint-unknown
+
+    def test_invalid_hint_is_an_in_band_keyerror_block_with_identity_on_short_and_over_length_input(self):
+        class Clean:
+            def findings(self, text, identity):
+                return []
+        for model in (Model(InputTooLongError(900)), Clean()):
+            response = serve(None, "p2", model)
             self.assertEqual((response.action, response.allowed), ("BLOCK", False))
-            self.assertIn("KeyError", response.error)
+            self.assertEqual(response.error, "KeyError: 'p2'")
             self.assertEqual(response.layers[0].status, "error")
+            self.assertEqual({k.removeprefix("privoke.semantic.") for k in response.metadata}, self.IDENTITY_KEYS)
+            self.assertTrue(all(k.startswith("privoke.semantic.") for k in response.metadata))
+
+    def test_a_model_failure_wins_over_an_invalid_hint(self):
+        response = serve(ValueError("boom"), "p2")
+        self.assertEqual((response.action, response.error), ("BLOCK", "ValueError: boom"))
+        self.assertEqual({k.removeprefix("privoke.semantic.") for k in response.metadata}, self.IDENTITY_KEYS)
+
+    def test_over_length_warn_keeps_identity_metadata(self):
+        response = serve(InputTooLongError(900))
+        self.assertTrue(self.IDENTITY_KEYS <= {k.removeprefix("privoke.semantic.") for k in response.metadata})
+        self.assertIn("inspection_unavailable", response.metadata)
 
     def test_other_failures_still_block(self):
         response = serve(ValueError("boom"))
