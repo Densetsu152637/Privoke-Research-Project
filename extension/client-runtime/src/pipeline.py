@@ -7,6 +7,7 @@ from typing import Callable, Iterable, List, Sequence, Tuple
 from .classification import ClassificationResult, PriVokeAction
 from .classification.classification_types import merge_classifications
 from .config import GLOBAL_CONFIG, LLMChoice
+from .v3.limits import UNAVAILABLE_STATUS, InputTooLongError
 from .detection.preprocessing import NormalizedText, normalize_with_offsets
 from privoke_model.scratch_presence import SCRATCH_PRESENCE_MODEL_IDS
 from privoke_model.pretrained_context import PRETRAINED_CONTEXT_MODEL_ID
@@ -84,6 +85,10 @@ class PipelineAnalysis:
         )
         if self.errors and action == PriVokeAction.ALLOW:
             action = PriVokeAction.BLOCK
+        elif self.unavailable and action == PriVokeAction.ALLOW:
+            # Over-length V3 input: inspection unavailable is a WARN, never a silent ALLOW (user decision of
+            # 6 Dec 2026). A BLOCK from any layer, or a failed layer's BLOCK above, still wins.
+            action = PriVokeAction.WARN
         object.__setattr__(self, "result", result)
         object.__setattr__(self, "action", action)
 
@@ -93,6 +98,14 @@ class PipelineAnalysis:
             result
             for layer in self.layers
             for result in layer.results
+        )
+
+    @property
+    def unavailable(self) -> tuple[str, ...]:
+        return tuple(
+            f"{layer.layer}: {layer.error}"
+            for layer in self.layers
+            if layer.status == UNAVAILABLE_STATUS
         )
 
     @property
@@ -172,6 +185,12 @@ def analyse_text(
     try:
         normalised = normalize_with_offsets(text)
         normalised_text = normalised.text
+        case_preserved = (
+            normalize_with_offsets(text, lowercase=False)
+            if GLOBAL_CONFIG.case_preserving_detectors
+            and (REGEX_LAYER in requested_layers or NER_LAYER in requested_layers)
+            else normalised
+        )
     except Exception as exc:
         return PipelineAnalysis(
             tuple(
@@ -197,7 +216,7 @@ def analyse_text(
     completed: dict[str, LayerExecution] = {}
     if REGEX_LAYER in requested_layers and run_regex_first:
         regex_execution = _remap_execution(
-            _execute_layer(REGEX_LAYER, normalised_text), normalised
+            _execute_layer(REGEX_LAYER, case_preserved.text), case_preserved
         )
         completed[REGEX_LAYER] = regex_execution
         _, regex_action = strongest_result(regex_execution.results)
@@ -229,7 +248,7 @@ def analyse_text(
     executions = GLOBAL_CONFIG.threadpool.map(
         lambda layer: _execute_layer(
             layer,
-            normalised_text,
+            (case_preserved if layer != SEMANTIC_LAYER else normalised).text,
             semantic_model_id=semantic_model_id,
             semantic_presence_gate=(
                 semantic_presence_gate if layer == SEMANTIC_LAYER else None
@@ -238,8 +257,13 @@ def analyse_text(
         ),
         pending_layers,
     )
-    completed.update({execution.layer: _remap_execution(execution, normalised)
-                      for execution in executions})
+    completed.update({
+        execution.layer: _remap_execution(
+            execution,
+            normalised if execution.layer == SEMANTIC_LAYER else case_preserved,
+        )
+        for execution in executions
+    })
     return PipelineAnalysis(tuple(completed[layer] for layer in requested_layers))
 
 
@@ -255,6 +279,8 @@ def _execute_layer(
             reference_binding.validate_request((layer,), semantic_model_id, semantic_presence_gate)
             model = reference_binding.model
             return LayerExecution(layer, "ok", tuple(model.classify(text)), semantic_model_identity=_semantic_snapshot_identity(model))
+        except InputTooLongError as exc:
+            return LayerExecution(layer, UNAVAILABLE_STATUS, error=_error_message(exc))
         except Exception as exc:
             return LayerExecution(layer, "error", error=_error_message(exc))
     if layer == SEMANTIC_LAYER and semantic_presence_gate is not None:
@@ -276,6 +302,8 @@ def _execute_layer(
                 detector = model.classify
         results = detector(text)
         return LayerExecution(layer, "ok", tuple(results), semantic_model_identity=identity)
+    except InputTooLongError as exc:
+        return LayerExecution(layer, UNAVAILABLE_STATUS, error=_error_message(exc))
     except Exception as exc:
         return LayerExecution(layer, "error", error=_error_message(exc))
 
@@ -320,6 +348,7 @@ def _execute_semantic_with_presence_gate(
         semantic_model = _streamed_model_for_semantic_detector(semantic_detector)
         semantic_results = tuple(semantic_model.classify(text))
     except Exception as exc:
+        unavailable = isinstance(exc, InputTooLongError)
         message = _error_message(exc)
         if "semantic_model" in locals():
             trace = replace(
@@ -331,7 +360,7 @@ def _execute_semantic_with_presence_gate(
             )
         return LayerExecution(
             SEMANTIC_LAYER,
-            "error",
+            UNAVAILABLE_STATUS if unavailable else "error",
             error=message,
             semantic_presence_gate=replace(trace, error=message),
         )
@@ -460,9 +489,9 @@ def _detector_for(
         detector = RuleDetector()
         return detector.analyze
     if layer == NER_LAYER:
-        from .NER import EntityNERDetector
+        from .NER import build_ner_detector
 
-        detector = EntityNERDetector()
+        detector = build_ner_detector()
         return detector.extract_entities
     if layer == SEMANTIC_LAYER:
         detector = get_llm_choice(model_id=semantic_model_id)

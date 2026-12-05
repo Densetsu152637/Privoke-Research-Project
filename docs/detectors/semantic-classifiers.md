@@ -106,6 +106,13 @@ This checks execution capacity, not accuracy or latency at the expanded limit.
 Missing assets/dependencies, hash/signature drift and non-finite output also
 remain visible errors, with the ordinary failure policy and no fallback.
 
+The V3 models' own context is 512 native WordPiece tokens including special
+tokens. In the Rust runtime a longer input is neither truncated nor classified in
+windows: the semantic layer reports `unavailable` ("Inspection unavailable"), the
+decision is WARN with the prompt still sent, and a BLOCK from any other active layer
+wins. It is never an ALLOW and never a length-only BLOCK. The contextual model above
+keeps its own overlength error.
+
 The pipeline applies detector normalization once. Runtime heads consume
 `FrozenPretrainedEncoder.encode_normalized`; offline callers use `encode` or
 `features` on raw text. `privoke_model.pretrained_context.build_head_artifact`

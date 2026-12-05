@@ -13,6 +13,7 @@ import grpc
 import torch
 from privoke_model.v3_contract import parse, validate_manifest, validate_policy, check_sha
 from src.v3.model import PretrainedV3
+from src.v3.limits import INSPECTION_UNAVAILABLE, InputTooLongError
 from src.v3.training import fit, assess
 from src.classification import Visibility, PriVokeAction
 from src.hosting.serialization import classification_for_response, _masked_text
@@ -47,6 +48,20 @@ def preflight(device):
     if not torch.equal(probe.grad, torch.full_like(probe, 2)): raise ValueError("Device autograd readiness failed.")
     return versions
 
+def over_length_response(request, identity, message, elapsed_ms, clean):
+    """WARN "inspection unavailable" for an input above 512 native WordPiece tokens (user decision, 6 Dec 2026).
+
+    Allowed, no masked text, empty top-level error, layer status "unavailable" with the layer error text, reason and
+    metadata["inspection_unavailable"] as in the runtime pipeline. Never truncated, windowed or blocked for length.
+    """
+    detail = "semantic: " + message
+    return runtime_pb2.AnalyzePromptResponse(request_id=request.request_id, action="WARN", allowed=True, masked_text="",
+        classification=classification(clean),
+        reason=INSPECTION_UNAVAILABLE + ": " + detail,
+        metadata={**{"privoke.semantic." + k: v for k, v in identity.items()}, "inspection_unavailable": detail},
+        layers=[runtime_pb2.RuntimeLayerExecution(layer=4, status="unavailable", error=message)], elapsed_ms=elapsed_ms)
+
+
 class RuntimeServer(rpc.TrainingServiceServicer, runtime_pb2_grpc.PrivokeRuntimeServiceServicer):
     def __init__(self, checkpoint_target, directory, device="cpu"):
         self.capabilities = preflight(device)
@@ -76,6 +91,7 @@ class RuntimeServer(rpc.TrainingServiceServicer, runtime_pb2_grpc.PrivokeRuntime
             context.abort(grpc.StatusCode.INVALID_ARGUMENT, "V3 inference requires explicit sole semantic layer/model and no presence gate.")
         start, identity = time.monotonic(), {}
         try:
+            unavailable = None
             with self.lock:
                 sha = request.metadata.get("v3_checkpoint") or self.stub.ResolveCurrent(pb.Model(model_id=request.semantic_model_id), timeout=10).sha256
                 if sha not in self.cache:
@@ -85,10 +101,18 @@ class RuntimeServer(rpc.TrainingServiceServicer, runtime_pb2_grpc.PrivokeRuntime
                 identity = {"model_id": manifest["model_id"], "model_version": sha, "artifact_checksum": sha,
                     "parameter_fingerprint": manifest["blob"], "parameter_count": str(manifest["parameter_count"]),
                     "backbone_sha256": manifest["source"]["weights_sha256"], "tokenizer_sha256": manifest["vocab"], "architecture": manifest["architecture"]}
-                findings = model.findings(request.text, identity)
+                try:
+                    findings = model.findings(request.text, identity)
+                except InputTooLongError as error:
+                    findings, unavailable = [], str(error)
+            # The hint is validated after inference with the identity already set, as in the Rust runtime: a model
+            # failure wins over a bad hint, and a bad hint (KeyError) is the in-band BLOCK with identity metadata, for
+            # an over-length input as for any other.
+            clean = classification_for_response(Visibility[request.visibility_hint] if request.visibility_hint else None)
+            if unavailable is not None:
+                return over_length_response(request, identity, unavailable, (time.monotonic() - start) * 1000, clean)
             result = findings[0] if findings else None
             action = result.action() if result else PriVokeAction.ALLOW
-            clean = classification_for_response(Visibility[request.visibility_hint] if request.visibility_hint else None)
             return runtime_pb2.AnalyzePromptResponse(request_id=request.request_id, action=action.name, allowed=action != PriVokeAction.BLOCK,
                 masked_text=_masked_text(request.text, result, action) or "", classification=classification(result.classification if result else clean),
                 reason=result.reasoning if result else "No privacy risk detected.", evidence=detection(result) if result else None,

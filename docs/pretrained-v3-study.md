@@ -134,7 +134,7 @@ safetensors and preparation proofs live in `initials/<tier>/`. This establishes
 initialization, not model quality.
 
 The native uncased WordPiece vocabulary and 512-token total limit are retained.
-Physical batches pad dynamically. Overlength input fails without truncation.
+Physical batches pad dynamically. Input above 512 tokens is not truncated or windowed: the study runtime answers WARN. The response is allowed, has no masked text and an empty top-level error. Its reason begins "Inspection unavailable: semantic: " and then gives the constant `OVER_LENGTH_MESSAGE` (`src/v3/limits.py`). The one layer has status `unavailable`, and the metadata map gains an `inspection_unavailable` entry. Scorers tally these separately from errors. Fitting and training (`forward`/`tokenize`) still refuse such input.
 Detector normalization runs once in the adapter. Dropout is disabled for this
 deterministic experiment while autograd remains enabled. New zero heads produce
 deterministic initial ties: sensitivity S0, visibility P0, and category probabilities
