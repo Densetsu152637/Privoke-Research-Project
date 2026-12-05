@@ -248,7 +248,11 @@ Work that does not need the host, such as harness code and CI-only tests, runs i
 
 **Go or no-go (D11).** 13e and 13f start only if the 13a–13d records are `ready for review` by 4 December. If 13a is not frozen by 6 December, the "13a not run" outcome applies (13-P).
 
+> **Status check, 6 Dec 2026.** The windows above are the original estimates. Actual state: 13-H, 13a-0, 13a-1, 13a-2, 13a-3, 13b-1, 13b-2, 13c-1, 13c-2, 13d-1a, 13d-1b and 13d-2 are done. 13a-4 (pilot annotation) is with the annotators and no sheet has been returned (`evaluation/results/s13a/returned/` does not exist), so 13a-5 scoring, 13e and 13-P have not started. 13b-3, 13f-1 and 13f-2 have not started. D11 is still undecided although its date (4 Dec) has passed; 13e and 13f wait on it. The 6 December date of the "13a not run" rule also arrives with 13a not frozen (the labels are not frozen until 13a-5); the choice between waiting and invoking that outcome belongs to the user.
+
 ### Resume queue (paused 25 Nov 2026 for usage)
+
+> **Superseded, 6 Dec 2026.** The pause ended and the queue ran: items 1–5 are done (13c-2, 13b-1, 13d-1b, 13d-2, 13b-2). Item 6 (`score_privoke.py --smoke`) has not run; it precedes 13a-5, which waits on 13a-4. The text below is the record of the pause.
 
 Work paused after 13d-1a, because the weekly usage limit was nearly reached. It resumes in a new session after the weekly usage reset (Sunday 03:00), starting from the queue below. The windows above still apply. If the pause pushes 13c-2 past 1 December, re-check D11.
 
@@ -518,7 +522,7 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
   - recruits the writers, who are neither annotators nor developers (D1);
   - hands out the brief and collects the prompts at the path above;
   - keeps a private list of the people involved, outside the repository.
-- **Status:** pending.
+- **Status:** done, 3 Dec 2026. D1 replaced recruited writers with agent-generated prompts: Manpreet's critic-revised 450-prompt set (`raw/revised/`) was delivered and frozen in 13a-3. D4 was decided on 3 Dec. The writer declarations do not apply.
 - **Handoff notes:** if D1 chooses a public corpus instead, this stage becomes:
   - a licence and ethics check by the user;
   - an agent sampling script with a recorded seed and the same contamination check.
@@ -561,7 +565,7 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
   - **The pilot agrees well enough:** in `pilot_iaa.json`, the kappa for `sensitive`, `audience` and `action` is at least 0.6. If not, there is one revision and a repeat. The check is `$PY evaluation/annotation/compute_iaa.py ... --min-kappa 0.6 --fields sensitive,audience,action`, which exits non-zero below the bar.
   - **Adjudication is complete:** `$PY evaluation/annotation/compute_iaa.py --check-adjudication <adjudicated.csv>` exits 0. Every disagreement must have a `resolution` and an `adjudicator`.
 - **User dependency:** USER runs the training, keeps the annotators independent, collects the sheets, organises the adjudication, dates every guideline revision, and reports any annotator who already knew PriVoke data.
-- **Status:** pending.
+- **Status:** in progress (user). The packet (30 pilot and 360 main items, annotators A and B) was pinned on 3 Dec 2026 and the pilot sheets are with the annotators. As of 6 Dec 2026 nothing has been returned: `evaluation/results/s13a/returned/` does not exist, so no pilot kappa, no main round and no adjudication exist yet. Agents have not opened any sheet.
 - **Handoff notes:** about 19 hours of human time for 390 items and 2 annotators (protocol section 8).
 
 ## Stage 13a-5: Freeze the labels, score and record (agent)
@@ -582,7 +586,7 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
   - **G8 hygiene (root runs it):** `$PY evaluation/check_s13_commit_hygiene.py --repo <stage worktree> --range <stage-base>..HEAD --stage 13a-5 --require-local-inputs` exits 0.
   - **S13-G1(a) holds:** `human_eval_report.py --check` and `check_order.py` both exit 0.
 - **User dependency:** none.
-- **Status:** pending.
+- **Status:** pending (waits on 13a-4; `score_privoke.py --smoke` has not run, 6 Dec 2026).
 - **Handoff notes:** use the protocol's wording, "agree at the reported rate with adjudicated labels from N annotators", and never "validated".
 
 ---
@@ -685,7 +689,8 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
   - Anomalies disclosed in the record: 6 `no_bridge_request` rows (batched lanes, different items per browser), and 5 hex items per browser delivered without an analysis request (the same items in both browsers; scored as evaded).
   - Disclosures in the record (rendered in its Markdown): sessions 1–3, the equivalence gate, possible user load during session 3 with the resource figures from the session log, inspection unavailable, over-length handling with code references.
   - Tooling, `1ac1145`: `--check` accepts rows delivered without analysis; records are gzip JSON read by magic bytes; the Markdown renders deviations, findings and disclosures; the hygiene check scans gzip decompressed; the policy publishes `paper/research/e2e-evasion-*.json.gz`.
-- **Earlier status:** paused at the user's request (26 Nov 2026: "We will run them later"). The pilot is done: Chrome and Edge ran, Firefox is not_run. The full run set is built (N_seed 1500, 33,334 sends per browser). Chrome has 1,860 rows. Edge and the detector arm have not started. The lock is released and the stack is stopped. Resume steps are in `models/experiments/s13b2-20261126/RESUME.md` (main checkout, Git-ignored), along with the record finaliser. The worktree `wt-s13b2` (branch feat/asiaccs-s13b2) is kept. Remaining: about 2.6 h for Chrome, about 2.8 h for Edge, and 1–2 h for the detector arm.
+- **Long-input policy, 6 Dec 2026 (user decision):** the runtime keeps the fail-open behaviour. With the semantic layer on, a prompt above 512 WordPieces gets a WARN "inspection unavailable", and another layer's BLOCK still wins. Overlapping windows are an experiment-only option. The fix and its measurements are on branch `feat/long-input-windows` (`c485bec`, `6ddf293`, `b82b065`, `edf66a0`), which is deliberately not merged into `feat/nick-branch`; the implementation of the decided policy is in progress with another agent and is not done. `E2EEVADE-20261202` is unchanged and still measures the fail-open runtime.
+- **Earlier status (superseded by the completion above):** paused at the user's request (26 Nov 2026: "We will run them later"). The pilot is done: Chrome and Edge ran, Firefox is not_run. The full run set is built (N_seed 1500, 33,334 sends per browser). Chrome has 1,860 rows. Edge and the detector arm have not started. The lock is released and the stack is stopped. Resume steps are in `models/experiments/s13b2-20261126/RESUME.md` (main checkout, Git-ignored), along with the record finaliser. The worktree `wt-s13b2` (branch feat/asiaccs-s13b2) is kept. Remaining: about 2.6 h for Chrome, about 2.8 h for Edge, and 1–2 h for the detector arm.
 - **Batching, 2 Dec 2026 (user: "pause and optimise the adversary tests by adding batching mechanisms"):**
   - Session 2 (2 Dec, 15:00–15:04 local) wrote no rows. The supervisor's 30 s runtime dependency check timed out from a cold cache, so the detector never started and the harness waited on the runtime until root stopped it.
   - Profile of the serial harness (serial rerun of 230 rows): about 302 ms of wall time per row. Of that, about 55 ms is the bridge round trip (bridge, runtime and detector), about 16 ms is the rest of the page send (extension relay and receiver), 80 ms is the in-page settle and 150 ms is the harness settle pause; about 76% is fixed waiting.
@@ -718,7 +723,7 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
   - **G8 hygiene (root runs it):** `$PY evaluation/check_s13_commit_hygiene.py --repo <stage worktree> --range <stage-base>..HEAD --stage 13b-3 --require-local-inputs` exits 0.
   - **the attended rows check out:** `$PY evaluation/e2e_evasion_report.py --check <json> --require-attended` exits 0. It requires the attended rows to have the full row fields and reports any disagreement with the headless rows.
 - **User dependency:** USER runs the provided script, which opens the fixture page in the user's browser with the installed extension. The user submits each listed variant when prompted, and leaves the machine otherwise idle. No real provider is involved.
-- **Status:** pending.
+- **Status:** pending (not started; 13b-2 is done, so the dependency is met. Firefox 142 or later is not installed on the host, 134.0.2 is, so Firefox stays not_run unless it is upgraded; the installed version was last recorded in the 13b-2 run).
 - **Handoff notes:** a `live` addendum is possible only with D7 approval, and then only with non-sensitive synthetic seeds.
 
 ---
@@ -1185,13 +1190,13 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
 | --- | --- | --- | --- | --- |
 | D1 | Source of the fresh 13a prompts | **Decided 1 Dec 2026: agent-generated prompts with a recorded generator** (Manpreet's 450-prompt set, `evaluation/results/s13a/raw/final/`, generation instructions `evaluation/results/s13a/generation_instructions_refined.md`). Freeze with `--source-kind agent_generated`; the paper reports the weaker independence. Before the freeze, the set is revised against the per-item critic review `docs/research/s13a-critic-review-20261201.jsonl` (211 OK, 213 REVISE, 26 REPLACE). The earlier recommendation was recruited writers | Decided | 1 Dec |
 | D2 | Number and identity of annotators | 2 annotators and 1 adjudicator, none of whom wrote PriVoke labels or rubrics. Cohen's kappa per field, and Fleiss' kappa if 3 or more | **Decided 3 Dec 2026:** 2 annotators (Manpreet's acquaintances, outside the project) and Manpreet as adjudicator; she assembled and revised the agent-generated prompts but wrote no PriVoke label or rubric (disclosed in the record) | 26 Nov |
-| D3 | 13a set size | 360 main items plus a 30-item pilot (protocol sizing, kappa half-width ≤ 0.10) | Default | 26 Nov |
+| D3 | 13a set size | 360 main items plus a 30-item pilot (protocol sizing, kappa half-width ≤ 0.10) | Default; applied in 13a-3 (30 pilot, 360 main), 3 Dec 2026 | 26 Nov |
 | D4 | Human-ethics approval and consent | The user confirms with the supervisor whether institutional approval is needed. No external person is involved until this is confirmed | **Decided 3 Dec 2026:** the user confirmed the supervisor's position allows the annotators to take part | 26 Nov |
-| D5 | `fresh_eval-folio-NN` leak | `fresh_eval` is ineligible for 13a. For the deferred AU3 packet, normalise the token to `folio` and record both hashes. The AU3 packet is not run in Stage 13 | Default | 26 Nov |
+| D5 | `fresh_eval-folio-NN` leak | `fresh_eval` is ineligible for 13a. For the deferred AU3 packet, normalise the token to `folio` and record both hashes. The AU3 packet is not run in Stage 13 | Default; applied in 13a-0 (done) | 26 Nov |
 | D6 | Configurations scored in 13a | Both `product` [regex, NER, semantic] and `semantic_only` [semantic], reported separately | Default | 26 Nov |
 | D7 | Real-provider traffic (13b, 13f) | Not approved. Use the synthetic receiver and fixtures only. Any live run needs its own approval naming the provider, the account and the exact non-sensitive prompts | Default (no traffic) | before 13b-3 |
 | D8 | Attended real-browser subsets | 13b: 60 stratified pairs in one browser. 13f: A0, A1 and A4, 5 repeats each. Skip both if the user cannot attend by 5 Dec | Default | 28 Nov |
 | D9 | The paper describes 13c and 13d as measured on the Rust build, with per-build labels, under a new REWRITE_SCOPE entry; PR #6 is not merged before submission | Approve the entry. PR #6 waits until after submission | **Approved 3 Dec 2026** (13-P may fold 13c and 13d in under the new REWRITE_SCOPE entry; PR #6 waits until after submission) | 26 Nov |
 | D10 | Artifact coverage of the 13c and 13d harness | A second anonymous export of the measured Rust revision, not uploaded | Default | before 13-P |
-| D11 | 13e and 13f go or no-go | Go only if the 13a–13d records are `ready for review` by 4 Dec. Otherwise 13f becomes the limitation paragraph and 13e is dropped; 13e may run on provisional Stage 3 targets only if labelled as such | Default | 4 Dec |
+| D11 | 13e and 13f go or no-go | Go only if the 13a–13d records are `ready for review` by 4 Dec. Otherwise 13f becomes the limitation paragraph and 13e is dropped; 13e may run on provisional Stage 3 targets only if labelled as such | Default; **open as of 6 Dec 2026**: the date has passed and the user has not decided; 13e and 13f wait | 4 Dec |
 | D12 | 13a worked examples | The user, or a human they choose, writes the matched-contrast examples and their labels, or approves unlabelled drafts and writes the labels. Until then, the guideline ships with no examples | **Decided 3 Dec 2026: no examples** (guideline v2.1) | 27 Nov |
