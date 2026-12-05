@@ -432,4 +432,4 @@ The user stated that nginx is not needed because the system uses microservices, 
 ### Paper integration
 
 - Fold each finished sub-stage into the paper under the page limits (`paper/scripts/check_pages.py` must PASS), in the Threat → Defense → Experiment → Metric → Evidence structure, then repeat Stage 9.
-- **Status:** queued.
+- **Status:** in progress (6 Dec 2026). Done: 13a-0 to 13a-3 (fresh set frozen at 450 rows; blinded packet of 30 pilot and 360 main items pinned), 13b-1 and 13b-2 (`E2EEVADE-20261202`), 13c (`V3UPDATK-20261126`), 13d (`authn-authz-20261126`, run id AUTHZ-20261126). In progress: 13a-4, the pilot annotation by two human annotators, with nothing returned yet; a long-input fix for the V3 semantic layer (user decision of 6 Dec 2026: keep the fail-open WARN "inspection unavailable" above 512 WordPieces, windows experiment-only) is being implemented on `feat/long-input-windows` and is not merged. Not started: 13a-5 scoring, 13b-3, 13e, 13f, and the paper integration with the Stage 9 repeat (13-P). D11 (13e and 13f go or no-go) is undecided. Per-stage detail and commits are in [asiaccs-stage13-experiments.md](asiaccs-stage13-experiments.md).
