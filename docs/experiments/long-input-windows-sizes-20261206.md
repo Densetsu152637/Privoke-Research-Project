@@ -126,7 +126,17 @@ behind an "inspection unavailable" WARN (product mode; the rest are BLOCKed by r
   still a lower false-positive rate than the current fail-open WARN on every long prompt. It does not meet a
   zero-regression bar. If any silent evasion over 512 tokens is unacceptable, the fail-closed fallback is the only
   measured option that meets it, at the cost of blocking every prompt above 512 tokens. The default and the
-  extension failure policy stay unchanged pending that decision.
+  extension failure policy stay unchanged pending that decision (decided 6 Dec 2026, see Decision below: fail-open WARN).
+
+## Decision (6 Dec 2026)
+
+The user chose the fail-open row: "Keep it warn to scan if the semantic layer is on." When the semantic layer is
+selected and an input exceeds 512 WordPiece tokens, the result is WARN "inspection unavailable" and the prompt is
+still sent; a BLOCK from another active layer wins. Measured cost of that choice (above): 0% silent ASR, 23.03%
+detection-level ASR on the product, 100% WARN on benign inputs above 512 tokens. Windows are not the default.
+They stay available only through the experiment override (`set_window_geometry`), so the w510, w254 and w126
+labels above remain reproducible. Implementation and the error-to-action path are in
+[client-runtime](../runtime/client-runtime.md#v3-inputs-longer-than-one-window).
 
 ## Limits
 

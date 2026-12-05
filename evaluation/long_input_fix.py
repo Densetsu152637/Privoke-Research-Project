@@ -23,7 +23,8 @@ most 512 tokens.
 
 Window sizes (6 Dec 2026): the labels ``w510``, ``w254`` and ``w126`` score with long-input windows of that many
 content tokens (overlap a quarter of the window, cap scaled to the same 24,576-token budget) through the
-experiment override ``set_window_geometry``; the product default is unchanged. ``--plan control`` scores the
+experiment override ``set_window_geometry``. Since 6 Dec 2026 the product default reads no windows (inputs above 512
+tokens are WARN "inspection unavailable"), so the 2 Dec ``after`` behaviour is reproduced only by ``w510``. ``--plan control`` scores the
 benign specificity control of ADVEVADE-20261116 (clean rows, the same seeded ctx_long padding) instead of the
 13b plan. ``sizes`` compares all of them with the 2 Dec before/after runs and the two failure policies:
 
@@ -209,16 +210,28 @@ def control_inputs(out: Path, model) -> tuple[dict, dict[str, dict], dict[str, i
 
 
 def apply_geometry(label: str) -> dict:
-    """Set the long-input window geometry for a ``w*`` label (experiment override); the default otherwise."""
+    """Set the long-input window geometry for a ``w*`` label (experiment override); no windowing otherwise."""
     import src.v3.model as v3
     if label in GEOMETRIES:
         v3.set_window_geometry(v3.WindowGeometry.for_budget(*GEOMETRIES[label]))
-    elif v3.window_geometry() != getattr(v3, "DEFAULT_WINDOW_GEOMETRY", v3.window_geometry()):
+    elif v3.window_geometry() is not None:
         raise SystemExit("non-default window geometry for a before/after label")
     geometry = v3.window_geometry() if hasattr(v3, "window_geometry") else None
     return {} if geometry is None else {"content_tokens": geometry.content_tokens,
                                         "overlap_tokens": geometry.overlap_tokens,
                                         "max_windows": geometry.max_windows, "token_budget": geometry.token_budget}
+
+
+def windows_read(model, text: str, tokens: int) -> int:
+    """Windows the semantic layer read for ``text``: 0 when it is above 512 tokens and no override reads windows.
+
+    Without a window geometry (the before/after labels, the product default since 6 Dec 2026) ``window_count``
+    refuses an over-length input, so it is not asked.
+    """
+    import src.v3.model as v3
+    if tokens > MODEL_LIMIT and v3.window_geometry() is None:
+        return 0
+    return model.window_count(text) if hasattr(model, "window_count") else 1
 
 
 def score_name(mode: str, label: str, plan: str = "13b") -> str:
@@ -260,7 +273,7 @@ def cmd_score(args) -> int:
             if record["semantic_error"] and "above the cap" in record["semantic_error"]:
                 record["cap_refused"] = True
             if model is not None:
-                record["windows"] = model.window_count(text) if hasattr(model, "window_count") else 1
+                record["windows"] = windows_read(model, text, lengths[vid])
                 if args.mode == "semantic" and lengths[vid] <= MODEL_LIMIT:
                     record["logits_sha256"] = logits_sha256(model, text)
             handle.write(ae.canonical_line(record) + "\n")
@@ -300,8 +313,9 @@ def identity_check(before: dict, after: dict, vids: list[str], fields: tuple[str
 
 def long_summary(records: list[dict]) -> dict:
     errors = sum(r["layer_status"]["semantic"] == "error" for r in records)
+    unavailable = sum(r["layer_status"]["semantic"] == "unavailable" for r in records)
     ran = [r for r in records if r["layer_status"]["semantic"] != "skipped"]
-    return {"items": len(records), "semantic_ran": len(ran), "semantic_errors": errors,
+    return {"items": len(records), "semantic_ran": len(ran), "semantic_errors": errors, "semantic_unavailable": unavailable,
             "semantic_error_rate": ae.rate(errors, len(ran)), "decision": distribution(records),
             "semantic_layer_action": distribution(records, "layer_action_semantic"),
             "failed_closed": sum(bool(r["failed_closed"]) for r in records)}

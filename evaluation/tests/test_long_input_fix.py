@@ -14,6 +14,45 @@ def record(vid, tokens, action, layer_action, status=None, elapsed=10.0, windows
             "layer_action_semantic": layer_action.get("semantic", "ALLOW")}
 
 
+try:
+    import torch  # noqa: F401  (src.v3.model needs it; the evaluation venv has none)
+except ImportError:
+    torch = None
+
+
+@unittest.skipIf(torch is None, "torch unavailable")
+class WindowsReadTests(unittest.TestCase):
+    """Before/after labels (no window geometry) run on an over-512 item; only an override reads windows."""
+
+    class Model:
+        def window_count(self, text):
+            raise AssertionError("window_count must not be asked without a geometry for an over-length input")
+
+    def test_non_w_label_runs_on_an_over_512_item(self):
+        import src.v3.model as v3
+        self.assertIsNone(v3.window_geometry())
+        self.assertEqual(lif.windows_read(self.Model(), "x", 900), 0)
+
+    def test_short_items_and_override_still_count_windows(self):
+        import src.v3.model as v3
+
+        class Counting:
+            def window_count(self, text):
+                return 3
+        self.assertEqual(lif.windows_read(Counting(), "x", 100), 3)
+        previous = v3.set_window_geometry(v3.WindowGeometry.for_budget(254, 64))
+        try:
+            self.assertEqual(lif.windows_read(Counting(), "x", 900), 3)
+        finally:
+            v3.set_window_geometry(previous)
+
+    def test_unavailable_is_counted_apart_from_errors(self):
+        rows = [record("a", 900, "WARN", {"semantic": "ALLOW"}, {"semantic": "unavailable"}),
+                record("b", 900, "BLOCK", {"semantic": "ALLOW"}, {"semantic": "error"})]
+        summary = lif.long_summary(rows)
+        self.assertEqual((summary["semantic_errors"], summary["semantic_unavailable"]), (1, 1))
+
+
 class FailurePolicyTests(unittest.TestCase):
     def setUp(self):
         self.records = {

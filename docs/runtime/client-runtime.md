@@ -218,32 +218,35 @@ WordPieces of the normalized, uncased text.
 
 - An input of at most 512 tokens takes the single-window path unchanged: its
   outputs are bit-identical to the model before windowing.
-- Up to the cap below, a longer input is neither truncated nor refused. It is read as
-  windows of 510 content tokens, one every 382 tokens (`WINDOW_OVERLAP_TOKENS` =
-  128 shared tokens), with the last window ending at the end of the input. Any run
-  of up to 129 tokens therefore lies whole inside one window.
-- Window predictions are merged toward protection: strongest sensitivity, most
-  private visibility, union of categories (`merge_classifications`), and the
-  largest window confidence. The merged action is never weaker than the most
-  protective single window, so benign padding cannot dilute a sensitive span that
-  one window sees.
-- Cost bound: at most `MAX_WINDOWS` = 64 windows (24,576 content tokens). A longer
-  input is refused with a logged error; the semantic layer then reports status
-  `error`. In process the runtime turns an otherwise-ALLOW answer with a failed
-  layer into BLOCK; the installed extension forwards it with the "privacy check
-  unavailable" WARN ([browser extension](browser-extension.md), the documented
-  fail-open policy). At the default `PRIVOKE_MAX_PROMPT_CHARS` of 20,000 the cap is
-  reached only if normalization expands the text beyond one token per character.
-- `forward`/`tokenize` (training and fitting) remain single-window and still refuse
-  inputs above 512 tokens.
-- The window size, overlap and cap form a `WindowGeometry` (default 510/128/64,
-  `DEFAULT_WINDOW_GEOMETRY`). `set_window_geometry` overrides it for experiments and
-  tests only; nothing in the runtime calls it, and the single-window path for inputs of
-  at most 512 tokens ignores it.
+- **Default policy (user decision, 6 Dec 2026: "keep it warn to scan if the semantic layer is on").** An input
+  above 512 tokens is not read, truncated or windowed. `PretrainedV3` raises
+  `InputTooLongError` (`src/v3/limits.py`), and the
+  pipeline (`src/pipeline.py`) records the semantic layer with its own status `unavailable` instead of
+  `error`. When no other layer found anything, the decision is WARN. Length alone yields neither ALLOW nor
+  BLOCK. The layer `error` field holds the constant `OVER_LENGTH_MESSAGE` from `src/v3/limits.py`, identical in
+  the Rust runtimes and free of any token count. A BLOCK from any other layer still wins, and any other semantic failure keeps status `error` and its
+  fail-closed BLOCK. Transports: HTTP JSON and gRPC both carry layer status `unavailable` with the layer error text, an empty
+  top-level `error`, `allowed` true, the reason "Inspection unavailable: semantic: <layer error text>" (only when no
+  finding decided the WARN) and metadata `inspection_unavailable` = "semantic: <layer error text>". The HTTP JSON
+  response also lists the same strings under `unavailable`; gRPC has no such field. The isolated V3 study server
+  (`services/pretrained-v3`) answers the same way for a single semantic layer. The
+  extension (`extension/src/interception-failure.js`) shows its documented WARN "inspection unavailable" with a
+  length-specific reason and still sends the prompt; this holds when semantic is the only selected layer and in
+  the product configuration alike.
+- **Windows are experiment-only.** `set_window_geometry(WindowGeometry(...))` enables the windowed read for
+  experiments and tests (`window_geometry()` is `None` by default; nothing in the runtime calls the setter). With
+  an override, a longer input is read as windows of `content_tokens` tokens with the geometry's overlap
+  (`DEFAULT_WINDOW_GEOMETRY` = 510/128/64: one window every 382 tokens, the last ending at the end of the input),
+  merged toward protection (strongest sensitivity, most private visibility, union of categories
+  `merge_classifications`, largest window confidence). Cost bound: at most `max_windows` windows (64 for the 510
+  geometry, 24,576 content tokens); beyond it the read is refused with a `ValueError`, a failed (`error`) layer.
+  The single-window path for inputs of at most 512 tokens ignores the override.
+- `forward`/`tokenize` (training and fitting) remain single-window and refuse inputs above 512 tokens with the
+  same `InputTooLongError`.
 
 The method and before/after measurement are in
-[long-input-fix-20261202](../experiments/long-input-fix-20261202.md); shorter windows
-and the failure policies are compared in
+[long-input-fix-20261202](../experiments/long-input-fix-20261202.md) (the windowed read,
+now experiment-only); shorter windows and the failure policies are compared in
 [long-input-windows-sizes-20261206](../experiments/long-input-windows-sizes-20261206.md).
 
 ## Live Semantic Backend Config

@@ -518,7 +518,7 @@ def assert_executed_layers(layers: list[dict], expected: tuple[str, ...], expect
         raise LayerMismatchError(f"executed layers {names} differ from the configured {list(expected)}")
     statuses = {item["layer"]: item["status"] for item in layers}
     for name, status in statuses.items():
-        if status not in ("ok", "skipped", "error"):
+        if status not in ("ok", "skipped", "error", "unavailable"):
             raise LayerMismatchError(f"layer {name} has status {status!r}")
     skipped = [name for name, status in statuses.items() if status == "skipped"]
     if "regex" in expected:
@@ -542,8 +542,9 @@ def response_summary(response: dict) -> dict:
     per_layer = ae.layer_actions(layers)
     detect = max(per_layer.values(), key=ae.RANK.get) if per_layer else "ALLOW"
     errored = [name for name, status in statuses.items() if status == "error"]
+    unavailable = [name for name, status in statuses.items() if status == "unavailable"]
     return {"action": response["action"], "detect_action": detect, "layer_status": statuses,
-            "layer_action": per_layer, "errored": errored,
+            "layer_action": per_layer, "errored": errored, "unavailable": unavailable,
             "failed_closed": bool(errored) and detect == "ALLOW" and response["action"] != "ALLOW"}
 
 

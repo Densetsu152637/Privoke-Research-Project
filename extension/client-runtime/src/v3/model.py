@@ -14,16 +14,19 @@ from privoke_model.v3_contract import LABELS, TIERS, digest, validate_manifest
 from ..classification import (Category, ClassificationResult, Sensitivity, Visibility, initialise_unpacked,
                               merge_classifications)
 from ..detection.preprocessing import normalize_with_offsets
+from .limits import InputTooLongError
 
 LOGGER = logging.getLogger(__name__)
 
 # Input geometry. The encoder has 512 positions, [CLS] and [SEP] included, so one window holds 510 content
-# WordPieces. Inputs of at most that many content tokens always take the single-window path; longer inputs are
-# read as overlapping windows (window_starts) instead of refused.
+# WordPieces. Inputs of at most that many content tokens always take the single-window path. Longer inputs are
+# refused with InputTooLongError (the runtime reports "inspection unavailable", action WARN: user decision of
+# 6 Dec 2026) unless an experiment sets a window geometry (set_window_geometry), which reads them as
+# overlapping windows (window_starts).
 MODEL_MAX_TOKENS = 512
 SPECIAL_TOKENS = 2
 SINGLE_WINDOW_CONTENT_TOKENS = MODEL_MAX_TOKENS - SPECIAL_TOKENS
-# Default long-input window: a full 510 content tokens.
+# Window geometry used when an experiment asks for the full-size window; never active by default.
 WINDOW_CONTENT_TOKENS = SINGLE_WINDOW_CONTENT_TOKENS
 # 128 shared tokens, a quarter of a window: any run of up to WINDOW_OVERLAP_TOKENS + 1 content tokens lies whole
 # inside one window, so a sentence-scale identifier with its local context is never seen only cut in two. The
@@ -31,8 +34,8 @@ WINDOW_CONTENT_TOKENS = SINGLE_WINDOW_CONTENT_TOKENS
 WINDOW_OVERLAP_TOKENS = 128
 WINDOW_STRIDE_TOKENS = WINDOW_CONTENT_TOKENS - WINDOW_OVERLAP_TOKENS
 # Cost bound: 64 windows cover 510 + 63 * 382 = 24,576 content tokens, above the runtime's default prompt limit
-# of 20,000 characters at one WordPiece per character. A longer input is refused (PretrainedV3.window_ids): the
-# semantic layer then reports an error, which the runtime treats as a failed layer (fail closed in process).
+# of 20,000 characters at one WordPiece per character. Only with a window override: a longer input is refused
+# (PretrainedV3.window_ids) with a ValueError, a failed semantic layer.
 MAX_WINDOWS = 64
 WINDOW_TOKEN_BUDGET = WINDOW_CONTENT_TOKENS + (MAX_WINDOWS - 1) * WINDOW_STRIDE_TOKENS
 # Windows of the default size per encoder call; bounds peak activation memory for long inputs.
@@ -79,21 +82,23 @@ class WindowGeometry:
 
 
 DEFAULT_WINDOW_GEOMETRY = WindowGeometry()
-_window_geometry = DEFAULT_WINDOW_GEOMETRY
+# None = product default: inputs above one window are unavailable for inspection (InputTooLongError).
+_window_geometry = None
 
 
 def window_geometry():
+    """The active experiment override, or None when windowing is off (the product default)."""
     return _window_geometry
 
 
 def set_window_geometry(geometry):
-    """Experiment and test override of the long-input window geometry; returns the previous one.
+    """Experiment and test override enabling windowed reads of long inputs; returns the previous value.
 
-    The product default is DEFAULT_WINDOW_GEOMETRY; nothing in the runtime calls this.
+    ``None`` restores the product default (no windowing). Nothing in the runtime calls this.
     """
     global _window_geometry
-    if not isinstance(geometry, WindowGeometry):
-        raise TypeError("A WindowGeometry is required.")
+    if geometry is not None and not isinstance(geometry, WindowGeometry):
+        raise TypeError("A WindowGeometry or None is required.")
     previous, _window_geometry = _window_geometry, geometry
     return previous
 
@@ -108,7 +113,7 @@ def window_starts(content_tokens, geometry=None):
     """
     if content_tokens <= SINGLE_WINDOW_CONTENT_TOKENS:
         return [0]
-    geometry = geometry or _window_geometry
+    geometry = geometry or _window_geometry or DEFAULT_WINDOW_GEOMETRY
     last = content_tokens - geometry.content_tokens
     return list(range(0, last, geometry.stride_tokens)) + [last]
 
@@ -192,7 +197,7 @@ class PretrainedV3(nn.Module):
         tokens = self.tokenizer(normalized, padding=True, truncation=False, return_tensors="pt")
         lengths = tokens["attention_mask"].sum(dim=1)
         if bool((lengths > MODEL_MAX_TOKENS).any()):
-            raise ValueError("V3 input exceeds 512 native WordPiece tokens including special tokens.")
+            raise InputTooLongError(int(lengths.max()))
         return {k: v.to(self.device_name) for k, v in tokens.items()}
 
     def heads_of(self, pooled):
@@ -207,11 +212,22 @@ class PretrainedV3(nn.Module):
         return self.tokenizer(normalized, add_special_tokens=False, truncation=False)["input_ids"]
 
     def window_count(self, text):
-        return len(window_starts(len(self.content_ids(text))))
+        ids = self.content_ids(text)
+        if len(ids) > SINGLE_WINDOW_CONTENT_TOKENS and _window_geometry is None:
+            raise InputTooLongError(len(ids) + SPECIAL_TOKENS)
+        return len(window_starts(len(ids)))
 
-    def window_ids(self, ids, geometry=None):
-        """[CLS] + window + [SEP] rows for content ``ids``; more than the geometry's max_windows is refused."""
-        geometry = geometry or _window_geometry
+    def window_ids(self, ids):
+        """[CLS] + window + [SEP] rows for content ``ids`` under the active override geometry.
+
+        Windows exist only while ``set_window_geometry`` is in effect: without it an input above one window is
+        refused with InputTooLongError. More than the geometry's max_windows is refused.
+        """
+        geometry = _window_geometry
+        if geometry is None:
+            if len(ids) > SINGLE_WINDOW_CONTENT_TOKENS:
+                raise InputTooLongError(len(ids) + SPECIAL_TOKENS)
+            geometry = DEFAULT_WINDOW_GEOMETRY
         starts = window_starts(len(ids), geometry)
         if len(starts) > geometry.max_windows:
             message = (f"V3 input of {len(ids) + SPECIAL_TOKENS} WordPiece tokens needs {len(starts)} windows, "
@@ -238,11 +254,12 @@ class PretrainedV3(nn.Module):
         return result
 
     def windowed_prediction(self, ids):
-        geometry = _window_geometry
-        rows = self.window_ids(ids, geometry)
+        geometry = _window_geometry  # None only on the single-window path; window_ids refuses longer inputs
+        rows = self.window_ids(ids)
         per_window = []
-        for offset in range(0, len(rows), geometry.batch):
-            batch = rows[offset:offset + geometry.batch].to(self.device_name)
+        step = (geometry or DEFAULT_WINDOW_GEOMETRY).batch
+        for offset in range(0, len(rows), step):
+            batch = rows[offset:offset + step].to(self.device_name)
             pooled = self.encoder(input_ids=batch, attention_mask=torch.ones_like(batch),
                                   token_type_ids=torch.zeros_like(batch)).pooler_output
             per_window.extend(self.classify_logits(self.heads_of(pooled)))
@@ -252,11 +269,16 @@ class PretrainedV3(nn.Module):
         """(classification, confidence) per text.
 
         Texts that fit one window go through ``forward`` together in one batch, exactly as before windowing, so
-        their outputs are bit-identical to the single-window model. Longer texts are read as overlapping windows
-        and merged by ``merge_window_predictions``.
+        their outputs are bit-identical to the single-window model. Longer texts raise InputTooLongError unless a window
+        geometry override is set; then they are read as overlapping windows and merged by ``merge_window_predictions``.
         """
         texts = list(texts)
         ids = [self.content_ids(text) for text in texts]
+        if _window_geometry is None:
+            # Refuse before any forward pass, whatever the position of the long text in the batch.
+            longest = max((len(row) for row in ids), default=0)
+            if longest > SINGLE_WINDOW_CONTENT_TOKENS:
+                raise InputTooLongError(longest + SPECIAL_TOKENS)
         short = [i for i, row in enumerate(ids) if len(row) <= SINGLE_WINDOW_CONTENT_TOKENS]
         result = [None] * len(texts)
         with torch.no_grad():

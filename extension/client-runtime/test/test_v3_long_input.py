@@ -8,6 +8,7 @@ import random
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import torch
 from transformers import BertConfig, BertModel
@@ -16,6 +17,7 @@ from privoke_model.v3_contract import LABELS
 from src.classification import (Category, ClassificationResult, PriVokeAction, Sensitivity, Visibility,
                                 initialise_unpacked)
 from src.v3 import model as v3
+from src.v3.limits import OVER_LENGTH_MESSAGE, InputTooLongError
 from src.v3.model import (DEFAULT_WINDOW_GEOMETRY, MAX_WINDOWS, MODEL_MAX_TOKENS, SINGLE_WINDOW_CONTENT_TOKENS,
                           WINDOW_CONTENT_TOKENS, WINDOW_OVERLAP_TOKENS, WINDOW_STRIDE_TOKENS, WINDOW_TOKEN_BUDGET,
                           PretrainedV3, WindowGeometry, merge_window_predictions, set_window_geometry, window_starts)
@@ -102,7 +104,7 @@ class WindowGeometryTests(unittest.TestCase):
 
     def test_default_geometry_is_the_documented_constants(self):
         self.assertEqual(DEFAULT_WINDOW_GEOMETRY, WindowGeometry(510, 128, 64))
-        self.assertEqual(v3.window_geometry(), DEFAULT_WINDOW_GEOMETRY)
+        self.assertIsNone(v3.window_geometry())  # windowing is off by default: experiment override only
         self.assertEqual(WINDOW_TOKEN_BUDGET, 24_576)
         self.assertEqual(DEFAULT_WINDOW_GEOMETRY.batch, 8)
         self.assertEqual(WindowGeometry.for_budget(510, 128), DEFAULT_WINDOW_GEOMETRY)
@@ -191,6 +193,11 @@ class ModelWindowTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.temporary.cleanup()
 
+    def setUp(self):
+        # These tests exercise the windowed read, which exists only as an experiment override.
+        self.previous = set_window_geometry(DEFAULT_WINDOW_GEOMETRY)
+        self.addCleanup(set_window_geometry, self.previous)
+
     def test_single_window_inputs_are_bit_identical_to_the_legacy_path(self):
         texts = ["", "hello", words(40, 1), words(300, 2), words(WINDOW_CONTENT_TOKENS - 1, 3),
                  words(WINDOW_CONTENT_TOKENS, 4)]
@@ -257,7 +264,7 @@ class ModelWindowTests(unittest.TestCase):
                         self.model.window_ids([5] * (largest + 1))
             finally:
                 set_window_geometry(previous)
-        self.assertEqual(v3.window_geometry(), DEFAULT_WINDOW_GEOMETRY)
+        self.assertEqual(v3.window_geometry(), DEFAULT_WINDOW_GEOMETRY)  # restored to the setUp override
 
     def expected(self, text, geometry=DEFAULT_WINDOW_GEOMETRY):
         """Each window scored alone through the encoder, merged by the documented rule."""
@@ -270,6 +277,65 @@ class ModelWindowTests(unittest.TestCase):
                 rows.extend(self.model.classify_logits(self.model.heads_of(pooled)))
         classification, confidence = merge_window_predictions(rows)
         return classification.pack(), confidence
+
+
+class DefaultPolicyTests(unittest.TestCase):
+    """Default path (no override): inputs above 512 WordPieces are unavailable for inspection, never read."""
+
+    @classmethod
+    def setUpClass(cls):
+        torch.set_num_threads(1)
+        cls.temporary = tempfile.TemporaryDirectory()
+        cls.model = tiny_model(Path(cls.temporary.name))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temporary.cleanup()
+
+    def setUp(self):
+        self.assertIsNone(v3.window_geometry())
+
+    def test_over_512_raises_the_distinct_unavailable_error(self):
+        for count in (WINDOW_CONTENT_TOKENS + 1, 900):
+            text = words(count, count)
+            for call in (lambda: self.model.predictions([text]), lambda: self.model.findings(text, {}),
+                         lambda: self.model.window_count(text), lambda: self.model.tokenize([text])):
+                with self.assertRaises(InputTooLongError) as caught:
+                    call()
+                self.assertEqual(str(caught.exception), OVER_LENGTH_MESSAGE)
+                self.assertIsInstance(caught.exception, ValueError)
+        self.assertEqual(caught.exception.tokens, 902)
+
+    def test_a_long_text_anywhere_in_a_batch_is_refused_before_any_forward_pass(self):
+        batch = ["hello", words(20, 1), words(900, 2), "world"]
+        with mock.patch.object(PretrainedV3, "forward", side_effect=AssertionError("forward ran")):
+            with self.assertRaises(InputTooLongError):
+                self.model.predictions(batch)
+
+    def test_window_ids_has_no_geometry_argument_and_refuses_without_the_override(self):
+        with self.assertRaises(TypeError):
+            self.model.window_ids([5] * 600, DEFAULT_WINDOW_GEOMETRY)
+        with self.assertRaises(InputTooLongError):
+            self.model.window_ids([5] * 600)
+        self.assertEqual(tuple(self.model.window_ids([5] * 10).shape), (1, 12))
+
+    def test_512_and_below_are_unchanged(self):
+        texts = ["", "hello", words(300, 2), words(WINDOW_CONTENT_TOKENS, 4)]  # last one is exactly 512 tokens
+        self.assertEqual(packed(self.model.predictions(texts)), packed(legacy_predictions(self.model, texts)))
+        for text in texts:
+            self.assertEqual(self.model.window_count(text), 1)
+
+    def test_windowing_is_reachable_only_through_the_override(self):
+        text = words(900, 900)
+        with self.assertRaises(InputTooLongError):
+            self.model.predictions([text])
+        previous = set_window_geometry(DEFAULT_WINDOW_GEOMETRY)
+        try:
+            self.assertEqual(len(self.model.predictions([text])), 1)
+        finally:
+            set_window_geometry(previous)
+        with self.assertRaises(InputTooLongError):
+            self.model.predictions([text])
 
 
 if __name__ == "__main__":

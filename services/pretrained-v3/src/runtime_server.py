@@ -13,6 +13,7 @@ import grpc
 import torch
 from privoke_model.v3_contract import parse, validate_manifest, validate_policy, check_sha
 from src.v3.model import PretrainedV3
+from src.v3.limits import INSPECTION_UNAVAILABLE, InputTooLongError
 from src.v3.training import fit, assess
 from src.classification import Visibility, PriVokeAction
 from src.hosting.serialization import classification_for_response, _masked_text
@@ -46,6 +47,20 @@ def preflight(device):
     probe.square().sum().backward()
     if not torch.equal(probe.grad, torch.full_like(probe, 2)): raise ValueError("Device autograd readiness failed.")
     return versions
+
+def over_length_response(request, identity, message, elapsed_ms):
+    """WARN "inspection unavailable" for an input above 512 native WordPiece tokens (user decision, 6 Dec 2026).
+
+    Allowed, no masked text, empty top-level error, layer status "unavailable" with the layer error text, reason and
+    metadata["inspection_unavailable"] as in the runtime pipeline. Never truncated, windowed or blocked for length.
+    """
+    detail = "semantic: " + message
+    return runtime_pb2.AnalyzePromptResponse(request_id=request.request_id, action="WARN", allowed=True, masked_text="",
+        classification=classification(classification_for_response(Visibility[request.visibility_hint] if request.visibility_hint else None)),
+        reason=INSPECTION_UNAVAILABLE + ": " + detail,
+        metadata={**{"privoke.semantic." + k: v for k, v in identity.items()}, "inspection_unavailable": detail},
+        layers=[runtime_pb2.RuntimeLayerExecution(layer=4, status="unavailable", error=message)], elapsed_ms=elapsed_ms)
+
 
 class RuntimeServer(rpc.TrainingServiceServicer, runtime_pb2_grpc.PrivokeRuntimeServiceServicer):
     def __init__(self, checkpoint_target, directory, device="cpu"):
@@ -95,6 +110,8 @@ class RuntimeServer(rpc.TrainingServiceServicer, runtime_pb2_grpc.PrivokeRuntime
                 metadata={"privoke.semantic." + k: v for k, v in identity.items()},
                 layers=[runtime_pb2.RuntimeLayerExecution(layer=4, status="ok", results=[detection(r) for r in findings])],
                 elapsed_ms=(time.monotonic() - start) * 1000)
+        except InputTooLongError as error:
+            return over_length_response(request, identity, str(error), (time.monotonic() - start) * 1000)
         except Exception as error:
             return runtime_pb2.AnalyzePromptResponse(request_id=request.request_id, action="BLOCK", allowed=False,
                 classification=classification(classification_for_response(None)), error=type(error).__name__ + ": " + str(error),
