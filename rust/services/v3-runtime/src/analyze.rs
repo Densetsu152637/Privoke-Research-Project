@@ -226,7 +226,7 @@ impl Runtime {
             }),
             reason: match (result, &outcome.unavailable) {
                 (Some(result), _) => result.reasoning.clone(),
-                (None, Some(message)) => format!("{INSPECTION_UNAVAILABLE}: {message}"),
+                (None, Some(message)) => format!("{INSPECTION_UNAVAILABLE}: semantic: {message}"),
                 (None, None) => CLEAN_REASON.to_string(),
             },
             evidence: result.map(detection).transpose()?,
@@ -319,7 +319,10 @@ mod tests {
         };
         let response = Runtime::build(&request, &outcome, &BTreeMap::new(), 0.0).unwrap();
         assert_eq!((response.action.as_str(), response.allowed), ("WARN", true));
-        assert_eq!(response.reason, "Inspection unavailable: V3 input exceeds 512 native WordPiece tokens including special tokens.");
+        assert_eq!(
+            response.reason,
+            "Inspection unavailable: semantic: V3 input exceeds 512 native WordPiece tokens including special tokens."
+        );
         assert_eq!(response.error, "");
         assert_eq!(response.masked_text, "");
         assert_eq!((response.layers[0].status.as_str(), response.layers[0].layer), ("unavailable", SEMANTIC));

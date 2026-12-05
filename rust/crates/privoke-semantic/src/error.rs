@@ -11,7 +11,8 @@ pub enum SemanticError {
     Input(String),
     /// The input is longer than the V3 model's native 512-token context (special tokens included), so the model cannot
     /// inspect it. The runtime reports this as "inspection unavailable" (WARN unless another layer BLOCKs), never as a
-    /// truncated classification and never as a length-only BLOCK. The text is the Python exception's.
+    /// truncated classification and never as a length-only BLOCK. The text is the shared over-length contract string,
+    /// kept equal to the Python `InputTooLongError` message.
     #[error("{0}")]
     OverLength(String),
     /// A model file, manifest or tensor is invalid.

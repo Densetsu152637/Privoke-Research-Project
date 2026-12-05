@@ -188,9 +188,17 @@ fn check_decision(report: &mut Report, id: &str, mine: &Prediction, golden: &Val
 fn check_layer(report: &mut Report, id: &str, model: &impl SemanticClassifier, text: &str, golden: &Value, raws: Option<(f64, f64)>) {
     let status = golden["status"].as_str().unwrap();
     match (analyse_semantic_layer(model, text), status) {
+        // TEMPORARY: accepted only until the goldens are regenerated from a Python runtime with the `unavailable` policy,
+        // after which rows carry status "unavailable" (matched below).
         // The Python goldens predate the over-length policy and record the over-length input as a layer error; Rust reports
         // it as `Uninspectable` (WARN, "inspection unavailable") with the same message, so it is compared as that error.
         (LayerOutcome::Error(message) | LayerOutcome::Uninspectable(message), "error") => {
+            report.error_rows += 1;
+            if Some(message.as_str()) != golden["error"].as_str() {
+                report.fail(id, format!("layer error {message:?} != {:?}", golden["error"]));
+            }
+        }
+        (LayerOutcome::Uninspectable(message), "unavailable") => {
             report.error_rows += 1;
             if Some(message.as_str()) != golden["error"].as_str() {
                 report.fail(id, format!("layer error {message:?} != {:?}", golden["error"]));

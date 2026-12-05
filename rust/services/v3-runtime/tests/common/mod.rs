@@ -287,6 +287,8 @@ pub async fn replay(runtime: &Runtime, rows: &[serde_json::Value], raw: &(dyn Fn
         let mut golden = AnalyzePromptResponse::decode(golden_bytes.as_slice()).unwrap();
         // Rows the oracle answered with an error (counted before the policy rewrite below).
         let oracle_error = !golden.error.is_empty();
+        // TEMPORARY: this rewrite exists only until the goldens are regenerated from a Python runtime with the `unavailable`
+        // policy; rows that already carry status "unavailable" are not rewritten and must match byte for byte.
         // The oracle predates the over-length policy: it blocked a V3 input over 512 native tokens as a layer error. The
         // product now answers WARN, "Inspection unavailable", layer status `unavailable`, no error and no length-only BLOCK.
         // Everything else of such a row (identity metadata, classification, request id) must still be identical.
@@ -294,7 +296,7 @@ pub async fn replay(runtime: &Runtime, rows: &[serde_json::Value], raw: &(dyn Fn
         if golden.layers.len() == 1 && golden.layers[0].status == "error" && golden.layers[0].error == OVER_LENGTH {
             golden.action = "WARN".to_string();
             golden.allowed = true;
-            golden.reason = format!("Inspection unavailable: {OVER_LENGTH}");
+            golden.reason = format!("Inspection unavailable: semantic: {OVER_LENGTH}");
             golden.error = String::new();
             golden.metadata.insert("inspection_unavailable".to_string(), format!("semantic: {OVER_LENGTH}"));
             golden.layers[0].status = "unavailable".to_string();
