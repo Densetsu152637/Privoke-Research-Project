@@ -17,6 +17,9 @@ use crate::wire;
 /// Text the masked prompt carries in place of the finding.
 const MASK: &str = "[PRIVOKE_MASKED]";
 
+/// Prefix of the `reason` of a WARN decided only because a layer could not inspect the prompt.
+pub const INSPECTION_UNAVAILABLE: &str = "Inspection unavailable";
+
 /// What the response says about the elapsed time.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Elapsed {
@@ -55,6 +58,11 @@ pub fn decide(request: PromptRequest, executions: Vec<LayerExecution>) -> Result
         && action == Action::Allow
     {
         action = Action::Block;
+    }
+    // A layer that could not inspect the prompt (V3 over 512 tokens) never yields ALLOW: WARN, unless a finding already
+    // decided WARN or BLOCK, or a failed layer blocked above.
+    if action == Action::Allow && executions.iter().any(|execution| execution.status == Status::Unavailable) {
+        action = Action::Warn;
     }
     let (result, action) = apply_visibility_hint(result, action, &request)?;
     Ok(Analysis { request, executions, result, action })
@@ -227,8 +235,19 @@ pub fn encode_analysis(analysis: &Analysis, elapsed: Elapsed) -> Result<Vec<u8>,
         Some(result) => result.classification.pack(),
         None => from_parts(0, request.visibility_hint.unwrap_or(PU), 0).pack(),
     };
+    let unavailable: Vec<String> = analysis
+        .executions
+        .iter()
+        .filter(|execution| execution.status == Status::Unavailable)
+        .map(|execution| format!("{}: {}", execution.layer.name(), execution.error.clone().unwrap_or_default()))
+        .collect();
+    if !unavailable.is_empty() {
+        metadata.insert("inspection_unavailable".to_string(), unavailable.join("; "));
+    }
     let reason = if has_errors && analysis.action == Action::Block {
         "PriVoke could not complete analysis safely.".to_string()
+    } else if analysis.result.is_none() && analysis.action == Action::Warn && !unavailable.is_empty() {
+        format!("{INSPECTION_UNAVAILABLE}: {}", unavailable.join("; "))
     } else {
         analysis.result.as_ref().map_or_else(|| "No privacy risk detected.".to_string(), |result| result.reasoning.clone())
     };
@@ -359,6 +378,60 @@ mod tests {
         let bytes = encode_analysis(&analysis, Elapsed::Cleared).unwrap();
         let text = String::from_utf8_lossy(&bytes);
         assert!(text.contains("PriVoke could not complete analysis safely.") && text.contains("ner: boom"), "{text}");
+    }
+
+    fn over_length() -> LayerExecution {
+        LayerExecution {
+            layer: Layer::Semantic,
+            status: Status::Unavailable,
+            results: vec![],
+            error: Some("V3 input exceeds 512 native WordPiece tokens including special tokens.".into()),
+            identity: None,
+            gate: None,
+        }
+    }
+
+    fn ok_layer(layer: Layer, results: Vec<Finding>) -> LayerExecution {
+        LayerExecution { layer, status: Status::Ok, results, error: None, identity: None, gate: None }
+    }
+
+    fn blocking() -> Finding {
+        Finding { classification: Classification::new(Sensitivity::S3, visibility::PU, 0), ..finding(None, "x") }
+    }
+
+    #[test]
+    fn an_overlength_semantic_input_warns_with_its_own_reason() {
+        // Semantic-only selection.
+        let analysis = decide(request("hello"), vec![over_length()]).unwrap();
+        assert_eq!(analysis.action, Action::Warn);
+        assert!(analysis.result.is_none());
+        let text = String::from_utf8_lossy(&encode_analysis(&analysis, Elapsed::Cleared).unwrap()).into_owned();
+        assert!(text.contains("Inspection unavailable: semantic: V3 input exceeds 512"), "{text}");
+        assert!(text.contains("inspection_unavailable"), "{text}");
+        // It is neither a failure nor an ALLOW: the response is allowed, and carries no error text.
+        assert!(!text.contains("could not complete analysis safely"), "{text}");
+        // Multi-layer selection with a clean regex layer: still WARN.
+        let analysis = decide(request("hello"), vec![ok_layer(Layer::Regex, vec![]), over_length()]).unwrap();
+        assert_eq!(analysis.action, Action::Warn);
+    }
+
+    #[test]
+    fn another_layers_block_wins_over_an_overlength_semantic_input() {
+        let analysis = decide(request("hello"), vec![ok_layer(Layer::Regex, vec![blocking()]), over_length()]).unwrap();
+        assert_eq!(analysis.action, Action::Block);
+        let analysis = decide(request("hello"), vec![over_length(), ok_layer(Layer::Ner, vec![blocking()])]).unwrap();
+        assert_eq!(analysis.action, Action::Block);
+        // A WARN finding stays the finding, not the over-length reason.
+        let analysis = decide(request("hello"), vec![ok_layer(Layer::Regex, vec![finding(None, "x")]), over_length()]).unwrap();
+        assert_eq!(analysis.action, Action::Warn);
+        assert_eq!(analysis.result.unwrap().reasoning, "why");
+    }
+
+    #[test]
+    fn a_failed_layer_still_blocks_next_to_an_overlength_semantic_input() {
+        let failed =
+            LayerExecution { layer: Layer::Ner, status: Status::Error, error: Some("boom".into()), ..ok_layer(Layer::Ner, vec![]) };
+        assert_eq!(decide(request("hello"), vec![failed, over_length()]).unwrap().action, Action::Block);
     }
 
     #[test]

@@ -5,6 +5,10 @@
 //! is the request's `metadata["v3_checkpoint"]` or else the checkpoint service's current one; the last snapshot used is cached,
 //! and any other replaces it.
 //!
+//! A prompt over the model's 512 native WordPiece tokens (special tokens included) is not a failure: the response is `WARN`
+//! with a reason beginning "Inspection unavailable", layer status `unavailable`, no masked text and no `error`. It is never
+//! truncated, windowed, or blocked for length alone.
+//!
 //! A failure after the request was accepted is not a gRPC error: it is a `BLOCK` response whose `error`, and whose layer's
 //! `error`, name the exception, as the Python server answered. The model is the stage 14 reference backend (float32 weights,
 //! float64 activations), so confidences and the logits behind them match Torch within the declared tolerance, not bit for bit.
@@ -17,7 +21,7 @@ use privoke_contracts::proto::v1::{
     AnalyzePromptRequest, AnalyzePromptResponse, DetectionLayer, RuntimeClassification, RuntimeDetectionResult, RuntimeLayerExecution,
 };
 use privoke_runtime::model::{Action, Finding, PU, category_names, visibility_by_name, visibility_name};
-use privoke_semantic::SemanticClassifier;
+use privoke_semantic::{SemanticClassifier, SemanticError};
 use tonic::Status;
 
 use crate::assets::Loaded;
@@ -28,6 +32,8 @@ use crate::service::Runtime;
 const SEMANTIC: i32 = DetectionLayer::Semantic as i32;
 /// The request metadata key that pins the snapshot.
 const CHECKPOINT_KEY: &str = "v3_checkpoint";
+/// Prefix of the `reason` of a WARN decided only because the input exceeds the model's 512 native tokens.
+pub const INSPECTION_UNAVAILABLE: &str = "Inspection unavailable";
 /// `reason` of an analysis without a finding.
 const CLEAN_REASON: &str = "No privacy risk detected.";
 
@@ -90,6 +96,8 @@ fn clean_classification(hint: &str) -> Result<RuntimeClassification, PyError> {
 struct Outcome {
     findings: Vec<Finding>,
     clean: RuntimeClassification,
+    /// The over-length message when the model could not inspect the input (never truncated, never a length-only BLOCK).
+    unavailable: Option<String>,
 }
 
 fn prefixed(identity: &BTreeMap<String, String>) -> BTreeMap<String, String> {
@@ -158,9 +166,13 @@ impl Runtime {
         let text = request.text.clone();
         let metadata = identity.clone();
         let model = Arc::clone(&loaded);
-        let findings = tokio::task::spawn_blocking(move || -> Result<Vec<Finding>, PyError> {
-            let found = model.model.classify(&text)?;
-            Ok(found
+        let inspected = tokio::task::spawn_blocking(move || -> Result<Result<Vec<Finding>, String>, PyError> {
+            let found = match model.model.classify(&text) {
+                Ok(found) => found,
+                Err(SemanticError::OverLength(message)) => return Ok(Err(message)),
+                Err(error) => return Err(error.into()),
+            };
+            Ok(Ok(found
                 .into_iter()
                 .map(|finding| Finding {
                     classification: finding.classification,
@@ -170,12 +182,15 @@ impl Runtime {
                     confidence: Some(finding.confidence),
                     metadata: metadata.clone(),
                 })
-                .collect())
+                .collect()))
         })
         .await
         .map_err(|error| PyError::value(error.to_string()))??;
         let clean = clean_classification(&request.visibility_hint)?;
-        Ok(Outcome { findings, clean })
+        Ok(match inspected {
+            Ok(findings) => Outcome { findings, clean, unavailable: None },
+            Err(message) => Outcome { findings: Vec::new(), clean, unavailable: Some(message) },
+        })
     }
 
     fn respond(
@@ -194,9 +209,10 @@ impl Runtime {
         elapsed_ms: f64,
     ) -> Result<AnalyzePromptResponse, PyError> {
         let result = outcome.findings.first();
-        let action = match result {
-            Some(result) => result.action()?,
-            None => Action::Allow,
+        let action = match (result, &outcome.unavailable) {
+            (Some(result), _) => result.action()?,
+            (None, Some(_)) => Action::Warn,
+            (None, None) => Action::Allow,
         };
         let results = outcome.findings.iter().map(detection).collect::<Result<Vec<_>, _>>()?;
         Ok(AnalyzePromptResponse {
@@ -208,10 +224,28 @@ impl Runtime {
                 Some(result) => classification(result.classification.pack())?,
                 None => outcome.clean.clone(),
             }),
-            reason: result.map_or_else(|| CLEAN_REASON.to_string(), |result| result.reasoning.clone()),
+            reason: match (result, &outcome.unavailable) {
+                (Some(result), _) => result.reasoning.clone(),
+                (None, Some(message)) => format!("{INSPECTION_UNAVAILABLE}: {message}"),
+                (None, None) => CLEAN_REASON.to_string(),
+            },
             evidence: result.map(detection).transpose()?,
-            metadata: prefixed(identity),
-            layers: vec![RuntimeLayerExecution { layer: SEMANTIC, status: "ok".to_string(), results, ..Default::default() }],
+            metadata: {
+                let mut metadata = prefixed(identity);
+                if let Some(message) = &outcome.unavailable {
+                    metadata.insert("inspection_unavailable".to_string(), format!("semantic: {message}"));
+                }
+                metadata
+            },
+            layers: vec![match &outcome.unavailable {
+                Some(message) => RuntimeLayerExecution {
+                    layer: SEMANTIC,
+                    status: "unavailable".to_string(),
+                    error: message.clone(),
+                    ..Default::default()
+                },
+                None => RuntimeLayerExecution { layer: SEMANTIC, status: "ok".to_string(), results, ..Default::default() },
+            }],
             elapsed_ms,
             error: String::new(),
         })
@@ -273,6 +307,23 @@ mod tests {
         assert_eq!(masked_text(text, Some(&mismatch), Action::Warn), None);
         let empty = finding(Sensitivity::S2, "", None);
         assert_eq!(masked_text("", Some(&empty), Action::Warn), None);
+    }
+
+    #[test]
+    fn an_overlength_input_is_a_warn_with_its_own_reason_and_no_error() {
+        let request = AnalyzePromptRequest { text: "the ".repeat(600), ..Default::default() };
+        let outcome = Outcome {
+            findings: Vec::new(),
+            clean: clean_classification("").unwrap(),
+            unavailable: Some("V3 input exceeds 512 native WordPiece tokens including special tokens.".to_string()),
+        };
+        let response = Runtime::build(&request, &outcome, &BTreeMap::new(), 0.0).unwrap();
+        assert_eq!((response.action.as_str(), response.allowed), ("WARN", true));
+        assert_eq!(response.reason, "Inspection unavailable: V3 input exceeds 512 native WordPiece tokens including special tokens.");
+        assert_eq!(response.error, "");
+        assert_eq!(response.masked_text, "");
+        assert_eq!((response.layers[0].status.as_str(), response.layers[0].layer), ("unavailable", SEMANTIC));
+        assert!(response.metadata.contains_key("inspection_unavailable"));
     }
 
     #[test]

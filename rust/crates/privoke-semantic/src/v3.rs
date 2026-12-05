@@ -25,6 +25,8 @@ use crate::safetensors::{self, Tensor};
 
 /// Native WordPiece tokens a V3 input may hold, including the two special tokens.
 pub const MAX_TOKENS: usize = 512;
+/// The over-length error text (the Python `ValueError`).
+pub const OVER_LENGTH_MESSAGE: &str = "V3 input exceeds 512 native WordPiece tokens including special tokens.";
 /// Threads of the matrix kernels unless set (the paper's Torch setting).
 pub const DEFAULT_THREADS: usize = 4;
 /// `reasoning` of every V3 finding.
@@ -201,7 +203,7 @@ impl V3Model {
         let encoding = self.tokenizer.encode(normalised.text(), true).map_err(|error| SemanticError::Tokenizer(error.to_string()))?;
         let ids = encoding.get_ids().to_vec();
         if ids.len() > MAX_TOKENS {
-            return Err(SemanticError::Input("V3 input exceeds 512 native WordPiece tokens including special tokens.".into()));
+            return Err(SemanticError::OverLength(OVER_LENGTH_MESSAGE.into()));
         }
         Ok(ids)
     }

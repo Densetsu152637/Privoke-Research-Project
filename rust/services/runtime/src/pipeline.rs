@@ -2,7 +2,9 @@
 //!
 //! The regex and NER layers are the stage 12 and 13 crates, composed here the way `pipeline.py` composes them: with the
 //! regex layer first when `PRIVOKE_WAIT_FOR_REGEX` or the request says so, the other layers skipped when it returns
-//! `BLOCK`, and an error in a layer reported as that layer's outcome (which blocks an otherwise ALLOW decision).
+//! `BLOCK`, and an error in a layer reported as that layer's outcome (which blocks an otherwise ALLOW decision). A V3 input
+//! over 512 native tokens is the `unavailable` status instead: the decision is WARN ("Inspection unavailable"), and another
+//! layer's BLOCK wins.
 //!
 //! The semantic layer runs only when the pipeline was given model roots ([`Pipeline::with_semantic`]); without them a
 //! selection that names it is refused by the service, and the supervisor routes it to the Python worker.
@@ -26,6 +28,9 @@ pub enum Status {
     Ok,
     /// The layer failed; its message is the execution's error.
     Error,
+    /// The layer could not inspect this prompt (a V3 input over 512 native tokens). Neither a failure nor a finding:
+    /// the decision is WARN ("inspection unavailable") unless another layer BLOCKs.
+    Unavailable,
     /// The layer was not run because the regex layer returned `BLOCK`.
     Skipped,
 }
@@ -36,6 +41,7 @@ impl Status {
         match self {
             Self::Ok => "ok",
             Self::Error => "error",
+            Self::Unavailable => "unavailable",
             Self::Skipped => "skipped",
         }
     }

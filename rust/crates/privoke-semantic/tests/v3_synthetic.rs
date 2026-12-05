@@ -10,7 +10,7 @@
 mod common;
 
 use common::{Report, check_v3_row, fixtures, read_json};
-use privoke_semantic::{SemanticError, V3Model};
+use privoke_semantic::{LayerOutcome, SemanticError, V3Model, analyse_semantic_layer};
 
 fn model() -> V3Model {
     let dir = fixtures().join("v3_synthetic");
@@ -51,8 +51,20 @@ fn the_thread_count_does_not_change_a_single_bit() {
 #[test]
 fn an_input_over_512_tokens_is_the_python_error() {
     let message = model().tokenize(&"the ".repeat(600)).unwrap_err();
-    assert!(matches!(message, SemanticError::Input(_)));
+    assert!(matches!(message, SemanticError::OverLength(_)));
     assert_eq!(message.to_string(), "V3 input exceeds 512 native WordPiece tokens including special tokens.");
+}
+
+#[test]
+fn the_semantic_layer_reports_an_overlength_input_as_uninspectable() {
+    let model = model();
+    let long = "the ".repeat(600);
+    assert_eq!(
+        analyse_semantic_layer(&model, &long),
+        LayerOutcome::Uninspectable("V3 input exceeds 512 native WordPiece tokens including special tokens.".to_string())
+    );
+    // At or under the limit the layer still classifies.
+    assert!(matches!(analyse_semantic_layer(&model, "my name is john smith"), LayerOutcome::Ok(_)));
 }
 
 #[test]

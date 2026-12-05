@@ -283,14 +283,29 @@ pub async fn replay(runtime: &Runtime, rows: &[serde_json::Value], raw: &(dyn Fn
             }
             continue;
         }
-        let golden_bytes = b64(outcome["ok"].as_str().unwrap());
-        let golden = AnalyzePromptResponse::decode(golden_bytes.as_slice()).unwrap();
+        let mut golden_bytes = b64(outcome["ok"].as_str().unwrap());
+        let mut golden = AnalyzePromptResponse::decode(golden_bytes.as_slice()).unwrap();
+        // Rows the oracle answered with an error (counted before the policy rewrite below).
+        let oracle_error = !golden.error.is_empty();
+        // The oracle predates the over-length policy: it blocked a V3 input over 512 native tokens as a layer error. The
+        // product now answers WARN, "Inspection unavailable", layer status `unavailable`, no error and no length-only BLOCK.
+        // Everything else of such a row (identity metadata, classification, request id) must still be identical.
+        const OVER_LENGTH: &str = "V3 input exceeds 512 native WordPiece tokens including special tokens.";
+        if golden.layers.len() == 1 && golden.layers[0].status == "error" && golden.layers[0].error == OVER_LENGTH {
+            golden.action = "WARN".to_string();
+            golden.allowed = true;
+            golden.reason = format!("Inspection unavailable: {OVER_LENGTH}");
+            golden.error = String::new();
+            golden.metadata.insert("inspection_unavailable".to_string(), format!("semantic: {OVER_LENGTH}"));
+            golden.layers[0].status = "unavailable".to_string();
+            golden_bytes = golden.encode_to_vec();
+        }
         let Ok(mut response) = mine else {
             report.failures.push(format!("{id}: Rust aborted, Python answered"));
             continue;
         };
         response.elapsed_ms = 0.0;
-        report.error_rows += usize::from(!golden.error.is_empty());
+        report.error_rows += usize::from(oracle_error);
         report.finding_rows += usize::from(golden.evidence.is_some());
         if response.encode_to_vec() == golden_bytes {
             report.wire_equal += 1;

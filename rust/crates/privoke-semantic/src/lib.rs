@@ -10,6 +10,14 @@
 //!   OpenAI-compatible classifier client (stage 16), which implements the same [`SemanticClassifier`] trait over `reqwest`
 //!   with rustls. Without the feature the crate links no HTTP stack; the prompt and response code stay (they are pure).
 //!
+//! # Over-length V3 input
+//!
+//! The V3 encoder's native context is 512 WordPiece tokens including special tokens. A longer input is never truncated and
+//! never classified in windows: [`V3Model::tokenize`] returns [`SemanticError::OverLength`], and the layer reports it as
+//! [`LayerOutcome::Uninspectable`]. The runtimes turn that into a WARN decision whose reason starts with "Inspection
+//! unavailable" (the prompt is still sent) unless another active layer returns BLOCK, which wins. It is neither an ALLOW nor
+//! a length-only BLOCK. The pretrained contextual model keeps its own context-length error.
+//!
 //! # Backend
 //!
 //! The numeric kernels are the dependency-free reference backend in [`math`]: float32 weights, float64 activations,

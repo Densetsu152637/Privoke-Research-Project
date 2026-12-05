@@ -271,6 +271,14 @@ impl SemanticLayer {
                 identity.extend(loaded.context_identity.clone());
                 LayerExecution { layer: Layer::Semantic, status: Status::Ok, results, error: None, identity: Some(identity), gate: None }
             }
+            LayerOutcome::Uninspectable(message) => LayerExecution {
+                layer: Layer::Semantic,
+                status: Status::Unavailable,
+                results: Vec::new(),
+                error: Some(message),
+                identity: None,
+                gate: None,
+            },
             // A pretrained contextual model that was loaded names itself even when it could not classify the prompt.
             LayerOutcome::Error(message) => failed(message, (!loaded.context_identity.is_empty()).then(|| loaded.context_identity.clone())),
         }
@@ -320,6 +328,18 @@ impl SemanticLayer {
         let adapter = Adapter { model: &loaded, metadata: RefCell::new(BTreeMap::new()) };
         let results = match analyse_semantic_layer(&adapter, text) {
             LayerOutcome::Ok(hits) => findings(hits, &adapter.metadata.into_inner()),
+            LayerOutcome::Uninspectable(message) => {
+                // The gate never ran; the over-length input is not an error.
+                trace.error = Some(message.clone());
+                return LayerExecution {
+                    layer: Layer::Semantic,
+                    status: Status::Unavailable,
+                    results: Vec::new(),
+                    error: Some(message),
+                    identity: None,
+                    gate: Some(trace),
+                };
+            }
             LayerOutcome::Error(message) => {
                 trace.error = Some(message.clone());
                 return failed(trace, message, Vec::new());

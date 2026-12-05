@@ -90,7 +90,7 @@ fn findings_become_layer_hits_with_spans_in_the_original_prompt() {
             assert_eq!(hits[0].span, Some((start, start + 9)));
             assert_eq!(hits[0].confidence, 0.8);
         }
-        LayerOutcome::Error(error) => panic!("{error}"),
+        LayerOutcome::Error(error) | LayerOutcome::Uninspectable(error) => panic!("{error}"),
     }
 }
 

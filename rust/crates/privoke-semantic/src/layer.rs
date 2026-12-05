@@ -47,6 +47,9 @@ pub struct LayerHit {
 pub enum LayerOutcome {
     /// Status `ok`.
     Ok(Vec<LayerHit>),
+    /// The model cannot inspect the prompt because it exceeds the V3 context (512 native tokens). Not an error and not a
+    /// finding: the runtime answers WARN ("inspection unavailable") unless another layer BLOCKs.
+    Uninspectable(String),
     /// Status `error`, with `str(exception)` of the failure.
     Error(String),
 }
@@ -59,6 +62,7 @@ pub fn analyse_semantic_layer(model: &impl SemanticClassifier, text: &str) -> La
     };
     let findings = match model.classify(normalised.text()) {
         Ok(findings) => findings,
+        Err(SemanticError::OverLength(message)) => return LayerOutcome::Uninspectable(message),
         Err(error) => return LayerOutcome::Error(error.to_string()),
     };
     let hits = findings
@@ -99,6 +103,7 @@ mod tests {
                         ..f.clone()
                     })
                     .collect()),
+                Err(message) if message.starts_with("over:") => Err(SemanticError::OverLength(message.clone())),
                 Err(message) => Err(SemanticError::Input(message.clone())),
             }
         }
@@ -128,6 +133,11 @@ mod tests {
         let LayerOutcome::Ok(hits) = analyse_semantic_layer(&Fixed(Ok(vec![finding()])), "") else { panic!("expected findings") };
         assert_eq!(hits[0].span, None);
         assert_eq!(hits[0].text, "");
+    }
+
+    #[test]
+    fn an_overlength_input_is_uninspectable_not_an_error() {
+        assert_eq!(analyse_semantic_layer(&Fixed(Err("over: too long".into())), "x"), LayerOutcome::Uninspectable("over: too long".into()));
     }
 
     #[test]
