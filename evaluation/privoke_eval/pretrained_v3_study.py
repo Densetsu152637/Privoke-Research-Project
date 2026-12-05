@@ -152,11 +152,16 @@ def start(cell, *, output=None, roles=("checkpoint", "runtime", "fuzzer"), readi
     exclusive(output / "readiness.json", canonical(results))
     return results
 
-def assert_semantic(response, model, snapshot, manifest=None, *, allow_error=False):
+def assert_semantic(response, model, snapshot, manifest=None, *, allow_error=False, allow_unavailable=False):
     if len(response.layers) != 1 or response.layers[0].layer != 4:
         raise ValueError("Actual sole successful semantic execution required.")
     layer = response.layers[0]
-    failed = bool(response.error or layer.error or layer.status != "ok")
+    # Over-length V3 input (user decision, 6 Dec 2026): WARN with layer status "unavailable", an error text on the
+    # layer only and an empty top-level error. Counted separately from errors by the scorer.
+    if layer.status == "unavailable":
+        if not allow_unavailable or response.error or not layer.error or response.action != "WARN":
+            raise ValueError("Unexpected unavailable semantic execution.")
+    failed = bool(response.error or layer.error or layer.status != "ok") and layer.status != "unavailable"
     if failed and (not allow_error or layer.status != "error" or not (response.error or layer.error)):
         raise ValueError("Actual successful semantic execution required; error execution is inconsistent.")
     expected_fields = {"model_id": model, "model_version": snapshot, "artifact_checksum": snapshot}

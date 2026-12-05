@@ -100,8 +100,9 @@ def assert_executed_layers(layers: list[dict], expected_checksum: str | None = N
     """Assert a response carries exactly regex, ner, semantic in order and return their statuses.
 
     ``layers`` is a list of ``{"layer": name, "status": s, "error": e}``. A layer may be ``ok``,
-    ``skipped`` (only after regex returned BLOCK, the product's regex-first order) or ``error``
-    (kept as a recorded outcome: the runtime then fails closed). Any other shape is an assertion
+    ``skipped`` (only after regex returned BLOCK, the product's regex-first order), ``error``
+    (kept as a recorded outcome: the runtime then fails closed) or ``unavailable`` (an over-512-token V3 input: the
+    runtime answers WARN, counted separately from errors). Any other shape is an assertion
     failure. When the semantic layer ran, its admitted model identity must match.
     """
     names = [item["layer"] for item in layers]
@@ -109,7 +110,7 @@ def assert_executed_layers(layers: list[dict], expected_checksum: str | None = N
         raise LayerAssertionError(f"executed layers {names} differ from the requested {list(LAYERS)}")
     statuses = {item["layer"]: item["status"] for item in layers}
     for name, status in statuses.items():
-        if status not in ("ok", "skipped", "error"):
+        if status not in ("ok", "skipped", "error", "unavailable"):
             raise LayerAssertionError(f"layer {name} has status {status!r}")
     if statuses["regex"] != "ok":
         raise LayerAssertionError("regex layer did not run")
@@ -133,8 +134,9 @@ def score_record(vid: str, response: dict, expected_checksum: str | None) -> dic
     per_layer = layer_actions(layers)
     detect = max(per_layer.values(), key=RANK.get)
     errored = [name for name, status in statuses.items() if status == "error"]
+    unavailable = [name for name, status in statuses.items() if status == "unavailable"]
     return {"vid": vid, "action": response["action"], "detect_action": detect, "layer_status": statuses,
-            "layer_action": per_layer, "errored": errored, "failed_closed": bool(errored) and detect == "ALLOW"
+            "layer_action": per_layer, "errored": errored, "unavailable": unavailable, "failed_closed": bool(errored) and detect == "ALLOW"
             and response["action"] != "ALLOW"}
 
 

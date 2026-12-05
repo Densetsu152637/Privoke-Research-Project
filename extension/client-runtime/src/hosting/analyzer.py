@@ -11,6 +11,7 @@ from ..classification import (
     initialise_unpacked,
 )
 from ..classification.classification_policy import strongest_visibility
+from ..v3.limits import INSPECTION_UNAVAILABLE
 from ..pipeline import (
     PipelineAnalysis,
     SemanticPresenceGateRequest,
@@ -39,6 +40,15 @@ class PromptAnalysis:
             if self.action == PriVokeAction.BLOCK:
                 response["reason"] = "PriVoke could not complete analysis safely."
             response["errors"] = list(self.execution.errors)
+        if self.execution.unavailable:
+            # Contract (HTTP JSON and gRPC alike): top-level error stays empty, the layer status is "unavailable",
+            # metadata["inspection_unavailable"] = "<layer>: <layer error>" (joined by "; "), and, with no finding,
+            # the reason is "Inspection unavailable: <layer>: <layer error>".
+            unavailable = "; ".join(self.execution.unavailable)
+            response["unavailable"] = list(self.execution.unavailable)
+            response["metadata"] = {**(response.get("metadata") or {}), "inspection_unavailable": unavailable}
+            if self.action == PriVokeAction.WARN and self.result is None:
+                response["reason"] = f"{INSPECTION_UNAVAILABLE}: {unavailable}"
         return response
 
 

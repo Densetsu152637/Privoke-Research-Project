@@ -204,11 +204,38 @@ The research runtime below remains a separate route.
 The [v3 study runtime](../pretrained-v3-study.md) is an isolated Python server
 using existing `AnalyzePrompt` messages with explicit `privoke-v3-{efficient,balanced,quality}`
 IDs and exactly `layers=[4]`. Consumers verify actual successful semantic execution
-and checkpoint/backbone/tokenizer identities, including clean responses. Native
-uncased WordPiece inputs have a 512-token total bound; overlength inputs fail
-without truncation. The adapter reuses production classification/action and masking
-helpers. This experimental route does not establish browser/native streaming
-integration or alter the ordinary backend configuration below.
+and checkpoint/backbone/tokenizer identities, including clean responses. The adapter
+reuses production classification/action and masking helpers. This experimental route
+does not establish browser/native streaming integration or alter the ordinary backend
+configuration below.
+
+### V3 inputs above 512 WordPiece tokens
+
+Every V3 inference path (the product semantic layer, this study runtime, guard
+assessment) calls `PretrainedV3.predictions` in `src/v3/model.py`. The encoder has
+512 positions, `[CLS]` and `[SEP]` included, so one window holds 510 content
+WordPieces of the normalized, uncased text.
+
+- An input of at most 512 tokens takes the single-window path unchanged.
+- **Policy (user decision, 6 Dec 2026: "keep it warn to scan if the semantic layer is on").** An input
+  above 512 tokens is not read, truncated or windowed. `PretrainedV3` raises
+  `InputTooLongError` (`src/v3/limits.py`) before any forward pass, and the
+  pipeline (`src/pipeline.py`) records the semantic layer with its own status `unavailable` instead of
+  `error`. When no other layer found anything, the decision is WARN. Length alone yields neither ALLOW nor
+  BLOCK. The layer `error` field holds the constant `OVER_LENGTH_MESSAGE` from `src/v3/limits.py`, identical in
+  the Rust runtimes and free of any token count. A BLOCK from any other layer still wins, and any other semantic failure keeps status `error` and its
+  fail-closed BLOCK. Transports: HTTP JSON and gRPC both carry layer status `unavailable` with the layer error text, an empty
+  top-level `error`, `allowed` true, the reason "Inspection unavailable: semantic: <layer error text>" (only when no
+  finding decided the WARN) and metadata `inspection_unavailable` = "semantic: <layer error text>". The HTTP JSON
+  response also lists the same strings under `unavailable`; gRPC has no such field. The isolated V3 study server
+  (`services/pretrained-v3`) answers the same way for a single semantic layer. The
+  extension (`extension/src/interception-failure.js`) shows its documented WARN "inspection unavailable" with a
+  length-specific reason and still sends the prompt; this holds when semantic is the only selected layer and in
+  the product configuration alike.
+- `forward`/`tokenize` (training and fitting) are single-window too and refuse inputs above 512 tokens with the
+  same `InputTooLongError`.
+- Reading longer inputs as overlapping windows is not part of this policy; it exists only as an experiment
+  on a separate branch.
 
 ## Live Semantic Backend Config
 

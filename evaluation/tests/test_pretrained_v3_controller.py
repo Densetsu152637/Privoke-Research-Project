@@ -121,6 +121,17 @@ class ScoringTests(unittest.TestCase):
             classification=study.runtime_pb2.RuntimeClassification(sensitivity="S0", visibility="P0", packed=4),
             layers=[study.runtime_pb2.RuntimeLayerExecution(layer=4, status="error" if error else "ok", error="overlength" if error else "")])
 
+    def test_over_length_unavailable_is_accepted_only_when_allowed(self):
+        manifest = self.manifest()
+        response = self.response()
+        response.action = "WARN"
+        response.layers[0].status = "unavailable"
+        response.layers[0].error = "V3 input exceeds 512 native WordPiece tokens including special tokens."
+        study.assert_semantic(response, manifest["model_id"], "1" * 64, manifest, allow_error=True, allow_unavailable=True)
+        with self.assertRaises(ValueError): study.assert_semantic(response, manifest["model_id"], "1" * 64, manifest, allow_error=True)
+        response.error = "set"
+        with self.assertRaises(ValueError): study.assert_semantic(response, manifest["model_id"], "1" * 64, manifest, allow_error=True, allow_unavailable=True)
+
     def test_identity_and_actual_layer_are_mandatory_including_errors(self):
         manifest = self.manifest()
         response = self.response(error=True)
