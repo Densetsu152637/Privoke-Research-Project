@@ -16,8 +16,11 @@ from privoke_model.v3_contract import LABELS
 from src.classification import (Category, ClassificationResult, PriVokeAction, Sensitivity, Visibility,
                                 initialise_unpacked)
 from src.v3 import model as v3
-from src.v3.model import (MAX_WINDOWS, MODEL_MAX_TOKENS, WINDOW_CONTENT_TOKENS, WINDOW_OVERLAP_TOKENS,
-                          WINDOW_STRIDE_TOKENS, PretrainedV3, merge_window_predictions, window_starts)
+from src.v3.model import (DEFAULT_WINDOW_GEOMETRY, MAX_WINDOWS, MODEL_MAX_TOKENS, SINGLE_WINDOW_CONTENT_TOKENS,
+                          WINDOW_CONTENT_TOKENS, WINDOW_OVERLAP_TOKENS, WINDOW_STRIDE_TOKENS, WINDOW_TOKEN_BUDGET,
+                          PretrainedV3, WindowGeometry, merge_window_predictions, set_window_geometry, window_starts)
+
+SHORTER = (WindowGeometry.for_budget(254, 64), WindowGeometry.for_budget(126, 32))
 
 VOCAB = ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]", "hello", "world", "alice", "lives", "in", "paris"]
 CONFIG = {"vocab_size": len(VOCAB), "hidden_size": 8, "num_hidden_layers": 1, "num_attention_heads": 2,
@@ -96,6 +99,46 @@ class WindowGeometryTests(unittest.TestCase):
         largest = WINDOW_CONTENT_TOKENS + (MAX_WINDOWS - 1) * WINDOW_STRIDE_TOKENS
         self.assertEqual(len(window_starts(largest)), MAX_WINDOWS)
         self.assertEqual(len(window_starts(largest + 1)), MAX_WINDOWS + 1)
+
+    def test_default_geometry_is_the_documented_constants(self):
+        self.assertEqual(DEFAULT_WINDOW_GEOMETRY, WindowGeometry(510, 128, 64))
+        self.assertEqual(v3.window_geometry(), DEFAULT_WINDOW_GEOMETRY)
+        self.assertEqual(WINDOW_TOKEN_BUDGET, 24_576)
+        self.assertEqual(DEFAULT_WINDOW_GEOMETRY.batch, 8)
+        self.assertEqual(WindowGeometry.for_budget(510, 128), DEFAULT_WINDOW_GEOMETRY)
+
+    def test_shorter_geometries_keep_the_token_budget(self):
+        self.assertEqual([(g.content_tokens, g.overlap_tokens, g.max_windows) for g in SHORTER],
+                         [(254, 64, 130), (126, 32, 262)])
+        for geometry in SHORTER:
+            with self.subTest(geometry=geometry):
+                self.assertGreaterEqual(geometry.token_budget, WINDOW_TOKEN_BUDGET)
+                smaller = WindowGeometry(geometry.content_tokens, geometry.overlap_tokens, geometry.max_windows - 1)
+                self.assertLess(smaller.token_budget, WINDOW_TOKEN_BUDGET)
+                self.assertEqual(len(window_starts(geometry.token_budget, geometry)), geometry.max_windows)
+
+    def test_invalid_geometries_are_refused(self):
+        for args in ((0, 0, 1), (511, 128, 64), (126, 126, 10), (126, -1, 10), (126, 32, 0)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                WindowGeometry(*args)
+        with self.assertRaises(TypeError):
+            set_window_geometry((126, 32, 262))
+
+    def test_shorter_windows_apply_only_above_one_window(self):
+        for geometry in SHORTER:
+            span = geometry.overlap_tokens + 1
+            with self.subTest(geometry=geometry):
+                self.assertEqual(window_starts(SINGLE_WINDOW_CONTENT_TOKENS, geometry), [0])
+                self.assertEqual(window_starts(1, geometry), [0])
+                for n in (511, 600, 1000, 1631, 4000):
+                    starts = window_starts(n, geometry)
+                    self.assertEqual(starts[0], 0)
+                    self.assertEqual(starts[-1] + geometry.content_tokens, n)
+                    for a, b in zip(starts, starts[1:]):
+                        self.assertGreaterEqual(a + geometry.content_tokens - b, geometry.overlap_tokens)
+                    for first in range(0, n - span + 1, 5):
+                        self.assertTrue(any(s <= first and first + span <= s + geometry.content_tokens
+                                            for s in starts))
 
 
 class AggregationTests(unittest.TestCase):
@@ -194,13 +237,35 @@ class ModelWindowTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cap of 64"):
             self.model.predictions(["hello " * (largest + 1)])
 
-    def expected(self, text):
+    def test_geometry_override_windows_long_inputs_and_leaves_short_inputs_bit_identical(self):
+        short = ["", "hello", words(300, 2), words(WINDOW_CONTENT_TOKENS, 4)]
+        long = [words(WINDOW_CONTENT_TOKENS + 1, 5), words(900, 900), words(1631, 1631)]
+        for geometry in SHORTER:
+            previous = set_window_geometry(geometry)
+            try:
+                with self.subTest(geometry=geometry):
+                    self.assertEqual(packed(self.model.predictions(short)), packed(legacy_predictions(self.model, short)))
+                    for text in short:
+                        self.assertEqual(self.model.window_count(text), 1)
+                    for text in long:
+                        ids = self.model.content_ids(text)
+                        self.assertEqual(self.model.window_count(text), len(window_starts(len(ids), geometry)))
+                        self.assertEqual(tuple(self.model.window_ids(ids).shape[1:]), (geometry.content_tokens + 2,))
+                        self.assertEqual(packed(self.model.predictions([text])), [self.expected(text, geometry)])
+                    largest = geometry.token_budget
+                    with self.assertLogs(v3.LOGGER, "WARNING"),                             self.assertRaisesRegex(ValueError, f"cap of {geometry.max_windows}"):
+                        self.model.window_ids([5] * (largest + 1))
+            finally:
+                set_window_geometry(previous)
+        self.assertEqual(v3.window_geometry(), DEFAULT_WINDOW_GEOMETRY)
+
+    def expected(self, text, geometry=DEFAULT_WINDOW_GEOMETRY):
         """Each window scored alone through the encoder, merged by the documented rule."""
         ids = self.model.content_ids(text)
         rows = []
         with torch.no_grad():
-            for start in window_starts(len(ids)):
-                window = torch.tensor([[2] + ids[start:start + WINDOW_CONTENT_TOKENS] + [3]])
+            for start in window_starts(len(ids), geometry):
+                window = torch.tensor([[2] + ids[start:start + geometry.content_tokens] + [3]])
                 pooled = self.model.encoder(input_ids=window).pooler_output
                 rows.extend(self.model.classify_logits(self.model.heads_of(pooled)))
         classification, confidence = merge_window_predictions(rows)

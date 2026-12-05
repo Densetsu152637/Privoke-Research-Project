@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+from dataclasses import dataclass
 from pathlib import Path
 import torch
 from torch import nn
@@ -17,10 +18,13 @@ from ..detection.preprocessing import normalize_with_offsets
 LOGGER = logging.getLogger(__name__)
 
 # Input geometry. The encoder has 512 positions, [CLS] and [SEP] included, so one window holds 510 content
-# WordPieces. Longer inputs are read as overlapping windows of that size (window_starts) instead of refused.
+# WordPieces. Inputs of at most that many content tokens always take the single-window path; longer inputs are
+# read as overlapping windows (window_starts) instead of refused.
 MODEL_MAX_TOKENS = 512
 SPECIAL_TOKENS = 2
-WINDOW_CONTENT_TOKENS = MODEL_MAX_TOKENS - SPECIAL_TOKENS
+SINGLE_WINDOW_CONTENT_TOKENS = MODEL_MAX_TOKENS - SPECIAL_TOKENS
+# Default long-input window: a full 510 content tokens.
+WINDOW_CONTENT_TOKENS = SINGLE_WINDOW_CONTENT_TOKENS
 # 128 shared tokens, a quarter of a window: any run of up to WINDOW_OVERLAP_TOKENS + 1 content tokens lies whole
 # inside one window, so a sentence-scale identifier with its local context is never seen only cut in two. The
 # cost is about WINDOW_CONTENT_TOKENS / WINDOW_STRIDE_TOKENS (1.34x) encoder work per token of long input.
@@ -30,21 +34,83 @@ WINDOW_STRIDE_TOKENS = WINDOW_CONTENT_TOKENS - WINDOW_OVERLAP_TOKENS
 # of 20,000 characters at one WordPiece per character. A longer input is refused (PretrainedV3.window_ids): the
 # semantic layer then reports an error, which the runtime treats as a failed layer (fail closed in process).
 MAX_WINDOWS = 64
-# Windows per encoder call; bounds peak activation memory for long inputs.
+WINDOW_TOKEN_BUDGET = WINDOW_CONTENT_TOKENS + (MAX_WINDOWS - 1) * WINDOW_STRIDE_TOKENS
+# Windows of the default size per encoder call; bounds peak activation memory for long inputs.
 WINDOW_BATCH = 8
 
 
-def window_starts(content_tokens):
+@dataclass(frozen=True)
+class WindowGeometry:
+    """Window size, overlap and cap for inputs above one window; the single-window path never uses it."""
+
+    content_tokens: int = WINDOW_CONTENT_TOKENS
+    overlap_tokens: int = WINDOW_OVERLAP_TOKENS
+    max_windows: int = MAX_WINDOWS
+
+    def __post_init__(self):
+        if not 0 < self.content_tokens <= SINGLE_WINDOW_CONTENT_TOKENS:
+            raise ValueError("Window content must be 1..510 tokens.")
+        if not 0 <= self.overlap_tokens < self.content_tokens:
+            raise ValueError("Window overlap must be shorter than the window.")
+        if self.max_windows < 1:
+            raise ValueError("At least one window is required.")
+
+    @property
+    def stride_tokens(self):
+        return self.content_tokens - self.overlap_tokens
+
+    @property
+    def batch(self):
+        """Windows per encoder call: about WINDOW_BATCH default windows' worth of tokens."""
+        return max(1, WINDOW_BATCH * WINDOW_CONTENT_TOKENS // self.content_tokens)
+
+    @property
+    def token_budget(self):
+        """Content tokens covered by max_windows windows; longer inputs are refused."""
+        return self.content_tokens + (self.max_windows - 1) * self.stride_tokens
+
+    @classmethod
+    def for_budget(cls, content_tokens, overlap_tokens, budget=WINDOW_TOKEN_BUDGET):
+        """The smallest cap whose windows cover at least ``budget`` content tokens."""
+        stride = content_tokens - overlap_tokens
+        if stride <= 0:
+            raise ValueError("Window overlap must be shorter than the window.")
+        return cls(content_tokens, overlap_tokens, 1 + max(0, -(-(budget - content_tokens) // stride)))
+
+
+DEFAULT_WINDOW_GEOMETRY = WindowGeometry()
+_window_geometry = DEFAULT_WINDOW_GEOMETRY
+
+
+def window_geometry():
+    return _window_geometry
+
+
+def set_window_geometry(geometry):
+    """Experiment and test override of the long-input window geometry; returns the previous one.
+
+    The product default is DEFAULT_WINDOW_GEOMETRY; nothing in the runtime calls this.
+    """
+    global _window_geometry
+    if not isinstance(geometry, WindowGeometry):
+        raise TypeError("A WindowGeometry is required.")
+    previous, _window_geometry = _window_geometry, geometry
+    return previous
+
+
+def window_starts(content_tokens, geometry=None):
     """Content-token offsets of the windows covering ``content_tokens`` tokens.
 
-    One window at 0 when the input fits. Otherwise a window every WINDOW_STRIDE_TOKENS, and the last window ends
-    exactly at the end of the input, so consecutive windows share at least WINDOW_OVERLAP_TOKENS tokens and every
-    window is a full WINDOW_CONTENT_TOKENS long.
+    One window at 0 when the input fits the single-window path (at most 510 content tokens), whatever the
+    geometry. Otherwise a window every ``stride_tokens``, and the last window ends exactly at the end of the
+    input, so consecutive windows share at least ``overlap_tokens`` tokens and every window is a full
+    ``content_tokens`` long.
     """
-    if content_tokens <= WINDOW_CONTENT_TOKENS:
+    if content_tokens <= SINGLE_WINDOW_CONTENT_TOKENS:
         return [0]
-    last = content_tokens - WINDOW_CONTENT_TOKENS
-    return list(range(0, last, WINDOW_STRIDE_TOKENS)) + [last]
+    geometry = geometry or _window_geometry
+    last = content_tokens - geometry.content_tokens
+    return list(range(0, last, geometry.stride_tokens)) + [last]
 
 
 def merge_window_predictions(rows):
@@ -143,17 +209,18 @@ class PretrainedV3(nn.Module):
     def window_count(self, text):
         return len(window_starts(len(self.content_ids(text))))
 
-    def window_ids(self, ids):
-        """[CLS] + window + [SEP] rows for content ``ids``; more than MAX_WINDOWS windows is refused."""
-        starts = window_starts(len(ids))
-        if len(starts) > MAX_WINDOWS:
+    def window_ids(self, ids, geometry=None):
+        """[CLS] + window + [SEP] rows for content ``ids``; more than the geometry's max_windows is refused."""
+        geometry = geometry or _window_geometry
+        starts = window_starts(len(ids), geometry)
+        if len(starts) > geometry.max_windows:
             message = (f"V3 input of {len(ids) + SPECIAL_TOKENS} WordPiece tokens needs {len(starts)} windows, "
-                       f"above the cap of {MAX_WINDOWS}.")
+                       f"above the cap of {geometry.max_windows}.")
             LOGGER.warning(message)
             raise ValueError(message)
         cls, sep = self.tokenizer.cls_token_id, self.tokenizer.sep_token_id
-        return torch.tensor([[cls] + ids[start:start + WINDOW_CONTENT_TOKENS] + [sep] for start in starts],
-                            dtype=torch.long)
+        size = geometry.content_tokens if len(starts) > 1 else SINGLE_WINDOW_CONTENT_TOKENS
+        return torch.tensor([[cls] + ids[start:start + size] + [sep] for start in starts], dtype=torch.long)
 
     @staticmethod
     def classify_logits(logits):
@@ -171,10 +238,11 @@ class PretrainedV3(nn.Module):
         return result
 
     def windowed_prediction(self, ids):
-        rows = self.window_ids(ids)
+        geometry = _window_geometry
+        rows = self.window_ids(ids, geometry)
         per_window = []
-        for offset in range(0, len(rows), WINDOW_BATCH):
-            batch = rows[offset:offset + WINDOW_BATCH].to(self.device_name)
+        for offset in range(0, len(rows), geometry.batch):
+            batch = rows[offset:offset + geometry.batch].to(self.device_name)
             pooled = self.encoder(input_ids=batch, attention_mask=torch.ones_like(batch),
                                   token_type_ids=torch.zeros_like(batch)).pooler_output
             per_window.extend(self.classify_logits(self.heads_of(pooled)))
@@ -189,7 +257,7 @@ class PretrainedV3(nn.Module):
         """
         texts = list(texts)
         ids = [self.content_ids(text) for text in texts]
-        short = [i for i, row in enumerate(ids) if len(row) <= WINDOW_CONTENT_TOKENS]
+        short = [i for i, row in enumerate(ids) if len(row) <= SINGLE_WINDOW_CONTENT_TOKENS]
         result = [None] * len(texts)
         with torch.no_grad():
             if short:

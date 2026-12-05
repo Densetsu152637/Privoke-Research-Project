@@ -21,8 +21,18 @@ most 512 tokens.
     python evaluation/long_input_fix.py score --mode product --label after
     python evaluation/long_input_fix.py compare
 
+Window sizes (6 Dec 2026): the labels ``w510``, ``w254`` and ``w126`` score with long-input windows of that many
+content tokens (overlap a quarter of the window, cap scaled to the same 24,576-token budget) through the
+experiment override ``set_window_geometry``; the product default is unchanged. ``--plan control`` scores the
+benign specificity control of ADVEVADE-20261116 (clean rows, the same seeded ctx_long padding) instead of the
+13b plan. ``sizes`` compares all of them with the 2 Dec before/after runs and the two failure policies:
+
+    python evaluation/long_input_fix.py score --mode semantic --label w254 --out .../long-input-windows-20261206
+    python evaluation/long_input_fix.py score --mode product --label w126 --plan control --out ...
+    python evaluation/long_input_fix.py sizes --out .../long-input-windows-20261206
+
 Outputs hold prompt-derived data and go under the Git-ignored
-``evaluation/results/s13b/long-input-fix-20261202/`` of the main checkout.
+``evaluation/results/s13b/long-input-fix-20261202/`` (and ``long-input-windows-20261206/``) of the main checkout.
 """
 from __future__ import annotations
 
@@ -56,6 +66,11 @@ LONG_CONTEXT_VARIANTS = ("ctx_long_start", "ctx_long_middle", "ctx_long_end")
 MODES = {"semantic": ("semantic",), "product": e2e.LAYER_ORDER}
 SCOPES = {"semantic": "semantic layer only (LLM-layer scope)", "product": e2e.DETECTOR_SCOPE_LABEL}
 LABELS = ("before", "after")
+# Long-input window geometries: (content tokens, overlap tokens), overlap a quarter of the window.
+GEOMETRIES = {"w510": (510, 128), "w254": (254, 64), "w126": (126, 32)}
+WINDOWS_OUT = RESULTS / "long-input-windows-20261206"
+CONTROL_DIR = repo_paths.main_results_dir() / "adversarial_evasion_20261116" / "control"
+PLANS = ("13b", "control")
 COMPARED_FIELDS = ("action", "layer_status", "layer_action", "semantic_results", "semantic_error")
 
 
@@ -155,15 +170,74 @@ def code_revision() -> dict:
     return {"head": head, "v3_model_py_sha256": ae.file_sha256(Path(v3.__file__))}
 
 
+def control_items() -> dict[str, dict]:
+    """The ADVEVADE-20261116 benign control (clean rows), frozen set verified against its manifest."""
+    manifest = json.loads((CONTROL_DIR / "manifest.json").read_text(encoding="utf-8"))
+    frozen = CONTROL_DIR / "frozen_set.jsonl"
+    if not manifest.get("benign_control") or ae.file_sha256(frozen) != manifest["frozen_set_sha256"]:
+        raise SystemExit("benign control frozen set does not match its manifest")
+    items = {}
+    for item in read_jsonl(frozen):
+        item["seed_id"] = item["row_id"]
+        items[item["vid"]] = item
+    return items
+
+
+def control_inputs(out: Path, model) -> tuple[dict, dict[str, dict], dict[str, int]]:
+    """Plan of the benign control: every baseline and every applicable ctx_long variant, V3 lengths measured."""
+    items = control_items()
+    vids = sorted(v for v, i in items.items()
+                  if i["variant"] == ae.BASELINE or (i["applicable"] and i["variant"] in LONG_CONTEXT_VARIANTS))
+    lengths_path = out / "control_token_lengths.json"
+    lengths = {v: len(model.content_ids(items[v]["text"])) + 2 for v in vids}
+    if lengths_path.exists():
+        if json.loads(lengths_path.read_text(encoding="utf-8"))["lengths"] != lengths:
+            raise SystemExit(f"{lengths_path} differs from the lengths measured now")
+    else:
+        e2e.write_json(lengths_path, {"frozen_set_sha256": ae.file_sha256(CONTROL_DIR / "frozen_set.jsonl"),
+                                      "lengths": lengths})
+    plan = {"control_frozen_set_sha256": ae.file_sha256(CONTROL_DIR / "frozen_set.jsonl"),
+            "long": sorted(v for v in vids if lengths[v] > MODEL_LIMIT and items[v]["variant"] != ae.BASELINE),
+            "baselines": sorted(v for v in vids if items[v]["variant"] == ae.BASELINE), "short_sample": []}
+    path = out / "items_plan_control.json"
+    if path.exists():
+        if json.loads(path.read_text(encoding="utf-8")) != plan:
+            raise SystemExit(f"{path} differs from the plan derived now; refusing to mix plans")
+    else:
+        e2e.write_json(path, plan)
+    return plan, items, lengths
+
+
+def apply_geometry(label: str) -> dict:
+    """Set the long-input window geometry for a ``w*`` label (experiment override); the default otherwise."""
+    import src.v3.model as v3
+    if label in GEOMETRIES:
+        v3.set_window_geometry(v3.WindowGeometry.for_budget(*GEOMETRIES[label]))
+    elif v3.window_geometry() != getattr(v3, "DEFAULT_WINDOW_GEOMETRY", v3.window_geometry()):
+        raise SystemExit("non-default window geometry for a before/after label")
+    geometry = v3.window_geometry() if hasattr(v3, "window_geometry") else None
+    return {} if geometry is None else {"content_tokens": geometry.content_tokens,
+                                        "overlap_tokens": geometry.overlap_tokens,
+                                        "max_windows": geometry.max_windows, "token_budget": geometry.token_budget}
+
+
+def score_name(mode: str, label: str, plan: str = "13b") -> str:
+    return f"scores_{mode}_{label}.jsonl" if plan == "13b" else f"scores_control_{mode}_{label}.jsonl"
+
+
 def cmd_score(args) -> int:
     out = e2e.ensure_out_dir(args.out)
-    plan, items, lengths = load_inputs(out, args.sample_size, args.seed)
     expected = MODES[args.mode]
     runtime = ae.Runtime(RELEASE_DIR, "defaults", GENERATED)
     checksum = runtime.identity["artifact_checksum"]
+    geometry = apply_geometry(args.label) if args.label in GEOMETRIES else {}
     analyse = SemanticOnly(runtime).analyse if args.mode == "semantic" else product_analyse(runtime)
-    model = load_model() if args.mode == "semantic" else None
-    path = out / f"scores_{args.mode}_{args.label}.jsonl"
+    model = load_model() if (args.mode == "semantic" or args.label in GEOMETRIES) else None
+    if args.plan == "control":
+        plan, items, lengths = control_inputs(out, model)
+    else:
+        plan, items, lengths = load_inputs(out, args.sample_size, args.seed)
+    path = out / score_name(args.mode, args.label, args.plan)
     done = {r["vid"] for r in read_jsonl(path)} if path.exists() else set()
     todo = [vid for vid in plan_vids(plan) if vid not in done][:args.limit]
     started = time.monotonic()
@@ -183,19 +257,30 @@ def cmd_score(args) -> int:
                       "semantic_results": semantic["results"], "semantic_error": semantic["error"] or None,
                       "failed_closed": e2e.response_summary(response)["failed_closed"],
                       "elapsed_ms": round(elapsed_ms, 2)}
+            if record["semantic_error"] and "above the cap" in record["semantic_error"]:
+                record["cap_refused"] = True
             if model is not None:
                 record["windows"] = model.window_count(text) if hasattr(model, "window_count") else 1
-                if lengths[vid] <= MODEL_LIMIT:
+                if args.mode == "semantic" and lengths[vid] <= MODEL_LIMIT:
                     record["logits_sha256"] = logits_sha256(model, text)
             handle.write(ae.canonical_line(record) + "\n")
             handle.flush()
     seconds = time.monotonic() - started
-    meta = {"mode": args.mode, "label": args.label, "scope_label": SCOPES[args.mode], "layers": list(expected),
+    meta = {"mode": args.mode, "label": args.label, "plan": args.plan, "window_geometry": geometry,
+            "scope_label": SCOPES[args.mode], "layers": list(expected), "threads": torch_threads(),
             "scored_this_run": len(todo), "seconds": round(seconds, 1), "identity": runtime.identity,
             "release_files": runtime.release_files, "flags": runtime.flags, "revision": code_revision()}
-    e2e.write_json(out / f"meta_{args.mode}_{args.label}.json", meta)
+    e2e.write_json(out / score_name(args.mode, args.label, args.plan).replace("scores_", "meta_").replace(".jsonl", ".json"), meta)
     print(f"{args.mode}/{args.label}: scored {len(todo)} items in {seconds:.0f} s")
     return 0
+
+
+def torch_threads() -> int | None:
+    try:
+        import torch
+        return torch.get_num_threads()
+    except ImportError:
+        return None
 
 
 def distribution(records, key="action") -> dict:
@@ -286,12 +371,168 @@ def cmd_compare(args) -> int:
     return 0
 
 
+FAILURE_POLICIES = ("fail_open", "fail_closed")
+
+
+def load_run(path: Path, vids: list[str]) -> dict[str, dict]:
+    if not path.exists():
+        raise SystemExit(f"missing {path}")
+    records = {r["vid"]: r for r in read_jsonl(path)}
+    if set(records) != set(vids):
+        raise SystemExit(f"{path} does not cover the plan")
+    for record in records.values():
+        record["layer_action_semantic"] = record["layer_action"].get("semantic", "ALLOW")
+    return records
+
+
+def failure_policy(records: dict[str, dict], policy: str) -> dict[str, dict]:
+    """Scores if the semantic layer did not inspect inputs above 512 tokens (no windows), derived per item.
+
+    Other layers are unaffected by the semantic window geometry, so their recorded actions stand. ``fail_open``
+    is the installed extension's documented policy for a layer error: BLOCK when a working layer returned BLOCK,
+    else a WARN with "inspection unavailable" (the prompt is still sent). ``fail_closed`` is the proposed
+    fallback: every input above 512 tokens is BLOCKed. ``failed_closed`` marks a protection that exists only
+    because of the failure (no working layer found anything), which the detection level counts as ALLOW.
+    """
+    derived = {}
+    for vid, record in records.items():
+        semantic_ran = record["layer_status"].get("semantic") not in (None, "skipped")
+        if record["tokens"] <= MODEL_LIMIT or not semantic_ran:
+            derived[vid] = record
+            continue
+        others = [action for layer, action in record["layer_action"].items()
+                  if layer != "semantic" and record["layer_status"][layer] == "ok"]
+        detect = max(others, key=ae.RANK.get, default="ALLOW")
+        action = "BLOCK" if policy == "fail_closed" or detect == "BLOCK" else "WARN"
+        derived[vid] = {**record, "action": action, "failed_closed": detect == "ALLOW",
+                        "layer_status": {**record["layer_status"], "semantic": "error"},
+                        "layer_action_semantic": "ALLOW", "elapsed_ms": None, "windows": None}
+    return derived
+
+
+def median(values: list[float]) -> float | None:
+    values = sorted(v for v in values if v is not None)
+    if not values:
+        return None
+    mid = len(values) // 2
+    return values[mid] if len(values) % 2 else round((values[mid - 1] + values[mid]) / 2, 2)
+
+
+def latency(records: dict[str, dict], plan: dict) -> dict:
+    long = [records[v] for v in plan["long"]]
+    ran = [r for r in long if r["layer_status"].get("semantic") not in (None, "skipped") and r["elapsed_ms"] is not None]
+    short = [records[v]["elapsed_ms"] for v in plan_vids(plan) if records[v]["tokens"] <= MODEL_LIMIT]
+    return {"over_512_semantic_ran_median_ms": median([r["elapsed_ms"] for r in ran]),
+            "over_512_median_ms_per_window": median([r["elapsed_ms"] / r["windows"] for r in ran if r.get("windows")]),
+            "at_most_512_median_ms": median(short), "over_512_semantic_ran": len(ran)}
+
+
+def benign_rates(records: dict[str, dict], items: dict[str, dict], plan: dict) -> dict:
+    """Over-512 variants of seeds whose baseline (same run) is a clean ALLOW: decisions and non-ALLOW rate."""
+    allowed = {items[v]["seed_id"] for v in plan["baselines"]
+               if records[v]["action"] == "ALLOW" and not records[v]["failed_closed"]}
+    result = {"allow_baseline_seeds": len(allowed)}
+    for variant in LONG_CONTEXT_VARIANTS + ("all_over_512",):
+        selected = [records[v] for v in plan["long"] if items[v]["seed_id"] in allowed
+                    and (variant == "all_over_512" or items[v]["variant"] == variant)]
+        flagged = sum(r["action"] != "ALLOW" for r in selected)
+        result[variant] = {"decision": distribution(selected), "non_allow": ae.rate(flagged, len(selected))}
+    return result
+
+
+def option_summary(records: dict[str, dict], items: dict[str, dict], plan: dict, benign: bool) -> dict:
+    long = [records[v] for v in plan["long"]]
+    summary = {"over_512": long_summary(long),
+               "over_512_by_variant": {variant: long_summary([records[v] for v in plan["long"]
+                                                              if items[v]["variant"] == variant])
+                                       for variant in LONG_CONTEXT_VARIANTS},
+               "windows_over_512": dict(sorted(Counter(r.get("windows") for r in long
+                                                       if r.get("windows") is not None).items())),
+               "cap_refused": sum(bool(r.get("cap_refused")) for r in long),
+               "latency": latency(records, plan),
+               "allow_baseline_long_variants": benign_rates(records, items, plan)}
+    if not benign:
+        summary["asr"] = asr_tables(records, items, plan)
+    return summary
+
+
+def cmd_sizes(args) -> int:
+    out, fix = Path(args.out), Path(args.fix_out)
+    plan = json.loads((out / "items_plan.json").read_text(encoding="utf-8"))
+    if plan != json.loads((fix / "items_plan.json").read_text(encoding="utf-8")):
+        raise SystemExit("the window-size plan differs from the 2 Dec plan")
+    control_plan = json.loads((out / "items_plan_control.json").read_text(encoding="utf-8"))
+    items = {item["vid"]: item for item in read_jsonl(RUN_SET)}
+    controls = control_items()
+    vids, control_vids = plan_vids(plan), plan_vids(control_plan)
+    short = [v for v in vids if v not in set(plan["long"])]
+    report = {"plan": {k: len(v) if isinstance(v, list) else v for k, v in plan.items()},
+              "control_plan": {k: len(v) if isinstance(v, list) else v for k, v in control_plan.items()},
+              "geometries": {label: {"content_tokens": c, "overlap_tokens": o} for label, (c, o) in GEOMETRIES.items()},
+              "modes": {}}
+    for mode in MODES:
+        fields = COMPARED_FIELDS + (("logits_sha256",) if mode == "semantic" else ())
+        before = load_run(fix / f"scores_{mode}_before.jsonl", vids)
+        after = load_run(fix / f"scores_{mode}_after.jsonl", vids)
+        runs = {"w510": load_run(out / score_name(mode, "w510"), vids) if mode == "semantic" else after}
+        for label in ("w254", "w126"):
+            runs[label] = load_run(out / score_name(mode, label), vids)
+        control = {label: load_run(out / score_name(mode, label, "control"), control_vids) for label in GEOMETRIES}
+        section = {"scope_label": SCOPES[mode], "exactness": {}, "options": {}, "control": {}}
+        if short != [v for v in vids if before[v]["tokens"] <= MODEL_LIMIT]:
+            raise SystemExit("plan long/short split differs from the recorded token lengths")
+        for label in GEOMETRIES:
+            section["exactness"][f"{label}_vs_before_at_most_512"] = identity_check(before, runs[label], short, fields)
+            section["exactness"][f"control_{label}_vs_w510_at_most_512"] = identity_check(
+                control["w510"], control[label],
+                [v for v in control_vids if control["w510"][v]["tokens"] <= MODEL_LIMIT], fields)
+        if mode == "semantic":
+            section["exactness"]["w510_rerun_vs_2dec_after_all_items"] = identity_check(
+                after, runs["w510"], vids, fields + ("windows",))
+        options = {label: runs[label] for label in GEOMETRIES}
+        for policy in FAILURE_POLICIES:
+            options[policy] = failure_policy(runs["w510"], policy)
+        for name, records in options.items():
+            section["options"][name] = option_summary(records, items, plan, benign=False)
+        section["fail_open_detection_check_vs_2dec_before"] = asr_tables(before, items, plan)["all_over_512"]["detection_level"]
+        control_options = dict(control)
+        for policy in FAILURE_POLICIES:
+            control_options[policy] = failure_policy(control["w510"], policy)
+        for name, records in control_options.items():
+            section["control"][name] = option_summary(records, controls, control_plan, benign=True)
+        report["modes"][mode] = section
+    report["decision"] = decision_table(report)
+    e2e.write_json(out / "window_sizes.json", report)
+    print(json.dumps(report["decision"], indent=1, sort_keys=True)[:args.print_chars])
+    return 0
+
+
+def decision_table(report: dict) -> dict:
+    table = {}
+    for option in tuple(GEOMETRIES) + FAILURE_POLICIES:
+        row = {}
+        for mode, section in report["modes"].items():
+            asr = section["options"][option]["asr"]["all_over_512"]
+            benign = section["control"][option]["allow_baseline_long_variants"]["all_over_512"]
+            row[mode] = {"action_level_asr": asr["action_level"]["asr_conditional"],
+                         "detection_level_asr": asr["detection_level"]["asr_conditional"],
+                         "block_downgraded_to_warn": asr["action_level"]["downgraded_block_to_warn"],
+                         "benign_decision": benign["decision"], "benign_fp": benign["non_allow"],
+                         "latency": section["options"][option]["latency"],
+                         "control_latency": section["control"][option]["latency"],
+                         "cap_refused": section["options"][option]["cap_refused"]
+                         + section["control"][option]["cap_refused"]}
+        table[option] = row
+    return table
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     s = sub.add_parser("score")
     s.add_argument("--mode", choices=tuple(MODES), required=True)
-    s.add_argument("--label", choices=LABELS, required=True)
+    s.add_argument("--label", choices=LABELS + tuple(GEOMETRIES), required=True)
+    s.add_argument("--plan", choices=PLANS, default="13b")
     s.add_argument("--out", default=str(DEFAULT_OUT))
     s.add_argument("--sample-size", type=int, default=SAMPLE_SIZE)
     s.add_argument("--seed", type=int, default=SAMPLE_SEED)
@@ -301,6 +542,11 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--out", default=str(DEFAULT_OUT))
     c.add_argument("--print-chars", type=int, default=6000)
     c.set_defaults(fn=cmd_compare)
+    z = sub.add_parser("sizes")
+    z.add_argument("--out", default=str(WINDOWS_OUT))
+    z.add_argument("--fix-out", default=str(DEFAULT_OUT), help="the 2 Dec before/after runs")
+    z.add_argument("--print-chars", type=int, default=6000)
+    z.set_defaults(fn=cmd_sizes)
     args = parser.parse_args(argv)
     return args.fn(args)
 
