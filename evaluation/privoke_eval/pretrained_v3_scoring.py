@@ -128,8 +128,11 @@ def score_endpoint(stub, manifest, snapshot, kind, item, output):
                 raise ValueError("Scored response belongs to another request.")
             # Layer or identity violations invalidate the study. Runtime errors retain
             # their requested denominators but can never earn BLOCK correctness.
-            assert_semantic(response, manifest["model_id"], snapshot, manifest, allow_error=True)
-            if response.error or response.layers[0].status != "ok":
+            assert_semantic(response, manifest["model_id"], snapshot, manifest, allow_error=True, allow_unavailable=True)
+            if response.layers[0].status == "unavailable":
+                # Input above 512 tokens: WARN "inspection unavailable", counted apart from errors.
+                record.update(status="unavailable", error=response.layers[0].error, classification=None, action=None)
+            elif response.error or response.layers[0].status != "ok":
                 record.update(status="error", error=response.error or response.layers[0].error, classification=None, action=None)
             else:
                 prediction = Classification(response.classification.packed).to_dict()
@@ -174,13 +177,14 @@ def audit_endpoint_records(manifest, snapshot, kind, item, output):
             response = runtime_pb2.AnalyzePromptResponse.FromString((directory / "response.pb").read_bytes())
             if response.request_id != request.request_id:
                 raise ValueError("Retained response belongs to another request.")
-            assert_semantic(response, manifest["model_id"], snapshot, manifest, allow_error=True)
+            assert_semantic(response, manifest["model_id"], snapshot, manifest, allow_error=True, allow_unavailable=True)
             if record["metadata"] != dict(response.metadata) or record["actual_status"] != response.layers[0].status:
                 raise ValueError("Retained actual execution differs from response bytes.")
+            unavailable = response.layers[0].status == "unavailable"
             failed = bool(response.error or response.layers[0].error or response.layers[0].status != "ok")
-            if record["status"] != ("error" if failed else "ok"):
+            if record["status"] != ("unavailable" if unavailable else "error" if failed else "ok"):
                 raise ValueError("Retained endpoint outcome differs from actual execution.")
-            if not failed and (record["classification"] != Classification(response.classification.packed).to_dict() or record["action"] != response.action):
+            if not failed and not unavailable and (record["classification"] != Classification(response.classification.packed).to_dict() or record["action"] != response.action):
                 raise ValueError("Retained endpoint prediction differs from actual response.")
         records.append(record)
     return records

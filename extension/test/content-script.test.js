@@ -220,3 +220,26 @@ test("mask spans reach the page only with a WARN decision that carries them", as
     assert.equal(Object.hasOwn(other[0], "maskSpans"), false);
   }
 });
+
+test("over-length WARN with a finding keeps the sensitive-prompt title and adds a length note", async () => {
+  const unavailable = { layer: "DETECTION_LAYER_SEMANTIC", status: "unavailable", error: "over-length input", results: [] };
+  const regex = { layer: "DETECTION_LAYER_REGEX", status: "ok", results: [{ action: "WARN" }] };
+  const withFinding = { action: "WARN", reason: "Email address found.", evidence: { action: "WARN", sectionOfText: "private" },
+    layers: [regex, unavailable] };
+  const without = { action: "WARN", layers: [{ ...regex, results: [] }, unavailable] };
+  const rendered = async (response) => {
+    const elements = [];
+    const results = relay(async () => ({ ok: true, response }), workingDocument(elements));
+    await flush();
+    assert.equal(results[0].observation.notice_status, "RENDERED");
+    return elements.map(({ textContent }) => textContent).filter(Boolean);
+  };
+  const found = await rendered(withFinding);
+  assert.ok(found.includes("Sensitive prompt warning"));
+  assert.equal(found.includes("Privacy check unavailable"), false);
+  assert.ok(found.includes("Email address found."));
+  assert.ok(found.some((text) => text.includes("could not read all of this prompt")));
+  const none = await rendered(without);
+  assert.ok(none.includes("Privacy check unavailable"));
+  assert.equal(none.some((text) => text.includes("could not read all of this prompt")), false);
+});

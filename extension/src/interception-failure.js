@@ -26,5 +26,20 @@ export function interceptionResponse(response) {
   const detectedBlock = (typeof response.evidence?.action === "string" && response.evidence.action.toUpperCase() === "BLOCK")
     || layers.some((layer) => layer?.status === "ok" && Array.isArray(layer.results)
       && layer.results.some((result) => typeof result?.action === "string" && result.action.toUpperCase() === "BLOCK"));
-  return action === "BLOCK" && detectedBlock ? { ...response, action } : runtimeFailureResponse();
+  if (action === "BLOCK" && detectedBlock) return { ...response, action };
+  // Over-length input (semantic layer status "unavailable", no other failure): the documented WARN with its own reason.
+  const overLength = !response.error && layers.some((layer) => layer?.status === "unavailable")
+    && !layers.some((layer) => layer?.status === "error");
+  if (overLength) {
+    // A WARN that carries a finding (evidence, masking, reason) keeps the runtime's answer; the notice is added.
+    const hasFinding = Boolean(response.evidence)
+      || layers.some((layer) => layer?.status === "ok" && Array.isArray(layer.results) && layer.results.length > 0);
+    if (action === "WARN" && hasFinding) return { ...response, action, inspectionUnavailable: true };
+    return {
+      action: "WARN",
+      inspectionUnavailable: true,
+      reason: "This prompt is longer than PriVoke's semantic check can read. Your prompt will be sent without a complete privacy check.",
+    };
+  }
+  return runtimeFailureResponse();
 }

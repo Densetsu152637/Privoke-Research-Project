@@ -51,6 +51,57 @@ test("missing, invalid, and detector-error-only responses permit website handoff
   }
 });
 
+test("semantic-layer error on an otherwise-ALLOW answer is the documented fail-open WARN", () => {
+  // docs/runtime/browser-extension.md: the runtime fails closed (BLOCK), the extension forwards with a notice.
+  const response = { action: "BLOCK", error: "semantic: V3 input needs 65 windows, above the cap of 64.", layers: [
+    { layer: "DETECTION_LAYER_REGEX", status: "ok", results: [] },
+    { layer: "DETECTION_LAYER_NER", status: "ok", results: [{ action: "ALLOW" }] },
+    { layer: "DETECTION_LAYER_SEMANTIC", status: "error", error: "V3 input needs 65 windows, above the cap of 64.", results: [] },
+  ] };
+  const answer = interceptionResponse(response);
+  assert.equal(answer.action, "WARN");
+  assert.equal(answer.inspectionUnavailable, true);
+  assert.equal(answer.reason.includes("65 windows"), false);
+  const warned = { ...response, action: "WARN", layers: [
+    { ...response.layers[0], results: [{ action: "WARN" }] }, response.layers[1], response.layers[2],
+  ] };
+  assert.equal(interceptionResponse(warned).action, "WARN");
+  assert.equal(interceptionResponse(warned).inspectionUnavailable, true);
+});
+
+test("over-length semantic input is WARN inspection-unavailable with its own reason, in semantic-only and product layer sets", () => {
+  const unavailable = { layer: "DETECTION_LAYER_SEMANTIC", status: "unavailable", error: "inspection unavailable: V3 input of 900 WordPiece tokens", results: [] };
+  const layerSets = [[unavailable], [{ layer: "DETECTION_LAYER_REGEX", status: "ok", results: [] },
+    { layer: "DETECTION_LAYER_NER", status: "ok", results: [] }, unavailable]];
+  for (const layers of layerSets) {
+    const answer = interceptionResponse({ action: "WARN", layers });
+    assert.equal(answer.action, "WARN");
+    assert.equal(answer.inspectionUnavailable, true);
+    assert.match(answer.reason, /longer than/);
+    assert.equal(answer.reason.includes("900"), false);
+    assert.notEqual(answer.reason, runtimeFailureResponse().reason);
+  }
+  // Another layer's BLOCK wins; an over-length layer next to a real failure uses the generic notice.
+  const block = { layer: "DETECTION_LAYER_REGEX", status: "ok", results: [{ action: "BLOCK" }] };
+  assert.equal(interceptionResponse({ action: "BLOCK", layers: [block, unavailable] }).action, "BLOCK");
+  const failed = { layer: "DETECTION_LAYER_NER", status: "error", error: "boom", results: [] };
+  assert.equal(interceptionResponse({ action: "BLOCK", layers: [failed, unavailable] }).reason, runtimeFailureResponse().reason);
+});
+
+test("over-length WARN that carries a finding keeps the runtime response and adds the notice flag", () => {
+  const unavailable = Object.assign({ results: [], error: "over-length input" }, { status: "unavailable" }, { layer: "DETECTION_LAYER_SEMANTIC" });
+  const regex = { layer: "DETECTION_LAYER_REGEX", status: "ok", results: [{ action: "WARN" }] };
+  const response = { action: "WARN", reason: "Email address found.", masked_text: "contact [EMAIL]", evidence: { action: "WARN" },
+    maskSpans: [[8, 20]], layers: [regex, unavailable] };
+  const answer = interceptionResponse(response);
+  assert.equal(answer.action, "WARN");
+  assert.equal(answer.inspectionUnavailable, true);
+  assert.equal(answer.reason, "Email address found.");
+  assert.equal(answer.masked_text, "contact [EMAIL]");
+  assert.deepEqual(answer.maskSpans, [[8, 20]]);
+  assert.deepEqual(answer.evidence, response.evidence);
+});
+
 test("genuine detector BLOCK survives independent layer failure and aggregate evidence", () => {
   for (const response of [
     { action: "BLOCK" },

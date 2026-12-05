@@ -11,6 +11,14 @@ from safetensors.torch import load_file, save_file
 from privoke_model.v3_contract import LABELS, TIERS, digest, validate_manifest
 from ..classification import (Category, ClassificationResult, Sensitivity, Visibility, initialise_unpacked)
 from ..detection.preprocessing import normalize_with_offsets
+from .limits import InputTooLongError
+
+# The encoder has 512 positions, [CLS] and [SEP] included. An input above that is refused with
+# InputTooLongError (the runtime reports "inspection unavailable", action WARN: user decision of 6 Dec 2026);
+# it is never truncated or windowed.
+MODEL_MAX_TOKENS = 512
+SPECIAL_TOKENS = 2
+SINGLE_WINDOW_CONTENT_TOKENS = MODEL_MAX_TOKENS - SPECIAL_TOKENS
 
 
 def tensor_hash(tensor):
@@ -50,7 +58,7 @@ class PretrainedV3(nn.Module):
                     raise ValueError("Task head shape mismatch.")
                 self.heads[name] = nn.Parameter(value.detach().clone())
         self.tokenizer = BertTokenizerFast(vocab_file=str(vocab), do_lower_case=True,
-                                           model_max_length=512)
+                                           model_max_length=MODEL_MAX_TOKENS)
         self.device_name = device
         self.to(device)
         self.eval()  # Dropout off, autograd independently enabled by training.
@@ -75,15 +83,24 @@ class PretrainedV3(nn.Module):
         normalized = [normalize_with_offsets(text).text for text in texts]
         tokens = self.tokenizer(normalized, padding=True, truncation=False, return_tensors="pt")
         lengths = tokens["attention_mask"].sum(dim=1)
-        if bool((lengths > 512).any()):
-            raise ValueError("V3 input exceeds 512 native WordPiece tokens including special tokens.")
+        if bool((lengths > MODEL_MAX_TOKENS).any()):
+            raise InputTooLongError(int(lengths.max()))
         return {k: v.to(self.device_name) for k, v in tokens.items()}
+
+    def content_ids(self, text):
+        """WordPiece ids of the normalized text without [CLS] and [SEP], as ``tokenize`` reads it."""
+        return self.tokenizer(normalize_with_offsets(text).text, add_special_tokens=False, truncation=False)["input_ids"]
 
     def forward(self, texts):
         pooled = self.encoder(**self.tokenize(texts)).pooler_output
         return {task: pooled @ self.heads[task + "_weight"].T + self.heads[task + "_bias"] for task in LABELS}
 
     def predictions(self, texts):
+        texts = list(texts)
+        # Refuse before any forward pass, whatever the position of the long text in the batch.
+        longest = max((len(self.content_ids(text)) for text in texts), default=0)
+        if longest > SINGLE_WINDOW_CONTENT_TOKENS:
+            raise InputTooLongError(longest + SPECIAL_TOKENS)
         with torch.no_grad():
             logits = self(texts)
             sensitivity = logits["sensitivity"].softmax(-1).cpu()

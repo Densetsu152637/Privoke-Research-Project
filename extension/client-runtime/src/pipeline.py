@@ -7,6 +7,7 @@ from typing import Callable, Iterable, List, Sequence, Tuple
 from .classification import ClassificationResult, PriVokeAction
 from .classification.classification_types import merge_classifications
 from .config import GLOBAL_CONFIG, LLMChoice
+from .v3.limits import UNAVAILABLE_STATUS, InputTooLongError
 from .detection.preprocessing import NormalizedText, normalize_with_offsets
 from privoke_model.scratch_presence import SCRATCH_PRESENCE_MODEL_IDS
 from privoke_model.pretrained_context import PRETRAINED_CONTEXT_MODEL_ID
@@ -84,6 +85,10 @@ class PipelineAnalysis:
         )
         if self.errors and action == PriVokeAction.ALLOW:
             action = PriVokeAction.BLOCK
+        elif self.unavailable and action == PriVokeAction.ALLOW:
+            # Over-length V3 input: inspection unavailable is a WARN, never a silent ALLOW (user decision of
+            # 6 Dec 2026). A BLOCK from any layer, or a failed layer's BLOCK above, still wins.
+            action = PriVokeAction.WARN
         object.__setattr__(self, "result", result)
         object.__setattr__(self, "action", action)
 
@@ -93,6 +98,14 @@ class PipelineAnalysis:
             result
             for layer in self.layers
             for result in layer.results
+        )
+
+    @property
+    def unavailable(self) -> tuple[str, ...]:
+        return tuple(
+            f"{layer.layer}: {layer.error}"
+            for layer in self.layers
+            if layer.status == UNAVAILABLE_STATUS
         )
 
     @property
@@ -266,6 +279,8 @@ def _execute_layer(
             reference_binding.validate_request((layer,), semantic_model_id, semantic_presence_gate)
             model = reference_binding.model
             return LayerExecution(layer, "ok", tuple(model.classify(text)), semantic_model_identity=_semantic_snapshot_identity(model))
+        except InputTooLongError as exc:
+            return LayerExecution(layer, UNAVAILABLE_STATUS, error=_error_message(exc))
         except Exception as exc:
             return LayerExecution(layer, "error", error=_error_message(exc))
     if layer == SEMANTIC_LAYER and semantic_presence_gate is not None:
@@ -287,6 +302,8 @@ def _execute_layer(
                 detector = model.classify
         results = detector(text)
         return LayerExecution(layer, "ok", tuple(results), semantic_model_identity=identity)
+    except InputTooLongError as exc:
+        return LayerExecution(layer, UNAVAILABLE_STATUS, error=_error_message(exc))
     except Exception as exc:
         return LayerExecution(layer, "error", error=_error_message(exc))
 
@@ -331,6 +348,7 @@ def _execute_semantic_with_presence_gate(
         semantic_model = _streamed_model_for_semantic_detector(semantic_detector)
         semantic_results = tuple(semantic_model.classify(text))
     except Exception as exc:
+        unavailable = isinstance(exc, InputTooLongError)
         message = _error_message(exc)
         if "semantic_model" in locals():
             trace = replace(
@@ -342,7 +360,7 @@ def _execute_semantic_with_presence_gate(
             )
         return LayerExecution(
             SEMANTIC_LAYER,
-            "error",
+            UNAVAILABLE_STATUS if unavailable else "error",
             error=message,
             semantic_presence_gate=replace(trace, error=message),
         )
