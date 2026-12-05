@@ -397,8 +397,11 @@ def failure_policy(records: dict[str, dict], policy: str) -> dict[str, dict]:
     derived = {}
     for vid, record in records.items():
         semantic_ran = record["layer_status"].get("semantic") not in (None, "skipped")
-        if record["tokens"] <= MODEL_LIMIT or not semantic_ran:
+        if record["tokens"] <= MODEL_LIMIT:
             derived[vid] = record
+            continue
+        if not semantic_ran:  # regex BLOCKed first; the semantic layer never ran, so no windows either
+            derived[vid] = {**record, "windows": None}
             continue
         others = [action for layer, action in record["layer_action"].items()
                   if layer != "semantic" and record["layer_status"][layer] == "ok"]

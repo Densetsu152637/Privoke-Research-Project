@@ -236,9 +236,15 @@ WordPieces of the normalized, uncased text.
   reached only if normalization expands the text beyond one token per character.
 - `forward`/`tokenize` (training and fitting) remain single-window and still refuse
   inputs above 512 tokens.
+- The window size, overlap and cap form a `WindowGeometry` (default 510/128/64,
+  `DEFAULT_WINDOW_GEOMETRY`). `set_window_geometry` overrides it for experiments and
+  tests only; nothing in the runtime calls it, and the single-window path for inputs of
+  at most 512 tokens ignores it.
 
 The method and before/after measurement are in
-[long-input-fix-20261202](../experiments/long-input-fix-20261202.md).
+[long-input-fix-20261202](../experiments/long-input-fix-20261202.md); shorter windows
+and the failure policies are compared in
+[long-input-windows-sizes-20261206](../experiments/long-input-windows-sizes-20261206.md).
 
 ## Live Semantic Backend Config
 
