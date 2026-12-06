@@ -382,8 +382,9 @@ class FakeEnv:
 class FakeSubGuard:
     """``results`` scripts the quiet probes (pre and post of each sub-block); ``interval`` the whole-sub-block judgement."""
 
-    def __init__(self, results, interval=None):
+    def __init__(self, results, interval=None, gpu_ticks=None):
         self.results, self.interval, self.calls, self.collected = list(results), list(interval or []), 0, []
+        self.gpu_ticks, self.slept, self.enforce = list(gpu_ticks or []), [], True
 
     def _result(self, passed):
         return {"passed": passed, "reasons": [] if passed else ["gpu 90.0% > 15%"], "cpu_pct": 2.0, "cpu_external_pct": 1.0,
@@ -397,11 +398,14 @@ class FakeSubGuard:
     def begin(self):
         pass
 
+    def sleep(self, seconds):
+        self.slept.append(seconds)
+
     def due(self):
-        return False
+        return bool(self.gpu_ticks)
 
     def tick(self):
-        pass
+        return self.gpu_ticks.pop(0) if self.gpu_ticks else None
 
     def collect(self, **options):
         self.collected.append(options)
@@ -421,13 +425,12 @@ class ExecuteBlockTests(unittest.TestCase):
         self.assertEqual(len(record["probes"]), 6)  # pre, interval, post per interface
         self.assertEqual([s["prompt_id"] for s in samples[:4]], ovh.prompt_order(7, "chrome", "A1", 1, "i1", [p["id"] for p in self.PROMPTS]))
 
-    def test_the_interval_is_judged_per_subblock_and_gpu_is_only_diagnostic_for_semantic_arms(self):
+    def test_the_interval_is_judged_per_subblock_and_gpu_is_enforced_in_every_arm(self):
         guard = FakeSubGuard([])
         ovh.execute_block(block("A1"), FakeEnv(), guard, self.PROMPTS, ["i1"], 7, None)
         ovh.execute_block(block("A3"), FakeEnv(entries_for=lambda arm, text: [tap_entry(text, (4,), ("semantic",))]), guard,
                           self.PROMPTS, ["i1"], 7, "good")
-        self.assertEqual(guard.collected, [{"gpu_enforced": True, "subtract_own": True},
-                                           {"gpu_enforced": False, "subtract_own": True}])
+        self.assertEqual(guard.collected, [{"gpu_enforced": True, "subtract_own": True}] * 2)  # GPU is enforced in every arm
 
     def test_a_failed_interval_discards_the_subblock(self):
         env = FakeEnv()
@@ -715,6 +718,74 @@ class IntervalEvidenceTests(unittest.TestCase):
         self.assertEqual(ovh.parse_arms("A4"), ("A4",))
         with self.assertRaises(ovh.OverheadError):
             ovh.parse_arms("A7")
+
+    def test_gpu_is_enforced_on_the_ticks_between_sends_in_every_arm(self):
+        for arm, entries in (("A1", lambda a, t: []), ("A4", lambda a, t: [tap_entry(t)]), ("A3", lambda a, t: [tap_entry(t, (4,), ("semantic",))])):
+            guard = FakeSubGuard([], gpu_ticks=[3.0, 4.0, 90.0])
+            env = FakeEnv(entries_for=entries)
+            with self.assertRaises(ovh.GuardTripped) as caught:
+                ovh.execute_block(block(arm), env, guard, ExecuteBlockTests.PROMPTS, ["i1"], 7, "good")
+            self.assertEqual(caught.exception.phase, "during_subblock")
+            self.assertIn("gpu between sends: 90.0% > 15%", caught.exception.load["reasons"][0])
+            self.assertEqual(caught.exception.discarded, 2)  # the third tick came before the third send
+            self.assertEqual(guard.slept[:3], [ovh.GPU_SETTLE_SECONDS] * 3)  # read 0.5 s after the send settled
+            self.assertEqual(env.closed, 1)
+
+    def test_the_per_tick_gpu_maximum_is_recorded_and_a_quiet_gpu_passes(self):
+        guard = FakeSubGuard([], gpu_ticks=[3.0, 9.5])
+        samples, record = ovh.execute_block(block("A4"), FakeEnv(entries_for=lambda a, t: [tap_entry(t)]), guard,
+                                            ExecuteBlockTests.PROMPTS, ["i1"], 7, "good")
+        interval = next(p for p in record["probes"] if p["phase"] == "interval")
+        self.assertEqual((interval["gpu_tick_max"], interval["gpu_ticks_between_sends"]), (9.5, 2))
+        self.assertEqual(len(samples), 4)
+
+    def test_smoke_does_not_enforce_the_between_send_gpu(self):
+        guard = FakeSubGuard([], gpu_ticks=[99.0])
+        guard.enforce = False
+        samples, _ = ovh.execute_block(block("A1"), FakeEnv(), guard, ExecuteBlockTests.PROMPTS, ["i1"], 7, None)
+        self.assertEqual(len(samples), 4)
+
+    def test_the_real_guard_tick_returns_the_gpu_reading(self):
+        guard = HostGuard_for(FakeProbe(gpu=42.0))
+        self.assertEqual(guard.tick(), 42.0)
+        self.assertIsNone(HostGuard_for(FakeProbe(gpu=None)).tick())
+
+    def test_drift_trips_retry_at_once_without_an_idle_wait_and_abort_after_three_in_a_row(self):
+        clock = FakeClock()
+        waits, attempts = [], []
+
+        def drifting(blk, pre, attempt):
+            attempts.append(attempt)
+            raise ovh.GuardTripped("clock_drift", {"reasons": ["clock drift 3 ms exceeds 2 ms"]}, 4)
+        state = {"pauses": []}
+        with self.assertRaises(e2e.RunAborted) as caught:
+            ovh.run_blocks([block("A1")], drifting, ScriptedGuard([True] * 9, clock), lambda: waits.append(1) or {"started": True},
+                           lambda *a: None, state, clock.now, True, clock.now() + 1e6)
+        self.assertEqual((attempts, waits), ([1, 2, 3], []))
+        self.assertIn("clock drift", str(caught.exception))
+        self.assertEqual([p["phase"] for p in state["pauses"]], ["clock_drift"] * 3)
+        status, reason, code = ovh.classify_stop(caught.exception)
+        self.assertEqual((status, code), ("aborted", 2))
+        self.assertIn("clock drift", reason)
+
+    def test_a_drift_trip_without_wait_for_idle_also_retries_and_other_trips_reset_the_count(self):
+        clock = FakeClock()
+        sequence = ["clock_drift", "clock_drift", "post_subblock", "clock_drift", "clock_drift"]
+        attempts = []
+
+        def execute(blk, pre, attempt):
+            attempts.append(attempt)
+            if sequence:
+                raise ovh.GuardTripped(sequence.pop(0), {"reasons": ["x"]}, 1)
+            return [{}], {}
+        waits = []
+        ovh.run_blocks([block("A1")], execute, ScriptedGuard([True] * 20, clock), lambda: waits.append(1) or {"started": True},
+                       lambda *a: None, {"pauses": []}, clock.now, True, clock.now() + 1e6)
+        self.assertEqual(len(attempts), 6)   # no abort: the count restarted after the other trip
+        self.assertEqual(len(waits), 1)      # only the post_subblock trip waited for the idle host
+        with self.assertRaises(ovh.HostBusy):
+            ovh.run_blocks([block("A1")], lambda *a: (_ for _ in ()).throw(ovh.GuardTripped("post_subblock", {"reasons": ["x"]})),
+                           ScriptedGuard([True] * 3, clock), lambda: {}, lambda *a: None, {"pauses": []}, clock.now, False, 0)
 
     def test_drift_above_the_limit_discards_the_block_with_phase_clock_drift(self):
         class DriftEnv(FakeEnv):

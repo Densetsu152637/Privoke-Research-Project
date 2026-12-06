@@ -87,12 +87,14 @@ GUARD_PYTHON_ACTIVE_CPU = 2.0  # percent of one core over the window: a python p
 IDLE_POLL_SECONDS = 60.0
 IDLE_STABLE_SECONDS = 600.0
 GPU_TICK_SECONDS = 5.0
+GPU_SETTLE_SECONDS = 0.5  # after the previous send has settled, so the semantic model is idle when the GPU is read
 CALIBRATION_PROBES = 7
 MAX_CLOCK_DRIFT_MS = 2.0
 MAX_EXCLUDED_FRACTION = 0.02
 BLOCK_WINDOW_SECONDS = 10.0
 QUICK_WINDOW_SECONDS = 3.0
 MAX_BLOCK_ATTEMPTS = 20
+MAX_DRIFT_TRIPS = 3  # consecutive clock-drift trips of one block before the run aborts
 DEADLINE_HOUR = 9
 
 # The 13b CPU caps: affinity 0-11 for harness, browsers, supervisor and runtime; OMP/MKL threads 6.
@@ -146,8 +148,10 @@ NOT_ESTABLISHED = (
     "and records off the response path, but the hop itself is in the timed path of every request-sending arm.",
     "External load inside a sub-block is the sum over readable foreign processes; protected system processes are not "
     "attributed (they are listed in the interval record and are neither counted nor a failure).",
-    "GPU contention inside the sub-blocks of A3 and A4: the semantic model shares the GPU, so GPU is recorded there "
-    "as a diagnostic and enforced only between blocks and in the quiet probes around each sub-block.",
+    "GPU load that is present only while a send is in flight: GPU is sampled between sends (every 5 s, 0.5 s after the "
+    "previous send settled), because the semantic model uses the same GPU during a send.",
+    "Residual blind spots of the external-load guard: interval-mean averaging of short bursts; processes that start and "
+    "exit inside an interval; unreadable or anti-cheat-protected processes; user work inside vmmem.",
 )
 
 
@@ -470,7 +474,8 @@ class HostGuard:
     def due(self) -> bool:
         return self.clock() - self._last_tick >= self.tick_s
 
-    def tick(self) -> None:
+    def tick(self) -> float | None:
+        """One point sample; returns the GPU reading (None when there is no GPU or ``nvidia-smi`` failed)."""
         now = self.probe.cpu_times()
         d_idle, d_total = now[0] - self._cpu_last[0], now[1] - self._cpu_last[1]
         self._cpu_ticks.append(100.0 * (1.0 - d_idle / d_total) if d_total > 0 else 0.0)
@@ -485,6 +490,7 @@ class HostGuard:
             if proc.pid not in own and base not in self.ignore_names and (base in RUST_NAMES or base in DOCKER_CLIENT_NAMES):
                 self._seen[proc.pid] = proc.name
         self._last_tick = self.clock()
+        return None if reading is None else float(reading)
 
     def collect(self, *, gpu_enforced: bool = True, subtract_own: bool = False) -> dict:
         self.tick()
@@ -853,9 +859,16 @@ def execute_block(block: dict, env, guard: HostGuard, prompts: list[dict], inter
             env.open_page(interface)
             before = env.calibrate(interface)
             guard.begin()
+            gpu_ticks: list[float] = []
             for prompt_id in prompt_order(seed, block["browser"], block["arm"], block["repeat"], interface, list(by_id)):
                 if guard.due():
-                    guard.tick()
+                    guard.sleep(GPU_SETTLE_SECONDS)  # the previous send already settled; give the model 0.5 s more
+                    reading = guard.tick()
+                    if reading is not None:
+                        gpu_ticks.append(reading)
+                        if reading > GUARD_GPU_MAX and getattr(guard, "enforce", True):
+                            raise GuardTripped("during_subblock", {"reasons": [f"gpu between sends: {reading:.1f}% > "
+                                                                             f"{GUARD_GPU_MAX:.0f}%"]}, len(samples))
                 try:
                     send_id = f"o{len(samples):07d}"
                     measurement = env.send(block, interface, by_id[prompt_id], send_id)
@@ -867,8 +880,11 @@ def execute_block(block: dict, env, guard: HostGuard, prompts: list[dict], inter
                 consecutive = consecutive + 1 if sample["error"] else 0
                 if consecutive >= max_consecutive_errors:
                     raise e2e.RunAborted(f"{consecutive} consecutive samples with errors; last: {sample['error']}")
-            interval = guard.collect(gpu_enforced=not semantic_arm, subtract_own=True)
-            record["probes"].append(_probe_summary(interval, interface, "interval"))
+            guard.sleep(GPU_SETTLE_SECONDS)
+            interval = guard.collect(gpu_enforced=True, subtract_own=True)
+            record["probes"].append({**_probe_summary(interval, interface, "interval"),
+                                     "gpu_tick_max": max(gpu_ticks) if gpu_ticks else interval.get("gpu_pct_max"),
+                                     "gpu_ticks_between_sends": len(gpu_ticks)})
             after = env.calibrate(interface)
             record["calibrations"].append({
                 "interface": interface, "offset_before_ms": before["offset_ms"], "offset_after_ms": after["offset_ms"],
@@ -904,7 +920,7 @@ def run_blocks(blocks: list[dict], execute, guard: HostGuard, wait_idle, sink, s
     for block in blocks:
         if block_key(block) in done:
             continue
-        attempt = 0
+        attempt, drift_run = 0, 0
         while True:
             pre = guard.check(block_window_s)
             if not pre["passed"]:
@@ -924,6 +940,15 @@ def run_blocks(blocks: list[dict], execute, guard: HostGuard, wait_idle, sink, s
                 pause = {"block": block["index"], "attempt": attempt, "phase": trip.phase, "reasons": trip.load["reasons"],
                          "at_utc": utc(now()), "discarded_samples": trip.discarded}
                 state["pauses"].append(pause)
+                if trip.phase == "clock_drift":
+                    # a clock fault, not a busy host: retry at once, and give up after MAX_DRIFT_TRIPS in a row
+                    drift_run += 1
+                    if drift_run >= MAX_DRIFT_TRIPS:
+                        raise e2e.RunAborted(f"clock drift: {drift_run} consecutive drift trips on block {block['index']}") from trip
+                    if attempt >= max_attempts:
+                        raise e2e.RunAborted(f"block {block['index']} was discarded {attempt} times") from trip
+                    continue
+                drift_run = 0
                 if not wait_enabled:
                     raise HostBusy(str(trip)) from trip
                 if attempt >= max_attempts:
@@ -1344,7 +1369,8 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
                             "idle_stable_s": IDLE_STABLE_SECONDS, "block_window_s": BLOCK_WINDOW_SECONDS,
                             "quick_window_s": QUICK_WINDOW_SECONDS, "tick_s": GPU_TICK_SECONDS, "enforced": not args.smoke,
                             "python_active_cpu_pct": GUARD_PYTHON_ACTIVE_CPU,
-                            "gpu_inside_semantic_subblocks": "diagnostic only; enforced between blocks and in the quiet probes",
+                            "gpu_inside_subblocks": "enforced on ticks taken between sends, 0.5 s after the previous send settled "
+                                                    "(the semantic model is idle then), in every arm",
                             "ignore_names": [n.lower() for n in args.guard_ignore_name]},
                   "lock": {"stage": stage, "path": str(e2e.HostLock(stage).path.name), "pid": os.getpid(),
                            "acquired_utc": acquired_utc, "released_utc": None},
