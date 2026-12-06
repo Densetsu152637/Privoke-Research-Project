@@ -79,14 +79,28 @@ def make_meta():
             "previous_sessions": []}
 
 
-def make_record():
-    return rep.build_record(make_samples(), make_meta(), "20261208", RESAMPLES, make_blocks())
+MIX = [{"id": pid, "class": "benign", "text": "a real sentence 42"} for pid in PROMPTS[:-1]] + [
+    {"id": PROMPTS[-1], "class": "sensitive", "text": "| --- | --- |\n|-----|-----|"}]   # the last prompt has no letter or number
+
+
+def make_record(mix_rows=MIX, samples=None):
+    return rep.build_record(samples or make_samples(), make_meta(), "20261208", RESAMPLES, make_blocks(), mix_rows,
+                            {"notes": ["a finding"], "not_established_extra": ["an extra line"]})
+
+
+def skipping_samples(interface="chatgpt-conversation"):
+    """Samples in which the content-free prompt was never analysed on one interface (A2-A4), as in the real run."""
+    rows = make_samples()
+    for s in rows:
+        if s["prompt_id"] == PROMPTS[-1] and s["interface"] == interface and ovh.ARMS[s["arm"]]["request"]:
+            s.update(error="no_bridge_request", request_sent=False, layers_executed={}, decision=None)
+    return rows
 
 
 class ReportCheckTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.record = make_record()
+        cls.record = make_record(mix_rows=None)
         cls.markdown = rep.render_markdown(cls.record)
 
     def problems(self, record, markdown=True, **kwargs):
@@ -132,7 +146,7 @@ class ReportCheckTests(unittest.TestCase):
         self.assertTrue(all(len(v) == 2 for v in both.values()))
 
     def test_aggregates_are_deterministic(self):
-        again = make_record()
+        again = make_record(mix_rows=None)
         self.assertEqual(again["aggregates"], self.record["aggregates"])
 
     def test_tampering_with_a_sample_fails(self):
@@ -266,6 +280,64 @@ class ReportCheckTests(unittest.TestCase):
         self.assertTrue(any("layer_selection" in p for p in self.mutated(lambda r: r["samples"][0].update(layer_selection="x"))))
 
 
+class PostRunRuleTests(unittest.TestCase):
+    def test_the_port_of_the_extensions_prompt_filter(self):
+        for text in ("| --- | --- |", "|-----|", "   ", "", "----------", "\u2014\u2014 | \u00a0"):
+            self.assertTrue(rep.not_a_prompt(text), repr(text))
+        for text in ("a", "7", "| a |", "\u0663", "\u4f60\u597d", "x\u200b", "\u2160 | ---"):  # letter, digit, Arabic-Indic digit, CJK, roman numeral
+            self.assertFalse(rep.not_a_prompt(text), repr(text))
+
+    def test_only_a_content_free_prompt_with_no_bridge_request_is_skipped(self):
+        rows = skipping_samples()
+        record = make_record(samples=rows)
+        agg = record["aggregates"]
+        cells = [c for c in agg["latency"] if c["prompt_class"] == "all"]
+        skipped = {(c["arm"], c["browser"], c["interface"]): c["n_skipped_not_a_prompt"] for c in cells}
+        self.assertEqual(skipped[("A4", "chrome", "chatgpt-conversation")], 2)
+        self.assertEqual(skipped[("A4", "chrome", "claude-completion")], 0)
+        self.assertEqual(skipped[("A0", "chrome", "chatgpt-conversation")], 0)
+        self.assertEqual(agg["samples_skipped_not_a_prompt"], 2 * 3 * 2)  # repeats x request arms x browsers (one prompt, one interface)
+        self.assertEqual(agg["samples_excluded"], 0)
+        cell = next(c for c in cells if (c["arm"], c["browser"], c["interface"]) == ("A2", "edge", "chatgpt-conversation"))
+        self.assertEqual((cell["n_samples"], cell["n_excluded"], cell["n"]), (10, 0, 10))  # skipped rows leave the statistics
+        self.assertEqual(record["post_run_rule"]["affected_rows"], agg["samples_skipped_not_a_prompt"])
+        self.assertIn("added 7 Dec 2026 after the run, before any result was used", record["post_run_rule"]["heading"])
+        self.assertEqual(rep.check_record(record, rep.render_markdown(record), mix_rows=MIX), [])
+
+    def test_any_other_no_bridge_request_stays_an_error_and_counts_toward_the_cap(self):
+        rows = skipping_samples()
+        victim = next(s for s in rows if s["prompt_id"] == PROMPTS[0] and s["arm"] == "A2")
+        victim.update(error="no_bridge_request", request_sent=False, layers_executed={})
+        record = make_record(samples=rows)
+        self.assertEqual(record["aggregates"]["samples_excluded"], 1)
+        problems = rep.check_record(record, mix_rows=MIX)
+        self.assertTrue(any("excluded rows exceed 2%" in p for p in problems))
+        both = skipping_samples()
+        both[0].update(error="no_bridge_request;driver_error")
+        self.assertFalse(rep.is_skipped(dict(both[0], prompt_id=PROMPTS[-1], arm="A2"), {PROMPTS[-1]}))
+        self.assertFalse(rep.is_skipped(dict(both[0], error="no_bridge_request", prompt_id=PROMPTS[-1], arm="A1"), {PROMPTS[-1]}))
+
+    def test_the_check_needs_the_mix_and_verifies_the_flags_against_it(self):
+        record = make_record(samples=skipping_samples())
+        self.assertTrue(any("pass --mix" in p for p in rep.check_record(record)))
+        tampered = [dict(r) for r in MIX]
+        tampered[-1]["text"] = "now it has words"
+        self.assertTrue(any("differs from the flags recomputed" in p for p in rep.check_record(record, mix_rows=tampered)))
+        bad = copy.deepcopy(record)
+        bad["prompt_mix"]["not_a_prompt"][PROMPTS[0]] = True  # a forged flag would hide a real error
+        self.assertTrue(rep.check_record(bad, mix_rows=MIX))
+        self.assertNotIn("text", json.dumps(record["prompt_mix"]))
+
+    def test_the_markdown_carries_the_rule_the_notes_and_the_extra_not_established_line(self):
+        record = make_record(samples=skipping_samples())
+        md = rep.render_markdown(record)
+        self.assertIn("Post-run classification rule (added 7 Dec 2026 after the run, before any result was used)", md)
+        self.assertIn("prompt-interception.js", md)
+        self.assertIn("a finding", md)
+        self.assertIn("an extra line", md)
+        self.assertIn(PROMPTS[-1], md)
+
+
 class ReportCliTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
@@ -304,8 +376,11 @@ class ReportCliTests(unittest.TestCase):
         records = sorted((ROOT / "paper" / "research").glob("e2e-overhead-*.json"))
         if not records:
             self.skipTest("no committed E2EOVH record yet")
+        mix = ovh.local_root() / "s13f" / "prompt_mix.jsonl"  # the Git-ignored mix; needed to verify the not-a-prompt flags
+        if not mix.is_file():
+            self.skipTest("the prompt mix is not on this host")
         for record in records:
-            self.assertEqual(self.run_cli("check", "--record", str(record))[0], 0, record.name)
+            self.assertEqual(self.run_cli("check", "--record", str(record), "--mix", str(mix))[0], 0, record.name)
 
 
 if __name__ == "__main__":

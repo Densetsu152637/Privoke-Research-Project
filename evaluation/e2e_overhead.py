@@ -671,6 +671,18 @@ class DeferredTap(e2e.BridgeTap):
         super().__init__(*args, **kwargs)
         self.queue: queue.Queue = queue.Queue()
         self.worker = threading.Thread(target=self._work, name="e2e-tap-recorder", daemon=True)
+        # A client that closes its connection while the tap writes the reply is counted (with the host clock and the
+        # client port) instead of printing a traceback, so each block can report how many it saw.
+        self.aborts: list[dict] = []
+        original = self.server.handle_error
+
+        def handle_error(request, client_address) -> None:
+            exc = sys.exc_info()[1]
+            if isinstance(exc, (ConnectionAbortedError, ConnectionResetError, BrokenPipeError)):
+                self.aborts.append({"t_ms": time.time_ns() / 1e6, "port": client_address[1], "type": type(exc).__name__})
+                return
+            original(request, client_address)
+        self.server.handle_error = handle_error
 
     def _record(self, path, request_body, status, response_body, upstream_ms=None) -> None:  # runs in the handler
         self.queue.put((path, request_body, status, response_body, upstream_ms))
@@ -902,6 +914,7 @@ def execute_block(block: dict, env, guard: HostGuard, prompts: list[dict], inter
                 raise GuardTripped("post_subblock", post, len(samples))
         record["foreign"] = env.foreign()
     finally:
+        record["tap_aborts"] = env.tap_aborts() if hasattr(env, "tap_aborts") else []
         env.close()
     record.update(finished_utc=utc(), samples=len(samples), errors=sum(1 for s in samples if s["error"]))
     return samples, record
@@ -1038,6 +1051,7 @@ class RealEnv:
         if answer.get("ok") is not True:
             raise e2e.HarnessError(f"{block['browser']} could not be launched for {block['arm']}: {answer.get('error')}")
         self.browser_pid = answer.get("browserPid")
+        self._abort_mark = len(self.ctx["tap"].aborts)
         info = {"product": answer.get("product"), "extension_loaded": bool(arm["extension"])}
         if arm["extension"]:
             info["settings"] = self._apply_settings(arm)
@@ -1093,6 +1107,10 @@ class RealEnv:
         with receiver.lock:
             gets, stamps = list(receiver.gets), list(receiver.gets.times)
         return clock_offset(value, gets, stamps)
+
+    def tap_aborts(self) -> list[dict]:
+        """Connections the extension closed while the tap was replying, since this block's browser was launched."""
+        return list(self.ctx["tap"].aborts[getattr(self, "_abort_mark", 0):])
 
     def foreign(self) -> dict:
         answer = self.driver.request("foreign")

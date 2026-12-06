@@ -942,6 +942,31 @@ def HostGuard_for(probe):
     return ovh.HostGuard(probe, lambda: {100}, sleep=clock.sleep, clock=clock.now)
 
 
+class TapAbortTests(unittest.TestCase):
+    def test_a_client_that_closes_while_the_tap_replies_is_counted_not_printed(self):
+        tap = ovh.DeferredTap(1, 0)
+        try:
+            for exc in (ConnectionAbortedError("x"), ConnectionResetError("y"), BrokenPipeError("z")):
+                try:
+                    raise exc
+                except OSError:
+                    tap.server.handle_error(None, ("127.0.0.1", 5555))
+            self.assertEqual([a["type"] for a in tap.aborts], ["ConnectionAbortedError", "ConnectionResetError", "BrokenPipeError"])
+            self.assertEqual(tap.aborts[0]["port"], 5555)
+            self.assertIn("t_ms", tap.aborts[0])
+        finally:
+            tap.server.server_close()
+
+    def test_a_block_record_carries_its_abort_events(self):
+        class AbortEnv(FakeEnv):
+            def tap_aborts(self):
+                return [{"t_ms": 1.0, "port": 9, "type": "ConnectionAbortedError"}]
+        _, record = ovh.execute_block(block("A1"), AbortEnv(), FakeSubGuard([]), ExecuteBlockTests.PROMPTS, ["i1"], 7, None)
+        self.assertEqual(len(record["tap_aborts"]), 1)
+        _, plain = ovh.execute_block(block("A1"), FakeEnv(), FakeSubGuard([]), ExecuteBlockTests.PROMPTS, ["i1"], 7, None)
+        self.assertEqual(plain["tap_aborts"], [])
+
+
 class MixAndPathTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())

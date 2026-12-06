@@ -21,6 +21,7 @@ import json
 import random
 import statistics
 import sys
+import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -41,6 +42,29 @@ CHAIN = {"threat": "Protection that costs too much leads users to turn it off, a
          "metric": "p50, p95 and p99 latency from page submit to receiver arrival (or block decision), with bootstrap "
                    "intervals; CPU and memory of the browser and runtime process trees.",
          "evidence": "The E2EOVH record."}
+
+
+# ---------------------------------------------------------------- post-run classification
+RULE_DATE = "7 Dec 2026"
+RULE_SOURCE = "extension/src/prompt-interception.js, looksLikePrompt (lines 199-205): return /[\\p{L}\\p{N}]/u.test(trimmed)"
+SKIPPED = "skipped_not_a_prompt"
+REQUEST_ARMS = tuple(a for a, c in ovh.ARMS.items() if c["request"])
+
+
+def not_a_prompt(text: str) -> bool:
+    """True when the text holds no Unicode letter or number: the extension's ``looksLikePrompt`` is then false and its
+    page interceptor forwards the request without sending an analysis request. Python port of the ``u``-flag regex
+    ``/[\\p{L}\\p{N}]/u`` (code points whose general category starts with L or N) applied to the trimmed text."""
+    return not any(unicodedata.category(ch)[0] in "LN" for ch in text.strip())
+
+
+def mix_flags(mix_rows: list[dict]) -> dict:
+    return {row["id"]: not_a_prompt(row["text"]) for row in mix_rows}
+
+
+def is_skipped(sample: dict, skip_ids: set) -> bool:
+    """The post-run rule: a request-arm row whose only error is ``no_bridge_request`` for a prompt with no letter or number."""
+    return sample["arm"] in REQUEST_ARMS and sample["error"] == "no_bridge_request" and sample["prompt_id"] in skip_ids
 
 
 # ---------------------------------------------------------------- statistics
@@ -111,12 +135,14 @@ def kind_stats(rows: list[dict], key: str, resamples: int) -> dict | None:
             "ci95": bootstrap(clusters_of(rows), key, resamples)}
 
 
-def latency_cell(samples: list[dict], key: str, resamples: int) -> dict:
+def latency_cell(samples: list[dict], key: str, resamples: int, skip_ids: set = frozenset()) -> dict:
     """Statistics per latency endpoint: submit-to-receiver and submit-to-decision are never mixed."""
+    skipped = [s for s in samples if is_skipped(s, skip_ids)]
+    samples = [s for s in samples if not is_skipped(s, skip_ids)]
     good = usable(samples)
     receiver = [s for s in good if s["latency_kind"] == "receiver"]
     decision = [s for s in good if s["latency_kind"] == "decision"]
-    return {"n_samples": len(samples), "n": len(good), "n_receiver": len(receiver), "n_decision": len(decision),
+    return {"n_samples": len(samples), "n_skipped_not_a_prompt": len(skipped), "n": len(good), "n_receiver": len(receiver), "n_decision": len(decision),
             "n_excluded": len(samples) - len(good),
             "blocked_fraction": round(len(decision) / len(good), 4) if good else None,
             "receiver": kind_stats(receiver, key + "|receiver", resamples),
@@ -137,7 +163,7 @@ def class_filter(samples: list[dict], klass: str) -> list[dict]:
     return samples if klass == "all" else select(samples, prompt_class=klass)
 
 
-def compute_aggregates(samples: list[dict], resamples: int) -> dict:
+def compute_aggregates(samples: list[dict], resamples: int, skip_ids: set = frozenset()) -> dict:
     arms = [a for a in ovh.ARM_ORDER if any(s["arm"] == a for s in samples)]
     browsers = sorted({s["browser"] for s in samples})
     interfaces = sorted({s["interface"] for s in samples})
@@ -152,9 +178,9 @@ def compute_aggregates(samples: list[dict], resamples: int) -> dict:
                     if not rows:
                         continue
                     key = f"{arm}|{browser}|{interface}|{klass}"
-                    cell = latency_cell(rows, key, resamples)
+                    cell = latency_cell(rows, key, resamples, skip_ids)
                     cells.append({"arm": arm, "browser": browser, "interface": interface, "prompt_class": klass, **cell})
-                    mine = [s for s in usable(rows) if s["latency_kind"] == "receiver"]
+                    mine = [s for s in usable(rows) if s["latency_kind"] == "receiver" and not is_skipped(s, skip_ids)]
                     if arm != "A0" and mine and base_rows:  # like with like: receiver latency against A0's receiver latency
                         a, b = clusters_of(mine), clusters_of(base_rows)
                         va, vb = [s["latency_ms"] for s in mine], [s["latency_ms"] for s in base_rows]
@@ -171,7 +197,9 @@ def compute_aggregates(samples: list[dict], resamples: int) -> dict:
             "interval": "percentile cluster bootstrap over (repeat, prompt) clusters, 95 %, seeded per cell",
             "p99_note": "with a few hundred samples per cell p99 rests on the largest two or three values",
             "latency": cells, "delta_to_a0": deltas, "resources": resources,
-            "samples_total": len(samples), "samples_excluded": sum(1 for s in samples if s["error"] or s["latency_ms"] is None),
+            "samples_total": len(samples),
+            "samples_skipped_not_a_prompt": sum(1 for s in samples if is_skipped(s, skip_ids)),
+            "samples_excluded": sum(1 for s in samples if (s["error"] or s["latency_ms"] is None) and not is_skipped(s, skip_ids)),
             "block_cells": len(blocks)}
 
 
@@ -183,7 +211,7 @@ def sessions_of(meta: dict) -> list[dict]:
 
 
 def build_record(samples: list[dict], meta: dict, date: str, resamples: int = ovh.BOOTSTRAP_RESAMPLES,
-                 blocks: list[dict] | None = None) -> dict:
+                 blocks: list[dict] | None = None, mix_rows: list[dict] | None = None, notes: dict | None = None) -> dict:
     sessions = sessions_of(meta)
     dates = sorted({(s.get("started_utc") or "")[:10].replace("-", "") for s in sessions if s.get("started_utc")})
     arms_run = [a for a in ovh.ARM_ORDER if any(s["arm"] == a for s in samples)]
@@ -209,7 +237,30 @@ def build_record(samples: list[dict], meta: dict, date: str, resamples: int = ov
         "sessions": sessions, "pauses": [p for s in sessions for p in (s.get("pauses") or [])],
         "samples": samples,
     }
-    record["aggregates"] = compute_aggregates(samples, resamples)
+    flags = mix_flags(mix_rows) if mix_rows is not None else {}
+    skip_ids = {i for i, flagged in flags.items() if flagged}
+    record["prompt_mix"]["not_a_prompt"] = {i: flags[i] for i in sorted(flags)}
+    skipped = [s for s in samples if is_skipped(s, skip_ids)]
+    by_cell: dict = {}
+    for s in skipped:
+        k = f"{s['arm']}|{s['browser']}|{s['interface']}"
+        by_cell[k] = by_cell.get(k, 0) + 1
+    record["post_run_rule"] = {
+        "heading": f"post-run classification rule (added {RULE_DATE} after the run, before any result was used)",
+        "rule": f"A request-arm row (A2-A4) whose error is exactly no_bridge_request is reclassified {SKIPPED} only when the "
+                "prompt text holds no Unicode letter or number (no [\\p{L}\\p{N}] character), the extension's own filter.",
+        "source": RULE_SOURCE,
+        "reason": "The extension's prompt filter returns false for such text, so on an interface that extracts the prompt through "
+                  "it no analysis request is sent and the prompt is forwarded by design. That is the product's behaviour, "
+                  "not a harness failure. Any other no_bridge_request stays an error.",
+        "affected_rows": len(skipped), "affected_prompt_ids": sorted({s["prompt_id"] for s in skipped}),
+        "affected_by_arm_browser_interface": dict(sorted(by_cell.items())),
+        "excluded_from": "the analysis-latency statistics and the 2% excluded-row cap; counted separately per cell"}
+    record["notes"] = list((notes or {}).get("notes", []))
+    record["not_established"] += list((notes or {}).get("not_established_extra", []))
+    record["tap_aborts"] = {"per_block": {str(b["block"]): len(b.get("tap_aborts", [])) for b in (blocks or [])},
+                            "note": "recorded per block from this run on; the first 84 aborted writes of the run itself carried no timestamp"}
+    record["aggregates"] = compute_aggregates(samples, resamples, skip_ids)
     return record
 
 
@@ -241,15 +292,15 @@ def render_markdown(record: dict) -> str:
     for entry in record["browsers"] or []:
         lines.append(f"| {entry.get('key')} | {entry.get('platform')} | {entry.get('status')} | {entry.get('reason', '')} |")
     lines += ["", "## Latency to the receiver (ms, page submit to receiver arrival)", "",
-              "| Arm | Browser | Interface | n | blocked | p50 [95% CI] | p95 [95% CI] | p99 [95% CI] | excluded |",
-              "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+              "| Arm | Browser | Interface | n | blocked | p50 [95% CI] | p95 [95% CI] | p99 [95% CI] | excluded | skipped (not a prompt) |",
+              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for c in agg["latency"]:
         if c["prompt_class"] != "all" or not c["receiver"]:
             continue
         st = c["receiver"]
         cells = " | ".join(f"{_fmt(st[q])} [{_fmt(st['ci95'][q][0])}, {_fmt(st['ci95'][q][1])}]" for q, _ in QUANTILES)
         lines.append(f"| {c['arm']} | {c['browser']} | {c['interface']} | {c['n_receiver']} | {_fmt(c['blocked_fraction'], 3)} | "
-                     f"{cells} | {c['n_excluded']} |")
+                     f"{cells} | {c['n_excluded']} | {c['n_skipped_not_a_prompt']} |")
     lines += ["", "## Latency to the block decision (ms, blocked sends only, never mixed with the table above)", "",
               "| Arm | Browser | Interface | n | p50 [95% CI] | p95 [95% CI] | p99 [95% CI] |", "| --- | --- | --- | --- | --- | --- | --- |"]
     for c in agg["latency"]:
@@ -283,10 +334,19 @@ def render_markdown(record: dict) -> str:
     lines += ["", f"Clock calibration: {len(drifts)} sub-blocks, largest drift {_fmt(max(drifts) if drifts else None, 3)} ms "
               f"(limit {ovh.MAX_CLOCK_DRIFT_MS:.0f} ms); python {(record.get('clock') or {}).get('python')}, "
               f"clock resolution {(record.get('clock') or {}).get('time_resolution_s')} s."]
+    rule = record.get("post_run_rule")
+    if rule:
+        lines += ["", f"## {rule['heading'][0].upper()}{rule['heading'][1:]}", "", f"- Rule: {rule['rule']}", f"- Source: {rule['source']}",
+                  f"- Reason: {rule['reason']}", f"- Affected rows: {rule['affected_rows']} (prompt ids: {', '.join(rule['affected_prompt_ids']) or 'none'})",
+                  f"- Excluded from: {rule['excluded_from']}", "- By arm, browser and interface:"]
+        lines += [f"  - {k}: {v}" for k, v in rule["affected_by_arm_browser_interface"].items()] or ["  - none"]
+    if record.get("notes"):
+        lines += ["", "## Notes (findings; no number above was changed by them)", ""] + [f"- {n}" for n in record["notes"]]
     lines += ["", "## Pauses", ""]
     lines += [f"- block {p['block']} attempt {p['attempt']}: {p['phase']}, {'; '.join(p['reasons'])}, "
               f"{p['discarded_samples']} samples discarded" for p in record["pauses"]] or ["- none"]
-    lines += ["", f"Samples: {agg['samples_total']} ({agg['samples_excluded']} excluded from the latency statistics).",
+    lines += ["", f"Samples: {agg['samples_total']} ({agg['samples_excluded']} excluded from the latency statistics, "
+              f"{agg['samples_skipped_not_a_prompt']} skipped as not a prompt).",
               f"Bootstrap: {agg['resamples']} resamples, {agg['interval']}; quantiles by {agg['quantile_method']}. {agg['p99_note']}.",
               "", "## Not established", ""] + [f"- {item}" for item in record["not_established"]]
     lines += ["", "## User actions", ""] + [f"- {item}" for item in record["user_actions"]]
@@ -310,7 +370,7 @@ def interval_overlaps(intervals: list[tuple[str, float, float]]) -> list[str]:
 
 
 def check_record(record: dict, markdown: str | None = None, against_meta: list[dict] | None = None,
-                 resamples: int | None = None) -> list[str]:
+                 resamples: int | None = None, mix_rows: list[dict] | None = None) -> list[str]:
     problems: list[str] = []
     for field in HEADER_FIELDS:
         if field not in record or record[field] in (None, "", [], {}):
@@ -370,7 +430,19 @@ def check_record(record: dict, markdown: str | None = None, against_meta: list[d
                 problems.append(f"{tag}: host_load_before gpu {load['gpu_pct']}% > {ovh.GUARD_GPU_MAX:.0f}%")
             if load.get("foreign_workloads"):
                 problems.append(f"{tag}: host_load_before records a foreign workload")
-    problems += check_coverage(record, samples)
+    flags = (record.get("prompt_mix") or {}).get("not_a_prompt") or {}
+    skip_ids = {i for i, flagged in flags.items() if flagged}
+    if mix_rows is not None:
+        if mix_flags(mix_rows) != flags:
+            problems.append("prompt_mix.not_a_prompt differs from the flags recomputed from the mix file")
+    elif skip_ids:
+        problems.append("the record reclassifies rows as not a prompt; pass --mix so the flags can be verified")
+    rule = record.get("post_run_rule")
+    if skip_ids and not rule:
+        problems.append("rows are reclassified but the record has no post-run rule section")
+    if rule and rule.get("affected_rows") != sum(1 for s in samples if is_skipped(s, skip_ids)):
+        problems.append("post_run_rule.affected_rows differs from the samples")
+    problems += check_coverage(record, samples, skip_ids)
     problems = _dedupe_numbered(problems)
 
     intervals = []
@@ -389,7 +461,7 @@ def check_record(record: dict, markdown: str | None = None, against_meta: list[d
             intervals.append((f"other meta {index} ({other.get('stage', 'unknown')})", start, end))
     problems += [f"lock intervals overlap: {x}" for x in interval_overlaps(intervals)]
 
-    expected = _canonical(compute_aggregates(samples, resamples or record["aggregates"]["resamples"])) if samples else None
+    expected = _canonical(compute_aggregates(samples, resamples or record["aggregates"]["resamples"], skip_ids)) if samples else None
     if expected is not None and _canonical(record.get("aggregates")) != expected:
         problems.append("aggregates differ from the values re-derived from the samples")
     if markdown is not None and markdown != render_markdown(record):
@@ -397,7 +469,7 @@ def check_record(record: dict, markdown: str | None = None, against_meta: list[d
     return problems
 
 
-def check_coverage(record: dict, samples: list[dict]) -> list[str]:
+def check_coverage(record: dict, samples: list[dict], skip_ids: set = frozenset()) -> list[str]:
     """Per-cell counts equal the plan, excluded rows stay under the cap, and every sub-block has a clock calibration."""
     problems = []
     plan, prompts = record.get("plan") or [], list((record.get("prompt_mix") or {}).get("ids") or {})
@@ -415,7 +487,8 @@ def check_coverage(record: dict, samples: list[dict]) -> list[str]:
     cells: dict = {}
     for s in samples:
         n, bad = cells.get((s["arm"], s["browser"], s["interface"]), (0, 0))
-        cells[(s["arm"], s["browser"], s["interface"])] = (n + 1, bad + (1 if s["error"] or s["latency_ms"] is None else 0))
+        cells[(s["arm"], s["browser"], s["interface"])] = (n + 1, bad + (1 if (s["error"] or s["latency_ms"] is None)
+                                                                          and not is_skipped(s, skip_ids) else 0))
     for cell, (n, bad) in sorted(cells.items()):
         if bad / n > ovh.MAX_EXCLUDED_FRACTION:
             problems.append(f"cell {cell}: {bad}/{n} excluded rows exceed {ovh.MAX_EXCLUDED_FRACTION:.0%}")
@@ -455,6 +528,10 @@ def _dedupe_numbered(problems: list[str]) -> list[str]:
 
 
 # ---------------------------------------------------------------- CLI
+def e2e_rows(path) -> list[dict]:
+    return ovh.load_mix(Path(path))
+
+
 def cmd_build(args) -> int:
     samples = [json.loads(l) for l in Path(args.samples).read_text(encoding="utf-8").splitlines() if l.strip()]
     meta = json.loads(Path(args.meta).read_text(encoding="utf-8"))
@@ -464,8 +541,12 @@ def cmd_build(args) -> int:
         raise ovh.OverheadError(f"{json_path.name} exists; records are only added, never edited")
     blocks_path = Path(args.blocks) if args.blocks else Path(args.samples).with_name("blocks.jsonl")
     blocks = [json.loads(l) for l in blocks_path.read_text(encoding="utf-8").splitlines() if l.strip()] if blocks_path.is_file() else []
-    record = build_record(samples, meta, args.date, args.resamples, blocks)
-    problems = check_record(record, against_meta=[], resamples=args.resamples)
+    mix_rows = e2e_rows(args.mix) if args.mix else None
+    if mix_rows is not None and meta.get("mix_sha256") and hashlib.sha256(Path(args.mix).read_bytes()).hexdigest() != meta["mix_sha256"]:
+        raise ovh.OverheadError("--mix is not the mix file the run used (sha256 differs from run_meta.mix_sha256)")
+    notes = json.loads(Path(args.notes).read_text(encoding="utf-8")) if args.notes else None
+    record = build_record(samples, meta, args.date, args.resamples, blocks, mix_rows, notes)
+    problems = check_record(record, against_meta=[], resamples=args.resamples, mix_rows=mix_rows)
     out.mkdir(parents=True, exist_ok=True)
     json_path.write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     md_path.write_text(render_markdown(record), encoding="utf-8", newline="\n")
@@ -483,7 +564,8 @@ def cmd_check(args) -> int:
     if markdown is None:
         print(f"check: {md_path} is missing", file=sys.stderr)
     against = [json.loads(Path(p).read_text(encoding="utf-8")) for p in args.against_meta]
-    problems = check_record(record, markdown, against)
+    mix_rows = e2e_rows(args.mix) if args.mix else None
+    problems = check_record(record, markdown, against, mix_rows=mix_rows)
     if markdown is None:
         problems.append("the Markdown file is missing")
     for text in problems:
@@ -498,6 +580,8 @@ def main(argv: list[str] | None = None) -> int:
     b = sub.add_parser("build")
     b.add_argument("--samples", required=True)
     b.add_argument("--meta", required=True)
+    b.add_argument("--mix", default=None, help="the run's prompt mix (read for the not-a-prompt flags; no text is stored)")
+    b.add_argument("--notes", default=None, help="JSON {notes: [...], not_established_extra: [...]} to record")
     b.add_argument("--blocks", default=None, help="blocks.jsonl with the clock calibrations (default beside the samples)")
     b.add_argument("--out-dir", required=True)
     b.add_argument("--date", required=True)
@@ -506,6 +590,7 @@ def main(argv: list[str] | None = None) -> int:
     c = sub.add_parser("check")
     c.add_argument("--record", required=True)
     c.add_argument("--md", default=None)
+    c.add_argument("--mix", default=None, help="the run's prompt mix, to verify the not-a-prompt flags")
     c.add_argument("--against-meta", action="append", default=[], help="another study's run_meta.json (lock or started/finished interval)")
     c.set_defaults(fn=cmd_check)
     args = parser.parse_args(argv)
