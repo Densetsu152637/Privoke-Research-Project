@@ -120,7 +120,7 @@ Revision: 2026-11-16 (base `bca457df` on `feat/nick-branch`; plan-gate findings 
 
 ## Assumptions
 
-- **Template:** the ACM template comes from MiKTeX `acmart`, because the Overleaf link is unavailable.
+- **Template:** the repository build uses MiKTeX `acmart`. The supervisor has since shared the Overleaf project `ASIACCS_2027-Privoke` and instructed (email, 2 Dec 2026) that the submission is built there in `sigconf.tex` with `sample-base.bib`; Manpreet is porting the paper into it. The source-of-truth question is Stage 13 decision D13.
 - **Manpreet's revision:** her latest revision, `d1092cd8`, is already merged. Any later edits she makes will need merging.
 - **WARN behavior:** WARN currently forwards the request after showing the warning.
 
