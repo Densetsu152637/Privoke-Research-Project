@@ -249,6 +249,14 @@ class ReportCheckTests(unittest.TestCase):
         self.assertTrue(any("no clock calibration" in p for p in self.mutated(lambda r: r["calibrations"].pop())))
         self.assertTrue(any("clock resolution" in p for p in self.mutated(lambda r: r["clock"].update(python=None))))
 
+    def test_an_enforced_lower_bound_interval_fails_the_check(self):
+        def add(rec):
+            rec["intervals"] = [{"block": 0, "interface": "i", "enforced": True, "external_cpu_estimate": "lower_bound",
+                                 "infra_unreadable": ["vmmem"]}]
+        self.assertTrue(any("'lower_bound'" in p for p in self.mutated(add)))
+        ok = lambda rec: rec.update(intervals=[{"block": 0, "interface": "i", "enforced": True, "external_cpu_estimate": "exact"}])  # noqa: E731
+        self.assertFalse(any("external CPU" in p for p in self.mutated(ok)))
+
     def test_layer_selection_must_match_the_arm(self):
         self.assertTrue(any("layer_selection" in p for p in self.mutated(lambda r: r["samples"][0].update(layer_selection="x"))))
 

@@ -204,6 +204,7 @@ def build_record(samples: list[dict], meta: dict, date: str, resamples: int = ov
         "guard": meta.get("guard"), "stack": meta.get("stack"), "plan": meta.get("plan"), "clock": meta.get("clock"),
         "stack_containers": meta.get("stack_containers"),
         "calibrations": [{"block": b["block"], **c} for b in (blocks or []) for c in b.get("calibrations", [])],
+        "intervals": [{"block": b["block"], **p} for b in (blocks or []) for p in b.get("probes", []) if p.get("phase") == "interval"],
         "prompt_mix": {"ids": meta.get("prompt_classes"), "sha256": meta.get("mix_sha256"), "note": "ids and classes only; the prompts stay under evaluation/results/s13f/"},
         "sessions": sessions, "pauses": [p for s in sessions for p in (s.get("pauses") or [])],
         "samples": samples,
@@ -422,6 +423,10 @@ def check_coverage(record: dict, samples: list[dict]) -> list[str]:
     for c in calibrations:
         if abs(c["drift_ms"]) > ovh.MAX_CLOCK_DRIFT_MS:
             problems.append(f"block {c['block']} {c['interface']}: clock drift {c['drift_ms']} ms exceeds {ovh.MAX_CLOCK_DRIFT_MS:.0f} ms")
+    for iv in record.get("intervals") or []:
+        if iv.get("enforced") is True and iv.get("external_cpu_estimate") != "exact":
+            problems.append(f"block {iv['block']} {iv.get('interface')}: the external CPU of an enforced interval is "
+                            f"{iv.get('external_cpu_estimate')!r} (unreadable infrastructure: {iv.get('infra_unreadable')})")
     have = {(c["block"], c["interface"]) for c in calibrations}
     need = {(s["block"], s["interface"]) for s in samples}
     if need - have:

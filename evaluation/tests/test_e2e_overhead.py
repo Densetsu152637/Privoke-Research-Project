@@ -571,6 +571,150 @@ class ReceiverTimestampTests(unittest.TestCase):
         self.assertEqual(ovh.arrivals_for(receiver, "s1"), [])
 
 
+class ProcessSafetyTests(unittest.TestCase):
+    def test_an_orphan_whose_dead_parents_pid_was_reused_is_not_a_descendant(self):
+        harness = ovh.ProcInfo(100, 1, "python.exe", 0.0, 1, created=1000)
+        child = ovh.ProcInfo(101, 100, "node.exe", 0.0, 1, created=1500)          # a real child, born after the harness
+        orphan = ovh.ProcInfo(50, 100, "python.exe", 0.0, 1, created=500)        # older than pid 100's current owner
+        grandchild = ovh.ProcInfo(51, 50, "x.exe", 0.0, 1, created=600)           # hangs off the orphan
+        table = [harness, child, orphan, grandchild]
+        self.assertEqual(ovh.descendants(table, {100}), {100, 101})
+
+    def test_stop_children_never_terminates_the_orphan_or_a_changed_pid(self):
+        me = os.getpid()
+        table = [ovh.ProcInfo(me, 1, "python.exe", 0.0, 1, created=1000),
+                 ovh.ProcInfo(201, me, "node.exe", 0.0, 1, created=1100),
+                 ovh.ProcInfo(202, me, "chrome.exe", 0.0, 1, created=1200),
+                 ovh.ProcInfo(203, me, "old.exe", 0.0, 1, created=10)]           # PID-reuse orphan
+        terminated = []
+
+        class Probe:
+            def processes(self):
+                return table
+
+            def terminate(self, pid, created):
+                if pid == 202:
+                    return False  # its creation time changed between the snapshot and the kill
+                terminated.append((pid, created))
+                return True
+        result = ovh.stop_children(Probe())
+        self.assertEqual(terminated, [(201, 1100)])
+        self.assertEqual([k["pid"] for k in result["terminated"]], [201])
+        self.assertEqual([k["pid"] for k in result["skipped_changed_or_gone"]], [202])
+        self.assertNotIn(203, [k["pid"] for k in result["terminated"] + result["skipped_changed_or_gone"]])
+
+    def test_the_guards_own_tree_uses_the_same_creation_check(self):
+        table = [ovh.ProcInfo(100, 1, "python.exe", 0.0, 1, created=1000), ovh.ProcInfo(50, 100, "python.exe", 50.0, 1, created=500)]
+        clock = FakeClock()
+
+        class Probe(FakeProbe):
+            def processes(self):
+                return [ovh.ProcInfo(p.pid, p.ppid, p.name, p.cpu_s * self.n, 1, p.created) for p in table]
+            n = 0
+            def cpu_times(self):
+                self.n += 1
+                return super().cpu_times()
+        guard = ovh.HostGuard(Probe(), lambda: {100}, sleep=clock.sleep, clock=clock.now)
+        result = guard.check(3)
+        self.assertEqual([f["pid"] for f in result["foreign_workloads"]], [50])  # not ours, and busy python: foreign
+
+
+class SupervisorStopTests(unittest.TestCase):
+    class Sup:
+        def __init__(self, process="p"):
+            self.process, self.stopped = process, 0
+
+        def stop(self, wait=True):
+            self.stopped += 1
+            self.process = None
+
+    def test_a_runtime_that_does_not_stop_aborts_the_run(self):
+        sup = self.Sup()
+        with self.assertRaises(e2e.HarnessError) as caught:
+            ovh.stop_supervisor(sup, lambda predicate, timeout: None, port_open=lambda port: port == ovh.e2e.DETECTOR_PORT, timeout=1)
+        self.assertIn(str(ovh.e2e.DETECTOR_PORT), str(caught.exception))
+        ovh.stop_supervisor(self.Sup(), lambda predicate, timeout: None, port_open=lambda port: False)
+
+    def test_an_old_process_holding_the_ports_blocks_any_start_or_stop_without_a_process(self):
+        with self.assertRaises(e2e.HarnessError):
+            ovh.ensure_runtime_ports_free(lambda port: port == ovh.e2e.UPSTREAM_BRIDGE_PORT)
+        ovh.ensure_runtime_ports_free(lambda port: False)
+        with self.assertRaises(e2e.HarnessError):
+            ovh.stop_supervisor(self.Sup(process=None), lambda p, t: None, port_open=lambda port: True)
+
+
+class IntervalEvidenceTests(unittest.TestCase):
+    STEP = 10_000_000
+
+    def interval(self, infra_readable):
+        class Probe(FakeProbe):
+            n = 0
+
+            def processes(self):
+                self.n += 1
+                rows = [ovh.ProcInfo(100, 1, "python.exe", 0.6 * self.n, 1, 1000)]
+                rows.append(ovh.ProcInfo(300, 1, "vmmem", 0.0 if not infra_readable else 3.0 * self.n, 1, 900, infra_readable))
+                return rows
+        guard = HostGuard_for(Probe(cpu=70.0, step=self.STEP))
+        guard.begin()
+        for _ in range(3):
+            guard.sleep(1)
+            guard.tick()
+        return guard.collect(subtract_own=True)
+
+    def test_readable_infrastructure_cpu_is_subtracted_and_recorded(self):
+        result = self.interval(True)
+        self.assertEqual(result["external_cpu_estimate"], "exact")
+        self.assertEqual(result["infra_unreadable"], [])
+        self.assertTrue(result["passed"], result["reasons"])
+        self.assertGreater(result["infra_cpu_s"], 0)
+        self.assertGreater(result["harness_cpu_s"], 0)
+
+    def test_an_unreadable_infrastructure_process_flags_the_interval_as_a_lower_bound(self):
+        result = self.interval(False)
+        self.assertEqual(result["external_cpu_estimate"], "lower_bound")
+        self.assertEqual(result["infra_unreadable"], ["vmmem"])
+        self.assertFalse(result["infra"][0]["readable"])
+
+    def test_the_smoke_table_lists_cpu_and_infrastructure_readability(self):
+        result = self.interval(False)
+        record = {"block": 0, "browser": "chrome", "arm": "A4", "probes": [
+            ovh._probe_summary(result, "chatgpt-conversation", "interval")]}
+        table = ovh.format_interval_table(record)
+        self.assertIn("vmmem:0.0 UNREADABLE", table)
+        self.assertIn("lower_bound", table)
+        self.assertIn("external%", table)
+
+    def test_smoke_arms_are_parsed_and_named_arms_validated(self):
+        self.assertEqual(ovh.parse_arms("A4"), ("A4",))
+        with self.assertRaises(ovh.OverheadError):
+            ovh.parse_arms("A7")
+
+    def test_drift_above_the_limit_discards_the_block_with_phase_clock_drift(self):
+        class DriftEnv(FakeEnv):
+            def calibrate(self, interface):
+                self.calibrations = getattr(self, "calibrations", 0) + 1
+                return {"offset_ms": 0.0 if self.calibrations % 2 else ovh.MAX_CLOCK_DRIFT_MS + 0.5, "rtt_ms": 0.8}
+        env = DriftEnv()
+        with self.assertRaises(ovh.GuardTripped) as caught:
+            ovh.execute_block(block("A1"), env, FakeSubGuard([]), ExecuteBlockTests.PROMPTS, ["i1"], 7, None)
+        self.assertEqual((caught.exception.phase, caught.exception.discarded), ("clock_drift", 4))
+        self.assertEqual(env.closed, 1)
+        clock = FakeClock()
+        state = {"pauses": []}
+        attempts = []
+
+        def execute(blk, pre, attempt):
+            attempts.append(attempt)
+            if attempt == 1:
+                raise ovh.GuardTripped("clock_drift", {"reasons": ["clock drift 3 ms exceeds 2 ms"]}, 4)
+            return [{}], {}
+        ovh.run_blocks([block("A1")], execute, ScriptedGuard([True] * 5, clock), lambda: {"started": True}, lambda *a: None,
+                       state, clock.now, True, clock.now() + 1e6)
+        self.assertEqual(attempts, [1, 2])
+        self.assertEqual(state["pauses"][0]["phase"], "clock_drift")
+
+
 class HardeningTests(unittest.TestCase):
     def test_empty_executed_layers_on_a_request_arm_abort(self):
         for error in ("", "layer failed"):
@@ -759,7 +903,7 @@ class NotStartedRunTests(unittest.TestCase):
     def args(self, **over):
         base = dict(mix=str(self.mix), out=str(self.out), runtime_python=sys.executable, browsers="chrome", arms="A2",
                     interfaces="chatgpt-conversation", repeats=1, seed=1, wait_for_idle=True, deadline=None, smoke=False,
-                    guard_ignore_name=[], own_container_id=[], stack_project="p", extension_root=None, runtime_env=[], receiver_port=443, openssl="openssl",
+                    guard_ignore_name=[], own_container_id=[], stack_project="p", smoke_arms=None, extension_root=None, runtime_env=[], receiver_port=443, openssl="openssl",
                     workdir=None, keep_workdir=False, lock_held=False, stack=False, stack_target="127.0.0.1:50051",
                     release_root=str(self.tmp / "rel"), expected_checksum="x", max_consecutive_errors=10)
         base.update(over)
@@ -793,6 +937,15 @@ class NotStartedRunTests(unittest.TestCase):
         self.assertEqual(code, 2)
         meta = json.loads((self.out / "run_meta.json").read_text(encoding="utf-8"))
         self.assertEqual(meta["status"], "not_started")
+        self.assertFalse((self.local / "s13-host.lock").exists())
+
+    def test_an_unexpected_exception_is_recorded_as_aborted_with_its_type_and_then_raised(self):
+        with mock.patch.object(ovh.HostGuard, "check", side_effect=RuntimeError("boom")):
+            with self.assertRaises(RuntimeError):
+                self.run_it(FakeProbe(), wait_for_idle=False)
+        meta = json.loads((self.out / "run_meta.json").read_text(encoding="utf-8"))
+        self.assertEqual(meta["status"], "aborted")
+        self.assertIn("RuntimeError", meta["reason"])
         self.assertFalse((self.local / "s13-host.lock").exists())
 
     def test_a_held_host_lock_refuses_the_run(self):

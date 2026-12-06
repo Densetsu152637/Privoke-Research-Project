@@ -239,10 +239,14 @@ def utc(ts: float | None = None) -> str:
 
 # ---------------------------------------------------------------- Windows system probes
 class ProcInfo:
-    __slots__ = ("pid", "ppid", "name", "cpu_s", "rss")
+    """One process of a snapshot. ``created`` is the creation time (100-ns FILETIME, 0 when unknown) and
+    ``readable`` says whether its times could be read (a protected process cannot be)."""
 
-    def __init__(self, pid: int, ppid: int, name: str, cpu_s: float, rss: int) -> None:
+    __slots__ = ("pid", "ppid", "name", "cpu_s", "rss", "created", "readable")
+
+    def __init__(self, pid: int, ppid: int, name: str, cpu_s: float, rss: int, created: int = 0, readable: bool = True) -> None:
         self.pid, self.ppid, self.name, self.cpu_s, self.rss = pid, ppid, name, cpu_s, rss
+        self.created, self.readable = created, readable
 
 
 class SystemProbe:
@@ -300,12 +304,14 @@ class SystemProbe:
         found: list[ProcInfo] = []
         more = k32.Process32FirstW(snapshot, ctypes.byref(entry))
         while more:
-            pid, cpu_s, rss = int(entry.th32ProcessID), 0.0, 0
+            pid, cpu_s, rss, created, readable = int(entry.th32ProcessID), 0.0, 0, 0, False
             handle = k32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
             if handle:
-                created, exited, kernel, user = (wintypes.FILETIME() for _ in range(4))
-                if k32.GetProcessTimes(handle, ctypes.byref(created), ctypes.byref(exited), ctypes.byref(kernel),
+                created_ft, exited, kernel, user = (wintypes.FILETIME() for _ in range(4))
+                if k32.GetProcessTimes(handle, ctypes.byref(created_ft), ctypes.byref(exited), ctypes.byref(kernel),
                                        ctypes.byref(user)):
+                    readable = True
+                    created = (created_ft.dwHighDateTime << 32) | created_ft.dwLowDateTime
                     cpu_s = (((kernel.dwHighDateTime << 32) | kernel.dwLowDateTime)
                              + ((user.dwHighDateTime << 32) | user.dwLowDateTime)) / 1e7
                 counters = Counters()
@@ -313,10 +319,31 @@ class SystemProbe:
                 if psapi.GetProcessMemoryInfo(handle, ctypes.byref(counters), counters.cb):
                     rss = int(counters.WorkingSetSize)
                 k32.CloseHandle(handle)
-            found.append(ProcInfo(pid, int(entry.th32ParentProcessID), entry.szExeFile, cpu_s, rss))
+            found.append(ProcInfo(pid, int(entry.th32ParentProcessID), entry.szExeFile, cpu_s, rss, created, readable))
             more = k32.Process32NextW(snapshot, ctypes.byref(entry))
         k32.CloseHandle(snapshot)
         return found
+
+    def terminate(self, pid: int, created: int) -> bool:
+        """Terminate ``pid`` only if it is still the process of the snapshot (same creation time), via the handle
+        that was verified, never by bare PID. Returns whether it was terminated."""
+        from ctypes import wintypes
+
+        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        k32.OpenProcess.restype = wintypes.HANDLE
+        handle = k32.OpenProcess(0x1000 | 0x0001, False, pid)  # QUERY_LIMITED_INFORMATION | TERMINATE
+        if not handle:
+            return False
+        try:
+            created_ft, exited, kernel, user = (wintypes.FILETIME() for _ in range(4))
+            if not k32.GetProcessTimes(handle, ctypes.byref(created_ft), ctypes.byref(exited), ctypes.byref(kernel),
+                                       ctypes.byref(user)):
+                return False
+            if ((created_ft.dwHighDateTime << 32) | created_ft.dwLowDateTime) != created:
+                return False
+            return bool(k32.TerminateProcess(handle, 1))
+        finally:
+            k32.CloseHandle(handle)
 
     def docker_containers(self) -> list[dict] | None:
         """Every running container as ``{"id": full id, "name": name}``; None when Docker is unavailable."""
@@ -367,13 +394,22 @@ def apply_cpu_caps() -> dict:
 
 
 def descendants(table: list[ProcInfo], roots: set[int]) -> set[int]:
-    """``roots`` and every process whose ancestry reaches one of them."""
+    """``roots`` and every process whose ancestry reaches one of them.
+
+    A child counts only if it was created at or after its parent: Windows reuses PIDs, so an orphan
+    whose parent died and whose parent's PID now belongs to another process is not a descendant.
+    """
+    by_pid = {p.pid: p for p in table}
     children: dict[int, list[int]] = {}
     for proc in table:
         children.setdefault(proc.ppid, []).append(proc.pid)
     found, stack = set(roots), list(roots)
     while stack:
-        for child in children.get(stack.pop(), ()):
+        parent = stack.pop()
+        for child in children.get(parent, ()):
+            c, p = by_pid[child], by_pid.get(parent)
+            if p is not None and c.created and p.created and c.created < p.created:
+                continue  # older than its supposed parent: the parent's PID was reused
             if child not in found:
                 found.add(child)
                 stack.append(child)
@@ -452,10 +488,17 @@ class HostGuard:
         system = 100.0 * (1.0 - d_idle / d_total) if d_total > 0 else 0.0
         own = descendants(self._table, set(self.own_roots()))
         before = {p.pid: p.cpu_s for p in self._procs0}
-        own_s = sum(max(0.0, p.cpu_s - before.get(p.pid, 0.0)) for p in self._table
-                    if p.pid in own or _base_name(p.name) in INFRA_NAMES)
+        delta = lambda p: max(0.0, p.cpu_s - before.get(p.pid, 0.0))  # noqa: E731
+        harness_s = sum(delta(p) for p in self._table if p.pid in own)
+        infra = [{"pid": p.pid, "name": p.name, "cpu_s": round(delta(p), 3), "readable": bool(p.readable)}
+                 for p in self._table if p.pid not in own and _base_name(p.name) in INFRA_NAMES]
+        infra_s = sum(i["cpu_s"] for i in infra)
+        infra_unreadable = sorted({i["name"] for i in infra if not i["readable"]})
         busy_s = (d_total - d_idle) / 1e7
-        external = 100.0 * max(0.0, busy_s - own_s) / (d_total / 1e7) if d_total > 0 else 0.0
+        external = 100.0 * max(0.0, busy_s - harness_s - infra_s) / (d_total / 1e7) if d_total > 0 else 0.0
+        # An unreadable infrastructure process (a protected Docker/WSL VM process) reports no CPU time, so its work
+        # cannot be subtracted and is not credited as ours: the external figure is then not trustworthy.
+        estimate = "lower_bound" if subtract_own and infra_unreadable else "exact"
         foreign = [{"pid": pid, "name": name, "cpu_pct": 0.0} for pid, name in sorted(self._seen.items())]
         for proc in self._table:
             base = _base_name(proc.name)
@@ -485,6 +528,8 @@ class HostGuard:
         result = {"passed": passed or not self.enforce, "would_pass": passed, "enforced": self.enforce,
                   "cpu_pct": round(system, 2), "cpu_external_pct": round(external, 2), "cpu_judged": "external" if subtract_own else "system",
                   "cpu_pct_max": round(max(self._cpu_ticks), 2),
+                  "harness_cpu_s": round(harness_s, 3), "infra_cpu_s": round(infra_s, 3), "infra": infra,
+                  "infra_unreadable": infra_unreadable, "external_cpu_estimate": estimate,
                   "gpu_pct": None if mean_gpu is None else round(mean_gpu, 2),
                   "gpu_pct_max": round(max(self._gpu), 2) if self._gpu else None, "gpu_checked": bool(self._gpu),
                   "gpu_enforced": gpu_enforced, "foreign_workloads": foreign, "other_containers": other,
@@ -745,7 +790,21 @@ def make_sample(block: dict, interface: str, prompt: dict, measurement: dict, ho
 
 def _probe_summary(result: dict, interface: str, phase: str) -> dict:
     return {"interface": interface, "phase": phase, **{k: result.get(k) for k in (
-        "passed", "cpu_pct", "cpu_external_pct", "gpu_pct", "gpu_enforced", "reasons", "at_utc", "window_s")}}
+        "passed", "enforced", "cpu_pct", "cpu_external_pct", "harness_cpu_s", "infra_cpu_s", "infra", "infra_unreadable",
+        "external_cpu_estimate", "gpu_pct", "gpu_enforced", "reasons", "at_utc", "window_s")}}
+
+
+def format_interval_table(record: dict) -> str:
+    """A compact per-interval table for the smoke run: system and external CPU, harness and infra CPU seconds."""
+    lines = [f"block {record['block']} {record['browser']} {record['arm']} (interval probes)",
+             "  interface            cpu%   external%  harness_s  infra_s  estimate     infra (name:cpu_s, readable or UNREADABLE)"]
+    for probe in record["probes"]:
+        if probe["phase"] != "interval":
+            continue
+        infra = ", ".join(f"{i['name']}:{i['cpu_s']}{'' if i['readable'] else ' UNREADABLE'}" for i in (probe.get("infra") or [])) or "none present"
+        lines.append(f"  {probe['interface']:<20} {probe['cpu_pct']:>5}  {probe['cpu_external_pct']:>9}  {probe.get('harness_cpu_s')!s:>9}  "
+                     f"{probe.get('infra_cpu_s')!s:>7}  {probe.get('external_cpu_estimate')!s:<11}  {infra}")
+    return chr(10).join(lines)
 
 
 def execute_block(block: dict, env, guard: HostGuard, prompts: list[dict], interfaces: list[str], seed: int,
@@ -800,6 +859,10 @@ def execute_block(block: dict, env, guard: HostGuard, prompts: list[dict], inter
                 "rtt_ms": max(before["rtt_ms"], after["rtt_ms"])})
             if not interval["passed"]:
                 raise GuardTripped("during_subblock", interval, len(samples))
+            drift = record["calibrations"][-1]["drift_ms"]
+            if abs(drift) > MAX_CLOCK_DRIFT_MS:
+                raise GuardTripped("clock_drift", {"reasons": [f"clock drift {drift} ms exceeds {MAX_CLOCK_DRIFT_MS:.0f} ms"]},
+                                   len(samples))
             post = guard.check(quick_window_s)
             record["probes"].append(_probe_summary(post, interface, "post"))
             if not post["passed"]:
@@ -1156,13 +1219,45 @@ def classify_stop(exc: BaseException) -> tuple[str, str, int]:
 
 
 def stop_children(probe) -> list[dict]:
-    """Kill every process still descended from this one (after cleanup nothing should be left); return what was killed."""
+    """Terminate every process still descended from this one (after cleanup nothing should be left).
+
+    Descent is creation-time checked (see ``descendants``), and each process is terminated through a handle
+    reopened and verified against the snapshot's creation time, so a PID that was reused in the meantime is
+    skipped, never killed. Returns what was terminated and what was skipped.
+    """
     table = probe.processes()
-    names = {p.pid: p.name for p in table}
+    by_pid = {p.pid: p for p in table}
     alive = descendants(table, {os.getpid()}) - {os.getpid()}
-    for pid in alive:
-        subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], capture_output=True, check=False)
-    return [{"pid": pid, "name": names.get(pid, "?")} for pid in sorted(alive)]
+    killed, skipped = [], []
+    for pid in sorted(alive):
+        proc = by_pid[pid]
+        (killed if probe.terminate(pid, proc.created) else skipped).append({"pid": pid, "name": proc.name})
+    return {"terminated": killed, "skipped_changed_or_gone": skipped}
+
+
+def runtime_ports_held(port_open=None) -> list[int]:
+    """The supervisor-side loopback ports (bridge upstream, detector, control) that something holds."""
+    port_open = port_open or e2e._port_open
+    return [p for p in (e2e.UPSTREAM_BRIDGE_PORT, e2e.DETECTOR_PORT, e2e.STUDY_CONTROL_PORT) if port_open(p)]
+
+
+def ensure_runtime_ports_free(port_open=None) -> None:
+    """Never start a supervisor while an old one (or anything else) still holds its ports."""
+    held = runtime_ports_held(port_open)
+    if held:
+        raise e2e.HarnessError(f"runtime ports {held} are still held by an earlier runtime; refusing to start a second supervisor")
+
+
+def stop_supervisor(supervisor, wait_for, port_open=None, timeout: float = 30.0) -> None:
+    """Stop the supervisor and prove its ports are closed; abort the run otherwise (an A0 block would be contaminated)."""
+    if supervisor.process is None:
+        ensure_runtime_ports_free(port_open)
+        return
+    supervisor.stop(wait=False)
+    wait_for(lambda: not runtime_ports_held(port_open), timeout)
+    held = runtime_ports_held(port_open)
+    if held:
+        raise e2e.HarnessError(f"the runtime did not stop within {timeout:.0f}s: ports {held} are still open")
 
 
 def execute_run(args) -> int:
@@ -1193,7 +1288,8 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
     prompts = load_mix(args.mix)
     mix_sha256 = hashlib.sha256(Path(args.mix).read_bytes()).hexdigest()
     if args.smoke:
-        arms, interfaces, repeats = arms[-1:], interfaces[:1], 1
+        arms = parse_arms(args.smoke_arms) if args.smoke_arms else arms[-1:]
+        interfaces, repeats = interfaces[:1], 1
         prompts = prompts[:1]
         browsers_wanted = [b.strip() for b in args.browsers.split(",") if b.strip()][:1]
     else:
@@ -1244,6 +1340,13 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
                   "revision": xp.git("rev-parse", "HEAD"), "branch": xp.git("rev-parse", "--abbrev-ref", "HEAD"),
                   "worktree_dirty": bool(xp.git("status", "--porcelain", "--untracked-files=no"))}
     state = RunState(out, meta)
+    if args.smoke:
+        plain_sink = state.sink
+
+        def smoke_sink(block, samples, record):
+            plain_sink(block, samples, record)
+            print(format_interval_table(record), flush=True)
+        state.sink = smoke_sink
     meta["previous_sessions"] = previous_sessions(out / "run_meta.json")
     probe = SystemProbe()
     meta["host"] = {"platform": platform.platform(), "machine": platform.machine(), "cpu_count": os.cpu_count(),
@@ -1365,6 +1468,7 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
 
         def supervisor_ready() -> None:
             if supervisor.process is None or supervisor.process.poll() is not None:
+                ensure_runtime_ports_free()
                 supervisor.start()
             if not supervisor.wait_ready():
                 raise e2e.HarnessError("the local runtime did not become ready within "
@@ -1372,9 +1476,7 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
                                        f"{e2e.log_tail(workdir / 'supervisor.log')}")
 
         def supervisor_stop() -> None:
-            if supervisor.process is not None:
-                supervisor.stop(wait=False)
-                xp.wait_for(lambda: not (e2e._port_open(e2e.UPSTREAM_BRIDGE_PORT) or e2e._port_open(e2e.DETECTOR_PORT)), 30)
+            stop_supervisor(supervisor, xp.wait_for)
 
         def runtime_roots() -> set[int]:
             pids = {supervisor.process.pid} if supervisor.process else set()
@@ -1404,6 +1506,10 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
                 cleanup.callback(env.close)
                 status = run_blocks(blocks, execute, guard, wait_idle, state.sink, meta, clock,
                                     bool(args.wait_for_idle and not args.smoke), deadline.timestamp(), state.done_blocks())
+            except BaseException as exc:  # recorded before the cleanup callbacks run
+                if meta["status"] == "running":
+                    meta["status"], meta["reason"], _ = classify_stop(exc)
+                raise
             finally:
                 meta["host_guard_outside"] = {"foreign_host_requests": list(receiver.foreign_hosts),
                                               "unattributed_receiver_posts": len(receiver.unattributed())}
@@ -1421,6 +1527,9 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
             code = body()
         except (KeyboardInterrupt, e2e.RunAborted, e2e.HarnessError, e2e.ae.LayerAssertionError) as exc:
             meta["status"], meta["reason"], code = classify_stop(exc)
+        except Exception as exc:  # an unexpected failure: recorded as aborted with its type, then re-raised
+            meta["status"], meta["reason"] = "aborted", f"{type(exc).__name__}: {exc}"
+            raise
     finally:
         if workdir_box["path"] is not None and not args.keep_workdir:
             remove_tree(workdir_box["path"], cleanup_log)
@@ -1516,6 +1625,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--wait-for-idle", action="store_true",
                    help="poll the host guard every 60 s; start after 10 consecutive idle minutes; pause and resume on a mid-run failure")
     r.add_argument("--deadline", default=None, help="ISO time to give up waiting (default 09:00 next morning, local)")
+    r.add_argument("--smoke-arms", default=None, help="arms for --smoke (default: the last of --arms), for example A4")
     r.add_argument("--smoke", action="store_true",
                    help="1 arm (last of --arms) x 1 prompt x 1 browser x 1 interface x 1 repeat; guard readings recorded, not enforced; output under smoke/")
     r.add_argument("--guard-ignore-name", action="append", default=[], metavar="EXE",
