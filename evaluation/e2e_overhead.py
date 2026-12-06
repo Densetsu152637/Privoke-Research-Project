@@ -144,6 +144,8 @@ NOT_ESTABLISHED = (
     "browser or runtime trees that are summed.",
     "The extra loopback hop through the recording tap in A2-A4 (extension to tap to bridge): the tap forwards first "
     "and records off the response path, but the hop itself is in the timed path of every request-sending arm.",
+    "External load inside a sub-block is the sum over readable foreign processes; protected system processes are not "
+    "attributed (they are listed in the interval record and are neither counted nor a failure).",
     "GPU contention inside the sub-blocks of A3 and A4: the semantic model shares the GPU, so GPU is recorded there "
     "as a diagnostic and enforced only between blocks and in the quiet probes around each sub-block.",
 )
@@ -422,6 +424,8 @@ def _base_name(name: str) -> str:
     return lowered[:-4] if lowered.endswith(".exe") else lowered
 
 
+GAME_NAMES = ("steam", "steamwebhelper", "epicgameslauncher", "battle.net", "origin", "eadesktop", "riotclientservices",
+              "galaxyclient", "upc", "gog galaxy")  # diagnostic only: a readable foreign process with one of these names is reported
 INFRA_NAMES = ("vmmem", "vmmemwsl", "vmwp", "wslservice", "wslhost", "docker desktop", "dockerd", "com.docker.backend",
                "com.docker.build", "com.docker.dev-envs", "docker-sandbox")
 
@@ -447,11 +451,12 @@ class HostGuard:
 
     def __init__(self, probe, own_roots=lambda: {os.getpid()}, sleep=None, clock=None,
                  own_container_ids=lambda: set(), ignore_names: tuple[str, ...] = (), enforce: bool = True,
-                 tick_s: float = GPU_TICK_SECONDS) -> None:
+                 tick_s: float = GPU_TICK_SECONDS, game_names: tuple[str, ...] = ()) -> None:
         self.probe, self.own_roots = probe, own_roots
         self.sleep = sleep or (lambda seconds: time.sleep(seconds))  # looked up at call time (patchable)
         self.clock = clock or (lambda: time.time())
         self.own_container_ids, self.ignore_names, self.enforce, self.tick_s = own_container_ids, ignore_names, enforce, tick_s
+        self.game_names = tuple(n.lower() for n in (game_names or GAME_NAMES))
         self.begin()
 
     def begin(self) -> None:
@@ -495,10 +500,18 @@ class HostGuard:
         infra_s = sum(i["cpu_s"] for i in infra)
         infra_unreadable = sorted({i["name"] for i in infra if not i["readable"]})
         busy_s = (d_total - d_idle) / 1e7
-        external = 100.0 * max(0.0, busy_s - harness_s - infra_s) / (d_total / 1e7) if d_total > 0 else 0.0
-        # An unreadable infrastructure process (a protected Docker/WSL VM process) reports no CPU time, so its work
-        # cannot be subtracted and is not credited as ours: the external figure is then not trustworthy.
-        estimate = "lower_bound" if subtract_own and infra_unreadable else "exact"
+        total_s = d_total / 1e7  # interval length times logical CPUs
+        subtraction = 100.0 * max(0.0, busy_s - harness_s - infra_s) / total_s if d_total > 0 else 0.0  # diagnostic only
+        # External load inside a sub-block is the CPU-time delta of every readable process that is neither ours nor
+        # Docker/WSL infrastructure, over interval x logical CPUs. A user's game or any other user workload is readable
+        # without elevation. Protected processes cannot be read and can only be system or VM infrastructure: they are
+        # listed, neither counted nor a failure.
+        foreign_s = sum(delta(p) for p in self._table
+                        if p.readable and p.pid not in own and _base_name(p.name) not in INFRA_NAMES)
+        external = 100.0 * foreign_s / total_s if d_total > 0 else 0.0
+        unreadable = sorted({p.name for p in self._table if not p.readable and p.pid not in own})
+        games = sorted({p.name for p in self._table if p.readable and p.pid not in own and _base_name(p.name) in self.game_names})
+        estimate = "foreign_sum" if subtract_own else "system"
         foreign = [{"pid": pid, "name": name, "cpu_pct": 0.0} for pid, name in sorted(self._seen.items())]
         for proc in self._table:
             base = _base_name(proc.name)
@@ -515,7 +528,7 @@ class HostGuard:
         mean_gpu = statistics.fmean(self._gpu) if self._gpu else None
         reasons = []
         if judged_cpu > GUARD_CPU_MAX:
-            label = "external cpu (system minus the harness's own tree)" if subtract_own else "system cpu"
+            label = "external cpu (sum over readable foreign processes)" if subtract_own else "system cpu"
             reasons.append(f"{label} {judged_cpu:.1f}% > {GUARD_CPU_MAX:.0f}%")
         if gpu_enforced and mean_gpu is not None and mean_gpu > GUARD_GPU_MAX:
             reasons.append(f"gpu {mean_gpu:.1f}% > {GUARD_GPU_MAX:.0f}%")
@@ -526,10 +539,12 @@ class HostGuard:
                            "including same-named ones from other projects): " + ", ".join(other[:5]))
         passed = not reasons
         result = {"passed": passed or not self.enforce, "would_pass": passed, "enforced": self.enforce,
-                  "cpu_pct": round(system, 2), "cpu_external_pct": round(external, 2), "cpu_judged": "external" if subtract_own else "system",
+                  "cpu_pct": round(system, 2), "cpu_external_pct": round(external, 2), "cpu_subtraction_pct": round(subtraction, 2),
+                  "cpu_judged": "external" if subtract_own else "system", "foreign_cpu_s": round(foreign_s, 3),
                   "cpu_pct_max": round(max(self._cpu_ticks), 2),
                   "harness_cpu_s": round(harness_s, 3), "infra_cpu_s": round(infra_s, 3), "infra": infra,
-                  "infra_unreadable": infra_unreadable, "external_cpu_estimate": estimate,
+                  "infra_unreadable": infra_unreadable, "unreadable": unreadable, "game_processes": games,
+                  "external_cpu_estimate": estimate,
                   "gpu_pct": None if mean_gpu is None else round(mean_gpu, 2),
                   "gpu_pct_max": round(max(self._gpu), 2) if self._gpu else None, "gpu_checked": bool(self._gpu),
                   "gpu_enforced": gpu_enforced, "foreign_workloads": foreign, "other_containers": other,
@@ -790,20 +805,22 @@ def make_sample(block: dict, interface: str, prompt: dict, measurement: dict, ho
 
 def _probe_summary(result: dict, interface: str, phase: str) -> dict:
     return {"interface": interface, "phase": phase, **{k: result.get(k) for k in (
-        "passed", "enforced", "cpu_pct", "cpu_external_pct", "harness_cpu_s", "infra_cpu_s", "infra", "infra_unreadable",
-        "external_cpu_estimate", "gpu_pct", "gpu_enforced", "reasons", "at_utc", "window_s")}}
+        "passed", "enforced", "cpu_pct", "cpu_external_pct", "cpu_subtraction_pct", "foreign_cpu_s", "harness_cpu_s",
+        "infra_cpu_s", "infra", "infra_unreadable", "unreadable", "game_processes", "external_cpu_estimate", "gpu_pct", "gpu_enforced", "reasons", "at_utc", "window_s")}}
 
 
 def format_interval_table(record: dict) -> str:
-    """A compact per-interval table for the smoke run: system and external CPU, harness and infra CPU seconds."""
+    """A compact per-interval table for the smoke run (diagnostic: nothing here is enforced in smoke)."""
     lines = [f"block {record['block']} {record['browser']} {record['arm']} (interval probes)",
-             "  interface            cpu%   external%  harness_s  infra_s  estimate     infra (name:cpu_s, readable or UNREADABLE)"]
+             "  interface            system%  foreign%  foreign_s  subtr%  harness_s  infra_s  estimate     games / unreadable (not counted)"]
     for probe in record["probes"]:
         if probe["phase"] != "interval":
             continue
-        infra = ", ".join(f"{i['name']}:{i['cpu_s']}{'' if i['readable'] else ' UNREADABLE'}" for i in (probe.get("infra") or [])) or "none present"
-        lines.append(f"  {probe['interface']:<20} {probe['cpu_pct']:>5}  {probe['cpu_external_pct']:>9}  {probe.get('harness_cpu_s')!s:>9}  "
-                     f"{probe.get('infra_cpu_s')!s:>7}  {probe.get('external_cpu_estimate')!s:<11}  {infra}")
+        games = ",".join(probe.get("game_processes") or []) or "none"
+        unreadable = ",".join(probe.get("unreadable") or []) or "none"
+        lines.append(f"  {probe['interface']:<20} {probe['cpu_pct']!s:>7}  {probe['cpu_external_pct']!s:>8}  "
+                     f"{probe.get('foreign_cpu_s')!s:>9}  {probe.get('cpu_subtraction_pct')!s:>6}  {probe.get('harness_cpu_s')!s:>9}  "
+                     f"{probe.get('infra_cpu_s')!s:>7}  {probe.get('external_cpu_estimate')!s:<11}  games: {games}; unreadable: {unreadable}")
     return chr(10).join(lines)
 
 
@@ -1354,7 +1371,8 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
     roots: dict = {"runtime": lambda: set()}
     own_ids = lambda: own_container_ids(probe, args)  # noqa: E731
     guard = HostGuard(probe, lambda: {os.getpid()} | roots["runtime"](), own_container_ids=own_ids,
-                      ignore_names=tuple(n.lower() for n in args.guard_ignore_name), enforce=not args.smoke)
+                      ignore_names=tuple(n.lower() for n in args.guard_ignore_name), enforce=not args.smoke,
+                      game_names=GAME_NAMES + tuple(n.lower() for n in args.game_name))
     deadline = parse_deadline(args.deadline, dt.datetime.now().astimezone())
     meta["deadline"] = deadline.isoformat()
     clock = time.time
@@ -1630,6 +1648,8 @@ def build_parser() -> argparse.ArgumentParser:
                    help="1 arm (last of --arms) x 1 prompt x 1 browser x 1 interface x 1 repeat; guard readings recorded, not enforced; output under smoke/")
     r.add_argument("--guard-ignore-name", action="append", default=[], metavar="EXE",
                    help="process image name (e.g. python.exe) that the foreign-workload check must ignore; recorded")
+    r.add_argument("--game-name", action="append", default=[], metavar="EXE",
+                   help="extra game or launcher image name to report (diagnostic only; default list built in)")
     r.add_argument("--extension-root", default=None, help="folder holding dist/ and dist-firefox/ (default this checkout's extension/)")
     r.add_argument("--runtime-env", action="append", default=[], metavar="KEY=VALUE")
     r.add_argument("--receiver-port", type=int, default=443)

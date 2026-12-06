@@ -644,46 +644,72 @@ class SupervisorStopTests(unittest.TestCase):
 
 
 class IntervalEvidenceTests(unittest.TestCase):
-    STEP = 10_000_000
+    STEP = 10_000_000  # one second of all-core time per probe call
 
-    def interval(self, infra_readable):
+    def interval(self, game_rate=0.0, infra_readable=False, user_name="game.exe", system_cpu=70.0):
         class Probe(FakeProbe):
             n = 0
 
             def processes(self):
                 self.n += 1
-                rows = [ovh.ProcInfo(100, 1, "python.exe", 0.6 * self.n, 1, 1000)]
-                rows.append(ovh.ProcInfo(300, 1, "vmmem", 0.0 if not infra_readable else 3.0 * self.n, 1, 900, infra_readable))
+                rows = [ovh.ProcInfo(100, 1, "python.exe", 0.6 * self.n, 1, 1000),                 # the harness: ours
+                        ovh.ProcInfo(300, 1, "vmmem", 3.0 * self.n if infra_readable else 0.0, 1, 900, infra_readable),
+                        ovh.ProcInfo(4, 0, "System", 0.0, 0, 0, False),                              # protected, unreadable
+                        ovh.ProcInfo(400, 1, user_name, game_rate * self.n, 1, 950)]                 # a readable user process
                 return rows
-        guard = HostGuard_for(Probe(cpu=70.0, step=self.STEP))
+        guard = HostGuard_for(Probe(cpu=system_cpu, step=self.STEP))
         guard.begin()
         for _ in range(3):
             guard.sleep(1)
             guard.tick()
         return guard.collect(subtract_own=True)
 
-    def test_readable_infrastructure_cpu_is_subtracted_and_recorded(self):
-        result = self.interval(True)
-        self.assertEqual(result["external_cpu_estimate"], "exact")
-        self.assertEqual(result["infra_unreadable"], [])
-        self.assertTrue(result["passed"], result["reasons"])
+    def test_external_load_is_the_sum_over_readable_foreign_processes(self):
+        quiet = self.interval(game_rate=0.1)
+        self.assertEqual(quiet["external_cpu_estimate"], "foreign_sum")
+        self.assertAlmostEqual(quiet["cpu_external_pct"], 10.0, delta=2.5)
+        self.assertGreater(quiet["cpu_pct"], 60.0)          # the whole system is busy (our own work) ...
+        self.assertTrue(quiet["passed"], quiet["reasons"])  # ... and that is not enforced inside a sub-block
+        busy = self.interval(game_rate=0.5)
+        self.assertFalse(busy["passed"])
+        self.assertIn("readable foreign processes", busy["reasons"][0])
+        self.assertAlmostEqual(busy["cpu_external_pct"], 50.0, delta=5.0)
+
+    def test_protected_processes_are_listed_but_neither_counted_nor_a_failure(self):
+        result = self.interval(game_rate=0.0)
+        self.assertIn("System", result["unreadable"])
+        self.assertIn("vmmem", result["unreadable"])
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["foreign_cpu_s"], 0.0)
+
+    def test_infrastructure_and_our_own_tree_never_count_as_foreign(self):
+        result = self.interval(game_rate=0.0, infra_readable=True)
+        self.assertEqual(result["foreign_cpu_s"], 0.0)
         self.assertGreater(result["infra_cpu_s"], 0)
         self.assertGreater(result["harness_cpu_s"], 0)
+        self.assertIn("cpu_subtraction_pct", result)  # the old subtraction stays as a diagnostic
 
-    def test_an_unreadable_infrastructure_process_flags_the_interval_as_a_lower_bound(self):
-        result = self.interval(False)
-        self.assertEqual(result["external_cpu_estimate"], "lower_bound")
-        self.assertEqual(result["infra_unreadable"], ["vmmem"])
-        self.assertFalse(result["infra"][0]["readable"])
+    def test_a_known_game_or_launcher_is_reported_for_visibility_only(self):
+        result = self.interval(game_rate=0.0, user_name="steam.exe")
+        self.assertEqual(result["game_processes"], ["steam.exe"])
+        self.assertTrue(result["passed"])
+        self.assertEqual(self.interval(game_rate=0.0)["game_processes"], [])
+
+    def test_quiet_probes_still_judge_the_whole_system(self):
+        guard = HostGuard_for(FakeProbe(cpu=60.0))
+        result = guard.check(3)
+        self.assertFalse(result["passed"])
+        self.assertEqual((result["cpu_judged"], result["external_cpu_estimate"]), ("system", "system"))
 
     def test_the_smoke_table_lists_cpu_and_infrastructure_readability(self):
-        result = self.interval(False)
+        result = self.interval(game_rate=0.1, user_name="steam.exe")
         record = {"block": 0, "browser": "chrome", "arm": "A4", "probes": [
             ovh._probe_summary(result, "chatgpt-conversation", "interval")]}
         table = ovh.format_interval_table(record)
-        self.assertIn("vmmem:0.0 UNREADABLE", table)
-        self.assertIn("lower_bound", table)
-        self.assertIn("external%", table)
+        self.assertIn("games: steam.exe", table)
+        self.assertIn("unreadable: System,vmmem", table)
+        self.assertIn("foreign_sum", table)
+        self.assertIn("foreign%", table)
 
     def test_smoke_arms_are_parsed_and_named_arms_validated(self):
         self.assertEqual(ovh.parse_arms("A4"), ("A4",))
@@ -903,7 +929,7 @@ class NotStartedRunTests(unittest.TestCase):
     def args(self, **over):
         base = dict(mix=str(self.mix), out=str(self.out), runtime_python=sys.executable, browsers="chrome", arms="A2",
                     interfaces="chatgpt-conversation", repeats=1, seed=1, wait_for_idle=True, deadline=None, smoke=False,
-                    guard_ignore_name=[], own_container_id=[], stack_project="p", smoke_arms=None, extension_root=None, runtime_env=[], receiver_port=443, openssl="openssl",
+                    guard_ignore_name=[], own_container_id=[], game_name=[], stack_project="p", smoke_arms=None, extension_root=None, runtime_env=[], receiver_port=443, openssl="openssl",
                     workdir=None, keep_workdir=False, lock_held=False, stack=False, stack_target="127.0.0.1:50051",
                     release_root=str(self.tmp / "rel"), expected_checksum="x", max_consecutive_errors=10)
         base.update(over)

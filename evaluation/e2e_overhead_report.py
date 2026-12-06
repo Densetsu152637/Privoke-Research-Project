@@ -424,9 +424,14 @@ def check_coverage(record: dict, samples: list[dict]) -> list[str]:
         if abs(c["drift_ms"]) > ovh.MAX_CLOCK_DRIFT_MS:
             problems.append(f"block {c['block']} {c['interface']}: clock drift {c['drift_ms']} ms exceeds {ovh.MAX_CLOCK_DRIFT_MS:.0f} ms")
     for iv in record.get("intervals") or []:
-        if iv.get("enforced") is True and iv.get("external_cpu_estimate") != "exact":
-            problems.append(f"block {iv['block']} {iv.get('interface')}: the external CPU of an enforced interval is "
-                            f"{iv.get('external_cpu_estimate')!r} (unreadable infrastructure: {iv.get('infra_unreadable')})")
+        if iv.get("enforced") is not True:
+            continue
+        if iv.get("external_cpu_estimate") not in ("exact", "foreign_sum"):
+            problems.append(f"block {iv['block']} {iv.get('interface')}: external load estimate {iv.get('external_cpu_estimate')!r} "
+                            "is not 'foreign_sum'")
+        elif iv.get("cpu_external_pct") is None or iv["cpu_external_pct"] > ovh.GUARD_CPU_MAX:
+            problems.append(f"block {iv['block']} {iv.get('interface')}: external load {iv.get('cpu_external_pct')}% "
+                            f"exceeds {ovh.GUARD_CPU_MAX:.0f}%")
     have = {(c["block"], c["interface"]) for c in calibrations}
     need = {(s["block"], s["interface"]) for s in samples}
     if need - have:
