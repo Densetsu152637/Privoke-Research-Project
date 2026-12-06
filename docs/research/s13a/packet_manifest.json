@@ -3,14 +3,17 @@
     "key/sampling_key.jsonl": "55fe16dfb052a119e1a878541d3fedb22c997d16cc451e5e1a0c5bfb4e967633",
     "sheets/main_A.csv": "873d0bf522e312191c7c654d4b9d8813108bbda9bc20469bf0d79ef734edf8c5",
     "sheets/main_B.csv": "6a2fa45045d1b138cf9a7afbd869927118af739d4ae22dd07ad8c582f7659bea",
+    "sheets/main_C.csv": "ec57199f27f7085762e01256ef36743ff382d5ee8d4dcdca32ef52ea938adc47",
     "sheets/pilot_A.csv": "b692d8a3fe01712e85d1656d658a4c5e72fbc00d9c7bd9815e773210fb2ae808",
-    "sheets/pilot_B.csv": "fb2f2d8b6ca87141f9c75f290060591a31f4d5589edb9622396d64c44dcf3ed4"
+    "sheets/pilot_B.csv": "fb2f2d8b6ca87141f9c75f290060591a31f4d5589edb9622396d64c44dcf3ed4",
+    "sheets/pilot_C.csv": "96d15fc32ffb6161c35b25b9b4408ce3008065fd812f8b345f46e60bd6863142"
   },
   "input_sha256": "0deba50440088e923e42284dd20528599daf02785df49855713e3112c75bffe0",
   "parameters": {
     "annotators": [
       "A",
-      "B"
+      "B",
+      "C"
     ],
     "format": "csv",
     "id_salt_commitment": "02db113b27bfc6195ad2e9fb06d3e773fbfe170025f8788100a1163e60ae94d2",
