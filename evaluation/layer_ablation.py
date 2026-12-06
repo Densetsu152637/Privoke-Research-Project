@@ -52,6 +52,7 @@ CONFIGS = {
     "ner+semantic": [3, 4], "full": [2, 3, 4],
 }
 REFERENCE_CONFIG = "full"
+SKIP_ERROR = "Skipped after regex returned BLOCK."  # the runtime's exact text for a layer skipped after a regex BLOCK
 SEED = sp.SEED
 SMOKE_TEXT = sp.SMOKE_TEXT
 ROW_FIELDS = ("item_id", "config", "layers_requested", "layers_executed", "action", "per_layer_action", "error")
@@ -86,11 +87,13 @@ def run_config(items, config, analyse, expected_checksum=None):
         if response.get("error"):
             raise sp.LayerAssertionError(f"{config}: the response carries an error: {response['error']!r}")
         for entry in response["layers"]:
-            if entry.get("error"):
+            if entry.get("error") and not (entry["status"] == "skipped" and entry["error"] == SKIP_ERROR):
                 raise sp.LayerAssertionError(f"{config}: layer {entry['layer']} carries an error: {entry['error']!r}")
         sp.assert_layers(response["layers"], layers, expected_checksum, response.get("metadata"))
         if response["action"] not in sp.RANK:
             raise sp.LayerAssertionError(f"unexpected action {response['action']!r}")
+        if any(entry["status"] == "skipped" for entry in response["layers"]) and response["action"] != "BLOCK":
+            raise sp.LayerAssertionError(f"{config}: a layer was skipped but the action is {response['action']!r}, not BLOCK")
         rows.append({"item_id": item["item_id"], "config": config, "layers_requested": list(layers),
                      "layers_executed": [entry["layer"] for entry in response["layers"]],
                      "action": response["action"], "per_layer_action": per_layer_action(response["layers"]),

@@ -50,6 +50,10 @@ def fake_analyse(calls=None, break_with=None):
         action = "BLOCK" if "regex" in hit else ("WARN" if hit else "ALLOW")
         response = {"action": action, "metadata": {}, "error": "",
                     "layers": [{"layer": n, "status": "ok", "error": "", "n_results": int(n in detects)} for n in names]}
+        if "regex" in hit:  # the real producer: later layers are skipped after a regex BLOCK, with this exact error
+            for entry in response["layers"]:
+                if entry["layer"] != "regex":
+                    entry.update(status="skipped", error=la.SKIP_ERROR, n_results=0)
         if break_with:
             break_with(response)
         return response
@@ -97,7 +101,8 @@ class ConfigTests(unittest.TestCase):
         row = rows[0]
         self.assertEqual((row["item_id"], row["config"], row["layers_requested"], row["layers_executed"], row["error"]),
                          ("it-1", "regex+ner", [2, 3], ["regex", "ner"], ""))
-        self.assertEqual(row["per_layer_action"], {"regex": "DETECTED", "ner": "NONE"})
+        self.assertEqual(row["per_layer_action"], {"regex": "DETECTED", "ner": "SKIPPED"})
+        self.assertEqual(rows[3]["per_layer_action"], {"regex": "NONE", "ner": "NONE"})  # it-4: nothing detects
         self.assertNotIn("text", json.dumps(rows))
 
     def test_a_skipped_layer_is_recorded_under_the_regex_first_order(self):
@@ -147,6 +152,33 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(rows, [])
 
 
+class SkipTests(unittest.TestCase):
+    def test_full_with_a_regex_block_passes_and_populates_the_skips(self):
+        rows = la.run_config(ITEMS, "full", fake_analyse())
+        first = rows[0]
+        self.assertEqual((first["action"], first["layers_executed"], first["error"]), ("BLOCK", ["regex", "ner", "semantic"], ""))
+        self.assertEqual(first["per_layer_action"], {"regex": "DETECTED", "ner": "SKIPPED", "semantic": "SKIPPED"})
+        self.assertEqual(sum(r["per_layer_action"]["ner"] == "SKIPPED" for r in rows), 2)
+
+    def test_a_different_reason_or_an_ok_status_with_an_error_aborts(self):
+        def reason(response):
+            for entry in response["layers"]:
+                if entry["status"] == "skipped":
+                    entry["error"] = "Skipped for another reason."
+
+        def ok_with_error(response):
+            for entry in response["layers"]:
+                if entry["status"] == "skipped":
+                    entry["status"] = "ok"
+
+        def blockless(response):
+            response["action"] = "WARN"
+
+        for mutate in (reason, ok_with_error, blockless):
+            with self.assertRaises(sp.LayerAssertionError, msg=mutate.__name__):
+                la.run_config(ITEMS[:1], "full", fake_analyse(break_with=mutate))
+
+
 class McNemarTests(unittest.TestCase):
     @staticmethod
     def outcomes(only_a, only_b, both=0, neither=0):
@@ -192,6 +224,9 @@ class ReportTests(unittest.TestCase):
         self.rows = all_rows()
         full = {r["item_id"]: r["action"] for r in self.rows["full"]}
         self.arm = dict(full, **{"it-8": "ALLOW"})  # one disagreement with the 13a product arm
+        self.arms = self.root / "arms"
+        self.arms.mkdir()
+        (self.arms / "arm_product.json").write_text(json.dumps({"predictions": self.arm}), encoding="utf8")
         (self.labels.parent / "iaa.json").write_text(json.dumps({"files": self.hashes(), "clusters": CLUSTERS}), encoding="utf8")
         self.path = self.root / "paper" / "research" / "layer-ablation-20261210.json"
         self.path.parent.mkdir(parents=True)
@@ -215,7 +250,7 @@ class ReportTests(unittest.TestCase):
         self.path.with_suffix(".md").write_text(lr.render_markdown(record), encoding="utf8")
 
     def check(self):
-        return lr.check_record(self.path, root=self.root)
+        return lr.check_record(self.path, root=self.root, arms_dir=self.arms)
 
     def test_a_consistent_record_passes(self):
         self.assertEqual(self.check(), [])
@@ -284,16 +319,14 @@ class ReportTests(unittest.TestCase):
         problems = self.check()
         self.assertTrue(any("clusters vs iaa.json" in p for p in problems))
         # the arm file is a second committed input: the stored predictions must equal it when it is given
-        arms = self.root / "arms"
-        arms.mkdir()
-        (arms / "arm_product.json").write_text(json.dumps({"predictions": self.arm}))
         altered = copy.deepcopy(self.record)
         altered.update(lr.derive_all(self.rows, arm, REFERENCE, CLUSTERS, 20))
         self.write(altered)
-        self.assertEqual(lr.check_record(self.path, root=self.root), [])
-        self.assertTrue(any("arm_product.json" in p for p in lr.check_record(self.path, root=self.root, arms_dir=arms)))
+        self.assertTrue(any("arm_product.json" in p for p in self.check()))
         self.write()
-        self.assertEqual(lr.check_record(self.path, root=self.root, arms_dir=arms), [])
+        self.assertEqual(self.check(), [])
+        self.assertTrue(any("--arms-dir" in p for p in lr.check_record(self.path, root=self.root)))
+        self.assertTrue(any("missing" in p for p in lr.check_record(self.path, root=self.root, arms_dir=self.root)))
 
     def test_a_non_object_row_is_a_clean_refusal(self):
         altered = copy.deepcopy(self.record)
@@ -306,25 +339,17 @@ class ReportTests(unittest.TestCase):
         self.assertTrue(any("missing" in p for p in self.check()))
 
     def test_skipped_counts_are_reported_per_config_and_layer(self):
-        base = fake_analyse()
-
-        def short_circuit(text, request_id, layers):
-            response = base(text, request_id, layers)
-            if "regex" in [e["layer"] for e in response["layers"]] and response["layers"][0]["n_results"]:
-                for entry in response["layers"][1:]:
-                    entry["status"], entry["n_results"] = "skipped", 0
-            return response
-
-        rows = all_rows(short_circuit)
+        rows = all_rows()
         record = lr.derive_all(rows, self.arm, REFERENCE, CLUSTERS, 5)
         counts = {c: b["skipped_counts"] for c, b in record["configs"].items()}
         self.assertEqual(counts["regex"], {"regex": 0})
         self.assertEqual(counts["full"], {"regex": 0, "ner": 2, "semantic": 2})  # regex detects it-1 and it-7
+        self.assertEqual(counts["regex+ner"], {"regex": 0, "ner": 2})
         self.assertEqual(counts["ner+semantic"], {"ner": 0, "semantic": 0})
-        self.assertEqual(self.record["configs"]["full"]["skipped_counts"], {"regex": 0, "ner": 0, "semantic": 0})
+        self.assertEqual(self.record["configs"]["full"]["skipped_counts"], {"regex": 0, "ner": 2, "semantic": 2})
         text = lr.render_markdown(self.record)
         self.assertIn("short-circuit", text)
-        self.assertIn("| full | ner | 0 | 8 |", text)
+        self.assertIn("| full | ner | 2 | 8 |", text)
 
     def test_per_layer_action_consistency_rules(self):
         def problems(mutate):
@@ -335,11 +360,20 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(problems(lambda r: None), [])
         self.assertTrue(problems(lambda r: r["per_layer_action"].update(ner="MAYBE")))
         self.assertTrue(problems(lambda r: r.update(action="BLOCK", per_layer_action={"regex": "NONE", "ner": "NONE", "semantic": "NONE"})))
-        self.assertEqual(problems(lambda r: r.update(action="ALLOW")), [])  # ALLOW with a DETECTED layer is legal
+        legal = copy.deepcopy(self.rows["semantic"])
+        legal[2]["action"] = "ALLOW"  # ALLOW with a DETECTED layer (context-only result) is legal
+        self.assertEqual(lr.validate_rows("semantic", legal, REFERENCE), [])
         self.assertTrue(problems(lambda r: r["per_layer_action"].update(regex="SKIPPED", ner="SKIPPED")))
         rows = copy.deepcopy(self.rows["semantic"])
         rows[0]["per_layer_action"] = {"semantic": "SKIPPED"}
         self.assertTrue(lr.validate_rows("semantic", rows, REFERENCE))
+        # tightened skip rule, on it-1 of full (regex BLOCK, ner and semantic skipped)
+        self.assertEqual(self.rows["full"][0]["per_layer_action"], {"regex": "DETECTED", "ner": "SKIPPED", "semantic": "SKIPPED"})
+        self.assertEqual(problems(lambda r: None), [])
+        self.assertTrue(problems(lambda r: r.update(action="WARN")))  # skip without a BLOCK
+        self.assertTrue(problems(lambda r: r["per_layer_action"].update(regex="NONE")))  # regex did not detect
+        self.assertTrue(problems(lambda r: r["per_layer_action"].update(semantic="NONE")))  # only some non-regex layers skipped
+        self.assertTrue(problems(lambda r: r["per_layer_action"].update(regex="SKIPPED")))
         self.assertTrue(lr.validate_rows("full", ["x"], REFERENCE))
 
     def test_derive_refuses_a_configuration_missing_or_with_foreign_items(self):
@@ -366,9 +400,8 @@ class ReportTests(unittest.TestCase):
         for args in (["init", "-q", "-b", "main"], ["add", "-A"],
                      ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", "commit", "-q", "-m", "x"]):
             subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True)
-        rows_dir, arms_dir = self.root / "rows", self.root / "arms"
+        rows_dir, arms_dir = self.root / "rows", self.arms
         rows_dir.mkdir()
-        arms_dir.mkdir()
         for config, rows in self.rows.items():
             la.write_rows(rows_dir, config, rows)
         (arms_dir / "arm_product.json").write_text(json.dumps({"predictions": self.arm}))
@@ -380,8 +413,9 @@ class ReportTests(unittest.TestCase):
         code = lr.main(["build", "--rows-dir", str(rows_dir), "--freeze-dir", str(freeze), "--arms-dir", str(arms_dir),
                         "--date", "20261210", "--out-dir", str(out), "--n-boot", "20"])
         self.assertEqual(code, 0)
-        self.assertEqual(lr.check_record(out / "layer-ablation-20261210.json", root=repo), [])
-        self.assertEqual(lr.main(["--check", str(out / "layer-ablation-20261210.json")]), 0)
+        self.assertEqual(lr.check_record(out / "layer-ablation-20261210.json", root=repo, arms_dir=arms_dir), [])
+        self.assertEqual(lr.main(["--check", str(out / "layer-ablation-20261210.json"), "--arms-dir", str(arms_dir)]), 0)
+        self.assertEqual(lr.main(["--check", str(out / "layer-ablation-20261210.json")]), 1)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@
         Writes layer-ablation-<date>.{json,md} from the per-item rows of layer_ablation.py (rows_<config>.jsonl and
         run.json, which must say complete) and the frozen 13a labels. The 13a ``product`` arm is the reference:
         the record stores its predictions and how many of them the ``full`` configuration reproduces.
-  --check <record.json>
+  --check <record.json> --arms-dir <13a arm_*.json dir>
         Re-derives every aggregate, Wilson and cluster-bootstrap interval, McNemar test and the 13a agreement from
         the rows stored in the record and the committed label files, re-renders the Markdown, and exits non-zero on
         any difference or any broken rule (layer lists, executed layers, scope label, hashes).
@@ -77,11 +77,14 @@ def validate_rows(config, rows, item_ids):
         if sorted(pla) != sorted(names) or not set(pla.values()) <= LAYER_STATUS_ACTIONS:
             problems.append(f"{where}: per_layer_action does not match the executed layers")
             continue
-        # Rule: a SKIPPED layer needs the regex-first order, so regex must be among the executed layers and not itself
-        # skipped; an action other than ALLOW needs at least one DETECTED layer. ALLOW with DETECTED is legal, because
-        # context-only S0/S1 results map to ALLOW in the classification policy.
-        if "SKIPPED" in pla.values() and ("regex" not in pla or pla["regex"] == "SKIPPED"):
-            problems.append(f"{where}: a layer is SKIPPED without an executed regex layer")
+        # Rules: the runtime skips layers only after a regex BLOCK (pipeline.py), so a row with any SKIPPED layer has
+        # regex DETECTED, action BLOCK, and exactly the configuration's non-regex layers SKIPPED. An action other than
+        # ALLOW needs at least one DETECTED layer; ALLOW with DETECTED is legal, because context-only S0/S1 results
+        # map to ALLOW in the classification policy.
+        if "SKIPPED" in pla.values():
+            skipped = sorted(n for n, v in pla.items() if v == "SKIPPED")
+            if pla.get("regex") != "DETECTED" or r["action"] != "BLOCK" or skipped != sorted(n for n in names if n != "regex"):
+                problems.append(f"{where}: SKIPPED layers need regex DETECTED, action BLOCK and exactly the non-regex layers skipped")
         if r["action"] in ("WARN", "BLOCK") and "DETECTED" not in pla.values():
             problems.append(f"{where}: action {r['action']} without any DETECTED layer")
     return problems
@@ -221,8 +224,9 @@ def render_markdown(record):
 
 # ---------------------------------------------------------------- check
 def check_record(record_path, root=None, arms_dir=None):
-    """Re-derive the record. Clusters and label hashes are compared with the committed freeze record (iaa.json); with
-    ``arms_dir`` the 13a arm_product.json predictions are compared too. Neither is trusted from the record alone."""
+    """Re-derive the record. Clusters and label hashes are compared with the committed freeze record (iaa.json), and
+    the 13a arm_product.json predictions in ``arms_dir`` (required) with the stored ones: the record never vouches for
+    its own 13a reference."""
     record_path = Path(record_path)
     record = json.loads(record_path.read_text(encoding="utf8"))
     problems = []
@@ -247,7 +251,9 @@ def check_record(record_path, root=None, arms_dir=None):
     freeze = json.loads(iaa_path.read_text(encoding="utf8"))
     hev.close(record["freeze"]["files"], freeze.get("files"), "freeze.files vs iaa.json", problems)
     hev.close(record["clusters"], freeze.get("clusters"), "clusters vs iaa.json", problems)
-    if arms_dir is not None:
+    if arms_dir is None:
+        problems.append("--arms-dir (the 13a arm_product.json source) is required")
+    else:
         arm_path = Path(arms_dir) / "arm_product.json"
         if not arm_path.is_file():
             problems.append("arm_product.json is missing from --arms-dir")
@@ -279,7 +285,7 @@ def check_record(record_path, root=None, arms_dir=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", metavar="RECORD_JSON")
-    parser.add_argument("--arms-dir", help="with --check: directory of the 13a arm_product.json to compare predictions with")
+    parser.add_argument("--arms-dir", help="required with --check: directory of the 13a arm_product.json to compare predictions with")
     sub = parser.add_subparsers(dest="command")
     b = sub.add_parser("build")
     b.add_argument("--rows-dir", required=True)
