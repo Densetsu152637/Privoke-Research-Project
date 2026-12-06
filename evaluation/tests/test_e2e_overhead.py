@@ -53,24 +53,24 @@ def measurement(arm_block, entries=(), submit=1000.0, receiver=1050.0, decision=
         messages.append({"type": "ANALYZE_OUTCOME", "disposition": disposition})
     return {"reply": {"outcome": {"messages": messages, "tSubmitMs": submit}}, "tap_entries": list(entries),
             "receiver_ms": [] if receiver is None else [receiver], "cpu_pct": 12.0, "rss_mb": 900.0,
-            "cpu_pct_runtime": 7.0, "rss_mb_runtime": 600.0}
+            "cpu_pct_browser": 5.0, "rss_mb_browser": 300.0, "cpu_pct_runtime": 7.0, "rss_mb_runtime": 600.0}
 
 
 PROMPT = {"id": "p1", "class": "benign", "text": "synthetic"}
-LOAD = {"cpu_pct": 3.0, "gpu_pct": 1.0, "gpu_checked": True, "foreign_workloads": 0, "window_s": 3, "at_utc": "t",
+LOAD = {"cpu_pct": 3.0, "gpu_pct": 1.0, "gpu_checked": True, "docker_checked": True, "foreign_workloads": 0, "window_s": 3, "at_utc": "t",
         "enforced": True, "probe": "pre-subblock"}
 
 
 class FakeProbe:
     """Scripted host: ``cpu`` and ``gpu`` are the busy percentages the next windows will read."""
 
-    def __init__(self, cpu=3.0, gpu=1.0, procs=None, containers=()):
-        self.cpu, self.gpu, self.containers = cpu, gpu, list(containers)
+    def __init__(self, cpu=3.0, gpu=1.0, procs=None, containers=(), step=1000):
+        self.cpu, self.gpu, self.containers, self.step = cpu, gpu, list(containers), step
         self.procs, self.total, self.idle = procs or [], 0, 0
 
     def cpu_times(self):
-        self.total += 1000
-        self.idle += int(1000 * (1 - self.cpu / 100.0))
+        self.total += self.step
+        self.idle += int(self.step * (1 - self.cpu / 100.0))
         return self.idle, self.total
 
     def gpu_util(self):
@@ -139,7 +139,7 @@ class GuardTests(unittest.TestCase):
 
             def processes(self):
                 self.calls += 1
-                grown = 0.0 if self.calls == 1 else 10.0  # ten cpu seconds over the window
+                grown = 10.0 * self.calls  # ten cpu seconds per call: busy all through the window
                 return [ovh.ProcInfo(500, 1, "python.exe", grown, 1),       # foreign and active
                         ovh.ProcInfo(501, 1, "python.exe", 0.0, 1),         # foreign and idle
                         ovh.ProcInfo(100, 1, "python.exe", grown, 1),       # the harness itself
@@ -185,11 +185,12 @@ class GuardTests(unittest.TestCase):
         self.assertEqual(ovh.own_container_ids(probe, SimpleNamespace(own_container_id=[], stack=False, stack_project="x")), set())
         self.assertEqual(ovh.own_container_ids(probe, SimpleNamespace(own_container_id=[], stack=True, stack_project="other")), set())
 
-    def test_the_a3_scope_label_is_not_the_llm_only_label(self):
-        self.assertEqual(ovh.ARMS["A3"]["scope_label"], "product pipeline (installed extension, semantic layer only)")
-        self.assertTrue(all("LLM-only" not in a["scope_label"] for a in ovh.ARMS.values()))
+    def test_every_arm_uses_the_end_to_end_label_and_a3_selection_is_a_separate_field(self):
+        self.assertTrue(all(a["scope_label"] == "product pipeline (installed extension, end to end)" for a in ovh.ARMS.values()))
+        self.assertEqual(ovh.ARMS["A3"]["layer_selection"], "semantic layer only")
         sample = ovh.make_sample(block("A3"), "i1", PROMPT, measurement(None, [tap_entry("x", (4,), ("semantic",))]), LOAD, "good")
-        self.assertEqual(sample["scope_label"], "product pipeline (installed extension, semantic layer only)")
+        self.assertEqual((sample["scope_label"], sample["layer_selection"]),
+                         ("product pipeline (installed extension, end to end)", "semantic layer only"))
 
     def test_the_stack_commands_use_a_dedicated_project_and_container_name(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"S13_LOCAL_INPUTS_ROOT": tmp}):
@@ -218,37 +219,54 @@ class GuardTests(unittest.TestCase):
 
 
 class ScriptedGuard:
-    """A guard whose successive checks follow ``script`` (True passes); the fake clock advances with each check."""
+    """A guard whose successive judgements follow ``script`` (True passes); ticks advance nothing by themselves."""
 
     def __init__(self, script, clock, window=5.0):
-        self.script, self.clock, self.window, self.calls = list(script), clock, window, 0
+        self.script, self.clock, self.window, self.calls, self.begins, self.ticks = list(script), clock, window, 0, 0, 0
 
-    def check(self, window_s):
+    def _result(self, window_s):
         self.calls += 1
         passed = self.script.pop(0) if self.script else True
-        self.clock.sleep(window_s)
         return {"passed": passed, "reasons": [] if passed else ["system cpu 80.0% > 25%"], "cpu_pct": 1.0, "gpu_pct": 1.0,
-                "gpu_checked": True, "foreign_workloads": [], "other_containers": [], "window_s": window_s,
-                "at_utc": "t", "enforced": True, "would_pass": passed}
+                "gpu_checked": True, "docker_checked": True, "foreign_workloads": [], "other_containers": [],
+                "window_s": window_s, "at_utc": "t", "enforced": True, "would_pass": passed}
+
+    def begin(self):
+        self.begins += 1
+
+    def tick(self):
+        self.ticks += 1
+
+    def due(self):
+        return False
+
+    def collect(self, **options):
+        return self._result(60.0)
+
+    def check(self, window_s, **options):
+        self.clock.sleep(window_s)
+        return self._result(window_s)
 
 
 class WaitForIdleTests(unittest.TestCase):
-    def test_needs_ten_consecutive_passing_minutes(self):
+    def test_every_second_of_ten_consecutive_minutes_is_measured(self):
         clock = FakeClock()
         guard = ScriptedGuard([True] * 100, clock)
         result = ovh.wait_for_idle(guard, clock.now, clock.sleep, clock.now() + 3 * 3600)
         self.assertTrue(result["started"])
-        self.assertGreaterEqual(result["idle_for_s"], 600.0)
-        self.assertGreaterEqual(result["waited_s"], 600.0)
-        self.assertLess(result["waited_s"], 700.0)
+        self.assertEqual(result["polls"], 10)
+        self.assertEqual(result["idle_for_s"], 600.0)
+        self.assertEqual(result["waited_s"], 600.0)
+        self.assertEqual(guard.begins, 10)
+        self.assertEqual(guard.ticks, 10 * 12)  # a tick every 5 s inside each 60 s interval: no gap between intervals
 
-    def test_a_failed_poll_resets_the_streak(self):
+    def test_a_failed_interval_resets_the_streak(self):
         clock = FakeClock()
         script = [True] * 5 + [False] + [True] * 100  # 5 passing minutes, a failure, then a full 10
         result = ovh.wait_for_idle(ScriptedGuard(script, clock), clock.now, clock.sleep, clock.now() + 3 * 3600)
         self.assertTrue(result["started"])
         self.assertEqual(result["failed_polls"], 1)
-        self.assertGreaterEqual(result["waited_s"], 5 * 60 + 60 + 600 - 61)  # not satisfied by the first 5 minutes
+        self.assertEqual(result["waited_s"], 16 * 60.0)
 
     def test_deadline_gives_a_clean_not_started_record(self):
         clock = FakeClock()
@@ -346,6 +364,13 @@ class FakeEnv:
     def open_page(self, interface):
         self.opened.append(interface)
 
+    def calibrate(self, interface):
+        self.calibrations = getattr(self, "calibrations", 0) + 1
+        return {"offset_ms": 1.0 + 0.1 * self.calibrations, "rtt_ms": 0.8}
+
+    def foreign(self):
+        return {"measured": True, "requests": []}
+
     def send(self, blk, interface, prompt, send_id):
         self.sent += 1
         return measurement(blk, self.entries_for(blk["arm"], prompt["text"]))
@@ -355,15 +380,32 @@ class FakeEnv:
 
 
 class FakeSubGuard:
-    def __init__(self, results):
-        self.results, self.calls = list(results), 0
+    """``results`` scripts the quiet probes (pre and post of each sub-block); ``interval`` the whole-sub-block judgement."""
 
-    def check(self, window_s):
+    def __init__(self, results, interval=None):
+        self.results, self.interval, self.calls, self.collected = list(results), list(interval or []), 0, []
+
+    def _result(self, passed):
+        return {"passed": passed, "reasons": [] if passed else ["gpu 90.0% > 15%"], "cpu_pct": 2.0, "cpu_external_pct": 1.0,
+                "gpu_pct": 90.0 if not passed else 1.0, "gpu_checked": True, "docker_checked": True, "gpu_enforced": True,
+                "foreign_workloads": [], "other_containers": [], "window_s": 3, "at_utc": "t", "enforced": True}
+
+    def check(self, window_s, **options):
         self.calls += 1
-        passed = self.results.pop(0) if self.results else True
-        return {"passed": passed, "reasons": [] if passed else ["gpu 90.0% > 15%"], "cpu_pct": 2.0, "gpu_pct": 90.0 if not passed else 1.0,
-                "gpu_checked": True, "foreign_workloads": [], "other_containers": [], "window_s": window_s, "at_utc": "t",
-                "enforced": True}
+        return self._result(self.results.pop(0) if self.results else True)
+
+    def begin(self):
+        pass
+
+    def due(self):
+        return False
+
+    def tick(self):
+        pass
+
+    def collect(self, **options):
+        self.collected.append(options)
+        return self._result(self.interval.pop(0) if self.interval else True)
 
 
 class ExecuteBlockTests(unittest.TestCase):
@@ -376,8 +418,29 @@ class ExecuteBlockTests(unittest.TestCase):
         self.assertEqual(env.closed, 1)
         self.assertEqual(env.opened, ["i1", "i2"])
         self.assertTrue(all(s["host_load_before"]["probe"] == "pre-subblock" and s["host_load_before"]["enforced"] for s in samples))
-        self.assertEqual(len(record["probes"]), 4)
+        self.assertEqual(len(record["probes"]), 6)  # pre, interval, post per interface
         self.assertEqual([s["prompt_id"] for s in samples[:4]], ovh.prompt_order(7, "chrome", "A1", 1, "i1", [p["id"] for p in self.PROMPTS]))
+
+    def test_the_interval_is_judged_per_subblock_and_gpu_is_only_diagnostic_for_semantic_arms(self):
+        guard = FakeSubGuard([])
+        ovh.execute_block(block("A1"), FakeEnv(), guard, self.PROMPTS, ["i1"], 7, None)
+        ovh.execute_block(block("A3"), FakeEnv(entries_for=lambda arm, text: [tap_entry(text, (4,), ("semantic",))]), guard,
+                          self.PROMPTS, ["i1"], 7, "good")
+        self.assertEqual(guard.collected, [{"gpu_enforced": True, "subtract_own": True},
+                                           {"gpu_enforced": False, "subtract_own": True}])
+
+    def test_a_failed_interval_discards_the_subblock(self):
+        env = FakeEnv()
+        with self.assertRaises(ovh.GuardTripped) as caught:
+            ovh.execute_block(block("A1"), env, FakeSubGuard([], interval=[False]), self.PROMPTS, ["i1"], 7, None)
+        self.assertEqual((caught.exception.phase, caught.exception.discarded), ("during_subblock", 4))
+        self.assertEqual(env.closed, 1)
+
+    def test_each_subblock_records_clock_calibrations_and_the_foreign_requests(self):
+        samples, record = ovh.execute_block(block("A1"), FakeEnv(), FakeSubGuard([]), self.PROMPTS, ["i1", "i2"], 7, None)
+        self.assertEqual(len(record["calibrations"]), 2)
+        self.assertAlmostEqual(record["calibrations"][0]["drift_ms"], 0.1, places=3)
+        self.assertEqual(record["foreign"], {"measured": True, "requests": []})
 
     def test_a_failed_post_probe_trips_with_the_discard_count_and_still_closes_the_browser(self):
         env = FakeEnv()
@@ -506,6 +569,136 @@ class ReceiverTimestampTests(unittest.TestCase):
         self.assertEqual(ovh.arrivals_for(receiver, "s2"), [7000.0])
         captures.clear()
         self.assertEqual(ovh.arrivals_for(receiver, "s1"), [])
+
+
+class HardeningTests(unittest.TestCase):
+    def test_empty_executed_layers_on_a_request_arm_abort(self):
+        for error in ("", "layer failed"):
+            entry = tap_entry("x", (2, 3), ("regex", "ner"))
+            entry["response"].update(layers=[], error=error)
+            with self.assertRaises(e2e.LayerMismatchError):
+                ovh.make_sample(block("A2"), "i1", PROMPT, measurement(None, [entry]), LOAD)
+
+    def test_a_reply_for_another_send_aborts(self):
+        m = measurement(None, disposition=None)
+        m["send_id"] = "o0000001"
+        m["reply"]["url"] = "https://chatgpt.com/backend-api/conversation?xp=o0000002"
+        with self.assertRaises(e2e.RunAborted):
+            ovh.make_sample(block("A0"), "i1", PROMPT, m, LOAD)
+        m["reply"]["url"] = "https://chatgpt.com/backend-api/conversation?xp=o0000001"
+        self.assertIsNone(ovh.make_sample(block("A0"), "i1", PROMPT, m, LOAD)["error"])
+
+    def test_a_driver_reply_with_the_wrong_id_aborts(self):
+        driver = object.__new__(ovh.OverheadDriver)
+        driver.next_id = 5
+        with mock.patch.object(e2e.E2EDriver, "request", return_value={"id": 4, "ok": True}):
+            with self.assertRaises(e2e.RunAborted):
+                driver.request("send")
+        with mock.patch.object(e2e.E2EDriver, "request", return_value={"id": 5, "ok": True}):
+            self.assertTrue(driver.request("send")["ok"])
+        with mock.patch.object(e2e.E2EDriver, "request", return_value={"error": "driver did not answer send within 3s"}):
+            self.assertIn("did not answer", driver.request("send")["error"])
+
+    def test_the_clock_offset_uses_the_probe_with_the_smallest_round_trip(self):
+        probes = [{"id": "a", "t0": 100.0, "t1": 110.0}, {"id": "b", "t0": 200.0, "t1": 201.0}]
+        gets = ["chatgpt.com/__clock?c=a", "chatgpt.com/__clock?c=b"]
+        offset = ovh.clock_offset(probes, gets, [106.0, 201.5])
+        self.assertEqual(offset, {"offset_ms": 1.0, "rtt_ms": 1.0})
+        with self.assertRaises(e2e.HarnessError):
+            ovh.clock_offset(probes, [], [])
+
+    def test_the_tap_forwards_first_and_records_afterwards(self):
+        recorded, release = [], threading.Event()
+
+        def slow_record(self, path, body, status, data, upstream_ms=None):
+            release.wait(5)
+            recorded.append(path)
+        with mock.patch.object(e2e.BridgeTap, "_record", slow_record):
+            tap = ovh.DeferredTap(1, 0)
+            tap.start()
+            try:
+                tap._record("/AnalyzePrompt", b"", 200, b"", 1.0)  # returns at once: the handler is not held up
+                self.assertEqual(recorded, [])
+                threading.Timer(0.2, release.set).start()
+                tap.drain()  # begin/end/mark/since wait for the recording
+                self.assertEqual(recorded, ["/AnalyzePrompt"])
+            finally:
+                release.set()
+                tap.stop()
+
+    def test_resume_refuses_a_different_seed_mix_or_interface_set(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            args = SimpleNamespace(seed=1)
+            key = ovh.resume_key(args, ("A2",), ["a", "b"], 5, "mix1")
+            ovh.check_resume(out, key)  # nothing to resume
+            (out / "samples.jsonl").write_text("{}\n")
+            (out / "run_meta.json").write_text(json.dumps({"resume_key": key}))
+            ovh.check_resume(out, ovh.resume_key(args, ("A2",), ["b", "a"], 5, "mix1"))
+            for other in (ovh.resume_key(SimpleNamespace(seed=2), ("A2",), ["a", "b"], 5, "mix1"),
+                          ovh.resume_key(args, ("A2",), ["a", "b"], 5, "mix2"),
+                          ovh.resume_key(args, ("A2",), ["a"], 5, "mix1")):
+                with self.assertRaises(ovh.OverheadError):
+                    ovh.check_resume(out, other)
+
+    def test_stops_are_classified_with_their_reason_and_exit_code(self):
+        self.assertEqual(ovh.classify_stop(KeyboardInterrupt())[0::2], ("interrupted", 130))
+        status, reason, code = ovh.classify_stop(ovh.HostBusy("host guard failed before a block: gpu"))
+        self.assertEqual((status, code), ("aborted", 2))
+        self.assertIn("HostBusy", reason)
+        self.assertEqual((ovh.EXIT_NOT_STARTED, ovh.EXIT_DEADLINE), (3, 4))
+
+    def test_a_mid_run_host_busy_propagates_from_run_blocks(self):
+        clock = FakeClock()
+        with self.assertRaises(ovh.HostBusy):
+            ovh.run_blocks([block("A2")], lambda *a: (_ for _ in ()).throw(ovh.GuardTripped("during_subblock", {"reasons": ["x"]})),
+                           ScriptedGuard([True], clock), lambda: {}, lambda *a: None, {"pauses": []}, clock.now, False, 0)
+
+    def test_the_interval_cpu_subtracts_the_harnesss_own_tree_only_when_asked(self):
+        step = 10_000_000  # one second of all-core time per probe call
+        class Probe(FakeProbe):
+            n = 0
+            def processes(self):
+                self.n += 1
+                return [ovh.ProcInfo(100, 1, "python.exe", 0.6 * self.n, 1)]  # the harness: 60% of the machine
+        guard = HostGuard_for(Probe(cpu=60.0, step=step))
+        guard.begin()
+        for _ in range(3):
+            guard.sleep(1)
+            guard.tick()
+        raw = guard.collect()
+        self.assertFalse(raw["passed"])
+        guard2 = HostGuard_for(Probe(cpu=60.0, step=step))
+        guard2.begin()
+        for _ in range(3):
+            guard2.sleep(1)
+            guard2.tick()
+        inner = guard2.collect(subtract_own=True)
+        self.assertTrue(inner["passed"], inner["reasons"])
+        self.assertEqual(inner["cpu_judged"], "external")
+        self.assertGreater(inner["cpu_pct"], 50.0)
+
+    def test_gpu_is_a_diagnostic_when_not_enforced(self):
+        guard = guard_for(FakeProbe(gpu=90.0))[0]
+        result = guard.check(3, gpu_enforced=False)
+        self.assertTrue(result["passed"])
+        self.assertEqual((result["gpu_pct"], result["gpu_enforced"]), (90.0, False))
+        self.assertFalse(guard_for(FakeProbe(gpu=90.0))[0].check(3)["passed"])
+
+    def test_a_foreign_tool_that_appears_and_leaves_inside_the_interval_is_still_seen(self):
+        class Probe(FakeProbe):
+            n = 0
+            def processes(self):
+                self.n += 1
+                return [ovh.ProcInfo(900, 1, "cargo.exe", 0.0, 1)] if self.n == 3 else []
+        result = guard_for(Probe())[0].check(5)
+        self.assertFalse(result["passed"])
+        self.assertTrue(any("cargo" in r for r in result["reasons"]))
+
+
+def HostGuard_for(probe):
+    clock = FakeClock()
+    return ovh.HostGuard(probe, lambda: {100}, sleep=clock.sleep, clock=clock.now)
 
 
 class MixAndPathTests(unittest.TestCase):

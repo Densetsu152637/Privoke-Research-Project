@@ -56,25 +56,43 @@ def quantiles(values: list[float]) -> dict:
     return {name: round(percentile(values, q), 3) for name, q in QUANTILES}
 
 
-def bootstrap(values: list[float], key: str, resamples: int) -> dict:
-    """Percentile bootstrap 95 % intervals of p50, p95 and p99 (seeded from the cell key)."""
+def clusters_of(rows: list[dict]) -> dict:
+    """Latency values grouped by (repeat, prompt_id): the unit that the bootstrap resamples."""
+    groups: dict = {}
+    for s in rows:
+        groups.setdefault((s["repeat"], s["prompt_id"]), []).append(s["latency_ms"])
+    return groups
+
+
+def _intervals(draws: dict) -> dict:
+    return {name: [round(percentile(d, 0.025), 3), round(percentile(d, 0.975), 3)] for name, d in draws.items() if d}
+
+
+def bootstrap(clusters: dict, key: str, resamples: int) -> dict:
+    """Cluster bootstrap (resampling (repeat, prompt) clusters) 95 % intervals of p50, p95 and p99, seeded per cell."""
     rng = _rng("bootstrap", key)
+    keys = sorted(clusters)
     draws = {name: [] for name, _ in QUANTILES}
     for _ in range(resamples):
-        sample = rng.choices(values, k=len(values))
+        sample = [v for k in rng.choices(keys, k=len(keys)) for v in clusters[k]]
         for name, q in QUANTILES:
             draws[name].append(percentile(sample, q))
-    return {name: [round(percentile(d, 0.025), 3), round(percentile(d, 0.975), 3)] for name, d in draws.items()}
+    return _intervals(draws)
 
 
-def bootstrap_difference(values: list[float], base: list[float], key: str, resamples: int) -> dict:
+def bootstrap_difference(clusters: dict, base: dict, key: str, resamples: int) -> dict:
+    """Paired cluster bootstrap of a quantile difference: both arms are resampled with the same (repeat, prompt) draws."""
     rng = _rng("difference", key)
+    keys = sorted(set(clusters) | set(base))
     draws = {name: [] for name, _ in QUANTILES}
     for _ in range(resamples):
-        a, b = rng.choices(values, k=len(values)), rng.choices(base, k=len(base))
-        for name, q in QUANTILES:
-            draws[name].append(percentile(a, q) - percentile(b, q))
-    return {name: [round(percentile(d, 0.025), 3), round(percentile(d, 0.975), 3)] for name, d in draws.items()}
+        picked = rng.choices(keys, k=len(keys))
+        a = [v for k in picked for v in clusters.get(k, ())]
+        b = [v for k in picked for v in base.get(k, ())]
+        if a and b:
+            for name, q in QUANTILES:
+                draws[name].append(percentile(a, q) - percentile(b, q))
+    return _intervals(draws)
 
 
 def usable(samples: list[dict]) -> list[dict]:
@@ -85,21 +103,29 @@ def select(samples: list[dict], **where) -> list[dict]:
     return [s for s in samples if all(s[k] == v for k, v in where.items())]
 
 
+def kind_stats(rows: list[dict], key: str, resamples: int) -> dict | None:
+    if not rows:
+        return None
+    values = [s["latency_ms"] for s in rows]
+    return {"n": len(rows), **quantiles(values), "mean": round(statistics.fmean(values), 3),
+            "ci95": bootstrap(clusters_of(rows), key, resamples)}
+
+
 def latency_cell(samples: list[dict], key: str, resamples: int) -> dict:
+    """Statistics per latency endpoint: submit-to-receiver and submit-to-decision are never mixed."""
     good = usable(samples)
-    cell = {"n_samples": len(samples), "n": len(good), "n_receiver": sum(1 for s in good if s["latency_kind"] == "receiver"),
-            "n_decision": sum(1 for s in good if s["latency_kind"] == "decision"), "n_excluded": len(samples) - len(good)}
-    if good:
-        values = [s["latency_ms"] for s in good]
-        cell.update(quantiles(values))
-        cell["mean"] = round(statistics.fmean(values), 3)
-        cell["ci95"] = bootstrap(values, key, resamples)
-    return cell
+    receiver = [s for s in good if s["latency_kind"] == "receiver"]
+    decision = [s for s in good if s["latency_kind"] == "decision"]
+    return {"n_samples": len(samples), "n": len(good), "n_receiver": len(receiver), "n_decision": len(decision),
+            "n_excluded": len(samples) - len(good),
+            "blocked_fraction": round(len(decision) / len(good), 4) if good else None,
+            "receiver": kind_stats(receiver, key + "|receiver", resamples),
+            "decision": kind_stats(decision, key + "|decision", resamples)}
 
 
 def resource_cell(samples: list[dict]) -> dict:
     out = {"n": len(samples)}
-    for field in ("cpu_pct", "cpu_pct_runtime", "rss_mb", "rss_mb_runtime"):
+    for field in ("cpu_pct", "cpu_pct_browser", "cpu_pct_runtime", "rss_mb", "rss_mb_browser", "rss_mb_runtime"):
         values = [s[field] for s in samples if s[field] is not None]
         if values:
             out[field] = {"mean": round(statistics.fmean(values), 3), "median": round(statistics.median(values), 3),
@@ -119,34 +145,34 @@ def compute_aggregates(samples: list[dict], resamples: int) -> dict:
     for browser in browsers:
         for interface in interfaces:
             for klass in CLASSES:
-                base_rows = usable(class_filter(select(samples, browser=browser, interface=interface, arm="A0"), klass))
+                base_rows = [s for s in usable(class_filter(select(samples, browser=browser, interface=interface, arm="A0"), klass))
+                             if s["latency_kind"] == "receiver"]
                 for arm in arms:
                     rows = class_filter(select(samples, browser=browser, interface=interface, arm=arm), klass)
                     if not rows:
                         continue
-                    cell = latency_cell(rows, f"{arm}|{browser}|{interface}|{klass}", resamples)
+                    key = f"{arm}|{browser}|{interface}|{klass}"
+                    cell = latency_cell(rows, key, resamples)
                     cells.append({"arm": arm, "browser": browser, "interface": interface, "prompt_class": klass, **cell})
-                    values = [s["latency_ms"] for s in usable(rows)]
-                    if arm != "A0" and values and base_rows:
-                        base = [s["latency_ms"] for s in base_rows]
-                        diff = {name: round(percentile(values, q) - percentile(base, q), 3) for name, q in QUANTILES}
+                    mine = [s for s in usable(rows) if s["latency_kind"] == "receiver"]
+                    if arm != "A0" and mine and base_rows:  # like with like: receiver latency against A0's receiver latency
+                        a, b = clusters_of(mine), clusters_of(base_rows)
+                        va, vb = [s["latency_ms"] for s in mine], [s["latency_ms"] for s in base_rows]
                         deltas.append({"arm": arm, "browser": browser, "interface": interface, "prompt_class": klass,
-                                       "minus": "A0", **diff,
-                                       "ci95": bootstrap_difference(values, base, f"{arm}|{browser}|{interface}|{klass}",
-                                                                    resamples)})
+                                       "minus": "A0", "endpoint": "receiver",
+                                       **{name: round(percentile(va, q) - percentile(vb, q), 3) for name, q in QUANTILES},
+                                       "ci95": bootstrap_difference(a, b, key, resamples)})
         for arm in arms:
             rows = select(samples, browser=browser, arm=arm)
             if rows:
                 resources.append({"arm": arm, "browser": browser, **resource_cell(rows)})
-    expected_per_cell = {}
-    for s in samples:
-        expected_per_cell.setdefault((s["arm"], s["browser"], s["interface"], s["repeat"]), set()).add(s["prompt_id"])
+    blocks = {(s["arm"], s["browser"], s["interface"], s["repeat"]) for s in samples}
     return {"resamples": resamples, "quantile_method": "linear interpolation between order statistics",
-            "interval": "percentile bootstrap, 95 %, seeded per cell",
+            "interval": "percentile cluster bootstrap over (repeat, prompt) clusters, 95 %, seeded per cell",
             "p99_note": "with a few hundred samples per cell p99 rests on the largest two or three values",
             "latency": cells, "delta_to_a0": deltas, "resources": resources,
             "samples_total": len(samples), "samples_excluded": sum(1 for s in samples if s["error"] or s["latency_ms"] is None),
-            "block_cells": len(expected_per_cell)}
+            "block_cells": len(blocks)}
 
 
 # ---------------------------------------------------------------- record
@@ -156,7 +182,8 @@ def sessions_of(meta: dict) -> list[dict]:
     return [dict(s, smoke=s.get("smoke", False)) for s in meta.get("previous_sessions", [])] + [current]
 
 
-def build_record(samples: list[dict], meta: dict, date: str, resamples: int = ovh.BOOTSTRAP_RESAMPLES) -> dict:
+def build_record(samples: list[dict], meta: dict, date: str, resamples: int = ovh.BOOTSTRAP_RESAMPLES,
+                 blocks: list[dict] | None = None) -> dict:
     sessions = sessions_of(meta)
     dates = sorted({(s.get("started_utc") or "")[:10].replace("-", "") for s in sessions if s.get("started_utc")})
     arms_run = [a for a in ovh.ARM_ORDER if any(s["arm"] == a for s in samples)]
@@ -169,12 +196,15 @@ def build_record(samples: list[dict], meta: dict, date: str, resamples: int = ov
         "not_established": list(ovh.NOT_ESTABLISHED),
         "user_actions": ["Leave the machine idle during the timing window agreed with root.",
                          "13f-2 (attended, headed timing in the installed browser) is a separate user stage."],
-        "arms": {a: {"label": ovh.ARMS[a]["label"], "layers": list(ovh.ARMS[a]["layers"])} for a in arms_run},
+        "arms": {a: {"label": ovh.ARMS[a]["label"], "layers": list(ovh.ARMS[a]["layers"]),
+                     "layer_selection": ovh.ARMS[a]["layer_selection"]} for a in arms_run},
         "seed": meta.get("seed"), "repeats": meta.get("repeats"), "interfaces": meta.get("interfaces"),
         "browsers": meta.get("browsers"), "lane": meta.get("lane"), "cpu_cap": meta.get("cpu_cap"),
         "clock_note": meta.get("clock_note"), "cpu_pct_definition": meta.get("cpu_pct_definition"),
-        "guard": meta.get("guard"), "stack": meta.get("stack"),
-        "prompt_mix": {"ids": meta.get("prompt_classes"), "note": "ids and classes only; the prompts stay under evaluation/results/s13f/"},
+        "guard": meta.get("guard"), "stack": meta.get("stack"), "plan": meta.get("plan"), "clock": meta.get("clock"),
+        "stack_containers": meta.get("stack_containers"),
+        "calibrations": [{"block": b["block"], **c} for b in (blocks or []) for c in b.get("calibrations", [])],
+        "prompt_mix": {"ids": meta.get("prompt_classes"), "sha256": meta.get("mix_sha256"), "note": "ids and classes only; the prompts stay under evaluation/results/s13f/"},
         "sessions": sessions, "pauses": [p for s in sessions for p in (s.get("pauses") or [])],
         "samples": samples,
     }
@@ -202,40 +232,56 @@ def render_markdown(record: dict) -> str:
               f"- CPU definition: {record['cpu_pct_definition']}",
               f"- Guard: CPU <= {record['guard']['cpu_max_pct']:.0f}%, GPU <= {record['guard']['gpu_max_pct']:.0f}%, "
               "no foreign Python, cargo or Docker workload", "", "## Arms", "",
-              "| Arm | Configuration | Layers | Scope label |", "| --- | --- | --- | --- |"]
+              "| Arm | Configuration | Layers | Layer selection | Scope label |", "| --- | --- | --- | --- | --- |"]
     for arm, info in record["arms"].items():
         lines.append(f"| {arm} | {info['label']} | {', '.join(info['layers']) or 'none (no request)'} | "
-                     f"{record['arm_scope_labels'][arm]} |")
+                     f"{info['layer_selection']} | {record['arm_scope_labels'][arm]} |")
     lines += ["", "## Browsers", "", "| Browser | Platform | Status | Reason |", "| --- | --- | --- | --- |"]
     for entry in record["browsers"] or []:
         lines.append(f"| {entry.get('key')} | {entry.get('platform')} | {entry.get('status')} | {entry.get('reason', '')} |")
-    lines += ["", "## Latency (ms, page submit to receiver arrival or block decision)", "",
-              "| Arm | Browser | Interface | Class | n | p50 [95% CI] | p95 [95% CI] | p99 [95% CI] | excluded |",
+    lines += ["", "## Latency to the receiver (ms, page submit to receiver arrival)", "",
+              "| Arm | Browser | Interface | n | blocked | p50 [95% CI] | p95 [95% CI] | p99 [95% CI] | excluded |",
               "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for c in agg["latency"]:
-        if c["prompt_class"] != "all" or not c["n"]:
+        if c["prompt_class"] != "all" or not c["receiver"]:
             continue
-        cells = " | ".join(f"{_fmt(c[q])} [{_fmt(c['ci95'][q][0])}, {_fmt(c['ci95'][q][1])}]" for q, _ in QUANTILES)
-        lines.append(f"| {c['arm']} | {c['browser']} | {c['interface']} | all | {c['n']} | {cells} | {c['n_excluded']} |")
-    lines += ["", "By prompt class (p50 and p95, ms):", "", "| Arm | Browser | Interface | Class | n | p50 | p95 |",
-              "| --- | --- | --- | --- | --- | --- | --- |"]
+        st = c["receiver"]
+        cells = " | ".join(f"{_fmt(st[q])} [{_fmt(st['ci95'][q][0])}, {_fmt(st['ci95'][q][1])}]" for q, _ in QUANTILES)
+        lines.append(f"| {c['arm']} | {c['browser']} | {c['interface']} | {c['n_receiver']} | {_fmt(c['blocked_fraction'], 3)} | "
+                     f"{cells} | {c['n_excluded']} |")
+    lines += ["", "## Latency to the block decision (ms, blocked sends only, never mixed with the table above)", "",
+              "| Arm | Browser | Interface | n | p50 [95% CI] | p95 [95% CI] | p99 [95% CI] |", "| --- | --- | --- | --- | --- | --- | --- |"]
     for c in agg["latency"]:
-        if c["prompt_class"] != "all" and c["n"]:
-            lines.append(f"| {c['arm']} | {c['browser']} | {c['interface']} | {c['prompt_class']} | {c['n']} | "
-                         f"{_fmt(c['p50'])} | {_fmt(c['p95'])} |")
-    lines += ["", "## Difference to A0 (ms)", "", "| Arm | Browser | Interface | Class | p50 [95% CI] | p95 [95% CI] | p99 [95% CI] |",
-              "| --- | --- | --- | --- | --- | --- | --- |"]
+        if c["prompt_class"] != "all" or not c["decision"]:
+            continue
+        st = c["decision"]
+        cells = " | ".join(f"{_fmt(st[q])} [{_fmt(st['ci95'][q][0])}, {_fmt(st['ci95'][q][1])}]" for q, _ in QUANTILES)
+        lines.append(f"| {c['arm']} | {c['browser']} | {c['interface']} | {c['n_decision']} | {cells} |")
+    lines += ["", "By prompt class (receiver latency p50 and p95, ms):", "",
+              "| Arm | Browser | Interface | Class | n | blocked | p50 | p95 |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for c in agg["latency"]:
+        if c["prompt_class"] != "all" and c["receiver"]:
+            lines.append(f"| {c['arm']} | {c['browser']} | {c['interface']} | {c['prompt_class']} | {c['n_receiver']} | "
+                         f"{_fmt(c['blocked_fraction'], 3)} | {_fmt(c['receiver']['p50'])} | {_fmt(c['receiver']['p95'])} |")
+    lines += ["", "## Receiver latency minus A0 receiver latency (ms)", "",
+              "| Arm | Browser | Interface | p50 [95% CI] | p95 [95% CI] | p99 [95% CI] |", "| --- | --- | --- | --- | --- | --- |"]
     for d in agg["delta_to_a0"]:
         if d["prompt_class"] == "all":
-            cells = " | ".join(f"{_fmt(d[q])} [{_fmt(d['ci95'][q][0])}, {_fmt(d['ci95'][q][1])}]" for q, _ in QUANTILES)
-            lines.append(f"| {d['arm']} | {d['browser']} | {d['interface']} | all | {cells} |")
-    lines += ["", "## CPU and memory (browser tree plus runtime tree)", "",
-              "| Arm | Browser | n | CPU % mean | CPU % p95 | runtime CPU % mean | RSS MB median | runtime RSS MB median |",
-              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
-    for r in agg["resources"]:
-        get = lambda field, stat: _fmt((r.get(field) or {}).get(stat))  # noqa: E731
-        lines.append(f"| {r['arm']} | {r['browser']} | {r['n']} | {get('cpu_pct', 'mean')} | {get('cpu_pct', 'p95')} | "
-                     f"{get('cpu_pct_runtime', 'mean')} | {get('rss_mb', 'median')} | {get('rss_mb_runtime', 'median')} |")
+            cells = " | ".join(f"{_fmt(d[q])} [{_fmt(d['ci95'][q][0])}, {_fmt(d['ci95'][q][1])}]" if q in d["ci95"] else f"{_fmt(d[q])} [n/a]"
+                               for q, _ in QUANTILES)
+            lines.append(f"| {d['arm']} | {d['browser']} | {d['interface']} | {cells} |")
+    lines += ["", "## CPU and memory (A0 and A1: browser tree only; A2-A4: browser plus runtime tree)", "",
+              "| Arm | Browser | n | CPU % mean | CPU % p95 | browser CPU % mean | runtime CPU % mean | RSS MB median | browser RSS MB median | runtime RSS MB median |",
+              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for r_ in agg["resources"]:
+        get = lambda field, stat: _fmt((r_.get(field) or {}).get(stat))  # noqa: E731
+        lines.append(f"| {r_['arm']} | {r_['browser']} | {r_['n']} | {get('cpu_pct', 'mean')} | {get('cpu_pct', 'p95')} | "
+                     f"{get('cpu_pct_browser', 'mean')} | {get('cpu_pct_runtime', 'mean')} | {get('rss_mb', 'median')} | "
+                     f"{get('rss_mb_browser', 'median')} | {get('rss_mb_runtime', 'median')} |")
+    drifts = [abs(c["drift_ms"]) for c in record.get("calibrations", [])]
+    lines += ["", f"Clock calibration: {len(drifts)} sub-blocks, largest drift {_fmt(max(drifts) if drifts else None, 3)} ms "
+              f"(limit {ovh.MAX_CLOCK_DRIFT_MS:.0f} ms); python {(record.get('clock') or {}).get('python')}, "
+              f"clock resolution {(record.get('clock') or {}).get('time_resolution_s')} s."]
     lines += ["", "## Pauses", ""]
     lines += [f"- block {p['block']} attempt {p['attempt']}: {p['phase']}, {'; '.join(p['reasons'])}, "
               f"{p['discarded_samples']} samples discarded" for p in record["pauses"]] or ["- none"]
@@ -277,6 +323,11 @@ def check_record(record: dict, markdown: str | None = None, against_meta: list[d
     if not samples:
         problems.append("the record holds no samples")
     sessions = record.get("sessions") or []
+    gpu_present = (record.get("host") or {}).get("gpu_present") is not False
+    if (record.get("guard") or {}).get("ignore_names") != []:
+        problems.append("guard.ignore_names is not empty: the foreign-workload check was relaxed")
+    if not sessions or sessions[-1].get("status") != "completed":
+        problems.append(f"the last session's status is {sessions[-1].get('status') if sessions else None!r}, not 'completed'")
     if any(s.get("smoke") for s in sessions):
         problems.append("the record includes a smoke session")
     for index, sample in enumerate(samples):
@@ -293,6 +344,8 @@ def check_record(record: dict, markdown: str | None = None, against_meta: list[d
         config = ovh.ARMS[arm]
         if sample["scope_label"] != config["scope_label"]:
             problems.append(f"{tag}: scope_label {sample['scope_label']!r} differs from arm {arm}")
+        if sample["layer_selection"] != config["layer_selection"]:
+            problems.append(f"{tag}: layer_selection {sample['layer_selection']!r} differs from arm {arm}")
         if not config["request"]:
             if sample["request_sent"] or sample["layers_executed"]:
                 problems.append(f"{tag}: arm {arm} must send no request but request_sent/layers_executed say otherwise")
@@ -308,10 +361,15 @@ def check_record(record: dict, markdown: str | None = None, against_meta: list[d
                 problems.append(f"{tag}: host_load_before was not enforced")
             if load["cpu_pct"] > ovh.GUARD_CPU_MAX:
                 problems.append(f"{tag}: host_load_before cpu {load['cpu_pct']}% > {ovh.GUARD_CPU_MAX:.0f}%")
+            if load.get("docker_checked") is not True:
+                problems.append(f"{tag}: host_load_before did not check Docker (docker_checked is not true)")
+            if gpu_present and load.get("gpu_checked") is not True:
+                problems.append(f"{tag}: the host has a GPU but host_load_before has gpu_checked false")
             if load.get("gpu_checked") and load.get("gpu_pct") is not None and load["gpu_pct"] > ovh.GUARD_GPU_MAX:
                 problems.append(f"{tag}: host_load_before gpu {load['gpu_pct']}% > {ovh.GUARD_GPU_MAX:.0f}%")
             if load.get("foreign_workloads"):
                 problems.append(f"{tag}: host_load_before records a foreign workload")
+    problems += check_coverage(record, samples)
     problems = _dedupe_numbered(problems)
 
     intervals = []
@@ -338,6 +396,41 @@ def check_record(record: dict, markdown: str | None = None, against_meta: list[d
     return problems
 
 
+def check_coverage(record: dict, samples: list[dict]) -> list[str]:
+    """Per-cell counts equal the plan, excluded rows stay under the cap, and every sub-block has a clock calibration."""
+    problems = []
+    plan, prompts = record.get("plan") or [], list((record.get("prompt_mix") or {}).get("ids") or {})
+    interfaces = record.get("interfaces") or []
+    counts: dict = {}
+    for s in samples:
+        counts[(s["arm"], s["browser"], s["interface"], s["repeat"])] = counts.get((s["arm"], s["browser"], s["interface"], s["repeat"]), 0) + 1
+    expected = {(b["arm"], b["browser"], i, b["repeat"]): len(prompts) for b in plan for i in interfaces}
+    if not plan or not prompts or not interfaces:
+        problems.append("the record has no plan, prompt ids or interfaces to count against")
+    elif counts != expected:
+        short = sorted(k for k in expected if counts.get(k, 0) != expected[k])[:3]
+        extra = sorted(k for k in counts if k not in expected)[:3]
+        problems.append(f"per-cell sample counts differ from the plan (first differing {short}, unplanned {extra})")
+    cells: dict = {}
+    for s in samples:
+        n, bad = cells.get((s["arm"], s["browser"], s["interface"]), (0, 0))
+        cells[(s["arm"], s["browser"], s["interface"])] = (n + 1, bad + (1 if s["error"] or s["latency_ms"] is None else 0))
+    for cell, (n, bad) in sorted(cells.items()):
+        if bad / n > ovh.MAX_EXCLUDED_FRACTION:
+            problems.append(f"cell {cell}: {bad}/{n} excluded rows exceed {ovh.MAX_EXCLUDED_FRACTION:.0%}")
+    calibrations = record.get("calibrations") or []
+    for c in calibrations:
+        if abs(c["drift_ms"]) > ovh.MAX_CLOCK_DRIFT_MS:
+            problems.append(f"block {c['block']} {c['interface']}: clock drift {c['drift_ms']} ms exceeds {ovh.MAX_CLOCK_DRIFT_MS:.0f} ms")
+    have = {(c["block"], c["interface"]) for c in calibrations}
+    need = {(s["block"], s["interface"]) for s in samples}
+    if need - have:
+        problems.append(f"{len(need - have)} sub-blocks have no clock calibration")
+    if not (record.get("clock") or {}).get("python") or (record.get("clock") or {}).get("time_resolution_s") is None:
+        problems.append("the record lacks the Python version or the clock resolution")
+    return problems
+
+
 def _dedupe_numbered(problems: list[str]) -> list[str]:
     """Keep every problem but collapse runaway lists (one line per kind after the first five)."""
     seen: dict[str, int] = {}
@@ -359,7 +452,9 @@ def cmd_build(args) -> int:
     json_path, md_path = out / f"{DATE_PREFIX}{args.date}.json", out / f"{DATE_PREFIX}{args.date}.md"
     if json_path.exists() or md_path.exists():
         raise ovh.OverheadError(f"{json_path.name} exists; records are only added, never edited")
-    record = build_record(samples, meta, args.date, args.resamples)
+    blocks_path = Path(args.blocks) if args.blocks else Path(args.samples).with_name("blocks.jsonl")
+    blocks = [json.loads(l) for l in blocks_path.read_text(encoding="utf-8").splitlines() if l.strip()] if blocks_path.is_file() else []
+    record = build_record(samples, meta, args.date, args.resamples, blocks)
     problems = check_record(record, against_meta=[], resamples=args.resamples)
     out.mkdir(parents=True, exist_ok=True)
     json_path.write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -393,6 +488,7 @@ def main(argv: list[str] | None = None) -> int:
     b = sub.add_parser("build")
     b.add_argument("--samples", required=True)
     b.add_argument("--meta", required=True)
+    b.add_argument("--blocks", default=None, help="blocks.jsonl with the clock calibrations (default beside the samples)")
     b.add_argument("--out-dir", required=True)
     b.add_argument("--date", required=True)
     b.add_argument("--resamples", type=int, default=ovh.BOOTSTRAP_RESAMPLES)

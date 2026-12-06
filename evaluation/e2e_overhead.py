@@ -31,6 +31,11 @@ or gives up at ``--deadline`` with a "not started" record. A guard failure mid-r
 block in progress, records a pause, and resumes after another 10 idle minutes. The run holds the
 Stage 13 host lock (``s13-host.lock``, stage 13f-1) for its whole duration, single lane.
 
+Exit codes of ``run``: 0 completed, 2 error or host busy without --wait-for-idle, 3 never idle before the
+deadline (not started), 4 stopped at the deadline while paused (partial samples, status stopped_at_deadline),
+130 interrupted. A run in the same --out resumes finished blocks only when seed, prompt mix, interface set,
+arms and repeats match; otherwise it refuses.
+
 Prompt-bearing outputs (the mix, receiver bodies) stay under ``<local root>/s13f/``. Samples hold
 ids, hashes, timings and counts only.
 """
@@ -44,6 +49,7 @@ import hashlib
 import json
 import os
 import platform
+import queue
 import random
 import shutil
 import statistics
@@ -52,6 +58,7 @@ import sys
 import tempfile
 import threading
 import time
+import time as _real_time  # the real clock info, even when ``time`` is patched in tests
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -66,7 +73,6 @@ STUDY_PREFIX = "E2EOVH"
 STAGE = "13f-1"
 SMOKE_STAGE = "13f-1-smoke"
 SCOPE_PRODUCT = "product pipeline (installed extension, end to end)"
-SCOPE_SEMANTIC_LAYER = "product pipeline (installed extension, semantic layer only)"
 DEFAULT_SEED = 20261207
 DEFAULT_REPEATS = 5
 DEFAULT_INTERFACES = ("chatgpt-conversation", "claude-completion")
@@ -80,7 +86,10 @@ GUARD_GPU_MAX = 15.0
 GUARD_PYTHON_ACTIVE_CPU = 2.0  # percent of one core over the window: a python process above this is a workload
 IDLE_POLL_SECONDS = 60.0
 IDLE_STABLE_SECONDS = 600.0
-POLL_WINDOW_SECONDS = 5.0
+GPU_TICK_SECONDS = 5.0
+CALIBRATION_PROBES = 7
+MAX_CLOCK_DRIFT_MS = 2.0
+MAX_EXCLUDED_FRACTION = 0.02
 BLOCK_WINDOW_SECONDS = 10.0
 QUICK_WINDOW_SECONDS = 3.0
 MAX_BLOCK_ATTEMPTS = 20
@@ -107,23 +116,24 @@ DOCKER_CLIENT_NAMES = ("docker",)
 # Arms. ``layers`` are the layers the request must carry and the runtime must execute;
 # ``toggles`` are the extension's own settings keys (extension/src/settings.js).
 ARMS: dict[str, dict] = {
-    "A0": {"label": "no extension", "extension": False, "request": False, "layers": (), "toggles": None,
+    "A0": {"label": "no extension", "layer_selection": "no extension", "extension": False, "request": False, "layers": (), "toggles": None,
            "scope_label": SCOPE_PRODUCT},
-    "A1": {"label": "every layer toggle off", "extension": True, "request": False, "layers": (),
+    "A1": {"label": "every layer toggle off", "layer_selection": "none (every toggle off, no request)", "extension": True, "request": False, "layers": (),
            "toggles": {"regex": False, "ner": False, "llm": False}, "scope_label": SCOPE_PRODUCT},
-    "A2": {"label": "regex and NER", "extension": True, "request": True, "layers": ("regex", "ner"),
+    "A2": {"label": "regex and NER", "layer_selection": "regex+ner", "extension": True, "request": True, "layers": ("regex", "ner"),
            "toggles": {"regex": True, "ner": True, "llm": False}, "scope_label": SCOPE_PRODUCT},
-    "A3": {"label": "semantic only", "extension": True, "request": True, "layers": ("semantic",),
-           "toggles": {"regex": False, "ner": False, "llm": True}, "scope_label": SCOPE_SEMANTIC_LAYER},
-    "A4": {"label": "full pipeline", "extension": True, "request": True, "layers": ("regex", "ner", "semantic"),
+    "A3": {"label": "semantic only", "layer_selection": "semantic layer only", "extension": True, "request": True, "layers": ("semantic",),
+           "toggles": {"regex": False, "ner": False, "llm": True}, "scope_label": SCOPE_PRODUCT},
+    "A4": {"label": "full pipeline", "layer_selection": "regex+ner+semantic", "extension": True, "request": True, "layers": ("regex", "ner", "semantic"),
            "toggles": {"regex": True, "ner": True, "llm": True}, "scope_label": SCOPE_PRODUCT},
 }
 ARM_ORDER = tuple(ARMS)
 LAYER_TO_TOGGLE = {"regex": "regex", "ner": "ner", "semantic": "llm"}
 SAMPLE_FIELDS = ("arm", "browser", "platform", "interface", "repeat", "attended", "prompt_id", "prompt_class",
                  "t_submit_ms", "t_receiver_ms", "t_decision_ms", "latency_ms", "latency_kind", "decision",
-                 "layers_executed", "request_sent", "cpu_pct", "rss_mb", "cpu_pct_runtime", "rss_mb_runtime",
-                 "host_load_before", "error", "block", "scope_label")
+                 "layers_executed", "request_sent", "cpu_pct", "rss_mb", "cpu_pct_browser", "rss_mb_browser",
+                 "cpu_pct_runtime", "rss_mb_runtime",
+                 "host_load_before", "error", "block", "scope_label", "layer_selection")
 NOT_ESTABLISHED = (
     "Latency of a real provider page, a real provider network path or a real provider response.",
     "Timing of human typing, composition or reading of the warning; the clock starts at the page's fetch call.",
@@ -132,6 +142,10 @@ NOT_ESTABLISHED = (
     "Cost on machines other than the recorded host, or on a loaded host: every sample was taken idle.",
     "CPU and memory of the harness's own tap and receiver threads; they are in the harness process, not in the "
     "browser or runtime trees that are summed.",
+    "The extra loopback hop through the recording tap in A2-A4 (extension to tap to bridge): the tap forwards first "
+    "and records off the response path, but the hop itself is in the timed path of every request-sending arm.",
+    "GPU contention inside the sub-blocks of A3 and A4: the semantic model shares the GPU, so GPU is recorded there "
+    "as a diagnostic and enforced only between blocks and in the quiet probes around each sub-block.",
 )
 
 
@@ -372,121 +386,171 @@ def _base_name(name: str) -> str:
     return lowered[:-4] if lowered.endswith(".exe") else lowered
 
 
-class HostGuard:
-    """Samples the host over a window and judges it against the guard thresholds.
+INFRA_NAMES = ("vmmem", "vmmemwsl", "vmwp", "wslservice", "wslhost", "docker desktop", "dockerd", "com.docker.backend",
+               "com.docker.build", "com.docker.dev-envs", "docker-sandbox")
 
-    ``probe`` is a ``SystemProbe`` (or a fake); ``own_roots`` returns the pids that start the
-    harness's own process tree. ``enforce=False`` (smoke) records the reading and passes it.
+
+class HostGuard:
+    """Measures the host over a whole interval and judges it against the guard thresholds.
+
+    Three calls cover an interval without gaps: ``begin()`` fixes the baseline (system CPU times,
+    process CPU times), ``tick()`` adds a point sample (CPU between ticks, GPU, foreign tools seen)
+    and ``collect()`` judges everything since ``begin()``. System CPU is the exact mean over the
+    interval (``GetSystemTimes`` deltas), and foreign Python is judged on its per-process CPU-time
+    delta over the whole interval, so no second of a 600 s idle wait or of a sub-block goes
+    unmeasured. ``check(window)`` is begin, one tick per second, collect.
+
+    ``collect(subtract_own=True)`` (used inside sub-blocks, where the harness's own browser,
+    runtime and the Docker VM are legitimately busy) removes the CPU time of the harness's process
+    tree and of the Docker infrastructure processes from the system CPU before judging it; it
+    reports both numbers. ``gpu_enforced=False`` records GPU as a diagnostic: the semantic model
+    runs on the same GPU during A3 and A4, and that use cannot be told from a game's, so GPU is
+    enforced between blocks and in the quiet probes around sub-blocks (when the harness is idle)
+    and only recorded inside the sub-blocks of the semantic arms.
     """
 
     def __init__(self, probe, own_roots=lambda: {os.getpid()}, sleep=None, clock=None,
-                 own_container_ids=lambda: set(),
-                 ignore_names: tuple[str, ...] = (), enforce: bool = True) -> None:
+                 own_container_ids=lambda: set(), ignore_names: tuple[str, ...] = (), enforce: bool = True,
+                 tick_s: float = GPU_TICK_SECONDS) -> None:
         self.probe, self.own_roots = probe, own_roots
         self.sleep = sleep or (lambda seconds: time.sleep(seconds))  # looked up at call time (patchable)
         self.clock = clock or (lambda: time.time())
-        self.own_container_ids, self.ignore_names, self.enforce = own_container_ids, ignore_names, enforce
+        self.own_container_ids, self.ignore_names, self.enforce, self.tick_s = own_container_ids, ignore_names, enforce, tick_s
+        self.begin()
 
-    def check(self, window_s: float, interval_s: float = 1.0) -> dict:
-        samples = max(1, int(round(window_s / interval_s)))
-        started = self.clock()
-        before = self.probe.processes()
-        cpu_prev, cpu, gpu = self.probe.cpu_times(), [], []
-        for _ in range(samples):
-            self.sleep(interval_s)
-            now = self.probe.cpu_times()
-            d_idle, d_total = now[0] - cpu_prev[0], now[1] - cpu_prev[1]
-            cpu.append(100.0 * (1.0 - d_idle / d_total) if d_total > 0 else 0.0)
-            cpu_prev = now
-            reading = self.probe.gpu_util()
-            if reading is not None:
-                gpu.append(float(reading))
-        after = self.probe.processes()
-        elapsed = max(self.clock() - started, 1e-6)
-        own = descendants(after, set(self.own_roots()))
-        foreign = self._foreign(before, after, own, elapsed)
+    def begin(self) -> None:
+        self._cpu0 = self._cpu_last = self.probe.cpu_times()
+        self._procs0 = self._table = self.probe.processes()
+        self._t0 = self._last_tick = self.clock()
+        self._cpu_ticks: list[float] = []
+        self._gpu: list[float] = []
+        self._seen: dict[int, str] = {}
+
+    def due(self) -> bool:
+        return self.clock() - self._last_tick >= self.tick_s
+
+    def tick(self) -> None:
+        now = self.probe.cpu_times()
+        d_idle, d_total = now[0] - self._cpu_last[0], now[1] - self._cpu_last[1]
+        self._cpu_ticks.append(100.0 * (1.0 - d_idle / d_total) if d_total > 0 else 0.0)
+        self._cpu_last = now
+        reading = self.probe.gpu_util()
+        if reading is not None:
+            self._gpu.append(float(reading))
+        self._table = self.probe.processes()
+        own = descendants(self._table, set(self.own_roots()))
+        for proc in self._table:
+            base = _base_name(proc.name)
+            if proc.pid not in own and base not in self.ignore_names and (base in RUST_NAMES or base in DOCKER_CLIENT_NAMES):
+                self._seen[proc.pid] = proc.name
+        self._last_tick = self.clock()
+
+    def collect(self, *, gpu_enforced: bool = True, subtract_own: bool = False) -> dict:
+        self.tick()
+        elapsed = max(self._last_tick - self._t0, 1e-6)
+        d_idle, d_total = self._cpu_last[0] - self._cpu0[0], self._cpu_last[1] - self._cpu0[1]
+        system = 100.0 * (1.0 - d_idle / d_total) if d_total > 0 else 0.0
+        own = descendants(self._table, set(self.own_roots()))
+        before = {p.pid: p.cpu_s for p in self._procs0}
+        own_s = sum(max(0.0, p.cpu_s - before.get(p.pid, 0.0)) for p in self._table
+                    if p.pid in own or _base_name(p.name) in INFRA_NAMES)
+        busy_s = (d_total - d_idle) / 1e7
+        external = 100.0 * max(0.0, busy_s - own_s) / (d_total / 1e7) if d_total > 0 else 0.0
+        foreign = [{"pid": pid, "name": name, "cpu_pct": 0.0} for pid, name in sorted(self._seen.items())]
+        for proc in self._table:
+            base = _base_name(proc.name)
+            if proc.pid in own or base in self.ignore_names or base not in PYTHON_NAMES:
+                continue
+            active = max(0.0, proc.cpu_s - before.get(proc.pid, 0.0)) / elapsed * 100.0
+            if active > GUARD_PYTHON_ACTIVE_CPU:
+                foreign.append({"pid": proc.pid, "name": proc.name, "cpu_pct": round(active, 1)})
         containers = self.probe.docker_containers()
         own_ids = {i.lower() for i in self.own_container_ids()}
         # Only the exact ids this run started or attached to are ours; a same-named container of another project is foreign.
-        other_containers = [] if containers is None else [f"{c['name']}({c['id'][:12]})" for c in containers
-                                                          if c["id"].lower() not in own_ids]
-        mean_cpu = statistics.fmean(cpu)
-        mean_gpu = statistics.fmean(gpu) if gpu else None
+        other = [] if containers is None else [f"{c['name']}({c['id'][:12]})" for c in containers if c["id"].lower() not in own_ids]
+        judged_cpu = external if subtract_own else system
+        mean_gpu = statistics.fmean(self._gpu) if self._gpu else None
         reasons = []
-        if mean_cpu > GUARD_CPU_MAX:
-            reasons.append(f"system cpu {mean_cpu:.1f}% > {GUARD_CPU_MAX:.0f}%")
-        if mean_gpu is not None and mean_gpu > GUARD_GPU_MAX:
+        if judged_cpu > GUARD_CPU_MAX:
+            label = "external cpu (system minus the harness's own tree)" if subtract_own else "system cpu"
+            reasons.append(f"{label} {judged_cpu:.1f}% > {GUARD_CPU_MAX:.0f}%")
+        if gpu_enforced and mean_gpu is not None and mean_gpu > GUARD_GPU_MAX:
             reasons.append(f"gpu {mean_gpu:.1f}% > {GUARD_GPU_MAX:.0f}%")
         if foreign:
             reasons.append("foreign workload: " + ", ".join(f"{f['name']}({f['pid']})" for f in foreign[:5]))
-        if other_containers:
+        if other:
             reasons.append("foreign docker containers (any running container whose id is not this run's recorded stack, "
-                           "including same-named ones from other projects): " + ", ".join(other_containers[:5]))
+                           "including same-named ones from other projects): " + ", ".join(other[:5]))
         passed = not reasons
-        return {"passed": passed or not self.enforce, "would_pass": passed, "enforced": self.enforce,
-                "cpu_pct": round(mean_cpu, 2), "cpu_pct_max": round(max(cpu), 2),
-                "gpu_pct": None if mean_gpu is None else round(mean_gpu, 2),
-                "gpu_pct_max": round(max(gpu), 2) if gpu else None, "gpu_checked": bool(gpu),
-                "foreign_workloads": foreign, "other_containers": other_containers,
-                "docker_checked": containers is not None, "window_s": window_s, "samples": samples,
-                "reasons": reasons, "at_utc": utc(started)}
+        result = {"passed": passed or not self.enforce, "would_pass": passed, "enforced": self.enforce,
+                  "cpu_pct": round(system, 2), "cpu_external_pct": round(external, 2), "cpu_judged": "external" if subtract_own else "system",
+                  "cpu_pct_max": round(max(self._cpu_ticks), 2),
+                  "gpu_pct": None if mean_gpu is None else round(mean_gpu, 2),
+                  "gpu_pct_max": round(max(self._gpu), 2) if self._gpu else None, "gpu_checked": bool(self._gpu),
+                  "gpu_enforced": gpu_enforced, "foreign_workloads": foreign, "other_containers": other,
+                  "docker_checked": containers is not None, "window_s": round(elapsed, 2), "samples": len(self._cpu_ticks),
+                  "reasons": reasons, "at_utc": utc(self._t0)}
+        self.begin()  # the next interval starts where this one ended
+        return result
 
-    def _foreign(self, before: list[ProcInfo], after: list[ProcInfo], own: set[int], elapsed: float) -> list[dict]:
-        cpu0 = {p.pid: p.cpu_s for p in before}
-        found = []
-        for proc in after:
-            base = _base_name(proc.name)
-            if proc.pid in own or base in self.ignore_names:
-                continue
-            active = max(0.0, proc.cpu_s - cpu0.get(proc.pid, proc.cpu_s)) / elapsed * 100.0
-            if base in PYTHON_NAMES and active > GUARD_PYTHON_ACTIVE_CPU:
-                found.append({"pid": proc.pid, "name": proc.name, "cpu_pct": round(active, 1)})
-            elif base in RUST_NAMES or base in DOCKER_CLIENT_NAMES:
-                found.append({"pid": proc.pid, "name": proc.name, "cpu_pct": round(active, 1)})
-        return found
+    def check(self, window_s: float, interval_s: float = 1.0, **options) -> dict:
+        """A quiet window: begin, one tick per ``interval_s``, collect."""
+        self.begin()
+        for _ in range(max(1, int(round(window_s / interval_s)))):
+            self.sleep(interval_s)
+            self.tick()
+        return self.collect(**options)
 
     @staticmethod
     def load_record(result: dict, probe_kind: str) -> dict:
         """The compact ``host_load_before`` stored in each sample."""
         return {"cpu_pct": result["cpu_pct"], "gpu_pct": result["gpu_pct"], "gpu_checked": result["gpu_checked"],
+                "docker_checked": result["docker_checked"],
                 "foreign_workloads": len(result["foreign_workloads"]) + len(result["other_containers"]),
                 "window_s": result["window_s"], "at_utc": result["at_utc"], "enforced": result["enforced"],
                 "probe": probe_kind}
 
 
 def wait_for_idle(guard: HostGuard, now, sleep, deadline_ts: float, poll_s: float = IDLE_POLL_SECONDS,
-                  stable_s: float = IDLE_STABLE_SECONDS, window_s: float = POLL_WINDOW_SECONDS) -> dict:
-    """Poll the guard until it has passed continuously for ``stable_s`` seconds, or ``deadline_ts`` arrives.
+                  stable_s: float = IDLE_STABLE_SECONDS, tick_s: float = GPU_TICK_SECONDS) -> dict:
+    """Judge consecutive ``poll_s`` intervals, each measured end to end, until ``stable_s`` seconds have passed.
 
-    A failed poll resets the passing streak. ``now`` and ``sleep`` are injected (a fake clock in tests).
+    Each interval is one ``begin`` ... ``collect`` with ticks every ``tick_s`` seconds, so every second of the
+    wait is covered (CPU by ``GetSystemTimes`` deltas, foreign workloads by process CPU-time deltas). A failed
+    interval resets the streak. ``now`` and ``sleep`` are injected (a fake clock in tests).
     """
-    began, streak_from, polls, failed, last = now(), None, 0, 0, None
+    began, streak, polls, failed, last = now(), 0.0, 0, 0, None
     while True:
-        tick = now()
-        if tick >= deadline_ts:
+        if now() >= deadline_ts:
             return {"started": False, "reason": "host never idle before the deadline", "polls": polls,
-                    "failed_polls": failed, "waited_s": round(tick - began, 1), "last_reasons": last}
-        result = guard.check(window_s)
+                    "failed_polls": failed, "waited_s": round(now() - began, 1), "last_reasons": last}
+        guard.begin()
+        start = now()
+        while now() - start < poll_s and now() < deadline_ts:
+            sleep(min(tick_s, poll_s - (now() - start)))
+            guard.tick()
+        if now() - start < poll_s - 1e-6:
+            continue  # the deadline cut the interval short; the next pass reports it
+        result = guard.collect()
         polls += 1
         if result["passed"]:
-            streak_from = tick if streak_from is None else streak_from
-            if now() - streak_from >= stable_s:
+            streak += poll_s
+            if streak >= stable_s - 1e-6:
                 return {"started": True, "polls": polls, "failed_polls": failed, "waited_s": round(now() - began, 1),
-                        "idle_for_s": round(now() - streak_from, 1), "last_reasons": last}
+                        "idle_for_s": round(streak, 1), "last_reasons": last}
         else:
-            streak_from, failed, last = None, failed + 1, result["reasons"]
-        sleep(max(0.0, poll_s - (now() - tick)))
+            streak, failed, last = 0.0, failed + 1, result["reasons"]
 
 
 # ---------------------------------------------------------------- receiver timestamps
-class TimedCaptures(list):
-    """The receiver's capture list, stamping each POST with the host wall clock (epoch ms) on arrival."""
+class _Stamped(list):
+    """A list whose appends are stamped with the host wall clock (epoch ms)."""
 
     def __init__(self, clock_ns=None) -> None:
         super().__init__()
         self.clock_ns, self.times = clock_ns or time.time_ns, []
 
-    def append(self, item) -> None:  # called by the receiver handler once the body has been read
+    def append(self, item) -> None:
         self.times.append(self.clock_ns() / 1e6)
         super().append(item)
 
@@ -495,9 +559,89 @@ class TimedCaptures(list):
         self.times.clear()
 
 
+class TimedCaptures(_Stamped):
+    """The receiver's capture list: each POST is stamped on arrival (after its body was read)."""
+
+
+class TimedGets(_Stamped):
+    """The receiver's GET log, stamped the same way; the clock calibration reads its timestamps."""
+
+
 def arrivals_for(receiver, send_id: str) -> list[float]:
     with receiver.lock:
         return [ms for capture, ms in zip(receiver.captures, receiver.captures.times) if capture.probe == send_id]
+
+
+def clock_offset(probes: list[dict], gets: list[str], stamps: list[float]) -> dict:
+    """Offset (receiver clock minus page clock) from the probe with the smallest round trip.
+
+    ``probes`` are the page's ``{id, t0, t1}`` (epoch ms before the GET and after its response);
+    ``gets``/``stamps`` are the receiver's logged GET paths and arrival times.
+    """
+    best = None
+    for probe in probes:
+        arrival = next((ms for path, ms in zip(gets, stamps) if f"c={probe['id']}" in path), None)
+        if arrival is None:
+            continue
+        rtt = probe["t1"] - probe["t0"]
+        if best is None or rtt < best["rtt_ms"]:
+            best = {"offset_ms": round(arrival - (probe["t0"] + probe["t1"]) / 2.0, 3), "rtt_ms": round(rtt, 3)}
+    if best is None:
+        raise e2e.HarnessError("clock calibration: the receiver logged none of the page's probes")
+    return best
+
+
+class DeferredTap(e2e.BridgeTap):
+    """``BridgeTap`` that forwards and answers first and decodes and records afterwards, off the response path.
+
+    The base tap decodes the request and response (protobuf parsing, hashing, a file write) before it
+    sends the reply to the extension, which would be inside the timed path of every A2-A4 sample. Here
+    the handler only enqueues the raw exchange; a worker thread records it. ``begin``/``end``/``mark``/
+    ``since`` first wait for the queue to drain, so attribution is unchanged. ``upstream_ms`` (the bridge
+    round trip) is recorded per entry as before.
+    """
+
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self.queue: queue.Queue = queue.Queue()
+        self.worker = threading.Thread(target=self._work, name="e2e-tap-recorder", daemon=True)
+
+    def _record(self, path, request_body, status, response_body, upstream_ms=None) -> None:  # runs in the handler
+        self.queue.put((path, request_body, status, response_body, upstream_ms))
+
+    def _work(self) -> None:
+        while True:
+            item = self.queue.get()
+            try:
+                if item is None:
+                    return
+                e2e.BridgeTap._record(self, *item)
+            finally:
+                self.queue.task_done()
+
+    def drain(self) -> None:
+        self.queue.join()
+
+    def start(self) -> None:
+        self.worker.start()
+        super().start()
+
+    def stop(self) -> None:
+        super().stop()
+        self.queue.put(None)
+        self.worker.join(timeout=5.0)
+
+    def end(self, send_id: str) -> list[dict]:
+        self.drain()
+        return super().end(send_id)
+
+    def mark(self) -> int:
+        self.drain()
+        return super().mark()
+
+    def since(self, mark: int) -> list[dict]:
+        self.drain()
+        return super().since(mark)
 
 
 # ---------------------------------------------------------------- samples
@@ -509,6 +653,13 @@ def _percentile(values: list[float], q: float) -> float:
     return ordered[lo] + (ordered[hi] - ordered[lo]) * (pos - lo)
 
 
+def xp_of(url: str | None) -> str | None:
+    """The ``xp`` query value (the send id) of a request url."""
+    from urllib.parse import parse_qs, urlsplit
+    values = parse_qs(urlsplit(url or "").query).get("xp")
+    return values[0] if values else None
+
+
 def make_sample(block: dict, interface: str, prompt: dict, measurement: dict, host_load: dict,
                 expected_checksum: str | None = None, platform_name: str = "windows") -> dict:
     """One sample row. Raises ``LayerMismatchError`` when the arm's layer assertion fails."""
@@ -517,6 +668,9 @@ def make_sample(block: dict, interface: str, prompt: dict, measurement: dict, ho
     expected = tuple(config["layers"])
     reply = measurement.get("reply") or {}
     outcome = reply.get("outcome") or {}
+    send_id = measurement.get("send_id")
+    if send_id is not None and reply.get("url") and xp_of(reply["url"]) != send_id:
+        raise e2e.RunAborted(f"the page sent request {xp_of(reply['url'])!r}, not {send_id!r}: attribution is unsafe")
     errors: list[str] = []
     if reply.get("error") or not outcome or "harnessError" in outcome:
         errors.append("driver_error")
@@ -544,13 +698,14 @@ def make_sample(block: dict, interface: str, prompt: dict, measurement: dict, ho
             names = e2e.require_explicit_request_layers(entry["request"]["layer_values"])
             e2e.assert_requested_layers(names, expected)
             response = entry.get("response")
-            if response is not None and not (response["error"] and not response["layers"]):
+            if response is not None:
+                if not response["layers"]:
+                    raise e2e.LayerMismatchError(f"arm {arm}: the response executed no layers "
+                                                 f"(error {response.get('error')!r}); expected {list(expected)}")
                 executed = e2e.assert_executed_layers(response["layers"], expected, expected_checksum,
                                                       response.get("metadata"))
         if tap and tap[-1].get("response") is None:
             errors.append(tap[-1].get("error") or "no_bridge_response")
-        elif tap and tap[-1]["response"]["error"] and not tap[-1]["response"]["layers"]:
-            errors.append("runtime_error")
         elif tap:
             decision = tap[-1]["response"]["action"]
     if decision is None and results:
@@ -581,39 +736,54 @@ def make_sample(block: dict, interface: str, prompt: dict, measurement: dict, ho
         "latency_ms": None if latency is None else round(latency, 3), "latency_kind": kind, "decision": decision,
         "layers_executed": executed, "request_sent": bool(tap),
         "cpu_pct": measurement.get("cpu_pct"), "rss_mb": measurement.get("rss_mb"),
+        "cpu_pct_browser": measurement.get("cpu_pct_browser"), "rss_mb_browser": measurement.get("rss_mb_browser"),
         "cpu_pct_runtime": measurement.get("cpu_pct_runtime"), "rss_mb_runtime": measurement.get("rss_mb_runtime"),
         "host_load_before": host_load, "error": ";".join(errors) if errors else None, "block": block["index"],
-        "scope_label": config["scope_label"],
+        "scope_label": config["scope_label"], "layer_selection": config["layer_selection"],
     }
+
+
+def _probe_summary(result: dict, interface: str, phase: str) -> dict:
+    return {"interface": interface, "phase": phase, **{k: result.get(k) for k in (
+        "passed", "cpu_pct", "cpu_external_pct", "gpu_pct", "gpu_enforced", "reasons", "at_utc", "window_s")}}
 
 
 def execute_block(block: dict, env, guard: HostGuard, prompts: list[dict], interfaces: list[str], seed: int,
                   expected_checksum: str | None, max_consecutive_errors: int = 10,
                   quick_window_s: float = QUICK_WINDOW_SECONDS) -> tuple[list[dict], dict]:
-    """Run one arm-repeat block through ``env``; quiet guard probes bracket every interface sub-block.
+    """Run one arm-repeat block through ``env``.
 
-    Raises ``GuardTripped`` (samples discarded by the caller) or ``RunAborted`` on a layer mismatch
-    or too many consecutive error rows. The browser is closed whatever happens.
+    Per interface sub-block: a quiet pre probe, a clock calibration, the sends with the guard ticking every
+    ``tick_s`` seconds between sends, a second calibration, the judgement of the whole sub-block interval and
+    a quiet post probe. Any failed judgement raises ``GuardTripped`` (the caller discards the block).
+    ``RunAborted`` is raised on a layer mismatch or too many consecutive error rows. The browser is closed
+    whatever happens.
     """
     by_id = {p["id"]: p for p in prompts}
+    semantic_arm = "semantic" in ARMS[block["arm"]]["layers"]
     samples: list[dict] = []
     record = {"block": block["index"], "browser": block["browser"], "arm": block["arm"], "repeat": block["repeat"],
-              "started_utc": utc(), "probes": [], "interfaces": list(interfaces)}
+              "started_utc": utc(), "probes": [], "interfaces": list(interfaces), "calibrations": []}
     consecutive = 0
     try:
         record["launch"] = env.launch(block)
         record["warmup"] = env.warmup(block)
         for interface in interfaces:
             pre = guard.check(quick_window_s)
-            record["probes"].append({"interface": interface, "phase": "pre", **{k: pre[k] for k in
-                                     ("passed", "cpu_pct", "gpu_pct", "reasons", "at_utc")}})
+            record["probes"].append(_probe_summary(pre, interface, "pre"))
             if not pre["passed"]:
                 raise GuardTripped("pre_subblock", pre, len(samples))
             load = HostGuard.load_record(pre, "pre-subblock")
             env.open_page(interface)
+            before = env.calibrate(interface)
+            guard.begin()
             for prompt_id in prompt_order(seed, block["browser"], block["arm"], block["repeat"], interface, list(by_id)):
+                if guard.due():
+                    guard.tick()
                 try:
-                    measurement = env.send(block, interface, by_id[prompt_id], f"o{len(samples):07d}")
+                    send_id = f"o{len(samples):07d}"
+                    measurement = env.send(block, interface, by_id[prompt_id], send_id)
+                    measurement.setdefault("send_id", send_id)
                     sample = make_sample(block, interface, by_id[prompt_id], measurement, load, expected_checksum)
                 except e2e.ae.LayerAssertionError as exc:
                     raise e2e.RunAborted(f"{type(exc).__name__}: {exc}") from exc
@@ -621,11 +791,20 @@ def execute_block(block: dict, env, guard: HostGuard, prompts: list[dict], inter
                 consecutive = consecutive + 1 if sample["error"] else 0
                 if consecutive >= max_consecutive_errors:
                     raise e2e.RunAborted(f"{consecutive} consecutive samples with errors; last: {sample['error']}")
+            interval = guard.collect(gpu_enforced=not semantic_arm, subtract_own=True)
+            record["probes"].append(_probe_summary(interval, interface, "interval"))
+            after = env.calibrate(interface)
+            record["calibrations"].append({
+                "interface": interface, "offset_before_ms": before["offset_ms"], "offset_after_ms": after["offset_ms"],
+                "drift_ms": round(after["offset_ms"] - before["offset_ms"], 3),
+                "rtt_ms": max(before["rtt_ms"], after["rtt_ms"])})
+            if not interval["passed"]:
+                raise GuardTripped("during_subblock", interval, len(samples))
             post = guard.check(quick_window_s)
-            record["probes"].append({"interface": interface, "phase": "post", **{k: post[k] for k in
-                                     ("passed", "cpu_pct", "gpu_pct", "reasons", "at_utc")}})
+            record["probes"].append(_probe_summary(post, interface, "post"))
             if not post["passed"]:
                 raise GuardTripped("post_subblock", post, len(samples))
+        record["foreign"] = env.foreign()
     finally:
         env.close()
     record.update(finished_utc=utc(), samples=len(samples), errors=sum(1 for s in samples if s["error"]))
@@ -690,6 +869,15 @@ class OverheadDriver(e2e.E2EDriver):
         self.stderr_lines: list[str] = []
         threading.Thread(target=lambda: [self.stderr_lines.append(line) for line in self.process.stderr], daemon=True).start()
 
+    def request(self, op: str, timeout: float = 180.0, **fields) -> dict:
+        reply = super().request(op, timeout, **fields)
+        if "id" not in reply and str(reply.get("error", "")).startswith("driver did not answer"):
+            return reply  # a timeout; the caller sees the error
+        if reply.get("id") != self.next_id:
+            raise e2e.RunAborted(f"driver reply id {reply.get('id')!r} does not match request {self.next_id} ({op}); "
+                                 "replies are out of step")
+        return reply
+
 
 def warmup_layers(driver, tap, expected: tuple[str, ...], shape: str, expected_checksum: str | None,
                   seconds: float = e2e.WARMUP_SECONDS, pause: float = 3.0) -> dict:
@@ -720,18 +908,21 @@ def warmup_layers(driver, tap, expected: tuple[str, ...], shape: str, expected_c
 
 
 class RealEnv:
-    """One browser at a time on one lane. Starts nothing it does not stop in ``close``/``shutdown``."""
+    """One browser at a time on one lane. ``close`` stops the browser and removes its profile."""
 
     def __init__(self, ctx: dict) -> None:
         self.ctx = ctx
         self.driver = None
         self.profile: Path | None = None
+        self.browser_pid = None
         self.page_urls = ctx["page_urls"]
-        self.table_roots: set[int] = set()
+        self.arm = None
 
     def launch(self, block: dict) -> dict:
-        xp, spec = self.ctx["xp"], self.ctx["xp"].BROWSERS[block["browser"]]
-        arm = ARMS[block["arm"]]
+        spec = self.ctx["xp"].BROWSERS[block["browser"]]
+        arm = self.arm = ARMS[block["arm"]]
+        if block["arm"] == "A0":
+            self.ctx["supervisor_stop"]()  # no extension, no product runtime: the baseline runs without a supervisor
         self.profile = Path(tempfile.mkdtemp(prefix=f"e2e-ovh-{block['browser']}-", dir=str(self.ctx["workdir"])))
         self.driver = OverheadDriver(self.ctx["node"])
         dist = self.ctx["extension_root"] / spec["dist"]
@@ -763,7 +954,8 @@ class RealEnv:
     def warmup(self, block: dict) -> dict:
         arm, shape = ARMS[block["arm"]], self.ctx["shapes"][0]
         self.driver.request("open", url=self.page_urls[shape])
-        self.ctx["supervisor_ready"]()
+        if block["arm"] != "A0":
+            self.ctx["supervisor_ready"]()
         if arm["request"]:
             return warmup_layers(self.driver, self.ctx["tap"], tuple(arm["layers"]), shape, self.ctx["expected_checksum"])
         mark = self.ctx["tap"].mark()
@@ -779,11 +971,33 @@ class RealEnv:
         self.driver.request("open", url=self.page_urls[interface])
         self.ctx["receiver"].captures.clear()
 
+    def calibrate(self, interface: str, probes: int = CALIBRATION_PROBES) -> dict:
+        """Receiver clock minus page clock, from GETs the page times (the extension does not intercept GETs)."""
+        receiver = self.ctx["receiver"]
+        base = self.page_urls[interface]
+        ids = [f"{os.urandom(4).hex()}{i}" for i in range(probes)]
+        expression = ("(async () => { const out = []; const now = () => performance.timeOrigin + performance.now();"
+                      f" for (const id of {json.dumps(ids)}) {{ const t0 = now();"
+                      f" await fetch({json.dumps(base)} + '__clock?c=' + id, {{ cache: 'no-store' }}); out.push({{ id, t0, t1: now() }}); }}"
+                      " return out; })()")
+        reply = self.driver.request("eval", expression=expression)
+        value = reply.get("value")
+        if not isinstance(value, list):
+            raise e2e.HarnessError(f"clock calibration failed in the page: {reply}")
+        time.sleep(0.05)
+        with receiver.lock:
+            gets, stamps = list(receiver.gets), list(receiver.gets.times)
+        return clock_offset(value, gets, stamps)
+
+    def foreign(self) -> dict:
+        answer = self.driver.request("foreign")
+        return {"measured": bool(answer.get("measured")), "requests": list(answer.get("requests", []))}
+
     def _usage(self) -> tuple[float, dict, dict]:
         table = self.ctx["probe"].processes()
-        browser = descendants(table, {self.browser_pid} if self.browser_pid else set())
-        runtime = descendants(table, self.ctx["runtime_roots"]())
         by_pid = {p.pid: p for p in table}
+        browser = descendants(table, {self.browser_pid} if self.browser_pid else set())
+        runtime = descendants(table, self.ctx["runtime_roots"]()) if self.arm["extension"] and self.arm["request"] else set()
         return time.monotonic(), {pid: by_pid[pid] for pid in browser if pid in by_pid}, \
             {pid: by_pid[pid] for pid in runtime if pid in by_pid}
 
@@ -807,10 +1021,13 @@ class RealEnv:
 
         def rss(after: dict) -> float:
             return round(sum(p.rss for p in after.values()) / 2 ** 20, 1)
-        return {"reply": reply, "tap_entries": entries, "receiver_ms": arrivals_for(receiver, send_id),
-                "cpu_pct": round(cpu(browser0, browser1) + cpu(runtime0, runtime1), 2),
-                "rss_mb": round(rss(browser1) + rss(runtime1), 1), "cpu_pct_runtime": cpu(runtime0, runtime1),
-                "rss_mb_runtime": rss(runtime1)}
+        has_runtime = bool(self.arm["extension"] and self.arm["request"])  # A0 and A1: browser only
+        cpu_b, rss_b = cpu(browser0, browser1), rss(browser1)
+        cpu_r = cpu(runtime0, runtime1) if has_runtime else None
+        rss_r = rss(runtime1) if has_runtime else None
+        return {"reply": reply, "send_id": send_id, "tap_entries": entries, "receiver_ms": arrivals_for(receiver, send_id),
+                "cpu_pct": round(cpu_b + (cpu_r or 0.0), 2), "rss_mb": round(rss_b + (rss_r or 0.0), 1),
+                "cpu_pct_browser": cpu_b, "rss_mb_browser": rss_b, "cpu_pct_runtime": cpu_r, "rss_mb_runtime": rss_r}
 
     def close(self) -> None:
         if self.driver is not None:
@@ -818,8 +1035,13 @@ class RealEnv:
             self.driver = None
         time.sleep(1)
         if self.profile is not None:
-            shutil.rmtree(self.profile, ignore_errors=True)
+            remove_tree(self.profile, self.ctx["cleanup_log"])
             self.profile = None
+
+
+def remove_tree(path: Path, log: list[str]) -> None:
+    """``rmtree`` that logs failures (a locked profile) instead of hiding them."""
+    shutil.rmtree(path, onerror=lambda func, target, exc: log.append(f"{target}: {exc[1]}"))
 
 
 # ---------------------------------------------------------------- the prompt mix
@@ -874,6 +1096,9 @@ def ensure_out_dir(out: str | Path) -> Path:
 
 
 # ---------------------------------------------------------------- the run
+EXIT_OK, EXIT_ERROR, EXIT_NOT_STARTED, EXIT_DEADLINE, EXIT_INTERRUPTED = 0, 2, 3, 4, 130
+
+
 class RunState:
     """Meta file bookkeeping: written at the start, after every block and at the end."""
 
@@ -887,6 +1112,8 @@ class RunState:
         with self.blocks_path.open("a", encoding="utf-8", newline="\n") as handle:
             handle.write(json.dumps(record, sort_keys=True) + "\n")
         self.meta["blocks_completed"] = self.meta.get("blocks_completed", 0) + 1
+        self.meta.setdefault("driver_foreign_requests", []).extend((record.get("foreign") or {}).get("requests", []))
+        self.meta["foreign_measured"] = self.meta.get("foreign_measured", True) and bool((record.get("foreign") or {}).get("measured"))
         self.flush()
 
     def flush(self) -> None:
@@ -903,7 +1130,39 @@ def previous_sessions(meta_path: Path) -> list[dict]:
         return []
     old = json.loads(meta_path.read_text(encoding="utf-8"))
     return list(old.get("previous_sessions", [])) + [{k: old.get(k) for k in (
-        "started_utc", "finished_utc", "status", "lock", "seed", "commands", "pauses", "blocks_completed")}]
+        "started_utc", "finished_utc", "status", "lock", "seed", "commands", "pauses", "blocks_completed", "smoke")}]
+
+
+def resume_key(args, arms, interfaces, repeats: int, mix_sha256: str) -> dict:
+    return {"seed": args.seed, "mix_sha256": mix_sha256, "interfaces": sorted(interfaces), "arms": list(arms),
+            "repeats": repeats}
+
+
+def check_resume(out: Path, key: dict) -> None:
+    """Refuse to append to existing samples taken with another seed, mix, interface set, arm set or repeat count."""
+    meta_path = out / "run_meta.json"
+    if not (meta_path.is_file() and (out / "samples.jsonl").is_file()):
+        return
+    old = json.loads(meta_path.read_text(encoding="utf-8")).get("resume_key")
+    if old != key:
+        raise OverheadError(f"refusing to resume in {out}: the existing samples were taken with {old}, this run has {key}")
+
+
+def classify_stop(exc: BaseException) -> tuple[str, str, int]:
+    """(status, reason, exit code) of a run that stopped on ``exc``."""
+    if isinstance(exc, KeyboardInterrupt):
+        return "interrupted", "KeyboardInterrupt", EXIT_INTERRUPTED
+    return "aborted", f"{type(exc).__name__}: {exc}", EXIT_ERROR
+
+
+def stop_children(probe) -> list[dict]:
+    """Kill every process still descended from this one (after cleanup nothing should be left); return what was killed."""
+    table = probe.processes()
+    names = {p.pid: p.name for p in table}
+    alive = descendants(table, {os.getpid()}) - {os.getpid()}
+    for pid in alive:
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], capture_output=True, check=False)
+    return [{"pid": pid, "name": names.get(pid, "?")} for pid in sorted(alive)]
 
 
 def execute_run(args) -> int:
@@ -932,6 +1191,7 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
 
     caps = apply_cpu_caps()
     prompts = load_mix(args.mix)
+    mix_sha256 = hashlib.sha256(Path(args.mix).read_bytes()).hexdigest()
     if args.smoke:
         arms, interfaces, repeats = arms[-1:], interfaces[:1], 1
         prompts = prompts[:1]
@@ -951,56 +1211,70 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
         e2e.require_fixture_host(shapes[interface]["url"])
         page_urls[interface] = f"https://{e2e.host_of(shapes[interface]['url'])}/"
     extension_root = Path(args.extension_root) if args.extension_root else ROOT / "extension"
+    key = resume_key(args, arms, interfaces, repeats, mix_sha256)
+    check_resume(out, key)
+    clock_info = _real_time.get_clock_info("time")
 
     meta: dict = {"schema": SCHEMA, "kind": "run_meta", "stage": stage, "smoke": bool(args.smoke), "status": "running",
-                  "seed": args.seed, "repeats": repeats, "arms": list(arms), "interfaces": interfaces,
+                  "seed": args.seed, "repeats": repeats, "arms": list(arms), "interfaces": interfaces, "resume_key": key,
+                  "mix_sha256": mix_sha256,
                   "prompt_ids": [p["id"] for p in prompts], "prompt_classes": {p["id"]: p["class"] for p in prompts},
                   "commands": [" ".join(sys.argv)], "started_utc": utc(), "pauses": [], "browsers": [],
                   "arm_table": {a: {"label": ARMS[a]["label"], "layers": list(ARMS[a]["layers"]),
-                                    "scope_label": ARMS[a]["scope_label"]} for a in arms},
+                                    "scope_label": ARMS[a]["scope_label"], "layer_selection": ARMS[a]["layer_selection"]}
+                                for a in arms},
                   "cpu_cap": caps, "container_cpuset": "set by the compose override of the stack (not by this harness)",
                   "lane": 1, "concurrency": 1, "wait_for_idle": bool(args.wait_for_idle),
+                  "clock": {"python": platform.python_version(), "time_resolution_s": clock_info.resolution,
+                            "implementation": clock_info.implementation},
                   "guard": {"cpu_max_pct": GUARD_CPU_MAX, "gpu_max_pct": GUARD_GPU_MAX, "idle_poll_s": IDLE_POLL_SECONDS,
                             "idle_stable_s": IDLE_STABLE_SECONDS, "block_window_s": BLOCK_WINDOW_SECONDS,
-                            "quick_window_s": QUICK_WINDOW_SECONDS, "enforced": not args.smoke,
+                            "quick_window_s": QUICK_WINDOW_SECONDS, "tick_s": GPU_TICK_SECONDS, "enforced": not args.smoke,
                             "python_active_cpu_pct": GUARD_PYTHON_ACTIVE_CPU,
-                            "ignore_names": list(args.guard_ignore_name)},
+                            "gpu_inside_semantic_subblocks": "diagnostic only; enforced between blocks and in the quiet probes",
+                            "ignore_names": [n.lower() for n in args.guard_ignore_name]},
                   "lock": {"stage": stage, "path": str(e2e.HostLock(stage).path.name), "pid": os.getpid(),
                            "acquired_utc": acquired_utc, "released_utc": None},
                   "clock_note": "t_submit_ms is performance.timeOrigin+now() in the page; t_receiver_ms is time.time_ns() "
-                                "in the receiver; both are the host wall clock, so a constant bias cancels in arm minus A0.",
-                  "cpu_pct_definition": "percent of one logical core (may exceed 100) used by the browser tree plus the "
-                                        "runtime tree between the process snapshots taken just before and just after a send, "
-                                        "including the 150 ms settle pause",
+                                "in the receiver; a constant bias cancels in arm minus A0, and each sub-block records the "
+                                "receiver-minus-page offset before and after (drift is checked).",
+                  "cpu_pct_definition": "percent of one logical core (may exceed 100) used by the browser tree (plus the "
+                                        "runtime tree for A2-A4) between the process snapshots taken just before and just "
+                                        "after a send, including the 150 ms settle pause",
                   "revision": xp.git("rev-parse", "HEAD"), "branch": xp.git("rev-parse", "--abbrev-ref", "HEAD"),
                   "worktree_dirty": bool(xp.git("status", "--porcelain", "--untracked-files=no"))}
     state = RunState(out, meta)
     meta["previous_sessions"] = previous_sessions(out / "run_meta.json")
     probe = SystemProbe()
-    harness_roots = lambda: {os.getpid()}  # noqa: E731
+    meta["host"] = {"platform": platform.platform(), "machine": platform.machine(), "cpu_count": os.cpu_count(),
+                    "python_driver": platform.python_version(), "gpu_present": bool(shutil.which("nvidia-smi"))}
+    roots: dict = {"runtime": lambda: set()}
     own_ids = lambda: own_container_ids(probe, args)  # noqa: E731
-    guard = HostGuard(probe, harness_roots, own_container_ids=own_ids,
+    guard = HostGuard(probe, lambda: {os.getpid()} | roots["runtime"](), own_container_ids=own_ids,
                       ignore_names=tuple(n.lower() for n in args.guard_ignore_name), enforce=not args.smoke)
     deadline = parse_deadline(args.deadline, dt.datetime.now().astimezone())
     meta["deadline"] = deadline.isoformat()
-    exit_code = 0
     clock = time.time
+    workdir_box: dict = {"path": None}
+    cleanup_log: list[str] = []
+    code = EXIT_ERROR
 
     def wait_idle() -> dict:
-        return wait_for_idle(guard, clock, time.sleep, deadline.timestamp(), window_s=POLL_WINDOW_SECONDS)
+        return wait_for_idle(guard, clock, time.sleep, deadline.timestamp())
 
-    try:
+    def body() -> int:
         if args.wait_for_idle and not args.smoke:
             waited = wait_idle()
             meta["initial_idle_wait"] = waited
             if not waited["started"]:
                 meta.update(status="not_started", reason="host never idle before the deadline: " + str(waited["last_reasons"]))
-                return 3
+                return EXIT_NOT_STARTED
         else:
             first = guard.check(BLOCK_WINDOW_SECONDS)
             meta["initial_guard"] = first
             if not first["passed"]:
-                raise HostBusy("host guard failed at start: " + "; ".join(first["reasons"]))
+                meta.update(status="not_started", reason="host guard failed at start: " + "; ".join(first["reasons"]))
+                return EXIT_ERROR
         state.flush()
 
         needs_semantic = any("semantic" in ARMS[a]["layers"] for a in arms)
@@ -1019,9 +1293,9 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
         meta.update(stack=stack_identity, expected_checksum=expected_checksum)
 
         runnable, exes = [], {}
-        for key in browsers_wanted:
-            spec = xp.BROWSERS[key]
-            entry = {"key": key, "browser": spec["label"], "family": spec["family"], "headless": True, "attended": False,
+        for name in browsers_wanted:
+            spec = xp.BROWSERS[name]
+            entry = {"key": name, "browser": spec["label"], "family": spec["family"], "headless": True, "attended": False,
                      "platform": "windows"}
             exe = next((p for p in spec["exe"] if Path(p).is_file()), None)
             dist = extension_root / spec["dist"]
@@ -1040,8 +1314,8 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
                     entry.update(status="not_run", reason=f"extension build missing at {dist}")
                 else:
                     entry["status"] = "pending"
-                    runnable.append(key)
-                    exes[key] = exe
+                    runnable.append(name)
+                    exes[name] = exe
             meta["browsers"].append(entry)
         meta["browsers"].append({"key": "chromium-linux-container", "browser": "headless Chromium in a Linux container",
                                  "platform": "linux", "status": "not_run",
@@ -1050,17 +1324,19 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
                                            "launcher and was not built within the 30-minute allowance"})
         if not runnable:
             meta.update(status="aborted", reason="no browser could run")
-            exit_code = 2
-            return exit_code
+            return EXIT_ERROR
 
+        meta["host"]["node"] = subprocess.run([node, "--version"], capture_output=True, text=True).stdout.strip()             if (node := shutil.which("node") or "node") else None
+        meta["extension_build"] = {"dist": xp.tree_hash(extension_root / "dist") if (extension_root / "dist").is_dir() else None}
         blocks = plan_blocks(args.seed, runnable, repeats, arms)
         meta.update(plan=[{k: b[k] for k in ("index", "repeat", "browser", "arm")} for b in blocks])
         state.flush()
 
         workdir = Path(args.workdir) if args.workdir else Path(tempfile.mkdtemp(prefix="e2e-overhead-"))
+        workdir_box["path"] = workdir
         workdir.mkdir(parents=True, exist_ok=True)
         node = shutil.which("node") or "node"
-        cert, key, spki = generate_certificate(workdir / "cert", args.openssl)
+        cert, tls_key, spki = generate_certificate(workdir / "cert", args.openssl)
         busy = [p for p in (e2e.BRIDGE_PORT, e2e.UPSTREAM_BRIDGE_PORT, e2e.DECOY_CONTROL_PORT, e2e.DETECTOR_PORT,
                             e2e.STUDY_CONTROL_PORT, args.receiver_port) if e2e._port_open(p)]
         if busy:
@@ -1081,12 +1357,11 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
             def wait_ready(self, timeout: float = e2e.SUPERVISOR_READY_SECONDS) -> bool:
                 return xp.wait_for(lambda: e2e._port_open(e2e.UPSTREAM_BRIDGE_PORT) and e2e._port_open(e2e.DETECTOR_PORT), timeout)
 
-        receiver = Receiver(cert, key, args.receiver_port)
+        receiver = Receiver(cert, tls_key, args.receiver_port)
         receiver.captures = TimedCaptures()
+        receiver.gets = TimedGets()
         supervisor = Supervisor(args.runtime_python, workdir / "supervisor.log")
-        tap = e2e.BridgeTap(e2e.UPSTREAM_BRIDGE_PORT, e2e.BRIDGE_PORT, log_path=out / "bridge_tap.jsonl")
-        decoy = None
-        harness_roots = lambda: {os.getpid()}  # noqa: E731
+        tap = DeferredTap(e2e.UPSTREAM_BRIDGE_PORT, e2e.BRIDGE_PORT, log_path=out / "bridge_tap.jsonl")
 
         def supervisor_ready() -> None:
             if supervisor.process is None or supervisor.process.poll() is not None:
@@ -1096,70 +1371,73 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
                                        f"{e2e.SUPERVISOR_READY_SECONDS:.0f}s; supervisor log: "
                                        f"{e2e.log_tail(workdir / 'supervisor.log')}")
 
+        def supervisor_stop() -> None:
+            if supervisor.process is not None:
+                supervisor.stop(wait=False)
+                xp.wait_for(lambda: not (e2e._port_open(e2e.UPSTREAM_BRIDGE_PORT) or e2e._port_open(e2e.DETECTOR_PORT)), 30)
+
         def runtime_roots() -> set[int]:
             pids = {supervisor.process.pid} if supervisor.process else set()
             return pids | {p for p in (xp.listener_pid(e2e.DETECTOR_PORT), xp.listener_pid(e2e.UPSTREAM_BRIDGE_PORT)) if p}
 
-        guard.own_roots = harness_roots
+        roots["runtime"] = runtime_roots
         ctx = {"xp": xp, "node": node, "workdir": workdir, "spki": spki, "extension_root": extension_root,
                "exe": exes, "fixture_hosts": FIXTURE_HOSTS, "shapes": interfaces, "page_urls": {**page_urls},
                "tap": tap, "receiver": receiver, "probe": probe, "runtime_roots": runtime_roots,
-               "supervisor_ready": supervisor_ready, "expected_checksum": expected_checksum}
+               "supervisor_ready": supervisor_ready, "supervisor_stop": supervisor_stop,
+               "expected_checksum": expected_checksum, "cleanup_log": cleanup_log}
         env = RealEnv(ctx)
 
         def execute(block, pre, attempt):
             return execute_block(block, env, guard, prompts, interfaces, args.seed, expected_checksum,
                                  args.max_consecutive_errors)
 
+        with contextlib.ExitStack() as cleanup:  # a callback is registered only after its step succeeded
+            try:
+                receiver.start()
+                cleanup.callback(receiver.stop)
+                tap.start()
+                cleanup.callback(tap.stop)
+                decoy = xp.HeldPort(e2e.DECOY_CONTROL_PORT)
+                cleanup.callback(decoy.close)
+                cleanup.callback(lambda: supervisor.stop(wait=False))
+                cleanup.callback(env.close)
+                status = run_blocks(blocks, execute, guard, wait_idle, state.sink, meta, clock,
+                                    bool(args.wait_for_idle and not args.smoke), deadline.timestamp(), state.done_blocks())
+            finally:
+                meta["host_guard_outside"] = {"foreign_host_requests": list(receiver.foreign_hosts),
+                                              "unattributed_receiver_posts": len(receiver.unattributed())}
+                meta["dependency_warmup"] = phases.get("dependency_warmup")
+                if (workdir / "supervisor.log").is_file() and meta["status"] != "completed":
+                    shutil.copy2(workdir / "supervisor.log", out / "supervisor.log")
+        meta["status"] = "completed" if status == "completed" else "stopped_at_deadline"
+        for entry in meta["browsers"]:
+            if entry.get("status") == "pending":
+                entry["status"] = "run"
+        return EXIT_OK if status == "completed" else EXIT_DEADLINE
+
+    try:
         try:
-            receiver.start()
-            tap.start()
-            decoy = xp.HeldPort(e2e.DECOY_CONTROL_PORT)
-            status = run_blocks(blocks, execute, guard, wait_idle, state.sink, meta, clock,
-                                bool(args.wait_for_idle and not args.smoke), deadline.timestamp(), state.done_blocks())
-            meta["status"] = "completed" if status == "completed" else "stopped_at_deadline"
-            for entry in meta["browsers"]:
-                if entry.get("status") == "pending":
-                    entry["status"] = "run"
-        except (e2e.RunAborted, e2e.HarnessError, e2e.ae.LayerAssertionError) as exc:
-            meta.update(status="aborted", reason=f"{type(exc).__name__}: {exc}")
-            exit_code = 2
-        finally:
-            env.close()
-            supervisor.stop()
-            if decoy:
-                decoy.close()
-            tap.stop()
-            receiver.stop()
-            leftover = [p for p in (e2e.BRIDGE_PORT, e2e.UPSTREAM_BRIDGE_PORT, e2e.DECOY_CONTROL_PORT, e2e.DETECTOR_PORT,
-                                    e2e.STUDY_CONTROL_PORT, args.receiver_port) if e2e._port_open(p)]
-            meta["leftover_ports_after_cleanup"] = leftover
-            meta["host_guard_outside"] = {"foreign_host_requests": list(receiver.foreign_hosts),
-                                          "unattributed_receiver_posts": len(receiver.unattributed())}
-            meta["processes_started"] = ["runtime supervisor (real bridge and detector)", "bridge tap", "synthetic receiver",
-                                        "decoy control port", "e2e overhead driver and browser (one block at a time)"]
-            meta["host"] = {"platform": platform.platform(), "machine": platform.machine(),
-                            "cpu_count": os.cpu_count(), "node": subprocess.run([node, "--version"], capture_output=True,
-                                                                               text=True).stdout.strip(),
-                            "python_driver": platform.python_version(),
-                            "gpu": "present" if probe.gpu_util() is not None else "nvidia-smi absent or failed"}
-            meta["extension_build"] = {"dist": xp.tree_hash(extension_root / "dist") if (extension_root / "dist").is_dir() else None}
-            meta["dependency_warmup"] = phases.get("dependency_warmup")
-            if meta["status"] == "aborted" and (workdir / "supervisor.log").is_file():
-                shutil.copy2(workdir / "supervisor.log", out / "supervisor.log")
-            if not args.keep_workdir:
-                shutil.rmtree(workdir, ignore_errors=True)
-        return exit_code
-    except HostBusy as exc:
-        meta.update(status="not_started", reason=str(exc))
-        return 2
-    except (e2e.HarnessError, OverheadError) as exc:
-        meta.update(status="aborted", reason=f"{type(exc).__name__}: {exc}")
-        return 2
+            code = body()
+        except (KeyboardInterrupt, e2e.RunAborted, e2e.HarnessError, e2e.ae.LayerAssertionError) as exc:
+            meta["status"], meta["reason"], code = classify_stop(exc)
     finally:
+        if workdir_box["path"] is not None and not args.keep_workdir:
+            remove_tree(workdir_box["path"], cleanup_log)
+        meta["cleanup_failures"] = list(cleanup_log)
+        try:
+            meta["survivor_processes_killed"] = stop_children(probe)
+        except OSError as exc:  # noqa: BLE001
+            meta["survivor_processes_killed"] = f"could not list: {exc}"
+        meta["leftover_ports_after_cleanup"] = [p for p in (e2e.BRIDGE_PORT, e2e.UPSTREAM_BRIDGE_PORT, e2e.DECOY_CONTROL_PORT,
+                                                            e2e.DETECTOR_PORT, e2e.STUDY_CONTROL_PORT, args.receiver_port)
+                                                if e2e._port_open(p)] if workdir_box["path"] is not None else []
+        meta["processes_started"] = ["runtime supervisor (real bridge and detector)", "bridge tap", "synthetic receiver",
+                                    "decoy control port", "e2e overhead driver and browser (one block at a time)"]
         meta["finished_utc"] = utc()
         meta["lock"]["released_utc"] = meta["finished_utc"]
         state.flush()
+    return code
 
 
 def cmd_build_mix(args) -> int:

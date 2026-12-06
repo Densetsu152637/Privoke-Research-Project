@@ -16,49 +16,77 @@ sys.path[:0] = [str(ROOT / "evaluation")]
 import e2e_overhead as ovh  # noqa: E402
 import e2e_overhead_report as rep  # noqa: E402
 
-LOAD = {"cpu_pct": 4.5, "gpu_pct": 2.0, "gpu_checked": True, "foreign_workloads": 0, "window_s": 3, "at_utc": "2026-12-08T01:00:00Z",
-        "enforced": True, "probe": "pre-subblock"}
+LOAD = {"cpu_pct": 4.5, "gpu_pct": 2.0, "gpu_checked": True, "docker_checked": True, "foreign_workloads": 0, "window_s": 3,
+        "at_utc": "2026-12-08T01:00:00Z", "enforced": True, "probe": "pre-subblock"}
 EXTRA = {"A0": 0.0, "A1": 2.0, "A2": 20.0, "A3": 60.0, "A4": 70.0}
 RESAMPLES = 40
+BROWSERS = ("chrome", "edge")
+INTERFACES = ("chatgpt-conversation", "claude-completion")
+PROMPTS = [f"p{i}" for i in range(6)]
+
+
+def make_plan():
+    plan = []
+    for repeat in (1, 2):
+        for browser in BROWSERS:
+            for arm in ovh.ARM_ORDER:
+                plan.append({"index": len(plan), "repeat": repeat, "browser": browser, "arm": arm})
+    return plan
 
 
 def make_samples():
     rows = []
-    for browser in ("chrome", "edge"):
-        for interface in ("chatgpt-conversation", "claude-completion"):
-            for arm, config in ovh.ARMS.items():
-                for repeat in (1, 2):
-                    for number in range(6):
-                        klass = "benign" if number % 2 else "sensitive"
-                        base = 40.0 + number + repeat + EXTRA[arm]
-                        rows.append({
-                            "arm": arm, "browser": browser, "platform": "windows", "interface": interface, "repeat": repeat,
-                            "attended": False, "prompt_id": f"p{number}", "prompt_class": klass, "t_submit_ms": 1000.0,
-                            "t_receiver_ms": 1000.0 + base, "t_decision_ms": None, "latency_ms": round(base, 3),
-                            "latency_kind": "receiver", "decision": None if arm == "A0" else "ALLOW",
-                            "layers_executed": {l: "ok" for l in config["layers"]}, "request_sent": bool(config["request"]),
-                            "cpu_pct": 10.0 + number, "rss_mb": 900.0, "cpu_pct_runtime": 3.0 + number / 2, "rss_mb_runtime": 500.0,
-                            "host_load_before": dict(LOAD), "error": None, "block": 0, "scope_label": config["scope_label"]})
+    for blk in make_plan():
+        arm, config = blk["arm"], ovh.ARMS[blk["arm"]]
+        for interface in INTERFACES:
+            for number, prompt in enumerate(PROMPTS):
+                klass = "benign" if number % 2 else "sensitive"
+                base = 40.0 + number + blk["repeat"] + EXTRA[arm]
+                blocked = arm in ("A3", "A4") and number == 0 and blk["repeat"] == 1
+                rows.append({
+                    "arm": arm, "browser": blk["browser"], "platform": "windows", "interface": interface, "repeat": blk["repeat"],
+                    "attended": False, "prompt_id": prompt, "prompt_class": klass, "t_submit_ms": 1000.0,
+                    "t_receiver_ms": None if blocked else 1000.0 + base, "t_decision_ms": 1000.0 + base - 20 if blocked else None,
+                    "latency_ms": round(base - 20, 3) if blocked else round(base, 3),
+                    "latency_kind": "decision" if blocked else "receiver", "decision": "BLOCK" if blocked else (None if arm == "A0" else "ALLOW"),
+                    "layers_executed": {l: "ok" for l in config["layers"]}, "request_sent": bool(config["request"]),
+                    "cpu_pct": 10.0 + number, "rss_mb": 900.0, "cpu_pct_browser": 6.0, "rss_mb_browser": 300.0,
+                    "cpu_pct_runtime": None if arm in ("A0", "A1") else 3.0 + number / 2,
+                    "rss_mb_runtime": None if arm in ("A0", "A1") else 500.0,
+                    "host_load_before": dict(LOAD), "error": None, "block": blk["index"], "scope_label": config["scope_label"],
+                    "layer_selection": config["layer_selection"]})
     return rows
+
+
+def make_blocks():
+    return [{"block": b["index"], "calibrations": [
+        {"interface": i, "offset_before_ms": 1.0, "offset_after_ms": 1.4, "drift_ms": 0.4, "rtt_ms": 0.9} for i in INTERFACES]}
+        for b in make_plan()]
 
 
 def make_meta():
     return {"schema": ovh.SCHEMA, "kind": "run_meta", "status": "completed", "smoke": False, "seed": 7, "repeats": 2,
-            "interfaces": ["chatgpt-conversation", "claude-completion"], "commands": ["e2e_overhead.py run"],
+            "interfaces": list(INTERFACES), "commands": ["e2e_overhead.py run"],
             "started_utc": "2026-12-08T00:00:00Z", "finished_utc": "2026-12-08T03:00:00Z", "revision": "abc", "branch": "b",
-            "worktree_dirty": False, "host": {"platform": "Windows"}, "lane": 1, "cpu_cap": {"applied": True},
-            "clock_note": "clock", "cpu_pct_definition": "def", "guard": {"cpu_max_pct": 25.0, "gpu_max_pct": 15.0},
-            "stack": None, "prompt_classes": {f"p{i}": "benign" for i in range(6)}, "pauses": [], "blocks_completed": 40,
+            "worktree_dirty": False, "host": {"platform": "Windows", "gpu_present": True}, "lane": 1, "cpu_cap": {"applied": True},
+            "clock_note": "clock", "cpu_pct_definition": "def", "guard": {"cpu_max_pct": 25.0, "gpu_max_pct": 15.0, "ignore_names": []},
+            "clock": {"python": "3.13.2", "time_resolution_s": 1e-07},
+            "stack": None, "prompt_classes": {p: "benign" for p in PROMPTS}, "mix_sha256": "m", "pauses": [], "blocks_completed": 20,
+            "plan": make_plan(),
             "browsers": [{"key": "chrome", "platform": "windows", "status": "run"},
                          {"key": "firefox", "platform": "windows", "status": "not_run", "reason": "Firefox 134.0.2 older than 142.0"}],
             "lock": {"stage": "13f-1", "acquired_utc": "2026-12-08T00:00:00Z", "released_utc": "2026-12-08T03:00:00Z"},
             "previous_sessions": []}
 
 
+def make_record():
+    return rep.build_record(make_samples(), make_meta(), "20261208", RESAMPLES, make_blocks())
+
+
 class ReportCheckTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.record = rep.build_record(make_samples(), make_meta(), "20261208", RESAMPLES)
+        cls.record = make_record()
         cls.markdown = rep.render_markdown(cls.record)
 
     def problems(self, record, markdown=True, **kwargs):
@@ -72,17 +100,39 @@ class ReportCheckTests(unittest.TestCase):
             self.assertIn(field, self.record)
         cells = self.record["aggregates"]["latency"]
         self.assertEqual(len([c for c in cells if c["prompt_class"] == "all"]), 5 * 2 * 2)
-        sample_cell = next(c for c in cells if (c["arm"], c["browser"], c["interface"], c["prompt_class"]) ==
-                           ("A4", "chrome", "claude-completion", "all"))
-        self.assertEqual(sample_cell["n"], 12)
-        self.assertLessEqual(sample_cell["ci95"]["p50"][0], sample_cell["p50"])
-        self.assertGreaterEqual(sample_cell["ci95"]["p50"][1], sample_cell["p50"])
+        cell = next(c for c in cells if (c["arm"], c["browser"], c["interface"], c["prompt_class"]) ==
+                    ("A4", "chrome", "claude-completion", "all"))
+        self.assertEqual((cell["n"], cell["n_receiver"], cell["n_decision"]), (12, 11, 1))
+        self.assertAlmostEqual(cell["blocked_fraction"], 1 / 12, places=3)
+        st = cell["receiver"]
+        self.assertLessEqual(st["ci95"]["p50"][0], st["p50"])
+        self.assertGreaterEqual(st["ci95"]["p50"][1], st["p50"])
+        self.assertEqual(cell["decision"]["n"], 1)
         delta = next(d for d in self.record["aggregates"]["delta_to_a0"] if (d["arm"], d["browser"], d["interface"], d["prompt_class"]) ==
                      ("A4", "chrome", "claude-completion", "all"))
+        self.assertEqual(delta["endpoint"], "receiver")
         self.assertAlmostEqual(delta["p50"], 70.0, places=1)
 
+    def test_receiver_and_decision_latencies_are_never_pooled(self):
+        cell = next(c for c in self.record["aggregates"]["latency"] if (c["arm"], c["browser"], c["interface"], c["prompt_class"]) ==
+                    ("A4", "chrome", "claude-completion", "all"))
+        receiver_values = sorted(s["latency_ms"] for s in self.record["samples"] if s["arm"] == "A4" and s["browser"] == "chrome"
+                                 and s["interface"] == "claude-completion" and s["latency_kind"] == "receiver")
+        self.assertEqual(cell["receiver"]["p50"], round(rep.percentile(receiver_values, 0.5), 3))
+        self.assertNotEqual(cell["decision"]["p50"], cell["receiver"]["p50"])
+
+    def test_the_bootstrap_resamples_clusters_of_repeat_and_prompt(self):
+        rows = [s for s in self.record["samples"] if s["arm"] == "A2" and s["browser"] == "chrome"
+                and s["interface"] == "claude-completion"]
+        clusters = rep.clusters_of(rows)
+        self.assertEqual(len(clusters), 12)
+        self.assertTrue(all(len(v) == 1 for v in clusters.values()))
+        both = rep.clusters_of(rows + rows)
+        self.assertEqual(len(both), 12)
+        self.assertTrue(all(len(v) == 2 for v in both.values()))
+
     def test_aggregates_are_deterministic(self):
-        again = rep.build_record(make_samples(), make_meta(), "20261208", RESAMPLES)
+        again = make_record()
         self.assertEqual(again["aggregates"], self.record["aggregates"])
 
     def test_tampering_with_a_sample_fails(self):
@@ -92,7 +142,7 @@ class ReportCheckTests(unittest.TestCase):
 
     def test_tampering_with_an_aggregate_fails(self):
         bad = copy.deepcopy(self.record)
-        bad["aggregates"]["latency"][0]["p95"] += 1.0
+        bad["aggregates"]["latency"][0]["receiver"]["p95"] += 1.0
         self.assertTrue(any("aggregates differ" in p for p in self.problems(bad)))
 
     def test_tampering_with_the_markdown_fails(self):
@@ -108,6 +158,7 @@ class ReportCheckTests(unittest.TestCase):
         bad["samples"][10]["host_load_before"]["gpu_pct"] = 40.0
         self.assertTrue(any("gpu 40.0% > 15%" in p for p in rep.check_record(bad)))
         bad["samples"][10]["host_load_before"].update(gpu_checked=False, gpu_pct=None)
+        bad["host"]["gpu_present"] = False  # no GPU on the host: the check is legitimately skipped
         self.assertFalse(any("gpu" in p for p in rep.check_record(bad)))
 
     def test_a_foreign_workload_or_an_unenforced_guard_fails(self):
@@ -163,12 +214,43 @@ class ReportCheckTests(unittest.TestCase):
         del bad["not_established"]
         self.assertTrue(any("not_established" in p for p in rep.check_record(bad)))
 
-    def test_errors_are_excluded_from_the_statistics_but_counted(self):
+    def test_errors_are_excluded_from_the_statistics_counted_and_capped(self):
         samples = make_samples()
-        samples[0]["error"] = "driver_error"
-        record = rep.build_record(samples, make_meta(), "20261208", RESAMPLES)
+        samples[0]["error"] = "driver_error"  # 1 of 12 in its cell: above the 2 % cap
+        record = rep.build_record(samples, make_meta(), "20261208", RESAMPLES, make_blocks())
         self.assertEqual(record["aggregates"]["samples_excluded"], 1)
-        self.assertEqual(rep.check_record(record, rep.render_markdown(record)), [])
+        problems = rep.check_record(record, rep.render_markdown(record))
+        self.assertTrue(any("excluded rows exceed 2%" in p for p in problems), problems)
+
+    def mutated(self, fn):
+        bad = copy.deepcopy(self.record)
+        fn(bad)
+        return rep.check_record(bad)
+
+    def test_docker_and_gpu_checks_may_not_have_been_skipped(self):
+        problems = self.mutated(lambda r: r["samples"][0]["host_load_before"].update(docker_checked=False))
+        self.assertTrue(any("did not check Docker" in p for p in problems))
+        problems = self.mutated(lambda r: r["samples"][0]["host_load_before"].update(gpu_checked=False, gpu_pct=None))
+        self.assertTrue(any("gpu_checked false" in p for p in problems))
+        problems = self.mutated(lambda r: (r["samples"][0]["host_load_before"].update(gpu_checked=False, gpu_pct=None),
+                                           r["host"].update(gpu_present=False)))
+        self.assertFalse(any("gpu_checked" in p for p in problems))
+
+    def test_a_relaxed_guard_or_an_unfinished_run_fails(self):
+        self.assertTrue(any("ignore_names" in p for p in self.mutated(lambda r: r["guard"].update(ignore_names=["python"]))))
+        self.assertTrue(any("not 'completed'" in p for p in self.mutated(lambda r: r["sessions"][-1].update(status="stopped_at_deadline"))))
+
+    def test_counts_must_equal_the_plan(self):
+        self.assertTrue(any("sample counts differ" in p for p in self.mutated(lambda r: r["samples"].pop(5))))
+        self.assertTrue(any("sample counts differ" in p for p in self.mutated(lambda r: r["samples"].append(dict(r["samples"][0])))))
+
+    def test_clock_drift_above_two_ms_or_a_missing_calibration_fails(self):
+        self.assertTrue(any("clock drift 2.5 ms" in p for p in self.mutated(lambda r: r["calibrations"][3].update(drift_ms=2.5))))
+        self.assertTrue(any("no clock calibration" in p for p in self.mutated(lambda r: r["calibrations"].pop())))
+        self.assertTrue(any("clock resolution" in p for p in self.mutated(lambda r: r["clock"].update(python=None))))
+
+    def test_layer_selection_must_match_the_arm(self):
+        self.assertTrue(any("layer_selection" in p for p in self.mutated(lambda r: r["samples"][0].update(layer_selection="x"))))
 
 
 class ReportCliTests(unittest.TestCase):
@@ -177,6 +259,7 @@ class ReportCliTests(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp, True)
         self.samples = self.tmp / "samples.jsonl"
         self.samples.write_text("".join(json.dumps(s) + "\n" for s in make_samples()), encoding="utf-8")
+        (self.tmp / "blocks.jsonl").write_text("".join(json.dumps(b) + "\n" for b in make_blocks()), encoding="utf-8")
         self.meta = self.tmp / "run_meta.json"
         self.meta.write_text(json.dumps(make_meta()), encoding="utf-8")
         self.out = self.tmp / "research"
