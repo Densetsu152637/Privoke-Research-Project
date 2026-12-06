@@ -276,8 +276,9 @@ def bootstrap_metrics(rows, clusters, n_boot, seed):
     return out
 
 
-def arm_report(arm, predictions, reference, clusters, n_boot=1000, seed=SEED, executed_ok=False):
-    """``executed_ok`` is True only when every response of the arm passed the layer assertions (score_items)."""
+def arm_report(arm, predictions, reference, clusters, n_boot=1000, seed=SEED, executed_ok=False, spec=None):
+    """``executed_ok`` is True only when every response of the arm passed the layer assertions (score_items).
+    ``spec`` ({layers, scope_label, justification}) replaces ARMS[arm] for callers with their own arm set (Stage 13e)."""
     rows = joined_rows(predictions, reference)
     metrics = metrics_of(rows)
     boot = bootstrap_metrics(rows, clusters, n_boot, seed)
@@ -297,7 +298,7 @@ def arm_report(arm, predictions, reference, clusters, n_boot=1000, seed=SEED, ex
         per_audience[audience] = {"n": len(members),
                                   "recall": metric(sum(r["pred_pos"] for r in pos), len(pos)),
                                   "specificity": metric(sum(not r["pred_pos"] for r in neg), len(neg))}
-    spec = ARMS[arm]
+    spec = spec or ARMS[arm]
     return {"arm": arm, "scope_label": spec["scope_label"], "justification": spec["justification"],
             "layers_requested": spec["layers"], "layers_executed_ok": bool(executed_ok), "n": len(rows),
             "bootstrap": {"unit": "quota_cell", "replicates": n_boot, "seed": seed},
@@ -317,7 +318,8 @@ def make_runtime(release_dir, generated):
                 regex_execution_order=self.pb.REGEX_EXECUTION_ORDER_FIRST, semantic_model_id=ae.SEMANTIC_MODEL_ID)
             response = self.service.AnalyzePrompt(request, None)
             return {"action": response.action, "metadata": dict(response.metadata), "error": response.error,
-                    "layers": [{"layer": LAYER_NAMES[item.layer], "status": item.status, "error": item.error}
+                    "layers": [{"layer": LAYER_NAMES[item.layer], "status": item.status, "error": item.error,
+                                "n_results": len(item.results)}
                                for item in response.layers]}
 
     runtime = Runtime(Path(release_dir), "defaults", Path(generated))
