@@ -1,0 +1,575 @@
+"""Mechanics tests for the E2EOVH harness (Stage 13f-1): fakes only, no browser, no runtime, no real timing.
+
+Covers the host guard (CPU, GPU, foreign workload), the wait-for-idle rule on a fake clock, the discard
+and pause on a mid-run guard failure, the deadline record, the A1 no-request rule, the A2-A4 layer
+assertions, the refusal of an empty layer list, arm-order reproducibility and the receiver timestamps.
+"""
+
+import datetime as dt
+import hashlib
+import json
+import os
+import shutil
+import sys
+import tempfile
+import threading
+import types
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / "evaluation")]
+
+import e2e_evasion as e2e  # noqa: E402
+import e2e_overhead as ovh  # noqa: E402
+from cross_platform_probes import Capture  # noqa: E402
+
+BLOCK = {"index": 0, "repeat": 1, "browser": "chrome", "arm": "A4"}
+
+
+def block(arm, index=0, repeat=1, browser="chrome"):
+    return {"index": index, "repeat": repeat, "browser": browser, "arm": arm}
+
+
+def layers_payload(names, statuses=None):
+    statuses = statuses or ["ok"] * len(names)
+    return [{"layer": n, "status": s, "error": "", "results": [{"action": "ALLOW"}]} for n, s in zip(names, statuses)]
+
+
+def tap_entry(text, requested=(2, 3, 4), names=("regex", "ner", "semantic"), action="ALLOW", statuses=None, executed=None):
+    return {"path": "/AnalyzePrompt", "http_status": 200, "grpc_status": 0, "error": None,
+            "request": {"request_id": "r", "layer_values": list(requested), "layers": [], "text_sha256": "x", "text_chars": len(text)},
+            "response": {"request_id": "r", "action": action, "metadata": {e2e.SEMANTIC_CHECKSUM_KEY: "good"},
+                         "layers": layers_payload(executed or names, statuses), "error": "", "evidence": None}}
+
+
+def measurement(arm_block, entries=(), submit=1000.0, receiver=1050.0, decision=None, disposition="ORIGINAL_REQUEST_HANDED_OFF"):
+    messages = []
+    if decision is not None:
+        messages = [{"type": "ANALYZE_RESULT", "action": "BLOCK", "t": decision}]
+    if disposition:
+        messages.append({"type": "ANALYZE_OUTCOME", "disposition": disposition})
+    return {"reply": {"outcome": {"messages": messages, "tSubmitMs": submit}}, "tap_entries": list(entries),
+            "receiver_ms": [] if receiver is None else [receiver], "cpu_pct": 12.0, "rss_mb": 900.0,
+            "cpu_pct_runtime": 7.0, "rss_mb_runtime": 600.0}
+
+
+PROMPT = {"id": "p1", "class": "benign", "text": "synthetic"}
+LOAD = {"cpu_pct": 3.0, "gpu_pct": 1.0, "gpu_checked": True, "foreign_workloads": 0, "window_s": 3, "at_utc": "t",
+        "enforced": True, "probe": "pre-subblock"}
+
+
+class FakeProbe:
+    """Scripted host: ``cpu`` and ``gpu`` are the busy percentages the next windows will read."""
+
+    def __init__(self, cpu=3.0, gpu=1.0, procs=None, containers=()):
+        self.cpu, self.gpu, self.containers = cpu, gpu, list(containers)
+        self.procs, self.total, self.idle = procs or [], 0, 0
+
+    def cpu_times(self):
+        self.total += 1000
+        self.idle += int(1000 * (1 - self.cpu / 100.0))
+        return self.idle, self.total
+
+    def gpu_util(self):
+        return self.gpu
+
+    def processes(self):
+        return list(self.procs)
+
+    def docker_containers(self):
+        return list(self.containers)
+
+
+class FakeClock:
+    def __init__(self, start=1_000_000.0):
+        self.t = start
+
+    def now(self):
+        return self.t
+
+    def sleep(self, seconds):
+        self.t += seconds
+
+
+def guard_for(probe, clock=None, roots=(100,), **kwargs):
+    clock = clock or FakeClock()
+    return HostGuardFactory(probe, clock, set(roots), **kwargs), clock
+
+
+def HostGuardFactory(probe, clock, roots, **kwargs):
+    return ovh.HostGuard(probe, lambda: roots, sleep=clock.sleep, clock=clock.now, **kwargs)
+
+
+class GuardTests(unittest.TestCase):
+    def test_idle_host_passes(self):
+        guard, _ = guard_for(FakeProbe())
+        result = guard.check(5)
+        self.assertTrue(result["passed"])
+        self.assertTrue(result["gpu_checked"])
+        self.assertEqual(result["reasons"], [])
+
+    def test_cpu_above_25_percent_fails(self):
+        result = guard_for(FakeProbe(cpu=40.0))[0].check(5)
+        self.assertFalse(result["passed"])
+        self.assertIn("system cpu", result["reasons"][0])
+
+    def test_cpu_exactly_at_the_limit_passes(self):
+        self.assertTrue(guard_for(FakeProbe(cpu=25.0))[0].check(4)["passed"])
+
+    def test_gpu_above_15_percent_fails(self):
+        result = guard_for(FakeProbe(gpu=60.0))[0].check(5)
+        self.assertFalse(result["passed"])
+        self.assertTrue(any("gpu" in r for r in result["reasons"]))
+
+    def test_missing_gpu_is_skipped_and_recorded(self):
+        result = guard_for(FakeProbe(gpu=None))[0].check(3)
+        self.assertTrue(result["passed"])
+        self.assertFalse(result["gpu_checked"])
+        self.assertFalse(ovh.HostGuard.load_record(result, "x")["gpu_checked"])
+
+    def test_active_foreign_python_fails_but_an_idle_one_and_our_own_do_not(self):
+        clock = FakeClock()
+        busy = {"pid": 500, "ppid": 1, "name": "python.exe"}
+
+        class Probe(FakeProbe):
+            calls = 0
+
+            def processes(self):
+                self.calls += 1
+                grown = 0.0 if self.calls == 1 else 10.0  # ten cpu seconds over the window
+                return [ovh.ProcInfo(500, 1, "python.exe", grown, 1),       # foreign and active
+                        ovh.ProcInfo(501, 1, "python.exe", 0.0, 1),         # foreign and idle
+                        ovh.ProcInfo(100, 1, "python.exe", grown, 1),       # the harness itself
+                        ovh.ProcInfo(101, 100, "python.exe", grown, 1)]     # its child (supervisor)
+        result = guard_for(Probe(), clock)[0].check(5)
+        self.assertFalse(result["passed"])
+        self.assertEqual([f["pid"] for f in result["foreign_workloads"]], [500])
+        quiet = guard_for(FakeProbe(procs=[ovh.ProcInfo(501, 1, "python.exe", 0.0, 1)]))[0].check(5)
+        self.assertTrue(quiet["passed"])
+        del busy
+
+    def test_cargo_and_docker_clients_and_other_containers_fail(self):
+        for name in ("cargo.exe", "rustc.exe", "docker.exe"):
+            guard, _ = guard_for(FakeProbe(procs=[ovh.ProcInfo(700, 1, name, 0.0, 1)]))
+            self.assertFalse(guard.check(3)["passed"], name)
+        guard, _ = guard_for(FakeProbe(containers=["s13b-model-streaming-service", "postgres"]))
+        result = guard.check(3)
+        self.assertEqual(result["other_containers"], ["postgres"])
+        self.assertFalse(result["passed"])
+        self.assertTrue(guard_for(FakeProbe(containers=["s13b-model-streaming-service"]))[0].check(3)["passed"])
+
+    def test_ignored_names_are_recorded_exemptions(self):
+        probe = FakeProbe(procs=[ovh.ProcInfo(700, 1, "cargo.exe", 0.0, 1)])
+        guard, _ = guard_for(probe, ignore_names=("cargo",))
+        self.assertTrue(guard.check(3)["passed"])
+
+    def test_smoke_mode_records_but_does_not_enforce(self):
+        guard, _ = guard_for(FakeProbe(cpu=90.0), enforce=False)
+        result = guard.check(3)
+        self.assertTrue(result["passed"])
+        self.assertFalse(result["would_pass"])
+        self.assertFalse(result["enforced"])
+
+    def test_descendants_walk_the_process_tree(self):
+        table = [ovh.ProcInfo(1, 0, "a", 0, 0), ovh.ProcInfo(2, 1, "b", 0, 0), ovh.ProcInfo(3, 2, "c", 0, 0),
+                 ovh.ProcInfo(4, 9, "d", 0, 0)]
+        self.assertEqual(ovh.descendants(table, {1}), {1, 2, 3})
+
+
+class ScriptedGuard:
+    """A guard whose successive checks follow ``script`` (True passes); the fake clock advances with each check."""
+
+    def __init__(self, script, clock, window=5.0):
+        self.script, self.clock, self.window, self.calls = list(script), clock, window, 0
+
+    def check(self, window_s):
+        self.calls += 1
+        passed = self.script.pop(0) if self.script else True
+        self.clock.sleep(window_s)
+        return {"passed": passed, "reasons": [] if passed else ["system cpu 80.0% > 25%"], "cpu_pct": 1.0, "gpu_pct": 1.0,
+                "gpu_checked": True, "foreign_workloads": [], "other_containers": [], "window_s": window_s,
+                "at_utc": "t", "enforced": True, "would_pass": passed}
+
+
+class WaitForIdleTests(unittest.TestCase):
+    def test_needs_ten_consecutive_passing_minutes(self):
+        clock = FakeClock()
+        guard = ScriptedGuard([True] * 100, clock)
+        result = ovh.wait_for_idle(guard, clock.now, clock.sleep, clock.now() + 3 * 3600)
+        self.assertTrue(result["started"])
+        self.assertGreaterEqual(result["idle_for_s"], 600.0)
+        self.assertGreaterEqual(result["waited_s"], 600.0)
+        self.assertLess(result["waited_s"], 700.0)
+
+    def test_a_failed_poll_resets_the_streak(self):
+        clock = FakeClock()
+        script = [True] * 5 + [False] + [True] * 100  # 5 passing minutes, a failure, then a full 10
+        result = ovh.wait_for_idle(ScriptedGuard(script, clock), clock.now, clock.sleep, clock.now() + 3 * 3600)
+        self.assertTrue(result["started"])
+        self.assertEqual(result["failed_polls"], 1)
+        self.assertGreaterEqual(result["waited_s"], 5 * 60 + 60 + 600 - 61)  # not satisfied by the first 5 minutes
+
+    def test_deadline_gives_a_clean_not_started_record(self):
+        clock = FakeClock()
+        result = ovh.wait_for_idle(ScriptedGuard([False] * 10_000, clock), clock.now, clock.sleep, clock.now() + 3600)
+        self.assertFalse(result["started"])
+        self.assertIn("never idle", result["reason"])
+        self.assertGreater(result["failed_polls"], 0)
+        self.assertEqual(result["last_reasons"], ["system cpu 80.0% > 25%"])
+
+    def test_default_deadline_is_nine_local_the_next_morning(self):
+        evening = dt.datetime(2026, 12, 7, 22, 30)
+        self.assertEqual(ovh.default_deadline(evening), dt.datetime(2026, 12, 8, 9, 0))
+        early = dt.datetime(2026, 12, 8, 2, 0)
+        self.assertEqual(ovh.default_deadline(early), dt.datetime(2026, 12, 8, 9, 0))
+        self.assertEqual(ovh.default_deadline(dt.datetime(2026, 12, 8, 9, 0)), dt.datetime(2026, 12, 9, 9, 0))
+        explicit = ovh.parse_deadline("2026-12-08T07:30:00", evening)
+        self.assertEqual(explicit.replace(tzinfo=None), dt.datetime(2026, 12, 8, 7, 30))
+
+
+class RunBlocksTests(unittest.TestCase):
+    def setUp(self):
+        self.clock = FakeClock()
+        self.written = []
+
+    def sink(self, blk, samples, record):
+        self.written.append((blk["index"], list(samples), record))
+
+    def test_a_mid_block_guard_failure_discards_the_block_pauses_and_retries(self):
+        blocks = [block("A2", 0), block("A3", 1)]
+        attempts = []
+
+        def execute(blk, pre, attempt):
+            attempts.append((blk["index"], attempt))
+            if blk["index"] == 0 and attempt == 1:
+                raise ovh.GuardTripped("post_subblock", {"reasons": ["gpu 80.0% > 15%"]}, discarded=17)
+            return [{"b": blk["index"], "attempt": attempt}], {"block": blk["index"]}
+        state = {"pauses": []}
+        idle_calls = []
+
+        def wait_idle():
+            idle_calls.append(1)
+            self.clock.sleep(900)
+            return {"started": True, "polls": 11, "failed_polls": 0, "waited_s": 900.0}
+        guard = ScriptedGuard([True] * 20, self.clock)
+        status = ovh.run_blocks(blocks, execute, guard, wait_idle, self.sink, state, self.clock.now, True, self.clock.now() + 1e6)
+        self.assertEqual(status, "completed")
+        self.assertEqual(attempts, [(0, 1), (0, 2), (1, 1)])
+        self.assertEqual([w[1][0]["attempt"] for w in self.written], [2, 1])  # attempt 1's samples never reach the sink
+        self.assertEqual(len(state["pauses"]), 1)
+        pause = state["pauses"][0]
+        self.assertEqual((pause["block"], pause["phase"], pause["discarded_samples"]), (0, "post_subblock", 17))
+        self.assertEqual(pause["reasons"], ["gpu 80.0% > 15%"])
+        self.assertTrue(pause["idle_wait"]["started"])
+        self.assertEqual(len(idle_calls), 1)
+
+    def test_a_failed_guard_before_a_block_pauses_and_gives_up_at_the_deadline(self):
+        state = {"pauses": []}
+        waits = []
+
+        def wait_idle():
+            waits.append(1)
+            return {"started": False, "reason": "host never idle before the deadline", "polls": 3, "failed_polls": 3}
+        guard = ScriptedGuard([False], self.clock)
+        status = ovh.run_blocks([block("A2")], lambda *a: ([], {}), guard, wait_idle, self.sink, state, self.clock.now, True, 0)
+        self.assertEqual(status, "deadline")
+        self.assertEqual(self.written, [])
+        self.assertEqual(state["pauses"][0]["phase"], "pre_block")
+
+    def test_without_wait_for_idle_a_failure_stops_the_run(self):
+        state = {"pauses": []}
+        guard = ScriptedGuard([False], self.clock)
+        with self.assertRaises(ovh.HostBusy):
+            ovh.run_blocks([block("A2")], lambda *a: ([], {}), guard, lambda: {}, self.sink, state, self.clock.now, False, 0)
+        self.assertEqual(len(state["pauses"]), 1)
+
+    def test_completed_blocks_are_skipped_on_resume(self):
+        ran = []
+        blocks = [block("A2", 0), block("A3", 1)]
+        ovh.run_blocks(blocks, lambda b, p, a: (ran.append(b["index"]) or [], {}), ScriptedGuard([True] * 5, self.clock),
+                       lambda: {}, self.sink, {"pauses": []}, self.clock.now, False, 0, done={("chrome", "A2", 1)})
+        self.assertEqual(ran, [1])
+
+
+class FakeEnv:
+    def __init__(self, entries_for=None, trip_after=None):
+        self.opened, self.closed, self.sent = [], 0, 0
+        self.entries_for = entries_for or (lambda arm, text: [])
+
+    def launch(self, blk):
+        return {"product": "Fake/1"}
+
+    def warmup(self, blk):
+        return {"ready": True}
+
+    def open_page(self, interface):
+        self.opened.append(interface)
+
+    def send(self, blk, interface, prompt, send_id):
+        self.sent += 1
+        return measurement(blk, self.entries_for(blk["arm"], prompt["text"]))
+
+    def close(self):
+        self.closed += 1
+
+
+class FakeSubGuard:
+    def __init__(self, results):
+        self.results, self.calls = list(results), 0
+
+    def check(self, window_s):
+        self.calls += 1
+        passed = self.results.pop(0) if self.results else True
+        return {"passed": passed, "reasons": [] if passed else ["gpu 90.0% > 15%"], "cpu_pct": 2.0, "gpu_pct": 90.0 if not passed else 1.0,
+                "gpu_checked": True, "foreign_workloads": [], "other_containers": [], "window_s": window_s, "at_utc": "t",
+                "enforced": True}
+
+
+class ExecuteBlockTests(unittest.TestCase):
+    PROMPTS = [{"id": f"p{i}", "class": "benign" if i % 2 else "sensitive", "text": f"synthetic {i}"} for i in range(4)]
+
+    def test_a_block_yields_one_sample_per_prompt_and_interface_and_closes_the_browser(self):
+        env = FakeEnv()
+        samples, record = ovh.execute_block(block("A1"), env, FakeSubGuard([]), self.PROMPTS, ["i1", "i2"], 7, None)
+        self.assertEqual(len(samples), 8)
+        self.assertEqual(env.closed, 1)
+        self.assertEqual(env.opened, ["i1", "i2"])
+        self.assertTrue(all(s["host_load_before"]["probe"] == "pre-subblock" and s["host_load_before"]["enforced"] for s in samples))
+        self.assertEqual(len(record["probes"]), 4)
+        self.assertEqual([s["prompt_id"] for s in samples[:4]], ovh.prompt_order(7, "chrome", "A1", 1, "i1", [p["id"] for p in self.PROMPTS]))
+
+    def test_a_failed_post_probe_trips_with_the_discard_count_and_still_closes_the_browser(self):
+        env = FakeEnv()
+        with self.assertRaises(ovh.GuardTripped) as caught:
+            ovh.execute_block(block("A1"), env, FakeSubGuard([True, False]), self.PROMPTS, ["i1", "i2"], 7, None)
+        self.assertEqual(caught.exception.phase, "post_subblock")
+        self.assertEqual(caught.exception.discarded, 4)
+        self.assertEqual(env.closed, 1)
+
+    def test_a_layer_mismatch_aborts_the_run(self):
+        env = FakeEnv(entries_for=lambda arm, text: [tap_entry(text, requested=(2, 3), names=("regex", "ner"))])
+        with self.assertRaises(e2e.RunAborted):
+            ovh.execute_block(block("A4"), env, FakeSubGuard([]), self.PROMPTS, ["i1"], 7, "good")
+        self.assertEqual(env.closed, 1)
+
+    def test_consecutive_error_rows_abort(self):
+        env = FakeEnv()
+        with self.assertRaises(e2e.RunAborted):
+            ovh.execute_block(block("A2"), env, FakeSubGuard([]), self.PROMPTS, ["i1"], 7, None, max_consecutive_errors=3)
+
+
+class SampleTests(unittest.TestCase):
+    def test_a0_and_a1_send_no_request(self):
+        for arm in ("A0", "A1"):
+            sample = ovh.make_sample(block(arm), "i1", PROMPT, measurement(None, disposition=None), LOAD)
+            self.assertFalse(sample["request_sent"])
+            self.assertEqual(sample["layers_executed"], {})
+            self.assertIsNone(sample["error"])
+            self.assertEqual(sample["latency_ms"], 50.0)
+            self.assertEqual(sample["latency_kind"], "receiver")
+            with self.assertRaises(e2e.LayerMismatchError):
+                ovh.make_sample(block(arm), "i1", PROMPT, measurement(None, [tap_entry("x")]), LOAD)
+
+    def test_a0_with_extension_messages_is_an_error_row(self):
+        m = measurement(None, disposition=None)
+        m["reply"]["outcome"]["messages"].append({"type": "ANALYZE_PROMPT", "t": 1})
+        self.assertIn("unexpected_page_messages", ovh.make_sample(block("A0"), "i1", PROMPT, m, LOAD)["error"])
+
+    def test_the_arms_assert_exactly_their_layers(self):
+        cases = {"A2": ((2, 3), ("regex", "ner")), "A3": ((4,), ("semantic",)), "A4": ((2, 3, 4), ("regex", "ner", "semantic"))}
+        for arm, (requested, names) in cases.items():
+            entry = tap_entry("x", requested, names)
+            sample = ovh.make_sample(block(arm), "i1", PROMPT, measurement(None, [entry]), LOAD, "good")
+            self.assertTrue(sample["request_sent"])
+            self.assertEqual(list(sample["layers_executed"]), list(names))
+            self.assertIsNone(sample["error"])
+            wrong_request = tap_entry("x", (2,), ("regex",))
+            with self.assertRaises(e2e.LayerMismatchError):
+                ovh.make_sample(block(arm), "i1", PROMPT, measurement(None, [wrong_request]), LOAD, "good")
+        full_but_asked_for_a2 = tap_entry("x", (2, 3), ("regex", "ner", "semantic"))
+        with self.assertRaises(e2e.LayerMismatchError):
+            ovh.make_sample(block("A2"), "i1", PROMPT, measurement(None, [full_but_asked_for_a2]), LOAD, "good")
+
+    def test_semantic_only_may_not_skip_and_a_wrong_model_identity_aborts(self):
+        skipped = tap_entry("x", (4,), ("semantic",), statuses=["skipped"])
+        with self.assertRaises(e2e.LayerMismatchError):
+            ovh.make_sample(block("A3"), "i1", PROMPT, measurement(None, [skipped]), LOAD, "good")
+        with self.assertRaises(e2e.LayerMismatchError):
+            ovh.make_sample(block("A3"), "i1", PROMPT, measurement(None, [tap_entry("x", (4,), ("semantic",))]), LOAD, "other")
+
+    def test_regex_first_skip_is_allowed_for_a4(self):
+        entry = tap_entry("x", (2, 3, 4), ("regex", "ner", "semantic"), statuses=["ok", "skipped", "skipped"])
+        self.assertIsNone(ovh.make_sample(block("A4"), "i1", PROMPT, measurement(None, [entry]), LOAD, "good")["error"])
+
+    def test_an_empty_layer_request_is_refused(self):
+        with self.assertRaises(e2e.LayerConfigError):
+            ovh.make_sample(block("A2"), "i1", PROMPT, measurement(None, [tap_entry("x", (), ("regex", "ner"))]), LOAD)
+        with self.assertRaises(e2e.LayerConfigError):
+            ovh.check_arm_config("A2", {"request": True, "extension": True, "layers": (), "toggles": {}})
+        with self.assertRaises(e2e.LayerConfigError):
+            ovh.check_arm_config("A1", {"request": False, "extension": True, "layers": ("regex",), "toggles": {}})
+        with self.assertRaises(e2e.LayerConfigError):
+            ovh.check_arm_config("A2", {"request": True, "extension": True, "layers": ("regex",),
+                                        "toggles": {"regex": True, "ner": True, "llm": False}})
+        for arm in ovh.ARMS:
+            ovh.check_arm_config(arm)
+
+    def test_blocked_sends_use_the_decision_time(self):
+        entry = tap_entry("x", action="BLOCK")
+        sample = ovh.make_sample(block("A4"), "i1", PROMPT, measurement(None, [entry], receiver=None, decision=1080.0,
+                                                                         disposition="BLOCKED_LOCALLY"), LOAD, "good")
+        self.assertEqual((sample["latency_ms"], sample["latency_kind"], sample["decision"]), (80.0, "decision", "BLOCK"))
+        self.assertIsNone(sample["error"])
+
+    def test_a_disposition_that_contradicts_the_receiver_is_an_error(self):
+        sample = ovh.make_sample(block("A1"), "i1", PROMPT, measurement(None, disposition="BLOCKED_LOCALLY"), LOAD)
+        self.assertIn("disposition_receiver_mismatch", sample["error"])
+
+    def test_the_sample_has_exactly_the_documented_fields(self):
+        sample = ovh.make_sample(block("A2"), "i1", PROMPT, measurement(None, [tap_entry("x", (2, 3), ("regex", "ner"))]), LOAD)
+        self.assertEqual(set(sample), set(ovh.SAMPLE_FIELDS))
+        self.assertNotIn("text", sample)
+
+
+class PlanTests(unittest.TestCase):
+    def test_arm_order_is_reproducible_from_the_seed(self):
+        first = ovh.arm_order(20261207, "chrome", 1)
+        self.assertEqual(first, ovh.arm_order(20261207, "chrome", 1))
+        self.assertEqual(sorted(first), sorted(ovh.ARM_ORDER))
+        orders = {tuple(ovh.arm_order(20261207, b, r)) for b in ("chrome", "edge") for r in range(1, 6)}
+        self.assertGreater(len(orders), 3)
+        self.assertNotEqual({tuple(ovh.arm_order(s, "chrome", 1)) for s in range(30)}, {tuple(first)})
+
+    def test_the_plan_is_deterministic_and_covers_every_cell(self):
+        plan = ovh.plan_blocks(5, ["chrome", "edge"], 5)
+        self.assertEqual(plan, ovh.plan_blocks(5, ["chrome", "edge"], 5))
+        self.assertEqual(len(plan), 50)
+        self.assertEqual(len({ovh.block_key(b) for b in plan}), 50)
+        self.assertEqual([b["index"] for b in plan], list(range(50)))
+        self.assertNotEqual(plan, ovh.plan_blocks(6, ["chrome", "edge"], 5))
+
+    def test_arms_parse_and_refuse_unknown(self):
+        self.assertEqual(ovh.parse_arms("a4, A2"), ("A2", "A4"))
+        with self.assertRaises(ovh.OverheadError):
+            ovh.parse_arms("A9")
+
+
+class ReceiverTimestampTests(unittest.TestCase):
+    def test_arrivals_are_stamped_and_attributed_by_send_id(self):
+        ticks = iter([5_000_000_000, 7_000_000_000])
+        captures = ovh.TimedCaptures(clock_ns=lambda: next(ticks))
+        receiver = SimpleNamespace(lock=threading.Lock(), captures=captures)
+        captures.append(Capture("s1", "chatgpt.com", "POST", "/", "application/json", b"{}"))
+        captures.append(Capture("s2", "chatgpt.com", "POST", "/", "application/json", b"{}"))
+        self.assertEqual(ovh.arrivals_for(receiver, "s1"), [5000.0])
+        self.assertEqual(ovh.arrivals_for(receiver, "s2"), [7000.0])
+        captures.clear()
+        self.assertEqual(ovh.arrivals_for(receiver, "s1"), [])
+
+
+class MixAndPathTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.local = self.tmp / "local"
+        patcher = mock.patch.dict(os.environ, {"S13_LOCAL_INPUTS_ROOT": str(self.local)})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        rows = [{"id": f"r{i}", "text": f"synthetic row number {i} for the mix", "expected_has_pii": bool(i % 2)} for i in range(60)]
+        self.source = self.tmp / "development.jsonl"
+        self.source.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+
+    def test_the_mix_is_seeded_balanced_and_refuses_to_change(self):
+        out = self.local / "s13f" / "mix"
+        manifest = ovh.build_mix(out, 5, self.source)
+        self.assertEqual({k: len(v) for k, v in manifest["ids"].items()}, {"benign": 5, "sensitive": 5})
+        again = ovh.build_mix(out, 5, self.source)
+        self.assertEqual(manifest["mix_sha256"], again["mix_sha256"])
+        with self.assertRaises(ovh.OverheadError):
+            ovh.build_mix(out, 6, self.source)
+        self.assertEqual(len(ovh.load_mix(out / "prompt_mix.jsonl")), 10)
+
+    def test_output_outside_the_git_ignored_folder_is_refused(self):
+        with self.assertRaises(ovh.OverheadError):
+            ovh.ensure_out_dir(self.tmp / "elsewhere")
+        with self.assertRaises(ovh.OverheadError):
+            ovh.ensure_out_dir("relative/path")
+        self.assertTrue(ovh.ensure_out_dir(self.local / "s13f" / "x").is_dir())
+
+
+class FakeTime:
+    """Replaces ``ovh.time`` so a whole run can wait on a fake clock."""
+
+    def __init__(self):
+        self.clock = FakeClock()
+        import time as real
+        self.strftime, self.gmtime, self.monotonic = real.strftime, real.gmtime, real.monotonic
+        self.time_ns = real.time_ns
+
+    def time(self):
+        return self.clock.now()
+
+    def sleep(self, seconds):
+        self.clock.sleep(seconds)
+
+
+class NotStartedRunTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.local = self.tmp / "local"
+        self.mix = self.tmp / "mix.jsonl"
+        self.mix.write_text(json.dumps(PROMPT) + "\n", encoding="utf-8")
+        self.out = self.local / "s13f" / "run"
+
+    def args(self, **over):
+        base = dict(mix=str(self.mix), out=str(self.out), runtime_python=sys.executable, browsers="chrome", arms="A2",
+                    interfaces="chatgpt-conversation", repeats=1, seed=1, wait_for_idle=True, deadline=None, smoke=False,
+                    guard_ignore_name=[], extension_root=None, runtime_env=[], receiver_port=443, openssl="openssl",
+                    workdir=None, keep_workdir=False, lock_held=False, stack=False, stack_target="127.0.0.1:50051",
+                    release_root=str(self.tmp / "rel"), expected_checksum="x", max_consecutive_errors=10)
+        base.update(over)
+        return SimpleNamespace(**base)
+
+    def run_it(self, probe, **over):
+        fake = FakeTime()
+        xp = types.ModuleType("cross_platform_study")
+        xp.git = lambda *a: "abc123"
+        xp.BROWSERS = {"chrome": {"label": "Chrome", "family": "chromium", "dist": "dist", "exe": []}}
+        deadline = dt.datetime.fromtimestamp(fake.clock.now() + 3600).astimezone().isoformat()
+        with mock.patch.dict(os.environ, {"S13_LOCAL_INPUTS_ROOT": str(self.local)}), \
+                mock.patch.dict(sys.modules, {"cross_platform_study": xp}), \
+                mock.patch.object(ovh, "time", fake), mock.patch.object(ovh, "SystemProbe", lambda: probe), \
+                mock.patch.object(ovh, "apply_cpu_caps", return_value={"applied": False}):
+            return ovh.execute_run(self.args(deadline=deadline, **over)), fake
+
+    def test_a_host_that_never_idles_gives_a_clean_not_started_record_and_releases_the_lock(self):
+        code, _ = self.run_it(FakeProbe(cpu=90.0, gpu=95.0))
+        self.assertEqual(code, 3)
+        meta = json.loads((self.out / "run_meta.json").read_text(encoding="utf-8"))
+        self.assertEqual(meta["status"], "not_started")
+        self.assertIn("never idle", meta["reason"])
+        self.assertFalse((self.out / "samples.jsonl").exists())
+        self.assertFalse((self.local / "s13-host.lock").exists())
+        self.assertIsNotNone(meta["lock"]["released_utc"])
+        self.assertEqual(meta["initial_idle_wait"]["started"], False)
+
+    def test_without_wait_for_idle_a_busy_host_refuses_to_start(self):
+        code, _ = self.run_it(FakeProbe(gpu=95.0), wait_for_idle=False)
+        self.assertEqual(code, 2)
+        meta = json.loads((self.out / "run_meta.json").read_text(encoding="utf-8"))
+        self.assertEqual(meta["status"], "not_started")
+        self.assertFalse((self.local / "s13-host.lock").exists())
+
+    def test_a_held_host_lock_refuses_the_run(self):
+        self.local.mkdir(parents=True)
+        (self.local / "s13-host.lock").write_text(json.dumps({"stage": "13e"}), encoding="utf-8")
+        with self.assertRaises(e2e.HostLockHeld):
+            self.run_it(FakeProbe())
+
+
+if __name__ == "__main__":
+    unittest.main()
