@@ -176,6 +176,9 @@ def lock_path():
 
 
 class HostLock:
+    def __init__(self, stage=STAGE):
+        self.stage = stage
+
     def __enter__(self):
         path = lock_path()
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -184,7 +187,7 @@ class HostLock:
         except FileExistsError:
             raise SystemExit(f"host lock {path} is held; refusing to start")
         with os.fdopen(fd, "w") as handle:
-            json.dump({"stage": STAGE, "pid": os.getpid()}, handle)
+            json.dump({"stage": self.stage, "pid": os.getpid()}, handle)
         self.path = path
         return self
 

@@ -151,7 +151,7 @@ def main(argv=None):
     configs = selected_configs(args.config)
 
     if args.smoke:
-        with sp.HostLock():
+        with sp.HostLock(stage="13e"):
             runtime, checksum = sp.make_runtime(args.release_dir, args.generated)
             for config in configs:
                 row = run_config([{"item_id": "smoke", "text": SMOKE_TEXT}], config, runtime.analyse_layers, checksum)[0]
@@ -167,7 +167,7 @@ def main(argv=None):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "run.json").unlink(missing_ok=True)  # a stale completion marker never survives a new run
-    with sp.HostLock():
+    with sp.HostLock(stage="13e"):
         runtime, checksum = sp.make_runtime(args.release_dir, args.generated)
         done = {}
         for config in configs:
