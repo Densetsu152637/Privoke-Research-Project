@@ -172,13 +172,67 @@ def first_sends(samples: list[dict], plan: list[dict]) -> set:
     return out
 
 
+def subblock_firsts(samples: list[dict]) -> set:
+    """Indices of the first timed send of every sub-block (block, interface), in every arm."""
+    seen, out = set(), set()
+    for i, s in enumerate(samples):
+        key = (s["block"], s["interface"])
+        if key not in seen:
+            seen.add(key)
+            out.add(i)
+    return out
+
+
+def skipping_interfaces(samples: list[dict], skip_ids: set) -> set:
+    """Interfaces on which a content-free prompt was observed to be forwarded unanalysed (no analysis request)."""
+    return {s["interface"] for s in samples if is_skipped(s, skip_ids)}
+
+
+def reconcile_tap(samples: list[dict], tap: list[dict], record: dict, skip_ids: set) -> dict:
+    """Account for every tap entry: warm-up entries, entries joined to samples, and the rest, which must equal the sends of the
+    discarded block attempts (the guard pauses record how many samples each discarded attempt had completed; the order of
+    prompts inside an attempt is deterministic, so the prompts sent, and those that produced no analysis request on an
+    interface that skips content-free text, can be replayed)."""
+    warm = sum(1 for t in tap if t.get("request") and t["request"]["text_sha256"] in WARMUP_HASHES)
+    analysis = len(tap) - warm
+    matched = sum(1 for s in samples if s["request_sent"] and ovh.ARMS[s["arm"]]["request"])
+    plan = {b["index"]: b for b in record.get("plan") or []}
+    ids = list((record.get("prompt_mix") or {}).get("ids") or {})
+    skip_here = skipping_interfaces(samples, skip_ids)
+    discarded_total = discarded_request = expected = 0
+    detail = []
+    for p in record.get("pauses") or []:
+        k = p.get("discarded_samples") or 0
+        b = plan.get(p["block"])
+        discarded_total += k
+        if not k or b is None or not ovh.ARMS[b["arm"]]["request"]:
+            continue
+        discarded_request += k
+        done = sent = 0
+        for iface in record.get("interfaces") or []:
+            for pid in ovh.prompt_order(record["seed"], b["browser"], b["arm"], b["repeat"], iface, ids):
+                if done >= k:
+                    break
+                done += 1
+                sent += 0 if (iface in skip_here and pid in skip_ids) else 1
+        expected += sent
+        detail.append({"block": p["block"], "arm": b["arm"], "attempt": p["attempt"], "discarded_samples": k, "entries_expected": sent})
+    unmatched = analysis - matched
+    return {"entries_total": len(tap), "warmup_entries": warm, "analysis_entries": analysis, "joined_to_samples": matched,
+            "unmatched_entries": unmatched, "discarded_samples_total": discarded_total,
+            "discarded_samples_in_request_arms": discarded_request, "discarded_entries_expected": expected,
+            "discarded_attempts": detail, "holds": unmatched == expected and warm + matched + unmatched == len(tap)}
+
+
 def with_flags(samples: list[dict], extras: list | None, plan: list[dict] | None) -> list[dict | None]:
     """Per-sample extras (hashes, first-send flag) as stored in the record: ``None`` for samples without a join."""
     firsts = first_sends(samples, plan or [])
+    subs = subblock_firsts(samples)
     out = []
     for i, s in enumerate(samples):
         base = dict(extras[i]) if extras and extras[i] else {}
         base["first_send_after_runtime_start"] = i in firsts
+        base["first_send_of_subblock"] = i in subs
         out.append(base)
     return out
 
@@ -300,7 +354,7 @@ def class_filter(samples: list[dict], klass: str) -> list[dict]:
     return samples if klass == "all" else select(samples, prompt_class=klass)
 
 
-def paired_cells(work: list[dict], resamples: int, exclude_first: bool = False) -> list[dict]:
+def paired_cells(work: list[dict], resamples: int, exclude: str | None = None) -> list[dict]:
     """Per arm, browser and interface: the receiver latency of each (repeat, prompt) the arm allowed minus A0's receiver latency
     of the same (repeat, prompt). Quantiles are taken over those paired differences; the bootstrap resamples the pairs."""
     out = []
@@ -313,23 +367,49 @@ def paired_cells(work: list[dict], resamples: int, exclude_first: bool = False) 
             for arm in arms:
                 mine = [s for s in usable(select(work, browser=browser, interface=interface, arm=arm))
                         if s["latency_kind"] == "receiver" and not s["_cls"]]
-                kept = [s for s in mine if not (exclude_first and s["_first"])]
+                flag = {"runtime_start": "_first", "subblock_first": "_sub"}.get(exclude)
+                kept = [s for s in mine if not (flag and s[flag])]
                 diffs = {(s["repeat"], s["prompt_id"]): s["latency_ms"] - base[(s["repeat"], s["prompt_id"])]
                          for s in kept if (s["repeat"], s["prompt_id"]) in base}
                 if not diffs:
                     continue
                 values = [round(v, 6) for v in diffs.values()]
                 out.append({"arm": arm, "browser": browser, "interface": interface, "prompt_class": "all", "minus": "A0 (same repeat and prompt)",
-                            "n_arm_receiver": len(mine), "n_pairs": len(diffs), "n_first_send_excluded": len(mine) - len(kept),
+                            "n_arm_receiver": len(mine), "n_pairs": len(diffs), "n_first_send_excluded": len(mine) - len(kept), "excluded_sends": exclude or "none",
                             **quantiles(values),
                             "ci95": bootstrap({k: [round(v, 6)] for k, v in diffs.items()},
-                                              f"paired|{arm}|{browser}|{interface}|{int(exclude_first)}", resamples)})
+                                              f"paired|{arm}|{browser}|{interface}|{exclude or 'none'}", resamples)})
+    return out
+
+
+def first_send_medians(work: list[dict]) -> dict:
+    """Receiver-latency median of each arm's sub-block first sends against its other sends (skipped rows left out)."""
+    out = {}
+    for arm in ovh.ARM_ORDER:
+        rows = [s for s in usable(select(work, arm=arm)) if s["latency_kind"] == "receiver" and not s["_cls"]]
+        first, rest = [s["latency_ms"] for s in rows if s["_sub"]], [s["latency_ms"] for s in rows if not s["_sub"]]
+        if rows:
+            out[arm] = {"first": {"n": len(first), "p50": round(percentile(first, 0.5), 3) if first else None},
+                        "rest": {"n": len(rest), "p50": round(percentile(rest, 0.5), 3) if rest else None}}
+    return out
+
+
+def tail_first_share(work: list[dict]) -> dict:
+    """Per arm, how many receiver sends at or above the arm's p95 are a sub-block's first send."""
+    out = {}
+    for arm in ovh.ARM_ORDER:
+        rows = [s for s in usable(select(work, arm=arm)) if s["latency_kind"] == "receiver" and not s["_cls"]]
+        if len(rows) > 1:
+            p95 = percentile([s["latency_ms"] for s in rows], 0.95)
+            tail = [s for s in rows if s["latency_ms"] >= p95]
+            out[arm] = {"p95": round(p95, 3), "n_tail": len(tail), "n_tail_first_of_subblock": sum(1 for s in tail if s["_sub"])}
     return out
 
 
 def compute_aggregates(samples: list[dict], resamples: int, skip_ids: set = frozenset(), extras: list | None = None) -> dict:
     classes = classify(samples, extras, skip_ids)
-    work = [dict(s, _cls=c, _first=bool(extras and extras[i] and extras[i].get("first_send_after_runtime_start")))
+    work = [dict(s, _cls=c, _first=bool(extras and extras[i] and extras[i].get("first_send_after_runtime_start")),
+                 _sub=bool(extras and extras[i] and extras[i].get("first_send_of_subblock")))
             for i, (s, c) in enumerate(zip(samples, classes))]
     arms = [a for a in ovh.ARM_ORDER if any(s["arm"] == a for s in work)]
     browsers = sorted({s["browser"] for s in work})
@@ -363,12 +443,16 @@ def compute_aggregates(samples: list[dict], resamples: int, skip_ids: set = froz
     return {"resamples": resamples, "quantile_method": "linear interpolation between order statistics",
             "interval": "percentile cluster bootstrap over (repeat, prompt) clusters, 95 %, seeded per cell",
             "p99_note": "with a few hundred samples per cell p99 rests on the largest two or three values",
-            "latency": cells, "paired": paired_cells(work, resamples), "paired_sensitivity": paired_cells(work, resamples, True),
+            "latency": cells, "paired": paired_cells(work, resamples),
+            "paired_sensitivity_runtime_start": paired_cells(work, resamples, "runtime_start"),
+            "paired_sensitivity_subblock_first": paired_cells(work, resamples, "subblock_first"),
+            "first_send_medians": first_send_medians(work), "tail_first_share": tail_first_share(work),
             "delta_to_a0": deltas, "resources": resources,
             "samples_total": len(work),
             "samples_skipped_not_a_prompt": sum(1 for s in work if s["_cls"] == SKIPPED),
             "samples_skipped_wrong_input": sum(1 for s in work if s["_cls"] == SKIPPED_WRONG),
             "samples_first_send_after_runtime_start": sum(1 for s in work if s["_first"]),
+            "samples_first_send_of_subblock": sum(1 for s in work if s["_sub"]),
             "samples_excluded": sum(1 for s in work if (s["error"] or s["latency_ms"] is None) and not s["_cls"]),
             "block_cells": len(blocks)}
 
@@ -450,11 +534,18 @@ def build_record(samples: list[dict], meta: dict, date: str, resamples: int = ov
         "affected_rows": len(skipped), "affected_prompt_ids": sorted({s["prompt_id"] for s in skipped}),
         "affected_by_arm_browser_interface": dict(sorted(by_cell.items())),
         "excluded_from": "the analysis-latency statistics and the 2% excluded-row cap; counted separately per cell"}
-    record["notes"] = list((notes or {}).get("notes", []))
+    record["tap_reconciliation"] = reconcile_tap(samples, tap, record, skip_ids) if tap is not None else None
     record["not_established"] += [PAIRING_CAVEAT] + list((notes or {}).get("not_established_extra", []))
     record["tap_aborts"] = {"per_block": {str(b["block"]): len(b.get("tap_aborts", [])) for b in (blocks or [])},
                             "note": "recorded per block from this run on; the first 84 aborted writes of the run itself carried no timestamp"}
     record["aggregates"] = compute_aggregates(samples, resamples, skip_ids, extras)
+    agg = record["aggregates"]
+    medians = "; ".join(f"{a}: first sends {m['first']['p50']} ms (n {m['first']['n']}) against the other sends {m['rest']['p50']} ms (n {m['rest']['n']})"
+                        for a, m in agg["first_send_medians"].items() if a in ("A2", "A3", "A4"))
+    tails = "; ".join(f"{a}: {t['n_tail_first_of_subblock']} of the {t['n_tail']} sends at or above p95 ({t['p95']} ms)"
+                      for a, t in agg["tail_first_share"].items() if a in ("A2", "A3", "A4"))
+    record["notes"] = [n.replace("@FIRST_SEND_MEDIANS@", medians).replace("@TAIL_FIRST_SHARE@", tails)
+                       for n in (notes or {}).get("notes", [])]
     return record
 
 
@@ -492,13 +583,17 @@ def render_markdown(record: dict) -> str:
               PAIRING_CAVEAT, "Quantiles are taken over the paired differences; intervals are a cluster bootstrap over (repeat, prompt).", "",
               "| Arm | Browser | Interface | pairs | p50 [95% CI] | p95 [95% CI] | p99 [95% CI] |", "| --- | --- | --- | --- | --- | --- | --- |"]
     lines += [f"| {c['arm']} | {c['browser']} | {c['interface']} | {c['n_pairs']} | {q3(c)} |" for c in agg["paired"]]
-    lines += ["", "### Sensitivity: the same, without the first timed send after a runtime start", "",
-              "A block's first send is flagged when the supervisor was (re)started just before it (block 0 and the blocks after A0). "
-              "The headline above keeps those sends.", "",
-              "| Arm | Browser | Interface | pairs | first sends excluded | p50 [95% CI] | p95 [95% CI] | p99 [95% CI] |",
-              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
-    lines += [f"| {c['arm']} | {c['browser']} | {c['interface']} | {c['n_pairs']} | {c['n_first_send_excluded']} | {q3(c)} |"
-              for c in agg["paired_sensitivity"]]
+    for key, title, text in (
+            ("paired_sensitivity_runtime_start", "Sensitivity (a): the same, without the first timed send after a runtime start",
+             "A block's first send is flagged when the supervisor was (re)started just before it (block 0 and the blocks after A0)."),
+            ("paired_sensitivity_subblock_first", "Sensitivity (b): the same, without the first timed send of every sub-block",
+             "The first send of each (block, interface) sub-block comes after more than 5 s without a send (probes, calibration, page open), "
+             "so in A3 and A4 it pays the extension's streaming-health check (semantic-availability.js, HEALTH_CACHE_MS, a 5 s cache).")):
+        lines += ["", f"### {title}", "", text + " The headline above keeps those sends.", "",
+                  "| Arm | Browser | Interface | pairs | first sends excluded | p50 [95% CI] | p95 [95% CI] | p99 [95% CI] |",
+                  "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+        lines += [f"| {c['arm']} | {c['browser']} | {c['interface']} | {c['n_pairs']} | {c['n_first_send_excluded']} | {q3(c)} |"
+                  for c in agg[key]]
     lines += ["", "## Latency to the receiver (ms, page submit to receiver arrival)", "",
               PAIRING_CAVEAT, "", 
               "| Arm | Browser | Interface | n | blocked | p50 [95% CI] | p95 [95% CI] | p99 [95% CI] | excluded | skipped (not a prompt) | skipped (wrong input) |",
@@ -558,12 +653,21 @@ def render_markdown(record: dict) -> str:
         lines += [f"  - {k}: {v}" for k, v in rule2["affected_by_arm_browser_interface"].items()] or ["  - none"]
     if record.get("notes"):
         lines += ["", "## Notes (findings; no number above was changed by them)", ""] + [f"- {n}" for n in record["notes"]]
+    rec = record.get("tap_reconciliation")
+    if rec:
+        lines += ["", "## Tap reconciliation (every analysis entry of the bridge tap accounted for)", "",
+                  f"- Tap entries: {rec['entries_total']} = {rec['warmup_entries']} warm-up + {rec['joined_to_samples']} joined to samples "
+                  f"+ {rec['unmatched_entries']} unmatched.",
+                  f"- Unmatched entries expected from discarded attempts: {rec['discarded_entries_expected']} "
+                  f"({rec['discarded_samples_in_request_arms']} discarded samples in request arms, minus sends that made no analysis request; "
+                  f"{rec['discarded_samples_total']} discarded samples in all arms). Reconciliation holds: {rec['holds']}."]
     lines += ["", "## Pauses", ""]
     lines += [f"- block {p['block']} attempt {p['attempt']}: {p['phase']}, {'; '.join(p['reasons'])}, "
               f"{p['discarded_samples']} samples discarded" for p in record["pauses"]] or ["- none"]
     lines += ["", f"Samples: {agg['samples_total']} ({agg['samples_excluded']} excluded from the latency statistics, "
               f"{agg['samples_skipped_not_a_prompt']} skipped as not a prompt, {agg['samples_skipped_wrong_input']} skipped as wrong input; "
-              f"{agg['samples_first_send_after_runtime_start']} first sends after a runtime start are flagged but kept).",
+              f"{agg['samples_first_send_after_runtime_start']} first sends after a runtime start and {agg['samples_first_send_of_subblock']} "
+              "first sends of sub-blocks are flagged but kept).",
               f"Bootstrap: {agg['resamples']} resamples, {agg['interval']}; quantiles by {agg['quantile_method']}. {agg['p99_note']}.",
               "", "## Not established", ""] + [f"- {item}" for item in record["not_established"]]
     lines += ["", "## User actions", ""] + [f"- {item}" for item in record["user_actions"]]
@@ -701,9 +805,12 @@ def check_extras(record: dict, samples: list[dict], extras: list | None, mix_row
         return ["the record lacks sample_extras (analysed and intended sha256 per request-arm sample)"]
     problems = []
     firsts = first_sends(samples, record.get("plan") or [])
+    subs = subblock_firsts(samples)
     for i, (s, e) in enumerate(zip(samples, extras)):
         if bool(e.get("first_send_after_runtime_start")) != (i in firsts):
             problems.append(f"sample {i}: first_send_after_runtime_start differs from the plan")
+        if bool(e.get("first_send_of_subblock")) != (i in subs):
+            problems.append(f"sample {i}: first_send_of_subblock differs from the sample order")
         if ovh.ARMS[s["arm"]]["request"] and s["request_sent"] and not e.get("analysed_sha256"):
             problems.append(f"sample {i}: a request-sending sample has no analysed_sha256")
     if mix_rows is None:
@@ -713,6 +820,15 @@ def check_extras(record: dict, samples: list[dict], extras: list | None, mix_row
     for i, (s, e) in enumerate(zip(samples, extras)):
         if e.get("analysed_sha256") and (e.get("intended_sha256"), e.get("intended_untrimmed_sha256")) != mixh.get(s["prompt_id"]):
             problems.append(f"sample {i}: stored intended hashes differ from the mix")
+    rec = record.get("tap_reconciliation")
+    if rec is None:
+        problems.append("the record has no tap_reconciliation")
+    elif not rec.get("holds") or rec.get("warmup_entries", 0) + rec.get("joined_to_samples", 0) + rec.get("unmatched_entries", -1) != rec.get("entries_total"):
+        problems.append("tap_reconciliation does not hold (entries do not add up, or the unmatched entries differ from the discarded sends)")
+    if tap is not None and rec is not None:
+        skip_ids = {i for i, flagged in ((record.get("prompt_mix") or {}).get("not_a_prompt") or {}).items() if flagged}
+        if reconcile_tap(samples, tap, record, skip_ids) != rec:
+            problems.append("tap_reconciliation differs from re-running it on the tap and the pauses")
     if tap is not None:
         try:
             joined = join_tap(samples, tap, mix_rows)

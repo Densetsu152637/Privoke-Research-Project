@@ -43,45 +43,68 @@ Quantiles are taken over the paired differences; intervals are a cluster bootstr
 
 | Arm | Browser | Interface | pairs | p50 [95% CI] | p95 [95% CI] | p99 [95% CI] |
 | --- | --- | --- | --- | --- | --- | --- |
-| A1 | chrome | chatgpt-conversation | 200 | 0.7 [0.7, 0.7] | 1.5 [1.0, 1.8] | 2.0 [1.7, 3.0] |
-| A2 | chrome | chatgpt-conversation | 144 | 30.4 [30.1, 31.0] | 40.8 [39.2, 45.6] | 54.8 [40.9, 1546.6] |
-| A3 | chrome | chatgpt-conversation | 70 | 8.8 [7.7, 20.2] | 226.8 [130.0, 269.9] | 288.0 [216.4, 328.2] |
-| A4 | chrome | chatgpt-conversation | 60 | 36.7 [34.0, 53.2] | 269.7 [108.1, 359.4] | 386.1 [255.0, 429.8] |
-| A1 | chrome | claude-completion | 200 | 0.7 [0.7, 0.7] | 1.3 [1.0, 1.6] | 2.1 [1.4, 2.3] |
+| A1 | chrome | chatgpt-conversation | 200 | 0.7 [0.7, 0.7] | 1.5 [1.0, 1.8] | 2.0 [1.6, 3.0] |
+| A2 | chrome | chatgpt-conversation | 144 | 30.4 [30.1, 31.0] | 40.8 [39.3, 45.5] | 54.8 [40.9, 1546.6] |
+| A3 | chrome | chatgpt-conversation | 70 | 8.8 [7.7, 20.2] | 226.8 [121.3, 269.9] | 288.0 [219.5, 328.2] |
+| A4 | chrome | chatgpt-conversation | 60 | 36.7 [34.1, 53.2] | 269.7 [111.2, 359.4] | 386.1 [260.4, 429.8] |
+| A1 | chrome | claude-completion | 200 | 0.7 [0.7, 0.7] | 1.3 [1.1, 1.7] | 2.1 [1.4, 2.3] |
 | A2 | chrome | claude-completion | 145 | 30.5 [30.0, 30.8] | 41.0 [39.5, 44.0] | 71.1 [41.7, 89.8] |
-| A3 | chrome | claude-completion | 70 | 7.4 [7.0, 8.4] | 186.5 [51.7, 277.5] | 292.2 [181.9, 325.1] |
-| A4 | chrome | claude-completion | 60 | 43.3 [34.9, 47.8] | 315.4 [92.4, 373.1] | 389.9 [225.8, 417.4] |
+| A3 | chrome | claude-completion | 70 | 7.4 [7.0, 8.4] | 186.5 [59.4, 277.5] | 292.2 [182.0, 325.1] |
+| A4 | chrome | claude-completion | 60 | 43.3 [34.9, 47.8] | 315.4 [92.7, 373.1] | 389.9 [225.8, 417.4] |
 | A1 | edge | chatgpt-conversation | 200 | 0.7 [0.7, 0.8] | 1.1 [1.0, 2.0] | 2.3 [1.4, 3.5] |
 | A2 | edge | chatgpt-conversation | 143 | 30.4 [30.0, 31.0] | 41.1 [39.0, 43.0] | 631.9 [42.1, 1061.0] |
-| A3 | edge | chatgpt-conversation | 70 | 7.8 [7.4, 8.6] | 238.0 [119.2, 335.3] | 345.5 [237.9, 368.2] |
-| A4 | edge | chatgpt-conversation | 60 | 43.5 [34.7, 54.8] | 247.5 [104.3, 311.7] | 333.2 [237.7, 368.4] |
+| A3 | edge | chatgpt-conversation | 70 | 7.8 [7.4, 8.7] | 238.0 [119.2, 335.3] | 345.5 [237.8, 368.2] |
+| A4 | edge | chatgpt-conversation | 60 | 43.5 [34.7, 55.2] | 247.5 [102.7, 311.7] | 333.2 [237.7, 368.4] |
 | A1 | edge | claude-completion | 200 | 0.7 [0.7, 0.8] | 1.1 [1.0, 1.6] | 2.1 [1.3, 2.4] |
-| A2 | edge | claude-completion | 145 | 30.0 [29.7, 30.3] | 40.6 [34.3, 41.3] | 43.2 [40.9, 45.2] |
-| A3 | edge | claude-completion | 70 | 7.9 [7.3, 16.2] | 197.5 [41.9, 251.0] | 288.9 [165.7, 373.3] |
-| A4 | edge | claude-completion | 60 | 34.6 [33.8, 46.4] | 181.6 [128.2, 260.2] | 275.8 [176.7, 301.4] |
+| A2 | edge | claude-completion | 145 | 30.0 [29.7, 30.2] | 40.6 [34.2, 41.3] | 43.2 [40.9, 45.2] |
+| A3 | edge | claude-completion | 70 | 7.9 [7.3, 16.2] | 197.5 [39.1, 251.0] | 288.9 [161.5, 373.3] |
+| A4 | edge | claude-completion | 60 | 34.6 [33.7, 46.1] | 181.6 [117.9, 260.2] | 275.8 [176.7, 301.4] |
 
-### Sensitivity: the same, without the first timed send after a runtime start
+### Sensitivity (a): the same, without the first timed send after a runtime start
 
 A block's first send is flagged when the supervisor was (re)started just before it (block 0 and the blocks after A0). The headline above keeps those sends.
 
 | Arm | Browser | Interface | pairs | first sends excluded | p50 [95% CI] | p95 [95% CI] | p99 [95% CI] |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A1 | chrome | chatgpt-conversation | 200 | 0 | 0.7 [0.7, 0.7] | 1.5 [1.0, 1.8] | 2.0 [1.7, 3.0] |
-| A2 | chrome | chatgpt-conversation | 144 | 0 | 30.4 [30.1, 31.1] | 40.8 [38.8, 45.6] | 54.8 [40.9, 1546.6] |
-| A3 | chrome | chatgpt-conversation | 70 | 0 | 8.8 [7.7, 20.2] | 226.8 [121.3, 269.9] | 288.0 [216.4, 328.2] |
-| A4 | chrome | chatgpt-conversation | 60 | 0 | 36.7 [34.0, 52.8] | 269.7 [107.8, 359.4] | 386.1 [255.0, 429.8] |
-| A1 | chrome | claude-completion | 200 | 0 | 0.7 [0.7, 0.7] | 1.3 [1.1, 1.6] | 2.1 [1.4, 2.3] |
+| A2 | chrome | chatgpt-conversation | 144 | 0 | 30.4 [30.1, 31.1] | 40.8 [38.9, 45.5] | 54.8 [40.9, 1546.6] |
+| A3 | chrome | chatgpt-conversation | 70 | 0 | 8.8 [7.7, 20.2] | 226.8 [126.0, 269.9] | 288.0 [219.5, 328.2] |
+| A4 | chrome | chatgpt-conversation | 60 | 0 | 36.7 [34.1, 53.2] | 269.7 [110.5, 359.4] | 386.1 [260.3, 429.8] |
+| A1 | chrome | claude-completion | 200 | 0 | 0.7 [0.7, 0.7] | 1.3 [1.1, 1.7] | 2.1 [1.6, 2.3] |
 | A2 | chrome | claude-completion | 145 | 0 | 30.5 [30.0, 30.8] | 41.0 [39.5, 44.0] | 71.1 [41.7, 89.8] |
-| A3 | chrome | claude-completion | 70 | 0 | 7.4 [7.0, 8.5] | 186.5 [51.7, 277.5] | 292.2 [182.0, 325.1] |
-| A4 | chrome | claude-completion | 60 | 0 | 43.3 [35.0, 48.9] | 315.4 [92.4, 373.1] | 389.9 [225.8, 417.4] |
+| A3 | chrome | claude-completion | 70 | 0 | 7.4 [7.0, 8.4] | 186.5 [51.7, 277.5] | 292.2 [181.9, 325.1] |
+| A4 | chrome | claude-completion | 60 | 0 | 43.3 [35.0, 47.7] | 315.4 [92.5, 373.1] | 389.9 [228.4, 417.4] |
 | A1 | edge | chatgpt-conversation | 200 | 0 | 0.7 [0.7, 0.8] | 1.1 [1.0, 2.0] | 2.3 [1.4, 3.5] |
-| A2 | edge | chatgpt-conversation | 143 | 0 | 30.4 [30.0, 31.0] | 41.1 [39.0, 43.0] | 631.9 [42.0, 1061.0] |
-| A3 | edge | chatgpt-conversation | 69 | 1 | 7.8 [7.3, 8.6] | 238.0 [123.6, 335.3] | 345.8 [237.9, 368.2] |
-| A4 | edge | chatgpt-conversation | 60 | 0 | 43.5 [34.7, 54.8] | 247.5 [103.9, 311.7] | 333.2 [237.7, 368.4] |
-| A1 | edge | claude-completion | 200 | 0 | 0.7 [0.7, 0.8] | 1.1 [1.0, 1.6] | 2.1 [1.2, 2.4] |
+| A2 | edge | chatgpt-conversation | 143 | 0 | 30.4 [30.0, 31.0] | 41.1 [39.0, 43.0] | 631.9 [42.1, 1061.0] |
+| A3 | edge | chatgpt-conversation | 69 | 1 | 7.8 [7.3, 8.6] | 238.0 [141.0, 335.3] | 345.8 [237.9, 368.2] |
+| A4 | edge | chatgpt-conversation | 60 | 0 | 43.5 [34.7, 55.0] | 247.5 [104.3, 311.7] | 333.2 [237.7, 368.4] |
+| A1 | edge | claude-completion | 200 | 0 | 0.7 [0.7, 0.8] | 1.1 [1.0, 1.6] | 2.1 [1.3, 2.4] |
 | A2 | edge | claude-completion | 145 | 0 | 30.0 [29.7, 30.3] | 40.6 [34.2, 41.3] | 43.2 [40.9, 45.2] |
-| A3 | edge | claude-completion | 70 | 0 | 7.9 [7.3, 16.2] | 197.5 [40.7, 251.0] | 288.9 [178.7, 373.3] |
+| A3 | edge | claude-completion | 70 | 0 | 7.9 [7.3, 16.1] | 197.5 [40.7, 251.0] | 288.9 [161.5, 373.3] |
 | A4 | edge | claude-completion | 60 | 0 | 34.6 [33.7, 46.8] | 181.6 [117.9, 260.2] | 275.8 [176.7, 301.4] |
+
+### Sensitivity (b): the same, without the first timed send of every sub-block
+
+The first send of each (block, interface) sub-block comes after more than 5 s without a send (probes, calibration, page open), so in A3 and A4 it pays the extension's streaming-health check (semantic-availability.js, HEALTH_CACHE_MS, a 5 s cache). The headline above keeps those sends.
+
+| Arm | Browser | Interface | pairs | first sends excluded | p50 [95% CI] | p95 [95% CI] | p99 [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A1 | chrome | chatgpt-conversation | 195 | 5 | 0.7 [0.6, 0.7] | 1.2 [1.0, 1.6] | 1.7 [1.5, 1.9] |
+| A2 | chrome | chatgpt-conversation | 140 | 4 | 30.4 [30.1, 30.9] | 40.4 [38.5, 41.0] | 53.6 [40.8, 1546.6] |
+| A3 | chrome | chatgpt-conversation | 70 | 0 | 8.8 [7.7, 20.2] | 226.8 [132.8, 269.9] | 288.0 [219.5, 328.2] |
+| A4 | chrome | chatgpt-conversation | 60 | 0 | 36.7 [34.1, 53.2] | 269.7 [110.5, 359.4] | 386.1 [255.0, 429.8] |
+| A1 | chrome | claude-completion | 195 | 5 | 0.7 [0.7, 0.7] | 1.1 [1.0, 1.3] | 1.4 [1.2, 1.6] |
+| A2 | chrome | claude-completion | 142 | 3 | 30.4 [30.0, 30.8] | 41.0 [39.3, 44.3] | 72.3 [41.7, 89.8] |
+| A3 | chrome | claude-completion | 66 | 4 | 7.3 [7.0, 8.0] | 146.9 [35.2, 194.9] | 198.7 [89.1, 205.9] |
+| A4 | chrome | claude-completion | 58 | 2 | 42.8 [34.6, 45.1] | 165.9 [83.8, 318.6] | 327.8 [126.2, 346.5] |
+| A1 | edge | chatgpt-conversation | 195 | 5 | 0.7 [0.7, 0.8] | 1.0 [0.9, 1.1] | 1.4 [1.1, 3.5] |
+| A2 | edge | chatgpt-conversation | 140 | 3 | 30.3 [30.0, 30.8] | 41.1 [39.0, 43.2] | 662.2 [42.2, 1061.0] |
+| A3 | edge | chatgpt-conversation | 69 | 1 | 7.8 [7.3, 8.6] | 238.0 [122.4, 335.3] | 345.8 [237.9, 368.2] |
+| A4 | edge | chatgpt-conversation | 59 | 1 | 43.0 [34.7, 54.4] | 247.9 [109.6, 314.7] | 333.8 [237.8, 368.4] |
+| A1 | edge | claude-completion | 195 | 5 | 0.7 [0.7, 0.8] | 1.0 [1.0, 1.1] | 1.2 [1.1, 1.6] |
+| A2 | edge | claude-completion | 141 | 4 | 29.9 [29.7, 30.2] | 40.7 [34.1, 41.3] | 43.3 [40.9, 45.2] |
+| A3 | edge | claude-completion | 68 | 2 | 7.8 [7.2, 13.4] | 145.2 [31.1, 231.8] | 233.6 [107.3, 237.1] |
+| A4 | edge | claude-completion | 58 | 2 | 34.5 [33.7, 44.8] | 147.1 [94.5, 197.3] | 231.6 [136.9, 301.4] |
 
 ## Latency to the receiver (ms, page submit to receiver arrival)
 
@@ -245,8 +268,13 @@ Clock calibration: 100 sub-blocks, largest drift 0.185 ms (limit 2 ms); python 3
 
 - Abort audit. run.log holds 84 ConnectionAbortedError tracebacks from the bridge tap (e2e_evasion.py _forward, writing the reply after the exchange was recorded). The tracebacks carry no timestamp, request path or send id, so they cannot be attributed to blocks, arms or sends for this run (84 over 50 blocks is 1.7 per block; browsers closing at the end of a block is a hypothesis, not a finding). From this run on the tap counts each aborted write with the host clock and client port, and every block record carries tap_aborts.
 - The 3 no_bridge_response rows (A2, chatgpt-conversation: Chrome sample 0, Edge samples 2320 and 3600) are not connection aborts as far as the record shows: each aligns with a tap entry of HTTP 200 and gRPC status 14 (UNAVAILABLE) after about 2.0 s of bridge round trip, i.e. the runtime was not ready. Each is the first sample of a block that follows a supervisor restart (blocks 29 and 45 follow an A0 block; block 0 is the first block). The tap holds 10 gRPC-14 entries in all, 3 of them these samples and 7 warm-up sends. Whether any of the 84 aborts belongs to these rows cannot be determined.
-- A3 and A4 receiver-latency tail. 13 of the 14 rows at or above the A3 p95 (232.8 ms) and 11 of the 12 at or above the A4 p95 (256.9 ms) are sends that the extension's 5 s streaming-health cache (semantic-availability.js HEALTH_CACHE_MS, check before analysis) would have found expired; A2, which has no semantic layer, shows 6 of 30 (chance level). Median receiver latency of those sends is 232.7 ms (A3) and 302.3 ms (A4) against 8.7 ms and 37.3 ms for the other sends; the part of the latency before the bridge (latency minus bridge round trip) has a median of 227 ms (A3) and 248 ms (A4) in the tail against 3.5 ms. The tap records only AnalyzePrompt calls, so the health calls are not in bridge_tap.jsonl; the attribution comes from replaying the cache on the sends' submit times and is approximate. Reading: the p95 and p99 of A3 and A4 describe the first send after 5 s of activity (the product's periodic health check), the p50 describes a send inside the cache window. A second, smaller contributor is the cold first send after a runtime start: the 8 first timed sends of A2-A4 blocks that follow a supervisor start (block 0 and the blocks after A0) include the 3 gRPC UNAVAILABLE failures of about 2.0 s and block decisions of 351 ms and 91 ms; they are flagged first_send_after_runtime_start, kept in the headline, and left out of the sensitivity table, which changes one cell (A3 Edge chatgpt-conversation, 70 to 69 pairs, p50 7.82 to 7.80 ms). No number in this record was changed by this finding.
+- A3 and A4 receiver-latency tail. The p95 and p99 of A3 and A4 are largely each sub-block's first send. A sub-block's first send follows more than 5 s without a send (the quiet probe, the clock calibration and the page open), so it pays the extension's streaming-health check, which runs before analysis whenever the semantic layer is configured and is cached for 5 s (semantic-availability.js, HEALTH_CACHE_MS). Receiver-latency medians of sub-block first sends against the other sends, from the data: A2: first sends 34.343 ms (n 14) against the other sends 31.156 ms (n 563); A3: first sends 251.985 ms (n 7) against the other sends 8.837 ms (n 273); A4: first sends 258.991 ms (n 5) against the other sends 43.353 ms (n 235). Share of the tail: A2: 2 of the 29 sends at or above p95 (41.879 ms); A3: 4 of the 14 sends at or above p95 (232.771 ms); A4: 3 of the 12 sends at or above p95 (256.917 ms). The tap records only AnalyzePrompt calls, so the health calls are not in bridge_tap.jsonl; an earlier replay of the 5 s cache on the submit times flagged 13 of the 14 A3 and 11 of the 12 A4 sends at or above p95 as health-due, consistent with this. A second, smaller contributor is the cold first send after a runtime start (8 flagged sends: the 3 gRPC UNAVAILABLE failures of about 2.0 s and block decisions of 351, 91, 50 and 36 ms). Both are flagged per sample, kept in the headline, and left out of sensitivity tables (a) and (b). No number in this record was changed by this finding.
 - Interface difference (finding for root, not a harness change; this note replaces an earlier wrong version). The separator prompt (piimb:nemotron-pii:55a91c4c8a484f378e431c7592971753_s1) is analysed on neither interface. On chatgpt-conversation the extension's looksLikePrompt filter rejects text without a letter or number, so no analysis request is sent and the prompt is forwarded unanalysed (skipped_not_a_prompt). On claude-completion looksLikePrompt rejects it too, extractPrompt falls through to collectCandidates, and the extension analyses another request field, the fixture's timezone value (3 characters, UTC): the tap holds 31 entries with one identical sha256 that matches no mix prompt (7e5f76c9...), 30 of them joined to samples (A2 ALLOW, A3 and A4 BLOCK, 10 each) and one belonging to no sample. Those 30 rows are skipped_wrong_input. The BLOCK of A3 and A4 is a decision about the 3-character value, not about the separator.
+
+## Tap reconciliation (every analysis entry of the bridge tap accounted for)
+
+- Tap entries: 2546 = 97 warm-up + 2370 joined to samples + 79 unmatched.
+- Unmatched entries expected from discarded attempts: 79 (80 discarded samples in request arms, minus sends that made no analysis request; 140 discarded samples in all arms). Reconciliation holds: True.
 
 ## Pauses
 
@@ -255,7 +283,7 @@ Clock calibration: 100 sub-blocks, largest drift 0.185 ms (limit 2 ms); python 3
 - block 6 attempt 1: during_subblock, foreign workload: docker.exe(53604), 80 samples discarded
 - block 20 attempt 0: pre_block, system cpu 27.3% > 25%, 0 samples discarded
 
-Samples: 4000 (3 excluded from the latency statistics, 30 skipped as not a prompt, 30 skipped as wrong input; 8 first sends after a runtime start are flagged but kept).
+Samples: 4000 (3 excluded from the latency statistics, 30 skipped as not a prompt, 30 skipped as wrong input; 8 first sends after a runtime start and 100 first sends of sub-blocks are flagged but kept).
 Bootstrap: 2000 resamples, percentile cluster bootstrap over (repeat, prompt) clusters, 95 %, seeded per cell; quantiles by linear interpolation between order statistics. with a few hundred samples per cell p99 rests on the largest two or three values.
 
 ## Not established

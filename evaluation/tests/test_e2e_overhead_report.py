@@ -456,16 +456,89 @@ class WrongInputAndPairingTests(unittest.TestCase):
         self.assertEqual(a4["ci95"]["p50"], [70.0, 70.0])
         self.assertEqual(self.record["aggregates"]["delta_to_a0"][0]["paired"], False)
 
-    def test_the_sensitivity_table_drops_the_first_send_after_a_runtime_start_and_the_headline_keeps_it(self):
+    def test_both_sensitivity_tables_are_paired_and_the_headline_keeps_every_send(self):
         agg = self.record["aggregates"]
         self.assertEqual(agg["samples_first_send_after_runtime_start"], 2)  # only A2 follows A0 in repeat 2, one per browser
+        self.assertEqual(agg["samples_first_send_of_subblock"], 20 * 2)     # 20 blocks x 2 interfaces (one browser pair of repeats)
         head = {(d["arm"], d["browser"], d["interface"]): d for d in agg["paired"]}
-        sens = {(d["arm"], d["browser"], d["interface"]): d for d in agg["paired_sensitivity"]}
+        runtime = {(d["arm"], d["browser"], d["interface"]): d for d in agg["paired_sensitivity_runtime_start"]}
+        sub = {(d["arm"], d["browser"], d["interface"]): d for d in agg["paired_sensitivity_subblock_first"]}
         key = ("A2", "chrome", "chatgpt-conversation")
         self.assertEqual(head[key]["n_first_send_excluded"], 0)
-        self.assertEqual(sens[key]["n_first_send_excluded"], 1)
-        self.assertEqual(sens[key]["n_pairs"], head[key]["n_pairs"] - 1)
+        self.assertEqual(runtime[key]["n_first_send_excluded"], 1)
+        self.assertEqual(runtime[key]["n_pairs"], head[key]["n_pairs"] - 1)
+        # (b): every sub-block loses its first send, in every arm and interface
+        self.assertEqual(sub[key]["n_first_send_excluded"], 2)  # one per repeat
+        self.assertEqual(sub[key]["n_pairs"], head[key]["n_pairs"] - 2)
+        self.assertTrue(all(d["excluded_sends"] == "subblock_first" for d in sub.values()))
+        self.assertIn("ci95", sub[key])
         self.assertEqual(check_record(self.record), [])
+
+    def test_the_first_send_flags_and_medians(self):
+        extras, samples = self.record["sample_extras"], self.record["samples"]
+        firsts = [i for i, e in enumerate(extras) if e["first_send_of_subblock"]]
+        self.assertEqual(len(firsts), len({(s["block"], s["interface"]) for s in samples}))
+        self.assertTrue(all(extras[i]["first_send_of_subblock"] for i in rep.subblock_firsts(samples)))
+        med = self.record["aggregates"]["first_send_medians"]
+        self.assertEqual(set(med), set(ovh.ARM_ORDER))
+        self.assertGreater(med["A4"]["first"]["n"], 0)
+        self.assertEqual(set(self.record["aggregates"]["tail_first_share"]), {"A1", "A2", "A3", "A4", "A0"} & set(self.record["aggregates"]["tail_first_share"]))
+        bad = copy.deepcopy(self.record)
+        bad["sample_extras"][firsts[1]]["first_send_of_subblock"] = False
+        self.assertTrue(any("first_send_of_subblock differs" in p for p in check_record(bad)))
+
+    def test_notes_get_their_numbers_from_the_data(self):
+        record = make_record(samples=self.samples, wrong=self.wrong)
+        record2 = rep.build_record(self.samples, make_meta(), "20261208", RESAMPLES, make_blocks(), MIX_OK,
+                                   {"notes": ["first sends: @FIRST_SEND_MEDIANS@ | tail: @TAIL_FIRST_SHARE@"]},
+                                   make_tap(self.samples, MIX_OK, self.wrong))
+        self.assertNotIn("@", record2["notes"][0])
+        self.assertIn("first sends", record2["notes"][0])
+        self.assertIn("A4: first sends", record2["notes"][0])
+        del record
+
+
+class TapReconciliationTests(unittest.TestCase):
+    @staticmethod
+    def with_discard(k=7, block_index=2):
+        samples = make_samples()
+        meta = make_meta()
+        meta["pauses"] = [{"block": block_index, "attempt": 1, "phase": "during_subblock", "reasons": ["x"], "discarded_samples": k,
+                           "at_utc": "t"}]
+        tap = make_tap(samples, MIX_OK, extras=k)
+        return samples, meta, tap
+
+    def test_the_unmatched_entries_equal_the_replayed_discarded_sends(self):
+        plan = make_plan()
+        block = next(b for b in plan if ovh.ARMS[b["arm"]]["request"])
+        samples, meta, tap = self.with_discard(7, block["index"])
+        record = rep.build_record(samples, meta, "20261208", RESAMPLES, make_blocks(), MIX_OK, None, tap)
+        rec = record["tap_reconciliation"]
+        self.assertEqual((rec["unmatched_entries"], rec["discarded_entries_expected"], rec["discarded_samples_in_request_arms"]), (7, 7, 7))
+        self.assertTrue(rec["holds"])
+        self.assertEqual(rec["entries_total"], rec["warmup_entries"] + rec["joined_to_samples"] + rec["unmatched_entries"])
+        self.assertEqual(rep.check_record(record, mix_rows=MIX_OK, tap=tap), [])
+        self.assertIn("Tap reconciliation", rep.render_markdown(record))
+
+    def test_discards_in_arms_that_send_no_request_leave_no_entries_and_the_check_catches_a_mismatch(self):
+        a1 = next(b for b in make_plan() if b["arm"] == "A1")
+        samples, meta, tap = self.with_discard(60, a1["index"])
+        tap = make_tap(samples, MIX_OK)  # no entries for the discarded A1 attempt
+        record = rep.build_record(samples, meta, "20261208", RESAMPLES, make_blocks(), MIX_OK, None, tap)
+        self.assertEqual(record["tap_reconciliation"]["discarded_samples_total"], 60)
+        self.assertEqual(record["tap_reconciliation"]["discarded_entries_expected"], 0)
+        self.assertTrue(record["tap_reconciliation"]["holds"])
+        short = copy.deepcopy(record)
+        short["pauses"][0]["discarded_samples"] = 0  # forget a discarded attempt: the stored numbers no longer re-derive
+        short["tap_reconciliation"]["discarded_entries_expected"] = 3
+        self.assertTrue(any("tap_reconciliation" in p for p in rep.check_record(short, mix_rows=MIX_OK, tap=tap)))
+
+    def test_a_tap_with_unexplained_entries_does_not_reconcile(self):
+        samples = make_samples()
+        tap = make_tap(samples, MIX_OK, extras=4)  # four entries, but no pause explains them
+        record = rep.build_record(samples, make_meta(), "20261208", RESAMPLES, make_blocks(), MIX_OK, None, tap)
+        self.assertFalse(record["tap_reconciliation"]["holds"])
+        self.assertTrue(any("tap_reconciliation does not hold" in p for p in rep.check_record(record, mix_rows=MIX_OK, tap=tap)))
 
 
 class ReportCliTests(unittest.TestCase):
