@@ -1179,7 +1179,7 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
   - **The anonymity check is clean:** `$PY paper/scripts/check_anonymity.py` reports 0 matches.
 - **Submission template (supervisor, 2 Dec 2026):** the submitted manuscript is the Overleaf `ASIACCS_2027-Privoke` project's `sigconf.tex` with `sample-base.bib` and ACM-Reference-Format; content is copied in section by section and compiled after each, keeping the template's figure, table and syntax conventions. ASIACCS is strict about the template. The code goes to the anonymous OpenScience platform with all author details removed (supervisor, 13 Nov). Per D13, `paper/main.tex` is the manuscript and Overleaf receives a copy.
 - **User dependency:** USER approves the REWRITE_SCOPE entry (D9), reviews the paper text and approves the push. Root pushes; the user uploads the artifact.
-- **Status:** pending.
+- **Status:** first pass done 7 Dec 2026 (PR #8, merged `603af92`; content `aa17b65`). 13b (earlier prototype build), 13c and 13d (current build) and the over-length WARN finding with the measured window alternative are in the paper under a new REWRITE_SCOPE entry (D9); claims C67-C70; 12 of 21 `pendingStageThirteen` markers resolved, the rest wait on current-build browser and cost re-measurement. 13a, 13e and 13f have placeholders and disabled 'not run' text only. Paper at exactly 22 pages (body ends p12), so later additions need equal cuts. Critic gate: 2 rounds, 7 findings fixed, 2 improvements adopted, 1 declined (page budget). Second pass waits on the 13f overnight run and, if it lands in time, 13a/13e. Stage 9 repeat not yet done.
 - **Handoff notes:** paper stages run strictly in order, with one writer on `paper/main.tex` at a time.
 
 ---
