@@ -80,7 +80,7 @@ class FakeProbe:
         return list(self.procs)
 
     def docker_containers(self):
-        return list(self.containers)
+        return [dict(c) for c in self.containers]
 
 
 class FakeClock:
@@ -151,15 +151,53 @@ class GuardTests(unittest.TestCase):
         self.assertTrue(quiet["passed"])
         del busy
 
-    def test_cargo_and_docker_clients_and_other_containers_fail(self):
+    def test_cargo_and_docker_clients_fail(self):
         for name in ("cargo.exe", "rustc.exe", "docker.exe"):
             guard, _ = guard_for(FakeProbe(procs=[ovh.ProcInfo(700, 1, name, 0.0, 1)]))
             self.assertFalse(guard.check(3)["passed"], name)
-        guard, _ = guard_for(FakeProbe(containers=["s13b-model-streaming-service", "postgres"]))
-        result = guard.check(3)
-        self.assertEqual(result["other_containers"], ["postgres"])
-        self.assertFalse(result["passed"])
-        self.assertTrue(guard_for(FakeProbe(containers=["s13b-model-streaming-service"]))[0].check(3)["passed"])
+
+    def test_a_same_name_foreign_container_blocks_and_the_recorded_own_id_passes(self):
+        own, stale = "a" * 64, "b" * 64
+        same_name_stale = {"id": stale, "name": "model-streaming-service"}
+        own_container = {"id": own, "name": "s13f-model-streaming-service"}
+        for kwargs in ({}, {"own_container_ids": lambda: {own}}):  # no recorded id, then the recorded one
+            guard, _ = guard_for(FakeProbe(containers=[same_name_stale]), **kwargs)
+            result = guard.check(3)
+            self.assertFalse(result["passed"])
+            self.assertEqual(result["other_containers"], ["model-streaming-service(" + "b" * 12 + ")"])
+            self.assertIn("foreign docker containers", result["reasons"][-1])
+            self.assertIn("same-named", result["reasons"][-1])
+        guard, _ = guard_for(FakeProbe(containers=[own_container]), own_container_ids=lambda: {own})
+        self.assertTrue(guard.check(3)["passed"])
+        both, _ = guard_for(FakeProbe(containers=[own_container, same_name_stale]), own_container_ids=lambda: {own})
+        self.assertFalse(both.check(3)["passed"])
+        # even a container that happens to carry our name is foreign unless its id was recorded
+        impostor, _ = guard_for(FakeProbe(containers=[{"id": stale, "name": "s13f-model-streaming-service"}]),
+                                own_container_ids=lambda: {own})
+        self.assertFalse(impostor.check(3)["passed"])
+
+    def test_own_ids_come_from_explicit_values_or_compose_labels_only(self):
+        probe = SimpleNamespace(compose_container_ids=lambda project, service: ["C" * 64] if project == ovh.STACK_PROJECT else [])
+        args = SimpleNamespace(own_container_id=[], stack=True, stack_project=ovh.STACK_PROJECT)
+        self.assertEqual(ovh.own_container_ids(probe, args), {"c" * 64})
+        self.assertEqual(ovh.own_container_ids(probe, SimpleNamespace(own_container_id=["D" * 64], stack=True,
+                                                                      stack_project="x")), {"d" * 64})
+        self.assertEqual(ovh.own_container_ids(probe, SimpleNamespace(own_container_id=[], stack=False, stack_project="x")), set())
+        self.assertEqual(ovh.own_container_ids(probe, SimpleNamespace(own_container_id=[], stack=True, stack_project="other")), set())
+
+    def test_the_a3_scope_label_is_not_the_llm_only_label(self):
+        self.assertEqual(ovh.ARMS["A3"]["scope_label"], "product pipeline (installed extension, semantic layer only)")
+        self.assertTrue(all("LLM-only" not in a["scope_label"] for a in ovh.ARMS.values()))
+        sample = ovh.make_sample(block("A3"), "i1", PROMPT, measurement(None, [tap_entry("x", (4,), ("semantic",))]), LOAD, "good")
+        self.assertEqual(sample["scope_label"], "product pipeline (installed extension, semantic layer only)")
+
+    def test_the_stack_commands_use_a_dedicated_project_and_container_name(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"S13_LOCAL_INPUTS_ROOT": tmp}):
+            commands = ovh.stack_commands(Path(tmp) / "s13f" / "stack", Path(tmp) / "releases")
+            self.assertIn("-p privoke-s13f-e2e", commands["up"])
+            self.assertIn("compose.name.yml", commands["up"])
+            self.assertEqual(commands["container_name"], "s13f-model-streaming-service")
+            self.assertIn("container_name: s13f-model-streaming-service", (Path(tmp) / "s13f" / "stack" / "compose.name.yml").read_text())
 
     def test_ignored_names_are_recorded_exemptions(self):
         probe = FakeProbe(procs=[ovh.ProcInfo(700, 1, "cargo.exe", 0.0, 1)])
@@ -528,7 +566,7 @@ class NotStartedRunTests(unittest.TestCase):
     def args(self, **over):
         base = dict(mix=str(self.mix), out=str(self.out), runtime_python=sys.executable, browsers="chrome", arms="A2",
                     interfaces="chatgpt-conversation", repeats=1, seed=1, wait_for_idle=True, deadline=None, smoke=False,
-                    guard_ignore_name=[], extension_root=None, runtime_env=[], receiver_port=443, openssl="openssl",
+                    guard_ignore_name=[], own_container_id=[], stack_project="p", extension_root=None, runtime_env=[], receiver_port=443, openssl="openssl",
                     workdir=None, keep_workdir=False, lock_held=False, stack=False, stack_target="127.0.0.1:50051",
                     release_root=str(self.tmp / "rel"), expected_checksum="x", max_consecutive_errors=10)
         base.update(over)

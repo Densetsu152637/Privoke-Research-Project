@@ -8,8 +8,8 @@ through the extension's own settings:
     A0 no extension      A1 every layer toggle off (no request is sent, never an empty list)
     A2 regex+ner         A3 semantic only            A4 regex+ner+semantic
 
-Scope: product pipeline, installed extension, end to end (A3 is labelled LLM-only (semantic), the
-isolation the project's layer rule requires for the semantic layer). Requests carry an explicit,
+Scope: product pipeline, installed extension, end to end (A3 is labelled "product pipeline (installed
+extension, semantic layer only)": it measures runtime cost, not LLM detection evidence). Requests carry an explicit,
 non-empty layer list drawn from the arm; every response's executed layers are asserted; A0 and A1
 must send no analysis request at all. Nothing here contacts a real provider: the browsers resolve
 every host outside the synthetic fixture set to NOTFOUND and a loopback HTTPS receiver answers.
@@ -66,7 +66,7 @@ STUDY_PREFIX = "E2EOVH"
 STAGE = "13f-1"
 SMOKE_STAGE = "13f-1-smoke"
 SCOPE_PRODUCT = "product pipeline (installed extension, end to end)"
-SCOPE_LLM_ONLY = "LLM-only (semantic)"
+SCOPE_SEMANTIC_LAYER = "product pipeline (installed extension, semantic layer only)"
 DEFAULT_SEED = 20261207
 DEFAULT_REPEATS = 5
 DEFAULT_INTERFACES = ("chatgpt-conversation", "claude-completion")
@@ -97,7 +97,9 @@ WARMUP_TEXT = e2e.WARMUP_TEXT
 BOOTSTRAP_RESAMPLES = 2000
 OVERHEAD_DRIVER = ROOT / "extension" / "test" / "e2e-overhead-driver.mjs"
 FIREFOX_MIN_VERSION = 142
-ALLOWED_CONTAINER_SUBSTRING = "model-streaming-service"
+STACK_PROJECT = "privoke-s13f-e2e"
+STACK_SERVICE = "model-streaming-service"
+STACK_CONTAINER_NAME = "s13f-model-streaming-service"
 PYTHON_NAMES = ("python", "pythonw", "py")
 RUST_NAMES = ("cargo", "rustc")
 DOCKER_CLIENT_NAMES = ("docker",)
@@ -112,7 +114,7 @@ ARMS: dict[str, dict] = {
     "A2": {"label": "regex and NER", "extension": True, "request": True, "layers": ("regex", "ner"),
            "toggles": {"regex": True, "ner": True, "llm": False}, "scope_label": SCOPE_PRODUCT},
     "A3": {"label": "semantic only", "extension": True, "request": True, "layers": ("semantic",),
-           "toggles": {"regex": False, "ner": False, "llm": True}, "scope_label": SCOPE_LLM_ONLY},
+           "toggles": {"regex": False, "ner": False, "llm": True}, "scope_label": SCOPE_SEMANTIC_LAYER},
     "A4": {"label": "full pipeline", "extension": True, "request": True, "layers": ("regex", "ner", "semantic"),
            "toggles": {"regex": True, "ner": True, "llm": True}, "scope_label": SCOPE_PRODUCT},
 }
@@ -302,16 +304,30 @@ class SystemProbe:
         k32.CloseHandle(snapshot)
         return found
 
-    def docker_containers(self) -> list[str] | None:
+    def docker_containers(self) -> list[dict] | None:
+        """Every running container as ``{"id": full id, "name": name}``; None when Docker is unavailable."""
+        out = self._docker(["ps", "--no-trunc", "--format", "{{.ID}}	{{.Names}}"])
+        if out is None:
+            return None
+        rows = [line.split("	", 1) for line in out.splitlines() if line.strip()]
+        return [{"id": row[0].strip(), "name": (row[1] if len(row) > 1 else "").strip()} for row in rows]
+
+    def compose_container_ids(self, project: str, service: str) -> list[str]:
+        """Full ids of the running containers of one compose project and service (matched by Docker labels)."""
+        out = self._docker(["ps", "-q", "--no-trunc", "--filter", f"label=com.docker.compose.project={project}",
+                            "--filter", f"label=com.docker.compose.service={service}"])
+        return [x.strip() for x in (out or "").splitlines() if x.strip()]
+
+    @staticmethod
+    def _docker(argv: list[str]) -> str | None:
         exe = shutil.which("docker")
         if not exe:
             return None
         try:
-            done = subprocess.run([exe, "ps", "--format", "{{.Names}}"], capture_output=True, text=True, timeout=15,
-                                  check=False)
+            done = subprocess.run([exe, *argv], capture_output=True, text=True, timeout=15, check=False)
         except (OSError, subprocess.TimeoutExpired):
             return None
-        return [x.strip() for x in done.stdout.splitlines() if x.strip()] if done.returncode == 0 else None
+        return done.stdout if done.returncode == 0 else None
 
 
 def apply_cpu_caps() -> dict:
@@ -364,12 +380,12 @@ class HostGuard:
     """
 
     def __init__(self, probe, own_roots=lambda: {os.getpid()}, sleep=None, clock=None,
-                 allowed_containers: tuple[str, ...] = (ALLOWED_CONTAINER_SUBSTRING,),
+                 own_container_ids=lambda: set(),
                  ignore_names: tuple[str, ...] = (), enforce: bool = True) -> None:
         self.probe, self.own_roots = probe, own_roots
         self.sleep = sleep or (lambda seconds: time.sleep(seconds))  # looked up at call time (patchable)
         self.clock = clock or (lambda: time.time())
-        self.allowed_containers, self.ignore_names, self.enforce = allowed_containers, ignore_names, enforce
+        self.own_container_ids, self.ignore_names, self.enforce = own_container_ids, ignore_names, enforce
 
     def check(self, window_s: float, interval_s: float = 1.0) -> dict:
         samples = max(1, int(round(window_s / interval_s)))
@@ -390,8 +406,10 @@ class HostGuard:
         own = descendants(after, set(self.own_roots()))
         foreign = self._foreign(before, after, own, elapsed)
         containers = self.probe.docker_containers()
-        other_containers = [] if containers is None else [c for c in containers
-                                                          if not any(a in c for a in self.allowed_containers)]
+        own_ids = {i.lower() for i in self.own_container_ids()}
+        # Only the exact ids this run started or attached to are ours; a same-named container of another project is foreign.
+        other_containers = [] if containers is None else [f"{c['name']}({c['id'][:12]})" for c in containers
+                                                          if c["id"].lower() not in own_ids]
         mean_cpu = statistics.fmean(cpu)
         mean_gpu = statistics.fmean(gpu) if gpu else None
         reasons = []
@@ -402,7 +420,8 @@ class HostGuard:
         if foreign:
             reasons.append("foreign workload: " + ", ".join(f"{f['name']}({f['pid']})" for f in foreign[:5]))
         if other_containers:
-            reasons.append("other docker containers: " + ", ".join(other_containers[:5]))
+            reasons.append("foreign docker containers (any running container whose id is not this run's recorded stack, "
+                           "including same-named ones from other projects): " + ", ".join(other_containers[:5]))
         passed = not reasons
         return {"passed": passed or not self.enforce, "would_pass": passed, "enforced": self.enforce,
                 "cpu_pct": round(mean_cpu, 2), "cpu_pct_max": round(max(cpu), 2),
@@ -959,8 +978,9 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
     meta["previous_sessions"] = previous_sessions(out / "run_meta.json")
     probe = SystemProbe()
     harness_roots = lambda: {os.getpid()}  # noqa: E731
-    guard = HostGuard(probe, harness_roots, ignore_names=tuple(n.lower() for n in args.guard_ignore_name),
-                      enforce=not args.smoke)
+    own_ids = lambda: own_container_ids(probe, args)  # noqa: E731
+    guard = HostGuard(probe, harness_roots, own_container_ids=own_ids,
+                      ignore_names=tuple(n.lower() for n in args.guard_ignore_name), enforce=not args.smoke)
     deadline = parse_deadline(args.deadline, dt.datetime.now().astimezone())
     meta["deadline"] = deadline.isoformat()
     exit_code = 0
@@ -986,6 +1006,12 @@ def _execute_run(args, arms, interfaces, out: Path, stage: str, acquired_utc: st
         needs_semantic = any("semantic" in ARMS[a]["layers"] for a in arms)
         stack_identity, expected_checksum = None, args.expected_checksum
         if needs_semantic and args.stack:
+            found = own_ids()
+            if len(found) != 1:
+                raise OverheadError(f"expected exactly one running {STACK_SERVICE} container of compose project "
+                                    f"{args.stack_project!r} (or one --own-container-id), found {len(found)}; start the stack "
+                                    "with `e2e_overhead.py stack` first")
+            meta["stack_containers"] = [c for c in (probe.docker_containers() or []) if c["id"].lower() in found]
             stack_identity = e2e.probe_stack(args.stack_target, e2e.release_identity(Path(args.release_root)))
             expected_checksum = expected_checksum or stack_identity["artifact_checksum"]
         elif needs_semantic and not expected_checksum:
@@ -1142,8 +1168,39 @@ def cmd_build_mix(args) -> int:
     return 0
 
 
+def own_container_ids(probe, args) -> set[str]:
+    """The exact ids of this run's stack container: explicit ``--own-container-id`` values, else the running
+    container of ``--stack-project``'s model-streaming service (matched by compose labels, never by name)."""
+    explicit = {i.lower() for i in (args.own_container_id or [])}
+    if explicit:
+        return explicit
+    if not args.stack:
+        return set()
+    return {i.lower() for i in probe.compose_container_ids(args.stack_project, STACK_SERVICE)}
+
+
+def stack_commands(out: Path, release_root: Path, project: str = STACK_PROJECT) -> dict:
+    """Write the two compose overrides under ``out`` and return the start and stop commands (13b's shape)."""
+    out = ensure_out_dir(out)
+    release, name = out / "compose.release.yml", out / "compose.name.yml"
+    release.write_text(e2e.stack_compose_override(release_root), encoding="utf-8", newline="\n")
+    name.write_text(f"services:\n  {STACK_SERVICE}:\n    container_name: {STACK_CONTAINER_NAME}\n    cpuset: \"0-11\"\n",
+                    encoding="utf-8", newline="\n")
+    prefix = (f'docker compose -p {project} -f docker-compose.prod.yml -f evaluation/compose.localhost.yml '
+              f'-f "{release.as_posix()}" -f "{name.as_posix()}"')
+    return {"project": project, "container_name": STACK_CONTAINER_NAME,
+            "up": f"{prefix} up -d --build --wait --wait-timeout 240 {STACK_SERVICE}",
+            "stop": f"{prefix} stop {STACK_SERVICE}"}
+
+
+def cmd_stack(args) -> int:
+    print(json.dumps(stack_commands(Path(args.out), Path(args.release_root), args.stack_project), indent=1))
+    return 0
+
+
 def cmd_guard(args) -> int:
-    guard = HostGuard(SystemProbe(), ignore_names=tuple(n.lower() for n in args.guard_ignore_name))
+    probe = SystemProbe()
+    guard = HostGuard(probe, own_container_ids=lambda: own_container_ids(probe, args), ignore_names=tuple(n.lower() for n in args.guard_ignore_name))
     result = guard.check(args.window)
     print(json.dumps(result, indent=1))
     return 0 if result["passed"] else 1
@@ -1160,7 +1217,15 @@ def build_parser() -> argparse.ArgumentParser:
     g = sub.add_parser("guard", help="print one host-guard reading (exit 1 when it fails)")
     g.add_argument("--window", type=float, default=BLOCK_WINDOW_SECONDS)
     g.add_argument("--guard-ignore-name", action="append", default=[], metavar="EXE")
+    g.add_argument("--stack-project", default=STACK_PROJECT)
+    g.add_argument("--own-container-id", action="append", default=[])
+    g.add_argument("--stack", action=argparse.BooleanOptionalAction, default=True)
     g.set_defaults(fn=cmd_guard)
+    st = sub.add_parser("stack", help="write the compose overrides under --out and print the stack start and stop commands")
+    st.add_argument("--out", required=True)
+    st.add_argument("--release-root", default=str(e2e.DEFAULT_RELEASE_ROOT))
+    st.add_argument("--stack-project", default=STACK_PROJECT)
+    st.set_defaults(fn=cmd_stack)
     r = sub.add_parser("run")
     r.add_argument("--mix", required=True)
     r.add_argument("--out", required=True)
@@ -1186,6 +1251,10 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--lock-held", action="store_true", help="the caller took the host lock with e2e_evasion.py lock acquire --stage 13f-1")
     r.add_argument("--stack", action=argparse.BooleanOptionalAction, default=True)
     r.add_argument("--stack-target", default=e2e.STACK_TARGET)
+    r.add_argument("--stack-project", default=STACK_PROJECT,
+                   help="compose project of the stack this run started; its container is found by label and recorded by id")
+    r.add_argument("--own-container-id", action="append", default=[],
+                   help="full id of the stack container (overrides the label lookup); any other running container is foreign")
     r.add_argument("--release-root", default=str(e2e.DEFAULT_RELEASE_ROOT))
     r.add_argument("--expected-checksum", default=None)
     r.add_argument("--max-consecutive-errors", type=int, default=10)
