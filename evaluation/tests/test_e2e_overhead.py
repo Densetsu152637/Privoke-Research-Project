@@ -728,7 +728,7 @@ class IntervalEvidenceTests(unittest.TestCase):
             self.assertEqual(caught.exception.phase, "during_subblock")
             self.assertIn("gpu between sends: 90.0% > 15%", caught.exception.load["reasons"][0])
             self.assertEqual(caught.exception.discarded, 2)  # the third tick came before the third send
-            self.assertEqual(guard.slept[:3], [ovh.GPU_SETTLE_SECONDS] * 3)  # read 0.5 s after the send settled
+            self.assertEqual(guard.slept[:3], [ovh.GPU_SETTLE_SECONDS] * 3)  # read GPU_SETTLE_SECONDS after the send settled
             self.assertEqual(env.closed, 1)
 
     def test_the_per_tick_gpu_maximum_is_recorded_and_a_quiet_gpu_passes(self):
