@@ -204,8 +204,22 @@ def sheet_rows(items, ids, order_seed, label_columns=None):
 
 def previous_pilot_ids(key_path):
     """Case ids of the pilot split in an earlier packet's sampling key (for a fresh repeat pilot)."""
-    with open(key_path, encoding="utf8") as handle:
-        return {json.loads(line)["case_id"] for line in handle if line.strip() and json.loads(line)["split"] == "pilot"}
+    ids = set()
+    try:
+        with open(key_path, encoding="utf8") as handle:
+            for number, line in enumerate(handle, 1):
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                if not isinstance(row, dict) or not isinstance(row.get("case_id"), str) or "split" not in row:
+                    raise SystemExit(f"--pilot-exclude-key line {number}: not a sampling-key row")
+                if row["split"] == "pilot":
+                    ids.add(row["case_id"])
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"--pilot-exclude-key: cannot read {key_path}: {exc}")
+    if not ids:
+        raise SystemExit("--pilot-exclude-key has no pilot rows; nothing would be excluded")
+    return ids
 
 
 def file_sha256(path):
@@ -319,7 +333,8 @@ def build(args, out):
                        "annotators": args.annotators, "format": args.format,
                        "id_salt_commitment": manifest["id_salt_commitment"],
                        "normalise_marker": args.normalise_marker, "marker_patterns": audit["patterns"],
-                       "pilot_exclude_key_sha256": file_sha256(Path(args.pilot_exclude_key)) if args.pilot_exclude_key else None},
+                       **({"pilot_exclude_key_sha256": file_sha256(Path(args.pilot_exclude_key))}
+                          if args.pilot_exclude_key else {})},
         "input_sha256": digest, "files": dict(sorted(files.items())),
     }
     (out / "packet_manifest.json").write_text(json.dumps(manifest["packet"], indent=2, sort_keys=True) + "\n", encoding="utf8")
