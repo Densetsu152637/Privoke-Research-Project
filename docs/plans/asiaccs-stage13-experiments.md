@@ -1065,7 +1065,7 @@ Work paused after 13d-1a, because the weekly usage limit was nearly reached. It 
   - **S13-G5 holds.**
   - **The ablation tests pass:** `$PY -m unittest discover -s evaluation/tests -p "test_layer_ablation*.py"`. They cover empty-list refusal, aborting on an executed-layer mismatch, and the McNemar fixture.
 - **User dependency:** none, apart from D11.
-- **Status:** pending.
+- **Status:** harness built, scoring blocked on 13a-5 (6 Dec 2026). D11 decided go. `evaluation/layer_ablation.py`, `evaluation/layer_ablation_report.py` and 26 offline tests are on `feat/asiaccs-s13e` (based on `feat/asiaccs-s13a`); the critic gate converged after 3 rounds (6 findings accepted, including D1: the runtime's regex-first skip marker would have aborted every regex-containing config). Regex-first short-circuit is kept and reported per config as skipped counts. `--check` requires the 13a `arm_product.json` source. McNemar p-values are unadjusted and the record says so. No real run yet: it needs the frozen 13a labels and the host lock.
 - **Handoff notes:** the historical AB14 results stay separate and are not merged with these.
 
 ---
