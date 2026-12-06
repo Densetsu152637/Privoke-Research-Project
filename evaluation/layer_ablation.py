@@ -24,7 +24,9 @@ default to the main checkout like score_privoke.py.
 Outputs under --out hold ids and actions only, never prompt text: ``rows_<config>.jsonl`` with one row per item
   {item_id, config, layers_requested, layers_executed, action, per_layer_action, error}
 and ``run.json`` (written last; its ``complete`` flag is true only when every selected configuration finished).
-``layers_executed`` lists the executed layer names in order. The runtime reports no action per layer, so
+``layers_executed`` lists the layers the runtime listed in its response, in order, skipped ones included (under the
+regex-first order, which the 13a product pipeline also uses, a regex-containing configuration may have its later layers
+reported ``skipped``; such configurations short-circuit and are not independent layer unions). The runtime reports no action per layer, so
 ``per_layer_action`` records what each executed layer did: ``DETECTED`` (it returned results), ``NONE`` (it ran and
 returned none) or ``SKIPPED`` (the regex-first order skipped it). ``error`` is empty on every written row because an
 error aborts. Aggregates and McNemar tests are built by layer_ablation_report.py from these rows and the 13a labels.

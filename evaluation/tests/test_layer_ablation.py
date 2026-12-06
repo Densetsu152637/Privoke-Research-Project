@@ -192,6 +192,7 @@ class ReportTests(unittest.TestCase):
         self.rows = all_rows()
         full = {r["item_id"]: r["action"] for r in self.rows["full"]}
         self.arm = dict(full, **{"it-8": "ALLOW"})  # one disagreement with the 13a product arm
+        (self.labels.parent / "iaa.json").write_text(json.dumps({"files": self.hashes(), "clusters": CLUSTERS}), encoding="utf8")
         self.path = self.root / "paper" / "research" / "layer-ablation-20261210.json"
         self.path.parent.mkdir(parents=True)
         self.record = {
@@ -272,6 +273,74 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(self.check(), [])
         self.path.with_suffix(".md").write_text("tampered\n", encoding="utf8")
         self.assertTrue(any("Markdown" in p for p in self.check()))
+
+    def test_tampered_predictions_and_clusters_fail_even_with_matching_derived_numbers(self):
+        clusters = dict(CLUSTERS, **{"it-1": "cell-b"})
+        arm = dict(self.arm, **{"it-2": "ALLOW"})
+        altered = copy.deepcopy(self.record)
+        altered.update(lr.derive_all(self.rows, arm, REFERENCE, clusters, 20))
+        altered["clusters"] = clusters
+        self.write(altered)
+        problems = self.check()
+        self.assertTrue(any("clusters vs iaa.json" in p for p in problems))
+        # the arm file is a second committed input: the stored predictions must equal it when it is given
+        arms = self.root / "arms"
+        arms.mkdir()
+        (arms / "arm_product.json").write_text(json.dumps({"predictions": self.arm}))
+        altered = copy.deepcopy(self.record)
+        altered.update(lr.derive_all(self.rows, arm, REFERENCE, CLUSTERS, 20))
+        self.write(altered)
+        self.assertEqual(lr.check_record(self.path, root=self.root), [])
+        self.assertTrue(any("arm_product.json" in p for p in lr.check_record(self.path, root=self.root, arms_dir=arms)))
+        self.write()
+        self.assertEqual(lr.check_record(self.path, root=self.root, arms_dir=arms), [])
+
+    def test_a_non_object_row_is_a_clean_refusal(self):
+        altered = copy.deepcopy(self.record)
+        altered["configs"]["ner"]["rows"][0] = "oops"
+        self.write(altered)
+        self.assertTrue(any("cannot re-derive" in p for p in self.check()))
+
+    def test_a_missing_markdown_fails(self):
+        self.path.with_suffix(".md").unlink()
+        self.assertTrue(any("missing" in p for p in self.check()))
+
+    def test_skipped_counts_are_reported_per_config_and_layer(self):
+        base = fake_analyse()
+
+        def short_circuit(text, request_id, layers):
+            response = base(text, request_id, layers)
+            if "regex" in [e["layer"] for e in response["layers"]] and response["layers"][0]["n_results"]:
+                for entry in response["layers"][1:]:
+                    entry["status"], entry["n_results"] = "skipped", 0
+            return response
+
+        rows = all_rows(short_circuit)
+        record = lr.derive_all(rows, self.arm, REFERENCE, CLUSTERS, 5)
+        counts = {c: b["skipped_counts"] for c, b in record["configs"].items()}
+        self.assertEqual(counts["regex"], {"regex": 0})
+        self.assertEqual(counts["full"], {"regex": 0, "ner": 2, "semantic": 2})  # regex detects it-1 and it-7
+        self.assertEqual(counts["ner+semantic"], {"ner": 0, "semantic": 0})
+        self.assertEqual(self.record["configs"]["full"]["skipped_counts"], {"regex": 0, "ner": 0, "semantic": 0})
+        text = lr.render_markdown(self.record)
+        self.assertIn("short-circuit", text)
+        self.assertIn("| full | ner | 0 | 8 |", text)
+
+    def test_per_layer_action_consistency_rules(self):
+        def problems(mutate):
+            rows = copy.deepcopy(self.rows["full"])
+            mutate(rows[0])
+            return lr.validate_rows("full", rows, REFERENCE)
+
+        self.assertEqual(problems(lambda r: None), [])
+        self.assertTrue(problems(lambda r: r["per_layer_action"].update(ner="MAYBE")))
+        self.assertTrue(problems(lambda r: r.update(action="BLOCK", per_layer_action={"regex": "NONE", "ner": "NONE", "semantic": "NONE"})))
+        self.assertEqual(problems(lambda r: r.update(action="ALLOW")), [])  # ALLOW with a DETECTED layer is legal
+        self.assertTrue(problems(lambda r: r["per_layer_action"].update(regex="SKIPPED", ner="SKIPPED")))
+        rows = copy.deepcopy(self.rows["semantic"])
+        rows[0]["per_layer_action"] = {"semantic": "SKIPPED"}
+        self.assertTrue(lr.validate_rows("semantic", rows, REFERENCE))
+        self.assertTrue(lr.validate_rows("full", ["x"], REFERENCE))
 
     def test_derive_refuses_a_configuration_missing_or_with_foreign_items(self):
         rows = copy.deepcopy(self.rows)

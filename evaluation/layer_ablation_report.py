@@ -51,6 +51,8 @@ def validate_rows(config, rows, item_ids):
     problems = []
     layers = la.CONFIGS[config]
     names = [sp.LAYER_NAMES[v] for v in layers]
+    if not all(isinstance(r, dict) for r in rows):
+        return [f"{config}: a row is not an object"]
     seen = [r.get("item_id") for r in rows]
     if len(set(seen)) != len(seen):
         problems.append(f"{config}: duplicate item ids")
@@ -74,6 +76,14 @@ def validate_rows(config, rows, item_ids):
         pla = r["per_layer_action"]
         if sorted(pla) != sorted(names) or not set(pla.values()) <= LAYER_STATUS_ACTIONS:
             problems.append(f"{where}: per_layer_action does not match the executed layers")
+            continue
+        # Rule: a SKIPPED layer needs the regex-first order, so regex must be among the executed layers and not itself
+        # skipped; an action other than ALLOW needs at least one DETECTED layer. ALLOW with DETECTED is legal, because
+        # context-only S0/S1 results map to ALLOW in the classification policy.
+        if "SKIPPED" in pla.values() and ("regex" not in pla or pla["regex"] == "SKIPPED"):
+            problems.append(f"{where}: a layer is SKIPPED without an executed regex layer")
+        if r["action"] in ("WARN", "BLOCK") and "DETECTED" not in pla.values():
+            problems.append(f"{where}: action {r['action']} without any DETECTED layer")
     return problems
 
 
@@ -86,6 +96,8 @@ def derive_config(config, rows, reference, clusters, n_boot, seed=sp.SEED):
     report.pop("predictions")
     report["config"] = report.pop("arm")
     report["rows"] = sorted(rows, key=lambda r: r["item_id"])
+    report["skipped_counts"] = {n: sum(r["per_layer_action"][n] == "SKIPPED" for r in rows)
+                                for n in (sp.LAYER_NAMES[v] for v in la.CONFIGS[config])}
     return report
 
 
@@ -184,6 +196,15 @@ def render_markdown(record):
             m = block["metrics"][name]
             lines.append(f"| {config} | {block['layers_requested']} | {name} | {fmt(m['value'])} | "
                          f"{fmt(m['ci95'][0])} to {fmt(m['ci95'][1])} | {m['num']}/{m['den']} |")
+    lines += ["", "## Layers skipped by the regex-first order", "",
+              "Configurations that contain regex run it first and the runtime skips the later layers on some items, so "
+              "they short-circuit and are not independent unions of their layers. This matches the 13a product pipeline.", "",
+              "| Config | Layer | Skipped items | n |", "|---|---|---|---|"]
+    for config in la.CONFIGS:
+        block = record["configs"][config]
+        for layer in (sp.LAYER_NAMES[v] for v in la.CONFIGS[config]):
+            count = block["skipped_counts"][layer]
+            lines.append(f"| {config} | {layer} | {count} | {block['n']} |")
     lines += ["", "## Exact McNemar tests against full (predicted positive, unadjusted)", "",
               "| Config | Only config positive | Only full positive | Discordant | p |", "|---|---|---|---|---|"]
     for config in (c for c in la.CONFIGS if c != la.REFERENCE_CONFIG):
@@ -199,7 +220,9 @@ def render_markdown(record):
 
 
 # ---------------------------------------------------------------- check
-def check_record(record_path, root=None):
+def check_record(record_path, root=None, arms_dir=None):
+    """Re-derive the record. Clusters and label hashes are compared with the committed freeze record (iaa.json); with
+    ``arms_dir`` the 13a arm_product.json predictions are compared too. Neither is trusted from the record alone."""
     record_path = Path(record_path)
     record = json.loads(record_path.read_text(encoding="utf8"))
     problems = []
@@ -218,6 +241,19 @@ def check_record(record_path, root=None):
     _main, _pilot, adjudicated = hev.label_files(labels_dir)
     if adjudicated is None:
         return problems + ["labels/adjudicated.csv missing"]
+    iaa_path = labels_dir.parent / "iaa.json"
+    if not iaa_path.is_file():
+        return problems + ["the freeze record iaa.json is missing"]
+    freeze = json.loads(iaa_path.read_text(encoding="utf8"))
+    hev.close(record["freeze"]["files"], freeze.get("files"), "freeze.files vs iaa.json", problems)
+    hev.close(record["clusters"], freeze.get("clusters"), "clusters vs iaa.json", problems)
+    if arms_dir is not None:
+        arm_path = Path(arms_dir) / "arm_product.json"
+        if not arm_path.is_file():
+            problems.append("arm_product.json is missing from --arms-dir")
+        else:
+            hev.close(record["reference_13a"]["predictions"],
+                      json.loads(arm_path.read_text(encoding="utf8")).get("predictions"), "reference_13a.predictions vs arm_product.json", problems)
     reference = schema.read_labels(adjudicated, version=2)
     try:
         rows_by_config = {c: record["configs"][c]["rows"] for c in la.CONFIGS}
@@ -226,14 +262,16 @@ def check_record(record_path, root=None):
         boot = record["bootstrap"]
         derived = derive_all(rows_by_config, record["reference_13a"]["predictions"], reference, record["clusters"],
                              boot["replicates"])
-    except (ValueError, KeyError, TypeError) as exc:
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
         return problems + [f"cannot re-derive: {exc}"]
     if boot.get("seed") != sp.SEED or boot.get("unit") != "quota_cell":
         problems.append("bootstrap unit or seed differs from the fixed values")
     for key in ("configs", "mcnemar", "reference_13a"):
         hev.close(record[key], json.loads(json.dumps(derived[key])), key, problems)
     md = record_path.with_suffix(".md")
-    if md.is_file() and md.read_text(encoding="utf8") != render_markdown(record):
+    if not md.is_file():
+        problems.append(f"the Markdown file {md.name} is missing")
+    elif md.read_text(encoding="utf8") != render_markdown(record):
         problems.append("the Markdown does not equal the rendering of the JSON")
     return problems
 
@@ -241,6 +279,7 @@ def check_record(record_path, root=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", metavar="RECORD_JSON")
+    parser.add_argument("--arms-dir", help="with --check: directory of the 13a arm_product.json to compare predictions with")
     sub = parser.add_subparsers(dest="command")
     b = sub.add_parser("build")
     b.add_argument("--rows-dir", required=True)
@@ -254,7 +293,7 @@ def main(argv=None):
     b.add_argument("--command", dest="commands_run", action="append", default=[])
     args = parser.parse_args(argv)
     if args.check:
-        problems = check_record(args.check)
+        problems = check_record(args.check, arms_dir=args.arms_dir)
         print(json.dumps({"record": args.check, "ok": not problems, "problem_count": len(problems), "problems": problems[:50]}))
         return 1 if problems else 0
     if args.command == "build":
