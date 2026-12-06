@@ -53,9 +53,13 @@ def stratum_of(row):
     return (row["classification"]["visibility"], row["metadata"]["control"], row["classification"]["sensitivity"])
 
 
-def allocate(total, sizes, minimum=0):
-    """Proportional allocation with a per-cell floor, summing to total (largest remainder)."""
+def allocate(total, sizes, minimum=0, rank=None):
+    """Proportional allocation with a per-cell floor, summing to total (largest remainder).
+
+    Ties on the remainder break by ``rank[key]`` when given, else by the key itself.
+    """
     keys = sorted(sizes)
+    tie = (lambda c: rank[c]) if rank is not None else (lambda c: c)
     population = sum(sizes[k] for k in keys)
     if total > population:
         raise ValueError("requested sample exceeds available population")
@@ -66,11 +70,11 @@ def allocate(total, sizes, minimum=0):
     alloc = {k: min(sizes[k], max(min(minimum, sizes[k]), math.floor(quota[k]))) for k in keys}
     while sum(alloc.values()) > total:
         candidates = [k for k in keys if alloc[k] > min(minimum, sizes[k])]
-        k = max(candidates, key=lambda c: (alloc[c] - quota[c], c))
+        k = max(candidates, key=lambda c: (alloc[c] - quota[c], tie(c)))
         alloc[k] -= 1
     while sum(alloc.values()) < total:
         candidates = [k for k in keys if alloc[k] < sizes[k]]
-        k = max(candidates, key=lambda c: (quota[c] - alloc[c], c))
+        k = max(candidates, key=lambda c: (quota[c] - alloc[c], tie(c)))
         alloc[k] += 1
     return alloc
 
@@ -121,12 +125,20 @@ def stratified_sample(rows, total, seed, tag, minimum):
     return chosen, allocation
 
 
-def quota_sample(rows, total, seed, tag, minimum):
-    """Proportional allocation over quota cells (category/audience/sensitive) with a per-cell floor."""
+def quota_sample(rows, total, seed, tag, minimum, tie_seed=None):
+    """Proportional allocation over quota cells (category/audience/sensitive) with a per-cell floor.
+
+    With ``tie_seed`` (repeat pilot rounds) cells tied on the allocation remainder are ranked by a
+    seeded draw instead of by name, so a repeat pilot does not always take the same cells.
+    """
     cells = defaultdict(list)
     for row in rows:
         cells[row["quota_cell"]].append(row)
-    alloc = allocate(total, {k: len(v) for k, v in cells.items()}, minimum)
+    rank = None
+    if tie_seed is not None:
+        tie_rng = random.Random(f"{tie_seed}:{tag}:cells")
+        rank = {k: tie_rng.random() for k in sorted(cells)}
+    alloc = allocate(total, {k: len(v) for k, v in cells.items()}, minimum, rank)
     chosen = []
     for key in sorted(cells):
         members = sorted(cells[key], key=lambda r: r["id"])
@@ -190,6 +202,12 @@ def sheet_rows(items, ids, order_seed, label_columns=None):
             for r in ordered]
 
 
+def previous_pilot_ids(key_path):
+    """Case ids of the pilot split in an earlier packet's sampling key (for a fresh repeat pilot)."""
+    with open(key_path, encoding="utf8") as handle:
+        return {json.loads(line)["case_id"] for line in handle if line.strip() and json.loads(line)["split"] == "pilot"}
+
+
 def file_sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -223,7 +241,15 @@ def build(args, out):
     main, main_alloc = sampler(rows, args.main_size, args.seed, "main", min_per_cell)
     taken = {r["id"] for r in main}
     rest = [r for r in rows if r["id"] not in taken]
-    pilot, pilot_alloc = sampler(rest, args.pilot_size, args.pilot_seed if args.pilot_seed is not None else args.seed, "pilot", 0)
+    excluded = previous_pilot_ids(args.pilot_exclude_key) if args.pilot_exclude_key else set()
+    if excluded - {r["id"] for r in rest}:
+        raise SystemExit("--pilot-exclude-key names pilot cases that are not in this input's non-main pool")
+    rest = [r for r in rest if r["id"] not in excluded]
+    pilot_seed = args.pilot_seed if args.pilot_seed is not None else args.seed
+    if quota and args.pilot_seed is not None:
+        pilot, pilot_alloc = quota_sample(rest, args.pilot_size, pilot_seed, "pilot", 0, tie_seed=pilot_seed)
+    else:
+        pilot, pilot_alloc = sampler(rest, args.pilot_size, pilot_seed, "pilot", 0)
     salt = args.id_salt or f"privoke-annotation-{args.seed}"
     ids = blinded_ids([r["id"] for r in main + pilot], salt)
 
@@ -292,7 +318,8 @@ def build(args, out):
                        "main_size": args.main_size, "pilot_size": args.pilot_size, "min_per_cell": min_per_cell,
                        "annotators": args.annotators, "format": args.format,
                        "id_salt_commitment": manifest["id_salt_commitment"],
-                       "normalise_marker": args.normalise_marker, "marker_patterns": audit["patterns"]},
+                       "normalise_marker": args.normalise_marker, "marker_patterns": audit["patterns"],
+                       "pilot_exclude_key_sha256": file_sha256(Path(args.pilot_exclude_key)) if args.pilot_exclude_key else None},
         "input_sha256": digest, "files": dict(sorted(files.items())),
     }
     (out / "packet_manifest.json").write_text(json.dumps(manifest["packet"], indent=2, sort_keys=True) + "\n", encoding="utf8")
@@ -334,6 +361,8 @@ def main(argv=None):
     p.add_argument("--output-dir", help="required unless --verify-against is given")
     p.add_argument("--seed", type=int, default=DEFAULT_SEED)
     p.add_argument("--pilot-seed", type=int, default=None, help="seed for a repeat pilot round; the main sample is unaffected")
+    p.add_argument("--pilot-exclude-key", metavar="SAMPLING_KEY",
+                   help="earlier packet's sampling_key.jsonl; its pilot cases are left out of this pilot draw")
     p.add_argument("--main-size", type=int, default=360)
     p.add_argument("--pilot-size", type=int, default=30)
     p.add_argument("--min-per-cell", type=int, default=None, help="per-cell floor (default 4; 1 for quota_cell)")

@@ -39,3 +39,14 @@ The originals and a per-item log (`corrections.json`, with original and correcte
 - The three completed pilot sheets were attached to the root agent's conversation by the user, so their contents entered an agent's context outside `compute_iaa.py`.
 - No agent produced, suggested or changed a label, apart from the authorised typo corrections above.
 - No agent has seen any PriVoke output on these items.
+
+## 6. Repeat pilot (round 2), pinned before it is sent
+
+- **Round 1 result:** the gate failed. Fleiss kappa was audience 0.61 and action 0.56; the lowest pairs were audience 0.57 and action 0.40, both A-B. Sensitive (0.76) passed. Under the pre-registration this allows one guideline revision and one repeat pilot.
+- **Round 1 cell selection, disclosed:** the 90 non-main items are one per quota cell, and the allocation broke remainder ties by cell name. Round 1 therefore took the 30 alphabetically last cells (RELIGION, SEXUAL, THIRD_PARTY and part of POLITICS), not a random draw across categories, and `--pilot-seed` could not change it.
+- **Sampler change** (`sample_annotation.py`, tests in `test_sampling.py`):
+  - `--pilot-exclude-key` leaves an earlier packet's pilot cases out of the pilot draw.
+  - With `--pilot-seed`, quota-mode pilot ties are broken by a seeded draw instead of by name.
+  - The main sample and the 3 Dec packet are unchanged; `--verify-against` on the 3-annotator packet still matches.
+- **Round 2:** `--pilot-seed 20261206 --pilot-exclude-key <round-1 sampling_key.jsonl>`. 30 items with no overlap with round 1 or main, 15 sensitive and 15 not, covering FINANCIAL, CRIMINAL, LOCATION, CHILD, POLITICS, IDENTITY and HEALTH. Hashes are in `s13a/packet_manifest_pilot_r2.json`; round 2's sheets are distributed only from that pin.
+- The round-2 gate, fields and bar are unchanged. If round 2 fails, the record reports that, and the main round proceeds only with the user's documented decision.

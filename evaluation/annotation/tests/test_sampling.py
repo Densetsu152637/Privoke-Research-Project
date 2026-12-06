@@ -53,6 +53,11 @@ class SamplerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sa.allocate(3, {"a": 5, "b": 5}, minimum=2)
 
+    def test_allocation_ties_follow_the_rank_when_given(self):
+        sizes = {"a": 1, "b": 1, "c": 1, "d": 1}
+        self.assertEqual(sa.allocate(2, sizes), {"a": 0, "b": 0, "c": 1, "d": 1})
+        self.assertEqual(sa.allocate(2, sizes, rank={"a": 0.9, "b": 0.8, "c": 0.1, "d": 0.2}), {"a": 1, "b": 1, "c": 0, "d": 0})
+
     def test_deterministic_outputs(self):
         first, second = self.run_sampler("one"), self.run_sampler("two")
         for rel in ("sheets/main_A.csv", "sheets/main_B.csv", "sheets/pilot_A.csv", "key/sampling_key.jsonl"):
@@ -218,6 +223,35 @@ class QuotaModeAndVerifyTests(unittest.TestCase):
         out = self.results / name
         sa.main(self.args(out, *extra))
         return out
+
+    def key_rows(self, out):
+        return [json.loads(l) for l in (out / "key/sampling_key.jsonl").read_text().splitlines()]
+
+    def test_repeat_pilot_excludes_round_one_and_keeps_main(self):
+        first = self.sample("round1")
+        second = self.sample("round2", "--pilot-seed", "7", "--pilot-exclude-key", str(first / "key/sampling_key.jsonl"))
+        k1, k2 = self.key_rows(first), self.key_rows(second)
+        self.assertEqual([k for k in k1 if k["split"] == "main"], [k for k in k2 if k["split"] == "main"])
+        self.assertEqual((first / "sheets/main_A.csv").read_bytes(), (second / "sheets/main_A.csv").read_bytes())
+        p1 = {k["case_id"] for k in k1 if k["split"] == "pilot"}
+        p2 = {k["case_id"] for k in k2 if k["split"] == "pilot"}
+        self.assertEqual(len(p2), 12)
+        self.assertFalse(p1 & p2)
+        self.assertFalse(p2 & {k["case_id"] for k in k1 if k["split"] == "main"})
+        packet = json.loads((second / "packet_manifest.json").read_text())
+        self.assertEqual(packet["parameters"]["pilot_seed"], 7)
+        self.assertIsNotNone(packet["parameters"]["pilot_exclude_key_sha256"])
+
+    def test_pilot_seed_breaks_cell_ties_by_draw_not_name(self):
+        default = {k["quota_cell"] for k in self.key_rows(self.sample("d")) if k["split"] == "pilot"}
+        seeded = {k["quota_cell"] for k in self.key_rows(self.sample("s", "--pilot-seed", "7")) if k["split"] == "pilot"}
+        self.assertNotEqual(default, seeded)
+
+    def test_exclude_key_must_match_the_non_main_pool(self):
+        bogus = self.dir / "bogus_key.jsonl"
+        bogus.write_text(json.dumps({"case_id": "fs-9999", "split": "pilot"}) + chr(10))
+        with self.assertRaises(SystemExit):
+            self.sample("bad", "--pilot-seed", "7", "--pilot-exclude-key", str(bogus))
 
     def test_output_outside_the_results_root_is_refused(self):
         for bad in (self.dir / "elsewhere", self.results.parent / "s13a-other", self.dir):

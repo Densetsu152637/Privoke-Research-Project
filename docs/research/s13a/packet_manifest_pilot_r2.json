@@ -1,0 +1,33 @@
+{
+  "files": {
+    "key/sampling_key.jsonl": "05e2487b5195282bb8b81ea92f430efa7c6d8b6dff7659e23ef6869fafb6c1ad",
+    "sheets/main_A.csv": "873d0bf522e312191c7c654d4b9d8813108bbda9bc20469bf0d79ef734edf8c5",
+    "sheets/main_B.csv": "6a2fa45045d1b138cf9a7afbd869927118af739d4ae22dd07ad8c582f7659bea",
+    "sheets/main_C.csv": "ec57199f27f7085762e01256ef36743ff382d5ee8d4dcdca32ef52ea938adc47",
+    "sheets/pilot_A.csv": "17690bf65c1492dbba8b119ce5381599a47f8bd8108f62f17d1d5102433a5d49",
+    "sheets/pilot_B.csv": "0c8ff125fc5850b7c5fc0022ef282705a2245b6c57a75fd53fa21a42302e71bf",
+    "sheets/pilot_C.csv": "f98bc5e73c3a6c9457b65979517e1fb359ce77bdb39ae5b896e42c7f4cec35d5"
+  },
+  "input_sha256": "0deba50440088e923e42284dd20528599daf02785df49855713e3112c75bffe0",
+  "parameters": {
+    "annotators": [
+      "A",
+      "B",
+      "C"
+    ],
+    "format": "csv",
+    "id_salt_commitment": "02db113b27bfc6195ad2e9fb06d3e773fbfe170025f8788100a1163e60ae94d2",
+    "main_size": 360,
+    "marker_patterns": [
+      "fresh_eval|release-\\d+|AU3|folio-\\d+"
+    ],
+    "min_per_cell": 1,
+    "normalise_marker": null,
+    "pilot_exclude_key_sha256": "55fe16dfb052a119e1a878541d3fedb22c997d16cc451e5e1a0c5bfb4e967633",
+    "pilot_seed": 20261206,
+    "pilot_size": 30,
+    "seed": 20261024,
+    "stratify_by": "quota_cell"
+  },
+  "schema": "privoke-s13a-packet-v1"
+}
