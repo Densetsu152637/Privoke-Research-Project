@@ -27,9 +27,10 @@ PROMPTS = [f"p{i}" for i in range(6)]
 
 def make_plan():
     plan = []
+    orders = {1: ovh.ARM_ORDER, 2: ("A0", "A2", "A1", "A4", "A3")}  # repeat 2: A2 and A4 follow a runtime restart
     for repeat in (1, 2):
         for browser in BROWSERS:
-            for arm in ovh.ARM_ORDER:
+            for arm in orders[repeat]:
                 plan.append({"index": len(plan), "repeat": repeat, "browser": browser, "arm": arm})
     return plan
 
@@ -83,9 +84,42 @@ MIX = [{"id": pid, "class": "benign", "text": "a real sentence 42"} for pid in P
     {"id": PROMPTS[-1], "class": "sensitive", "text": "| --- | --- |\n|-----|-----|"}]   # the last prompt has no letter or number
 
 
-def make_record(mix_rows=MIX, samples=None):
-    return rep.build_record(samples or make_samples(), make_meta(), "20261208", RESAMPLES, make_blocks(), mix_rows,
-                            {"notes": ["a finding"], "not_established_extra": ["an extra line"]})
+MIX_OK = [{"id": pid, "class": "benign", "text": f"a real sentence number {n}"} for n, pid in enumerate(PROMPTS)]
+ENUM = {"regex": 2, "ner": 3, "semantic": 4}
+
+
+def make_tap(samples, mix_rows, wrong=lambda s: False, extras=0):
+    """One tap entry per request-sending sample, in order, plus warm-up entries and leftovers from discarded attempts."""
+    mixh = rep.intended_hashes(mix_rows)
+    out = []
+
+    def entry(text_hash, arm, action):
+        return {"seq": len(out), "request": {"layer_values": [ENUM[l] for l in ovh.ARMS[arm]["layers"]], "text_sha256": text_hash},
+                "response": {"action": action}}
+    for s in samples:
+        if s["arm"] in ("A2", "A3", "A4") and (s["block"], s["interface"]) not in {(o["block"], o["interface"]) for o in out if "block" in o}:
+            out.append(dict(entry(rep.sha(ovh.WARMUP_TEXT), s["arm"], "ALLOW"), block=s["block"], interface=s["interface"]))
+        if s["request_sent"]:
+            h = rep.sha("UTC") if wrong(s) else mixh[s["prompt_id"]][0]
+            out.append(entry(h, s["arm"], s["decision"] or "ALLOW"))
+    for _ in range(extras):  # entries of a discarded attempt: same content as a real one, no sample
+        out.insert(len(out) // 2, entry(mixh[PROMPTS[0]][0], "A2", "ALLOW"))
+    for k, e in enumerate(out):
+        e["seq"] = k
+        e.pop("block", None), e.pop("interface", None)
+    return out
+
+
+def make_record(mix_rows=MIX_OK, samples=None, tap=None, wrong=lambda s: False):
+    samples = samples or make_samples()
+    if tap is None and mix_rows is not None:
+        tap = make_tap(samples, mix_rows, wrong)
+    return rep.build_record(samples, make_meta(), "20261208", RESAMPLES, make_blocks(), mix_rows,
+                            {"notes": ["a finding"], "not_established_extra": ["an extra line"]}, tap)
+
+
+def check_record(record, markdown=None, against_meta=None, mix_rows=MIX_OK, **kw):
+    return rep.check_record(record, markdown, against_meta, mix_rows=mix_rows, **kw)
 
 
 def skipping_samples(interface="chatgpt-conversation"):
@@ -100,11 +134,11 @@ def skipping_samples(interface="chatgpt-conversation"):
 class ReportCheckTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.record = make_record(mix_rows=None)
+        cls.record = make_record()
         cls.markdown = rep.render_markdown(cls.record)
 
     def problems(self, record, markdown=True, **kwargs):
-        return rep.check_record(record, self.markdown if markdown is True else markdown, **kwargs)
+        return check_record(record, self.markdown if markdown is True else markdown, **kwargs)
 
     def test_a_clean_record_passes(self):
         self.assertEqual(self.problems(self.record), [])
@@ -146,7 +180,7 @@ class ReportCheckTests(unittest.TestCase):
         self.assertTrue(all(len(v) == 2 for v in both.values()))
 
     def test_aggregates_are_deterministic(self):
-        again = make_record(mix_rows=None)
+        again = make_record()
         self.assertEqual(again["aggregates"], self.record["aggregates"])
 
     def test_tampering_with_a_sample_fails(self):
@@ -165,21 +199,21 @@ class ReportCheckTests(unittest.TestCase):
     def test_host_load_above_the_cpu_threshold_fails(self):
         bad = copy.deepcopy(self.record)
         bad["samples"][10]["host_load_before"]["cpu_pct"] = 26.0
-        self.assertTrue(any("host_load_before cpu 26.0% > 25%" in p for p in rep.check_record(bad)))
+        self.assertTrue(any("host_load_before cpu 26.0% > 25%" in p for p in check_record(bad)))
 
     def test_host_load_above_the_gpu_threshold_fails_only_when_the_gpu_was_checked(self):
         bad = copy.deepcopy(self.record)
         bad["samples"][10]["host_load_before"]["gpu_pct"] = 40.0
-        self.assertTrue(any("gpu 40.0% > 15%" in p for p in rep.check_record(bad)))
+        self.assertTrue(any("gpu 40.0% > 15%" in p for p in check_record(bad)))
         bad["samples"][10]["host_load_before"].update(gpu_checked=False, gpu_pct=None)
         bad["host"]["gpu_present"] = False  # no GPU on the host: the check is legitimately skipped
-        self.assertFalse(any("gpu" in p for p in rep.check_record(bad)))
+        self.assertFalse(any("gpu" in p for p in check_record(bad)))
 
     def test_a_foreign_workload_or_an_unenforced_guard_fails(self):
         bad = copy.deepcopy(self.record)
         bad["samples"][0]["host_load_before"]["foreign_workloads"] = 1
         bad["samples"][1]["host_load_before"]["enforced"] = False
-        problems = rep.check_record(bad)
+        problems = check_record(bad)
         self.assertTrue(any("foreign workload" in p for p in problems))
         self.assertTrue(any("not enforced" in p for p in problems))
 
@@ -188,9 +222,9 @@ class ReportCheckTests(unittest.TestCase):
         bad["sessions"] = [bad["sessions"][0],
                            dict(bad["sessions"][0], lock={"stage": "13f-1", "acquired_utc": "2026-12-08T02:00:00Z",
                                                           "released_utc": "2026-12-08T04:00:00Z"})]
-        self.assertTrue(any("lock intervals overlap" in p for p in rep.check_record(bad)))
+        self.assertTrue(any("lock intervals overlap" in p for p in check_record(bad)))
         bad["sessions"][1]["lock"] = {"stage": "13f-1", "acquired_utc": "2026-12-08T03:00:01Z", "released_utc": "2026-12-08T04:00:00Z"}
-        self.assertFalse(any("overlap" in p for p in rep.check_record(bad)))
+        self.assertFalse(any("overlap" in p for p in check_record(bad)))
 
     def test_an_overlap_with_another_stage_fails(self):
         other = {"stage": "13b-2", "started_utc": "2026-12-08T01:00:00Z", "finished_utc": "2026-12-08T02:00:00Z"}
@@ -201,12 +235,12 @@ class ReportCheckTests(unittest.TestCase):
     def test_a_missing_or_open_lock_interval_fails(self):
         bad = copy.deepcopy(self.record)
         bad["sessions"][0]["lock"]["released_utc"] = None
-        self.assertTrue(any("lock interval is missing" in p for p in rep.check_record(bad)))
+        self.assertTrue(any("lock interval is missing" in p for p in check_record(bad)))
 
     def test_smoke_sessions_are_refused(self):
         bad = copy.deepcopy(self.record)
         bad["sessions"][0]["smoke"] = True
-        self.assertTrue(any("smoke" in p for p in rep.check_record(bad)))
+        self.assertTrue(any("smoke" in p for p in check_record(bad)))
 
     def test_arm_assertions_must_hold_in_the_samples(self):
         bad = copy.deepcopy(self.record)
@@ -214,32 +248,32 @@ class ReportCheckTests(unittest.TestCase):
         a1["request_sent"] = True
         a2 = next(s for s in bad["samples"] if s["arm"] == "A2")
         a2["layers_executed"] = {"regex": "ok"}
-        problems = rep.check_record(bad)
+        problems = check_record(bad)
         self.assertTrue(any("must send no request" in p for p in problems))
         self.assertTrue(any("executed ['regex'], expected ['regex', 'ner']" in p for p in problems))
 
     def test_prompt_text_in_a_sample_fails(self):
         bad = copy.deepcopy(self.record)
         bad["samples"][0]["text"] = "leak"
-        self.assertTrue(any("fields differ" in p for p in rep.check_record(bad)))
+        self.assertTrue(any("fields differ" in p for p in check_record(bad)))
 
     def test_a_missing_header_field_fails(self):
         bad = copy.deepcopy(self.record)
         del bad["not_established"]
-        self.assertTrue(any("not_established" in p for p in rep.check_record(bad)))
+        self.assertTrue(any("not_established" in p for p in check_record(bad)))
 
     def test_errors_are_excluded_from_the_statistics_counted_and_capped(self):
         samples = make_samples()
         samples[0]["error"] = "driver_error"  # 1 of 12 in its cell: above the 2 % cap
         record = rep.build_record(samples, make_meta(), "20261208", RESAMPLES, make_blocks())
         self.assertEqual(record["aggregates"]["samples_excluded"], 1)
-        problems = rep.check_record(record, rep.render_markdown(record))
+        problems = check_record(record, rep.render_markdown(record))
         self.assertTrue(any("excluded rows exceed 2%" in p for p in problems), problems)
 
     def mutated(self, fn):
         bad = copy.deepcopy(self.record)
         fn(bad)
-        return rep.check_record(bad)
+        return check_record(bad)
 
     def test_docker_and_gpu_checks_may_not_have_been_skipped(self):
         problems = self.mutated(lambda r: r["samples"][0]["host_load_before"].update(docker_checked=False))
@@ -289,7 +323,7 @@ class PostRunRuleTests(unittest.TestCase):
 
     def test_only_a_content_free_prompt_with_no_bridge_request_is_skipped(self):
         rows = skipping_samples()
-        record = make_record(samples=rows)
+        record = make_record(mix_rows=MIX, samples=rows)
         agg = record["aggregates"]
         cells = [c for c in agg["latency"] if c["prompt_class"] == "all"]
         skipped = {(c["arm"], c["browser"], c["interface"]): c["n_skipped_not_a_prompt"] for c in cells}
@@ -308,7 +342,7 @@ class PostRunRuleTests(unittest.TestCase):
         rows = skipping_samples()
         victim = next(s for s in rows if s["prompt_id"] == PROMPTS[0] and s["arm"] == "A2")
         victim.update(error="no_bridge_request", request_sent=False, layers_executed={})
-        record = make_record(samples=rows)
+        record = make_record(mix_rows=MIX, samples=rows)
         self.assertEqual(record["aggregates"]["samples_excluded"], 1)
         problems = rep.check_record(record, mix_rows=MIX)
         self.assertTrue(any("excluded rows exceed 2%" in p for p in problems))
@@ -318,7 +352,7 @@ class PostRunRuleTests(unittest.TestCase):
         self.assertFalse(rep.is_skipped(dict(both[0], error="no_bridge_request", prompt_id=PROMPTS[-1], arm="A1"), {PROMPTS[-1]}))
 
     def test_the_check_needs_the_mix_and_verifies_the_flags_against_it(self):
-        record = make_record(samples=skipping_samples())
+        record = make_record(mix_rows=MIX, samples=skipping_samples())
         self.assertTrue(any("pass --mix" in p for p in rep.check_record(record)))
         tampered = [dict(r) for r in MIX]
         tampered[-1]["text"] = "now it has words"
@@ -329,13 +363,109 @@ class PostRunRuleTests(unittest.TestCase):
         self.assertNotIn("text", json.dumps(record["prompt_mix"]))
 
     def test_the_markdown_carries_the_rule_the_notes_and_the_extra_not_established_line(self):
-        record = make_record(samples=skipping_samples())
+        record = make_record(mix_rows=MIX, samples=skipping_samples())
         md = rep.render_markdown(record)
         self.assertIn("Post-run classification rule (added 7 Dec 2026 after the run, before any result was used)", md)
         self.assertIn("prompt-interception.js", md)
         self.assertIn("a finding", md)
         self.assertIn("an extra line", md)
         self.assertIn(PROMPTS[-1], md)
+
+
+class WrongInputAndPairingTests(unittest.TestCase):
+    @staticmethod
+    def wrong(s):  # claude-completion analysed the timezone value instead of the third prompt in A3 and A4
+        return s["prompt_id"] == PROMPTS[2] and s["interface"] == "claude-completion" and s["arm"] in ("A3", "A4")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.samples = make_samples()
+        cls.record = make_record(samples=cls.samples, wrong=cls.wrong)
+
+    def test_the_join_survives_warmups_and_entries_of_discarded_attempts(self):
+        samples = make_samples()
+        tap = make_tap(samples, MIX_OK, extras=9)
+        extras = rep.join_tap(samples, tap, MIX_OK)
+        mixh = rep.intended_hashes(MIX_OK)
+        for s, e in zip(samples, extras):
+            if s["request_sent"]:
+                self.assertEqual(e["analysed_sha256"], mixh[s["prompt_id"]][0])
+            else:
+                self.assertIsNone(e)
+        self.assertEqual(len({e["tap_seq"] for e in extras if e}), sum(1 for s in samples if s["request_sent"]))
+
+    def test_the_join_finds_the_wrong_input_rows_by_position_not_by_name(self):
+        samples = make_samples()
+        tap = make_tap(samples, MIX_OK, wrong=self.wrong, extras=5)
+        extras = rep.join_tap(samples, tap, MIX_OK)
+        flagged = [i for i, e in enumerate(extras) if e and e["analysed_sha256"] == rep.sha("UTC")]
+        self.assertEqual(flagged, [i for i, s in enumerate(samples) if s["request_sent"] and self.wrong(s)])
+        with self.assertRaises(ovh.OverheadError):
+            rep.join_tap(samples, tap[:-40], MIX_OK)
+
+    def test_wrong_input_rows_are_a_separate_class_outside_every_statistic_and_the_cap(self):
+        agg = self.record["aggregates"]
+        self.assertEqual(agg["samples_skipped_wrong_input"], 2 * 2 * 2)  # repeats x arms x browsers
+        cell = next(c for c in agg["latency"] if (c["arm"], c["browser"], c["interface"], c["prompt_class"]) ==
+                    ("A4", "chrome", "claude-completion", "all"))
+        self.assertEqual((cell["n_skipped_wrong_input"], cell["n_samples"]), (2, 10))
+        self.assertEqual(self.record["post_run_rule_wrong_input"]["affected_rows"], 8)
+        self.assertEqual(check_record(self.record, rep.render_markdown(self.record)), [])
+        for s, e in zip(self.record["samples"], self.record["sample_extras"]):
+            self.assertNotIn("text", s)
+            self.assertTrue(all(len(v) == 64 for k, v in e.items() if k.endswith("sha256") and v))
+
+    def test_the_markdown_states_the_second_rule_and_the_pairing_caveat(self):
+        md = rep.render_markdown(self.record)
+        self.assertIn("Post-run classification rule 2 (added 7 Dec 2026 after the run, before any result was used)", md)
+        self.assertIn("timezone", md)
+        self.assertGreaterEqual(md.count(rep.PAIRING_CAVEAT), 3)  # headline, latency table, secondary table
+        self.assertIn(rep.PAIRING_CAVEAT, self.record["not_established"])
+        self.assertLess(md.index("Paired overhead (headline)"), md.index("## Latency to the receiver"))
+        self.assertIn("Secondary: receiver latency minus A0", md)
+
+    def test_the_check_verifies_the_hashes_and_the_join(self):
+        self.assertTrue(any("pass --mix" in p for p in rep.check_record(self.record)))
+        forged = copy.deepcopy(self.record)
+        first = next(i for i, e in enumerate(forged["sample_extras"]) if e.get("analysed_sha256") == rep.sha("UTC"))
+        forged["sample_extras"][first]["analysed_sha256"] = forged["sample_extras"][first]["intended_sha256"]  # hide a wrong row
+        self.assertTrue(any("aggregates differ" in p or "affected_rows" in p for p in check_record(forged)))
+        bad = copy.deepcopy(self.record)
+        bad["sample_extras"][first]["intended_sha256"] = rep.sha("something else")
+        self.assertTrue(any("intended hashes differ from the mix" in p for p in check_record(bad)))
+        tap = make_tap(self.samples, MIX_OK, wrong=self.wrong)
+        self.assertEqual(check_record(self.record, tap=tap), [])
+        moved = copy.deepcopy(self.record)
+        moved["sample_extras"][first]["tap_seq"] += 1
+        self.assertTrue(any("stored tap join differs" in p for p in check_record(moved, tap=tap)))
+        dropped = copy.deepcopy(self.record)
+        del dropped["sample_extras"]
+        self.assertTrue(any("lacks sample_extras" in p for p in check_record(dropped)))
+
+    def test_first_sends_after_a_runtime_start_are_flagged_from_the_plan(self):
+        plan = [{"index": 0, "arm": "A2"}, {"index": 1, "arm": "A0"}, {"index": 2, "arm": "A3"}, {"index": 3, "arm": "A4"}, {"index": 4, "arm": "A1"}]
+        samples = [{"block": b} for b in (0, 0, 1, 1, 2, 2, 3, 3, 4)]
+        self.assertEqual(rep.first_sends(samples, plan), {0, 4})  # block 0, and the block after A0; not A1 (no runtime use)
+
+    def test_the_paired_table_restricts_a0_to_the_prompts_the_arm_allowed(self):
+        rows = {(d["arm"], d["browser"], d["interface"]): d for d in self.record["aggregates"]["paired"]}
+        a4 = rows[("A4", "chrome", "chatgpt-conversation")]
+        self.assertEqual(a4["p50"], 70.0)  # the fixture's arm cost is exactly 70 ms for every pair
+        self.assertLess(a4["n_pairs"], 12)  # blocked sends are not paired
+        self.assertEqual(a4["n_pairs"], a4["n_arm_receiver"])
+        self.assertEqual(a4["ci95"]["p50"], [70.0, 70.0])
+        self.assertEqual(self.record["aggregates"]["delta_to_a0"][0]["paired"], False)
+
+    def test_the_sensitivity_table_drops_the_first_send_after_a_runtime_start_and_the_headline_keeps_it(self):
+        agg = self.record["aggregates"]
+        self.assertEqual(agg["samples_first_send_after_runtime_start"], 2)  # only A2 follows A0 in repeat 2, one per browser
+        head = {(d["arm"], d["browser"], d["interface"]): d for d in agg["paired"]}
+        sens = {(d["arm"], d["browser"], d["interface"]): d for d in agg["paired_sensitivity"]}
+        key = ("A2", "chrome", "chatgpt-conversation")
+        self.assertEqual(head[key]["n_first_send_excluded"], 0)
+        self.assertEqual(sens[key]["n_first_send_excluded"], 1)
+        self.assertEqual(sens[key]["n_pairs"], head[key]["n_pairs"] - 1)
+        self.assertEqual(check_record(self.record), [])
 
 
 class ReportCliTests(unittest.TestCase):
@@ -346,8 +476,14 @@ class ReportCliTests(unittest.TestCase):
         self.samples.write_text("".join(json.dumps(s) + "\n" for s in make_samples()), encoding="utf-8")
         (self.tmp / "blocks.jsonl").write_text("".join(json.dumps(b) + "\n" for b in make_blocks()), encoding="utf-8")
         self.meta = self.tmp / "run_meta.json"
-        self.meta.write_text(json.dumps(make_meta()), encoding="utf-8")
         self.out = self.tmp / "research"
+        self.mix = self.tmp / "mix.jsonl"
+        self.mix.write_text("".join(json.dumps(r) + "\n" for r in MIX_OK), encoding="utf-8")
+        meta = make_meta()
+        meta["mix_sha256"] = rep.hashlib.sha256(self.mix.read_bytes()).hexdigest()
+        self.meta.write_text(json.dumps(meta), encoding="utf-8")
+        self.tap = self.tmp / "tap.jsonl"
+        self.tap.write_text("".join(json.dumps(e) + "\n" for e in make_tap(make_samples(), MIX_OK)), encoding="utf-8")
 
     def run_cli(self, *argv):
         err = io.StringIO()
@@ -357,18 +493,18 @@ class ReportCliTests(unittest.TestCase):
 
     def test_build_then_check_round_trips_and_detects_edits(self):
         code, _ = self.run_cli("build", "--samples", str(self.samples), "--meta", str(self.meta), "--out-dir", str(self.out),
-                               "--date", "20261208", "--resamples", str(RESAMPLES))
+                               "--date", "20261208", "--resamples", str(RESAMPLES), "--mix", str(self.mix), "--tap", str(self.tap))
         self.assertEqual(code, 0)
         record = self.out / "e2e-overhead-20261208.json"
-        self.assertEqual(self.run_cli("check", "--record", str(record))[0], 0)
+        self.assertEqual(self.run_cli("check", "--record", str(record), "--mix", str(self.mix), "--tap", str(self.tap))[0], 0)
         record.write_text(record.read_text(encoding="utf-8").replace('"cpu_pct": 10.0', '"cpu_pct": 11.0', 1), encoding="utf-8")
-        code, err = self.run_cli("check", "--record", str(record))
+        code, err = self.run_cli("check", "--record", str(record), "--mix", str(self.mix), "--tap", str(self.tap))
         self.assertEqual(code, 1)
         self.assertIn("FAIL", err)
 
     def test_build_refuses_to_overwrite_a_record(self):
         args = ("build", "--samples", str(self.samples), "--meta", str(self.meta), "--out-dir", str(self.out),
-                "--date", "20261208", "--resamples", str(RESAMPLES))
+                "--date", "20261208", "--resamples", str(RESAMPLES), "--mix", str(self.mix), "--tap", str(self.tap))
         self.assertEqual(self.run_cli(*args)[0], 0)
         self.assertEqual(self.run_cli(*args)[0], 2)
 
