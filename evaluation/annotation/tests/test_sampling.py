@@ -253,6 +253,21 @@ class QuotaModeAndVerifyTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.sample("bad", "--pilot-seed", "7", "--pilot-exclude-key", str(bogus))
 
+    def test_exclude_key_without_pilot_rows_or_malformed_is_refused(self):
+        main_only = self.dir / "main_only.jsonl"
+        main_only.write_text(json.dumps({"case_id": "fs-0000", "split": "main"}) + chr(10))
+        garbled = self.dir / "garbled.jsonl"
+        garbled.write_text("{not json" + chr(10))
+        missing = self.dir / "missing.jsonl"
+        missing.write_text(json.dumps({"case_id": "fs-0000"}) + chr(10))
+        for bad in (main_only, garbled, missing, self.dir / "absent.jsonl"):
+            with self.assertRaises(SystemExit, msg=bad.name):
+                self.sample(f"x-{bad.stem}", "--pilot-seed", "7", "--pilot-exclude-key", str(bad))
+
+    def test_default_manifest_has_no_exclude_key_parameter(self):
+        packet = json.loads((self.sample("plain") / "packet_manifest.json").read_text())
+        self.assertNotIn("pilot_exclude_key_sha256", packet["parameters"])
+
     def test_output_outside_the_results_root_is_refused(self):
         for bad in (self.dir / "elsewhere", self.results.parent / "s13a-other", self.dir):
             with self.assertRaises(SystemExit, msg=str(bad)):
