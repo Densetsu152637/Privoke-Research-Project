@@ -1,9 +1,9 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.9)  2 DEC 2026 01:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.9)  7 DEC 2026 00:51
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/main.tex
-(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/main.tex
+**F:/Git-Worktrees/Privoke-Research-Project/wt-s13p/paper/main.tex
+(F:/Git-Worktrees/Privoke-Research-Project/wt-s13p/paper/main.tex
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
 (<home>\AppData\Local\Programs\MiKTeX\tex/latex/acmart\acmart.cls
@@ -1252,8 +1252,7 @@ Excluding comment 'anonsuppress' Excluding comment 'acks'
 dftex.def
 File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count379
-)
-(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/main.aux)
+) (F:/Git-Worktrees/Privoke-Research-Project/wt-s13p/paper/main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/nxlmi/m/it on input line 29.
@@ -1401,8 +1400,8 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 Package hyperref Info: Link coloring OFF on input line 29.
 
-(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/main.out)
-(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/main.out)
+(F:/Git-Worktrees/Privoke-Research-Project/wt-s13p/paper/main.out)
+(F:/Git-Worktrees/Privoke-Research-Project/wt-s13p/paper/main.out)
 \@outlinefile=\write5
 \openout5 = `main.out'.
 
@@ -1577,16 +1576,13 @@ LF/m/it/9 (-20) Privacy-preserving
  []
 
 
-Overfull \hbox (2.45955pt too wide) in paragraph at lines 75--76
-\T1/LinuxLibertineT-TLF/m/it/9 (-20) Local in-ter-ven-tion and con-tex-tual de-
-ci-sions. \T1/LinuxLibertineT-TLF/m/n/9 (-20) Casper com-bines browser-
- []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
-Underfull \vbox (badness 6675) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 6.0pt on input line 76.
+(Font)              scaled to size 6.0pt on input line 70.
  [1.1{<home>/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_76gpa
 5.enc}{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertin
 e/lbtn_jtta5h.enc}{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dv
@@ -1598,6 +1594,11 @@ bertine/lbtn_ncsllp.enc}{<home>/AppData/Local/Programs/MiKTeX/fonts/
 enc/dvips/libertine/lbtn_oexx6f.enc}{<home>/AppData/Local/Programs/M
 iKTeX/fonts/enc/dvips/libertine/lbtn_naooyc.enc}{<home>/AppData/Loca
 l/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_7grukw.enc}]
+Overfull \hbox (2.45955pt too wide) in paragraph at lines 75--76
+\T1/LinuxLibertineT-TLF/m/it/9 (-20) Local in-ter-ven-tion and con-tex-tual de-
+ci-sions. \T1/LinuxLibertineT-TLF/m/n/9 (-20) Casper com-bines browser-
+ []
+
 LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 88
 .
 
@@ -1654,7 +1655,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 100--100
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Sections []7.3[],
  []
 
-<figures/architecture-current.pdf, id=256, 869.16718pt x 422.53859pt>
+<figures/architecture-current.pdf, id=257, 869.16718pt x 422.53859pt>
 File: figures/architecture-current.pdf Graphic file (type pdf)
 <use figures/architecture-current.pdf>
 Package pdftex.def Info: figures/architecture-current.pdf  used on input line 1
@@ -1678,62 +1679,67 @@ LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 5.5pt on input line 136.
 
-Overfull \hbox (1.76465pt too wide) detected at line 170
+Overfull \hbox (1.76465pt too wide) detected at line 171
 [][][]\OML/nxlmi/m/it/9 ^^Y\LMS/ntxsy/m/n/9 ¹\OML/nxlmi/m/it/9 f\LMS/ntxsy/m/n/
 9 º \U/ntxmia/m/it/9 = []
  []
 
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 179.
+(Font)              scaled to size 9.0pt on input line 171.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 7.0pt on input line 179.
-[2.2{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolat
-a/i4-t1-4.enc}]
+(Font)              scaled to size 7.0pt on input line 171.
+ [2.2{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsola
+ta/i4-t1-4.enc}]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/sc' will be
-(Font)              scaled to size 7.0pt on input line 192.
+(Font)              scaled to size 7.0pt on input line 185.
  [3.3{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine
-/lbtn_omcwp2.enc}{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvi
-ps/libertine/lbtn_kijugd.enc}] [4.4{<home>/AppData/Local/Programs/Mi
-KTeX/fonts/enc/dvips/libertine/lbtn_tlukpt.enc} <F:/Git-Worktrees/Privoke-Resea
-rch-Project/wt-asiaccs-s9/paper/figures/architecture-current.pdf>] [5.5]
-LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 8.0pt on input line 273.
-LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 6.0pt on input line 273.
+/lbtn_omcwp2.enc}]
+Underfull \vbox (badness 1281) has occurred while \output is active []
 
-Overfull \hbox (1.06345pt too wide) in paragraph at lines 273--290
+
+Underfull \vbox (badness 5908) has occurred while \output is active []
+
+ [4.4{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine
+/lbtn_tlukpt.enc}{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvi
+ps/libertine/lbtn_kijugd.enc} <F:/Git-Worktrees/Privoke-Research-Project/wt-s13
+p/paper/figures/architecture-current.pdf>] [5.5]
+LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
+(Font)              scaled to size 8.0pt on input line 274.
+LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
+(Font)              scaled to size 6.0pt on input line 274.
+
+Overfull \hbox (1.06345pt too wide) in paragraph at lines 274--292
  [][] 
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Overfull \hbox (5.83533pt too wide) in paragraph at lines 297--298
+[6.6]
+Overfull \hbox (5.83533pt too wide) in paragraph at lines 299--300
 \T1/LinuxLibertineT-TLF/m/n/9 (-20) note source an-no-ta-tion pres-ence, re-por
 ted sep-a-rately from contextual-
  []
 
-[6.6]
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
-(Font)              scaled to size 9.0pt on input line 313.
+(Font)              scaled to size 9.0pt on input line 315.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
-(Font)              scaled to size 6.6pt on input line 313.
+(Font)              scaled to size 6.6pt on input line 315.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
-(Font)              scaled to size 5.5pt on input line 313.
+(Font)              scaled to size 5.5pt on input line 315.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/it' will be
-(Font)              scaled to size 9.0pt on input line 342.
+(Font)              scaled to size 9.0pt on input line 344.
 
-Overfull \hbox (4.91806pt too wide) in paragraph at lines 342--343
+Overfull \hbox (4.91806pt too wide) in paragraph at lines 344--345
 \T1/LinuxLibertineT-TLF/m/n/9 (-20) against losses of 3/6/0. Qual-ity thus pre-
 served ev-ery pre-vi-ous allowed-
  []
 
 
-(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/figures/plot-agr
-eement.tex
+(F:/Git-Worktrees/Privoke-Research-Project/wt-s13p/paper/figures/plot-agreement
+.tex
 Package pgfplots info on input line 13: Using 'lua backend=false' for axis: x c
 oord trafo unsupported.
 PGFPlots: reading {figures/data/agreement.csv}
@@ -1752,46 +1758,55 @@ PGFPlots: reading {figures/data/presence.csv}
 PGFPlots: reading {figures/data/presence.csv}
 )
 LaTeX Font Info:    Font shape `T1/zi4/b/n' will be
-(Font)              scaled to size 9.0pt on input line 347.
+(Font)              scaled to size 9.0pt on input line 349.
 
 
-Class acmart Warning: A possible image without description on input line 349.
+Class acmart Warning: A possible image without description on input line 351.
 
 [7.7{<home>/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/
 lbtn_fygcup.enc}]
-Overfull \hbox (11.4164pt too wide) in paragraph at lines 388--389
+Underfull \vbox (badness 1163) has occurred while \output is active []
+
+
+Underfull \vbox (badness 1430) has occurred while \output is active []
+
+ [8.8]
+Overfull \hbox (11.4164pt too wide) in paragraph at lines 395--396
 \T1/LinuxLibertineT-TLF/m/n/9 (-20) bod-ies and layer er-rors fall back to the 
 orig-i-nal body. WARN+CONFIRM
  []
 
 
-Underfull \vbox (badness 1163) has occurred while \output is active []
-
- [8.8]
-Underfull \hbox (badness 1184) in paragraph at lines 392--392
+Underfull \hbox (badness 1184) in paragraph at lines 399--399
 \T1/LinuxLibertineT-TLF/b/n/9 (+20) 238 clean de-vel-op-ment prompts (regex and
  NER only).
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 405--405
+Underfull \hbox (badness 10000) in paragraph at lines 412--412
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Masked chars out-side
  []
 
 
-Overfull \hbox (5.42838pt too wide) in paragraph at lines 420--437
+Overfull \hbox (5.42838pt too wide) in paragraph at lines 427--444
  [][] 
  []
 
 
-Overfull \hbox (1.42484pt too wide) in paragraph at lines 448--449
+Underfull \vbox (badness 1117) has occurred while \output is active []
+
+ [9.9]
+Overfull \hbox (1.42484pt too wide) in paragraph at lines 459--460
 []\T1/LinuxLibertineT-TLF/m/n/9 (-20) Full-model con-tin-u-a-tion im-proved joi
 nt and allowed-action agree-
  []
 
-[9.9]
-(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/figures/plot-con
-tinuation.tex
+
+Underfull \vbox (badness 4279) has occurred while \output is active []
+
+
+(F:/Git-Worktrees/Privoke-Research-Project/wt-s13p/paper/figures/plot-continuat
+ion.tex
 Package pgfplots info on input line 13: Using 'lua backend=false' for axis: x c
 oord trafo unsupported.
 PGFPlots: reading {figures/data/continuation.csv}
@@ -1800,19 +1815,17 @@ PGFPlots: reading {figures/data/continuation.csv}
 PGFPlots: reading {figures/data/continuation.csv}
 )
 
-Class acmart Warning: A possible image without description on input line 455.
+Class acmart Warning: A possible image without description on input line 466.
 
-[10.10]
+[10.10] [11.11]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
-(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/main.bbl
+(F:/Git-Worktrees/Privoke-Research-Project/wt-s13p/paper/main.bbl
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
 (Font)              scaled to size 7.3pt on input line 67.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 7.3pt on input line 67.
-
-[11.11]
 LaTeX Info: Redefining \tempurl on input line 80.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 7.0pt on input line 96.
@@ -1824,6 +1837,7 @@ Underfull \hbox (badness 5147) in paragraph at lines 106--116
 T-TLF/m/n/7 (+20) (06
  []
 
+[12.12]
 LaTeX Info: Redefining \tempurl on input line 222.
 LaTeX Info: Redefining \tempurl on input line 261.
 LaTeX Info: Redefining \tempurl on input line 279.
@@ -1858,167 +1872,170 @@ VPR2021 / html / Yan _ Positive -[] Congruent _
  []
 
 )
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/sc' will be
-(Font)              scaled to size 8.0pt on input line 520.
+(Font)              scaled to size 8.0pt on input line 542.
 
-Underfull \hbox (badness 10000) in paragraph at lines 520--520
+Underfull \hbox (badness 10000) in paragraph at lines 542--542
 []|\T1/LinuxLibertineT-TLF/m/sc/8 (+20) PriVoke \T1/LinuxLibertineT-TLF/m/n/8 (
 +20) de-fense or
  []
 
 
-Underfull \hbox (badness 5563) in paragraph at lines 522--522
+Underfull \hbox (badness 5563) in paragraph at lines 544--544
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Local in-spec-tion can-
  []
 
 
-Underfull \hbox (badness 3168) in paragraph at lines 522--522
+Underfull \hbox (badness 3168) in paragraph at lines 544--544
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) cels BLOCK re-quests;
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 523--523
+Underfull \hbox (badness 10000) in paragraph at lines 545--545
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Prompt-evasion
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 523--523
+Underfull \hbox (badness 10000) in paragraph at lines 545--545
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Shared nor-mal-iza-tion
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 523--523
+Underfull \hbox (badness 10000) in paragraph at lines 545--545
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) feeds all de-tec-tors;
  []
 
 
-Underfull \hbox (badness 1496) in paragraph at lines 523--524
+Underfull \hbox (badness 1496) in paragraph at lines 545--546
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Section []7.2[]: 2.99% ASR
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 524--524
+Underfull \hbox (badness 10000) in paragraph at lines 545--546
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) 2.9% in-stalled; long
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 546--546
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Stale, re-played
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 524--524
+Underfull \hbox (badness 10000) in paragraph at lines 546--546
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) or du-pli-cate
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 524--524
+Underfull \hbox (badness 10000) in paragraph at lines 546--546
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) and-swap; receipt-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 524--524
+Underfull \hbox (badness 10000) in paragraph at lines 546--546
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) keyed idem-po-tent
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 525--525
+Underfull \hbox (badness 10000) in paragraph at lines 547--547
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Malformed
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 525--525
+Underfull \hbox (badness 10000) in paragraph at lines 547--547
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) or ex-ces-sive
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 525--525
+Underfull \hbox (badness 10000) in paragraph at lines 547--547
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) and cu-mu-la-tive drift
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 525--525
+Underfull \hbox (badness 10000) in paragraph at lines 547--547
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) bounds, guard and
  []
 
 
-Underfull \hbox (badness 2689) in paragraph at lines 525--526
+Underfull \hbox (badness 2689) in paragraph at lines 547--548
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) re-jected 35 of 35 mal-
  []
 
 
-Underfull \hbox (badness 3930) in paragraph at lines 525--526
+Underfull \hbox (badness 3930) in paragraph at lines 547--548
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) formed, non-finite and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 526--526
+Underfull \hbox (badness 10000) in paragraph at lines 548--548
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Unauthorized
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 527--527
+Underfull \hbox (badness 10000) in paragraph at lines 549--549
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) User who ig-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 527--527
+Underfull \hbox (badness 10000) in paragraph at lines 549--549
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) WARN for-wards the
  []
 
 
-Underfull \hbox (badness 7256) in paragraph at lines 527--528
+Underfull \hbox (badness 7256) in paragraph at lines 549--550
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Section []7.1.8[]: mask-ing
  []
 
 
-Underfull \hbox (badness 7558) in paragraph at lines 527--528
+Underfull \hbox (badness 7558) in paragraph at lines 549--550
 \T1/LinuxLibertineT-TLF/m/n/8 (+20) pre-vents 0.545 against
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 528--528
+Underfull \hbox (badness 10000) in paragraph at lines 550--550
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Compromised
  []
 
 
-Overfull \hbox (1.06346pt too wide) in paragraph at lines 518--531
+Overfull \hbox (1.06346pt too wide) in paragraph at lines 540--553
  [][] 
  []
 
-[12.12]
-Overfull \hbox (14.42734pt too wide) in paragraph at lines 550--551
+
+Underfull \vbox (badness 1112) has occurred while \output is active []
+
+ [13.13]
+Overfull \hbox (14.42734pt too wide) in paragraph at lines 572--573
 \T1/LinuxLibertineT-TLF/m/n/9 (-20) re-vi-sion \T1/zi4/m/n/9 4a13e9f \T1/LinuxL
 ibertineT-TLF/m/n/9 (-20) (236 annotation-positive, 262 annotation-negative) [[
 ]].
  []
 
-
-Underfull \vbox (badness 6396) has occurred while \output is active []
-
- [13.13]
-Overfull \hbox (15.45134pt too wide) in paragraph at lines 611--612
+[14.14]
+Overfull \hbox (15.45134pt too wide) in paragraph at lines 633--634
 []\T1/LinuxLibertineT-TLF/m/n/9 (-20) The repos-i-tory lo-ca-tors for these re-
 tained units are $\T1/zi4/m/n/9 paper / research /
  []
 
 
-Overfull \hbox (26.64398pt too wide) in paragraph at lines 611--612
+Overfull \hbox (26.64398pt too wide) in paragraph at lines 633--634
 \T1/zi4/m/n/9 controlled -[] studies -[] 20261014 . md$\T1/LinuxLibertineT-TLF/
 m/n/9 (-20) , $\T1/zi4/m/n/9 pipeline -[] comparison -[] 20261014 .
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 622--623
+Underfull \hbox (badness 10000) in paragraph at lines 644--645
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Pinned BERT re-lease or
  []
 
-[14.14]
-Overfull \hbox (13.37218pt too wide) in paragraph at lines 659--660
+
+Overfull \hbox (13.37218pt too wide) in paragraph at lines 681--682
 \T1/LinuxLibertineT-TLF/m/n/9 (-20) stalled ev-i-dence records are $\T1/zi4/m/n
 /9 installed -[] client -[] evidence -[] 20261014 .
  []
 
-
-(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/figures/plot-lat
-ency.tex
+[15.15]
+(F:/Git-Worktrees/Privoke-Research-Project/wt-s13p/paper/figures/plot-latency.t
+ex
 Package pgfplots info on input line 15: Using 'lua backend=false' for axis: ymo
 de=log unsupported (yet).
 Package pgfplots info on input line 15: Using 'lua backend=false' for axis: x c
@@ -2028,79 +2045,72 @@ PGFPlots: reading {figures/data/latency.csv}
 PGFPlots: reading {figures/data/latency.csv}
 )
 
-Class acmart Warning: A possible image without description on input line 708.
+Class acmart Warning: A possible image without description on input line 730.
 
 
-Overfull \hbox (11.8336pt too wide) in paragraph at lines 716--717
+Overfull \hbox (11.8336pt too wide) in paragraph at lines 738--739
 \T1/zi4/m/n/9 detector -[] precision -[] followup -[] 20261024 . md$\T1/LinuxLi
 bertineT-TLF/m/n/9 (-20) ). Some pinned check-
  []
 
-[15.15]
-Overfull \hbox (6.627pt too wide) in paragraph at lines 758--759
+[16.16]
+Overfull \hbox (6.627pt too wide) in paragraph at lines 780--781
 \T1/LinuxLibertineT-TLF/m/n/9 (-20) This ap-pen-dix de-fines the con-trols eval
 -u-ated in Sec-tions []7.1.3[] and []7.1.5[].
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 762--762
+Underfull \hbox (badness 10000) in paragraph at lines 784--784
 []\T1/LinuxLibertineT-TLF/b/n/9 (+20) Table 14: |Detector-layer annotation-pres
 ence counts
  []
 
-[16.16]
-Underfull \vbox (badness 1783) has occurred while \output is active []
-
-
+[17.17]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [17.17]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 864--864
+ [18.18]
+Underfull \hbox (badness 10000) in paragraph at lines 886--886
 []\T1/LinuxLibertineT-TLF/b/n/9 (+20) Table 16: |Development-only union ab-la-t
 ion (re-
  []
 
 
-Overfull \hbox (6.88353pt too wide) in paragraph at lines 880--881
+Overfull \hbox (6.88353pt too wide) in paragraph at lines 902--903
 []\T1/LinuxLibertineT-TLF/m/it/9 (-20) Reproduction. $\T1/zi4/m/n/9 evaluation 
 / evaluate _ installed _ detectors . py$
  []
 
 
-Overfull \hbox (19.5112pt too wide) in paragraph at lines 880--881
+Overfull \hbox (19.5112pt too wide) in paragraph at lines 902--903
 \T1/zi4/m/n/9 b7e716c3 \T1/LinuxLibertineT-TLF/m/n/9 (-20) with de-vel-op-ment 
 record \T1/zi4/m/n/9 c8ceaacc \T1/LinuxLibertineT-TLF/m/n/9 (-20) (pull re-ques
 t 5); $\T1/zi4/m/n/9 detector -[]
  []
 
 
-Overfull \hbox (2.04524pt too wide) in paragraph at lines 880--881
+Overfull \hbox (2.04524pt too wide) in paragraph at lines 902--903
 \T1/zi4/m/n/9 precision -[] heldout -[] 20261025 . md$ \T1/LinuxLibertineT-TLF/
 m/n/9 (-20) lists the branches, com-mits and
  []
 
-[18.18]
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 8.0pt on input line 899.
-
-Overfull \hbox (1.48619pt too wide) in paragraph at lines 931--932
+(Font)              scaled to size 8.0pt on input line 921.
+[19.19]
+Overfull \hbox (1.48619pt too wide) in paragraph at lines 953--954
 \T1/LinuxLibertineT-TLF/m/n/9 (-20) the host Python en-vi-ron-ment with spaCy 3
 .7.5 and \T1/zi4/m/n/9 en_core_web_sm
  []
 
-[19.19]
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [20.20]
-Overfull \hbox (16.97719pt too wide) in paragraph at lines 1053--1054
+[21.21]
+Overfull \hbox (16.97719pt too wide) in paragraph at lines 1075--1076
 \T1/zi4/m/n/9 update -[] security -[] 20261116 . md$ \T1/LinuxLibertineT-TLF/m/
 n/9 (-20) and $\T1/zi4/m/n/9 warn -[] intervention -[] 20261116 .
  []
 
-[21.21]
 
 Class acmart Warning: Some images may lack descriptions.
 (acmart)              ACM is committed to complying with the upcoming US ADA ht
@@ -2123,6 +2133,10 @@ Class acmart Warning: ACM reference format is mandatory
 (acmart)              \settopmatter command..
 
 
+Package balance Warning: You have called \balance in second column
+(balance)                Columns might not be balanced.
+
+
 (<home>\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-pdfdo
 c.def
 File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
@@ -2130,8 +2144,7 @@ File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
 (<home>\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-utf8.
 def
 File: se-utf8.def 2019/11/29 v1.12 stringenc: UTF-8
-) [22.22]
-(F:/Git-Worktrees/Privoke-Research-Project/wt-asiaccs-s9/paper/main.aux)
+) [22.22] (F:/Git-Worktrees/Privoke-Research-Project/wt-s13p/paper/main.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
@@ -2140,13 +2153,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: C67BB6CD8A469657CC00CC2BB8879EB1;8577.
  ) 
 Here is how much of TeX's memory you used:
- 44159 strings out of 467392
- 981298 string characters out of 5404181
- 1539157 words of memory out of 5000000
- 71633 multiletter control sequences out of 15000+600000
- 882529 words of font info for 640 fonts, out of 8000000 for 9000
+ 44187 strings out of 467392
+ 981850 string characters out of 5404181
+ 1537157 words of memory out of 5000000
+ 71634 multiletter control sequences out of 15000+600000
+ 885389 words of font info for 658 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
- 107i,19n,131p,2197b,2631s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 107i,19n,131p,2521b,2631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <<home>/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsola
 ta/Inconsolata-zi4b.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/
 type1/public/inconsolata/Inconsolata-zi4r.pfb><<home>/AppData/Local/
@@ -2166,10 +2179,10 @@ I7.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/type1/public/newt
 x/txexs.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/type1/public
 /newtx/txmiaX.pfb><<home>/AppData/Local/Programs/MiKTeX/fonts/type1/
 public/newtx/txsys.pfb>
-Output written on F:/Git-Worktrees\Privoke-Research-Project\wt-asiaccs-s9\paper
-\main.pdf (22 pages, 886588 bytes).
+Output written on F:/Git-Worktrees\Privoke-Research-Project\wt-s13p\paper\main.
+pdf (22 pages, 894047 bytes).
 PDF statistics:
- 733 PDF objects out of 1000 (max. 8388607)
+ 740 PDF objects out of 1000 (max. 8388607)
  158 named destinations out of 1000 (max. 500000)
  144754 words of extra memory for PDF output out of 154059 (max. 10000000)
 
